@@ -17,7 +17,9 @@ export async function onRequestPost({ request, env }) {
     `loại: ${type === "tron" ? "trộn trắc nghiệm 4 phương án và tự luận" : type === "trac_nghiem" ? "trắc nghiệm 4 phương án" : "tự luận"}. ` +
     `${b.extra ? "Yêu cầu thêm của giáo viên: " + String(b.extra).slice(0, 500) + ". " : ""}` +
     `Bám sát chương trình SGK Kết nối tri thức và phong cách đề kiểm tra TP.HCM. Ưu tiên bài gắn thực tế. Không cần hình vẽ (mô tả bằng lời nếu cần). ` +
-    `Số liệu phải đẹp, đáp án phải chính xác — hãy tự kiểm tra lại lời giải. Với trắc nghiệm: choices là 4 phương án không có chữ "A." đầu, answer là A/B/C/D.\n\n` +
+    `Số liệu phải đẹp, đáp án phải chính xác: hãy giải nháp và kiểm tra kỹ TRƯỚC khi viết, chỉ ghi lời giải cuối cùng gọn gàng, tuyệt đối không ghi suy nghĩ nháp hay câu kiểu "chờ chút", "sửa lại". ` +
+    `Với trắc nghiệm: choices là 4 phương án không có chữ "A." đầu, đúng 1 phương án đúng, answer là A/B/C/D. ` +
+    `MỌI công thức (kể cả trong choices) phải đặt trong $...$; dùng đúng một dấu \\ trước lệnh LaTeX (vd \\frac, \\begin{cases}), xuống dòng trong hệ dùng \\\\.\n\n` +
     `Một vài bài mẫu từ đề cương của các trường:\n${samples.map((q, i) => `${i + 1}. ${q.question}`).join("\n")}`;
   try {
     const items = await gemini(env, {

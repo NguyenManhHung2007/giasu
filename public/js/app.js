@@ -57,11 +57,24 @@ function confetti() {
 }
 
 // ---------- Markdown + công thức ----------
+// Sửa các lỗi LaTeX hay gặp trong chữ do AI sinh ra:
+// - JSON "\b", "\f", "\t", "\r" bị hiểu thành ký tự điều khiển (\begin → backspace + "egin")
+// - Dấu \ bị nhân đôi (\\begin, \\frac) làm KaTeX hiện "begincases"
+// - Công thức thiếu dấu $ (hay gặp ở phương án trắc nghiệm)
+const TEXCMD = "begin|end|frac|dfrac|tfrac|sqrt|cdot|times|div|le|ge|leq|geq|neq|ne|pi|alpha|beta|gamma|Delta|delta|text|textbf|left|right|Rightarrow|Leftrightarrow|Leftarrow|iff|implies|pm|mp|infty|circ|angle|triangle|widehat|overline|sin|cos|tan|cot|in|notin|mathbb|quad|qquad|approx|perp|parallel|cup|cap|emptyset|varnothing|cdots|ldots|dots|hat|vec|log|max|min|sim|equiv|over|limits|sum|prod|int|lt|gt|%";
+const VN = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+function fixTex(s) {
+  s = String(s ?? "")
+    .replace(/\x08/g, "\\b").replace(/\x0c/g, "\\f").replace(/\r(?=[a-zA-Z])/g, "\\r").replace(/\t(?=[a-zA-Z])/g, "\\t")
+    .replace(new RegExp("\\\\\\\\(?=(" + TEXCMD + ")(?![a-zA-Z]))", "g"), "\\");
+  if (!s.includes("$") && !/\\\(|\\\[/.test(s) && /\\[a-zA-Z]+|\^\{|_\{/.test(s) && !VN.test(s)) s = "$" + s + "$";
+  return s;
+}
 function md(text) {
   const maths = [];
-  let s = String(text ?? "");
+  let s = fixTex(text);
   s = s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_, a, b) => { maths.push([a ?? b, true]); return `@@M${maths.length - 1}@@`; });
-  s = s.replace(/\$([^$\n]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
+  s = s.replace(/\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
   let html = window.marked ? marked.parse(s, { breaks: true }) : esc(s).replace(/\n/g, "<br>");
   html = html.replace(/<script/gi, "&lt;script").replace(/ on\w+=/gi, " data-x=");
   return html.replace(/@@M(\d+)@@/g, (_, i) => {
