@@ -1,0 +1,147 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 8",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị biểu thức: $\\sqrt{(2 - \\sqrt{5})^2} - \\sqrt{45} + \\dfrac{10}{\\sqrt{5}}$.",
+     "choices": [],
+     "answer": "-2",
+     "solution": "Vì $\\sqrt{5} > \\sqrt{44} = 2$ nên $\\sqrt{(2 - \\sqrt{5})^2} = |2 - \\sqrt{5}| = \\sqrt{5} - 2$.\nTa có $\\sqrt{45} = \\sqrt{9 \\cdot 5} = 3\\sqrt{5}$ và $\\dfrac{10}{\\sqrt{5}} = \\dfrac{10\\sqrt{5}}{5} = 2\\sqrt{5}$.\nDo đó biểu thức bằng $\\sqrt{5} - 2 - 3\\sqrt{5} + 2\\sqrt{5} = -2$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(3x + 5)(x - 2) = 0$.",
+       "answer": "x \\in \\{-\\dfrac{5}{3}; 2\\}",
+       "solution": "$(3x + 5)(x - 2) = 0$\n$\\Leftrightarrow 3x + 5 = 0$ hoặc $x - 2 = 0$\n$\\Leftrightarrow x = -\\dfrac{5}{3}$ hoặc $x = 2$.\nVậy phương trình có hai nghiệm $x = -\\dfrac{5}{3}; x = 2$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{3}{x^2 + x - 2} - \\dfrac{1}{x - 1} = \\dfrac{-7}{x + 2}$.",
+       "answer": "Vô nghiệm",
+       "solution": "Ta có $x^2 + x - 2 = (x - 1)(x + 2)$.\nĐiều kiện xác định: $x \\neq 1; x \\neq -2$.\nQuy đồng mẫu hai vế với mẫu chung $(x - 1)(x + 2)$ rồi khử mẫu:\n$3 - (x + 2) = -7(x - 1)$\n$\\Leftrightarrow 1 - x = -7x + 7$\n$\\Leftrightarrow 6x = 6$\n$\\Leftrightarrow x = 1$ (không thỏa mãn điều kiện xác định).\nVậy phương trình vô nghiệm.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$5(2x - 3) + 1 \\ge 4(x - 7)$.",
+       "answer": "x \\ge -\\dfrac{7}{3}",
+       "solution": "$5(2x - 3) + 1 \\ge 4(x - 7)$\n$\\Leftrightarrow 10x - 15 + 1 \\ge 4x - 28$\n$\\Leftrightarrow 10x - 4x \\ge -28 + 14$\n$\\Leftrightarrow 6x \\ge -14$\n$\\Leftrightarrow x \\ge -\\dfrac{7}{3}$.\nVậy nghiệm của bất phương trình là $x \\ge -\\dfrac{7}{3}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một người đứng tại điểm $M$ trên mặt đất nằm ngang nhìn đỉnh một tháp thẳng đứng với góc nâng $60^\\circ$. Người đó đi thẳng ra xa tháp thêm $20$ m (trên đường thẳng nối $M$ với chân tháp) đến điểm $N$ thì nhìn đỉnh tháp với góc nâng $30^\\circ$. Tính khoảng cách từ $N$ đến chân tháp (đơn vị m), bỏ qua chiều cao của người.",
+     "choices": [],
+     "answer": "30 m",
+     "solution": "Gọi $h$ là chiều cao tháp, $x$ (m) là khoảng cách từ $M$ đến chân tháp; khi đó khoảng cách từ $N$ đến chân tháp là $x + 20$.\nTa có: $h = x \\cdot \\tan 60^\\circ = x\\sqrt{3}$ và $h = (x + 20) \\tan 30^\\circ = \\dfrac{x + 20}{\\sqrt{3}}$.\nSuy ra $3x = x + 20 \\Rightarrow x = 10$.\nKhoảng cách từ $N$ đến chân tháp là $10 + 20 = 30$ (m).",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ mô tả bài toán thực tế: Một tháp thẳng đứng có chân tháp và đỉnh tháp. Từ chân tháp kẻ một đường nằm ngang. Trên đường này có hai điểm M và N. Điểm M gần chân tháp hơn, góc nâng từ M đến đỉnh tháp là 60 độ. Điểm N xa chân tháp hơn, góc nâng từ N đến đỉnh tháp là 30 độ. Khoảng cách MN được ghi là 20 m.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một công viên hình chữ nhật có chiều rộng là $x$ (m), chiều dài gấp rưỡi chiều rộng. Ở giữa công viên, người ta xây một đài phun nước hình tròn có đường kính bằng chiều rộng của công viên (hình vẽ).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức $S$ biểu diễn diện tích phần còn lại của công viên (phần không có đài phun nước) theo $x$.",
+       "answer": "S = (1,5 - \\dfrac{\\pi}{4})x^2",
+       "solution": "Diện tích công viên là $x \\cdot 1,5x = 1,5x^2$ ($m^2$).\nĐài phun nước có bán kính $\\dfrac{x}{2}$ (m), diện tích $\\pi \\cdot (\\dfrac{x}{2})^2 = \\dfrac{\\pi}{4}x^2$ ($m^2$).\nVậy $S = 1,5x^2 - \\dfrac{\\pi}{4}x^2 = (1,5 - \\dfrac{\\pi}{4})x^2$ ($m^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Biết diện tích phần còn lại của công viên là $286$ $m^2$. Tính các kích thước của công viên (lấy $\\pi \\approx 3,14$).",
+       "answer": "Chiều rộng 20 m, chiều dài 30 m",
+       "solution": "Với $\\pi \\approx 3,14$ ta có $S = (1,5 - 0,785)x^2 = 0,715x^2$.\nTa có $0,715x^2 = 286 \\Rightarrow x^2 = 400$, suy ra $x = 20$ (vì $x > 0$).\nVậy công viên có chiều rộng $20$ m và chiều dài $1,5 \\cdot 20 = 30$ (m).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Một hình chữ nhật đại diện cho công viên với chiều rộng x và chiều dài 1,5x. Bên trong hình chữ nhật có một hình tròn màu xanh dương đại diện cho đài phun nước. Hình tròn này tiếp xúc với hai cạnh chiều dài của hình chữ nhật, do đó đường kính của nó bằng chiều rộng x của hình chữ nhật.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Giải bài toán sau bằng cách lập phương trình hoặc hệ phương trình: Anh Nam dự định mua một lò vi sóng và một máy rửa bát với tổng số tiền theo giá niêm yết là $8\\,610\\,000$ đồng. Vì hôm đó cửa hàng có chương trình khuyến mãi giảm $5\\%$ cho lò vi sóng và $6\\%$ cho máy rửa bát nên anh Nam mua thêm một máy rửa bát nữa để tặng người thân. Tổng số tiền anh trả cho cửa hàng là $13\\,527\\,000$ đồng. Hỏi giá niêm yết của một lò vi sóng và một máy rửa bát là bao nhiêu?",
+     "choices": [],
+     "answer": "Lò vi sóng: 2,860,000 đồng; Máy rửa bát: 5,750,000 đồng",
+     "solution": "Gọi giá niêm yết của một lò vi sóng và một máy rửa bát lần lượt là $x$ và $y$ (đồng) ($x > 0, y > 0$).\nTổng giá niêm yết là $8\\,610\\,000$ đồng nên $x + y = 8\\,610\\,000$ (1).\nAnh Nam mua một lò vi sóng giá $95\\%x$ và hai máy rửa bát, mỗi máy giá $94\\%y$, hết $13\\,527\\,000$ đồng nên $0,95x + 1,88y = 13\\,527\\,000$ (2).\nTừ (1): $0,95x + 0,95y = 8\\,179\\,500$.\nTrừ từng vế (2) cho phương trình này: $0,93y = 5\\,347\\,500$, suy ra $y = 5\\,750\\,000$ (thỏa mãn).\nKhi đó $x = 8\\,610\\,000 - 5\\,750\\,000 = 2\\,860\\,000$ (thỏa mãn).\nVậy giá niêm yết của một lò vi sóng là $2\\,860\\,000$ đồng, của một máy rửa bát là $5\\,750\\,000$ đồng.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho đường tròn $(O)$ và điểm $M$ nằm bên ngoài $(O)$. Từ $M$ kẻ tiếp tuyến $MA$ với $(O)$, trong đó $A$ là tiếp điểm. Đường thẳng qua $A$ và vuông góc với $MO$ cắt $(O)$ tại $B$ (khác $A$).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh rằng $MB$ là tiếp tuyến của $(O)$.",
+       "answer": "",
+       "solution": "Gọi $H$ là giao điểm của $MO$ với $AB$.\nTam giác $OAB$ cân tại $O$ ($OA = OB$) có $OH \\perp AB$ nên $OH$ cũng là đường phân giác, suy ra $\\widehat{AOM} = \\widehat{BOM}$.\nXét $\\triangle AOM$ và $\\triangle BOM$ có $OA = OB$, $\\widehat{AOM} = \\widehat{BOM}$, $OM$ chung, nên $\\triangle AOM = \\triangle BOM$ (c.g.c).\nSuy ra $\\widehat{OBM} = \\widehat{OAM} = 90^\\circ$ (vì $MA$ là tiếp tuyến của $(O)$ tại $A$).\nDo đó $MB \\perp OB$ tại $B \\in (O)$, nên $MB$ là tiếp tuyến của $(O)$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính $OM$ và diện tích phần của tam giác $AMB$ nằm bên ngoài $(O)$, biết bán kính của $(O)$ bằng $3$ cm và $\\widehat{MAB} = 60^\\circ$.",
+       "answer": "OM = 6 cm; S \\approx 6,16 cm^2",
+       "solution": "Vì $MA, MB$ là hai tiếp tuyến cắt nhau tại $M$ nên $MA = MB$.\nTam giác $MAB$ cân tại $M$ có $\\widehat{MAB} = 60^\\circ$ nên là tam giác đều, suy ra $\\widehat{AMB} = 60^\\circ$.\nTứ giác $AOBM$ có $\\widehat{AOB} + \\widehat{OBM} + \\widehat{BMA} + \\widehat{MAO} = 360^\\circ$, tức là $\\widehat{AOB} + 90^\\circ + 60^\\circ + 90^\\circ = 360^\\circ$, nên $\\widehat{AOB} = 120^\\circ$.\nTheo câu a, $\\widehat{AOM} = \\dfrac{1}{2} \\widehat{AOB} = 60^\\circ$.\nTam giác $AOM$ vuông tại $A$: $OM = \\dfrac{OA}{\\cos 60^\\circ} = \\dfrac{3}{\\frac{1}{2}} = 6$ (cm); $AM = OA \\cdot \\tan 60^\\circ = 3\\sqrt{3}$ (cm).\nDiện tích tứ giác $AOBM$: $S_{AOBM} = 2S_{AOM} = OA \\cdot AM = 3 \\cdot 3\\sqrt{3} = 9\\sqrt{3}$ ($cm^2$).\nDiện tích hình quạt tròn ứng với cung nhỏ $AB$ ($120^\\circ$): $S_q = \\dfrac{120}{360} \\cdot \\pi \\cdot 3^2 = 3\\pi$ ($cm^2$).\nPhần của tam giác $AMB$ nằm bên ngoài $(O)$ giới hạn bởi $MA, MB$ và cung nhỏ $AB$, có diện tích $S = S_{AOBM} - S_q = 9\\sqrt{3} - 3\\pi \\approx 6,16$ ($cm^2$).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Đường tròn tâm O, điểm M nằm ngoài đường tròn. Hai tiếp tuyến MA, MB với A, B là tiếp điểm. Đoạn thẳng AB cắt OM tại H. Các bán kính OA, OB được nối lại."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

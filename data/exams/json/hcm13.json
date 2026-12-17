@@ -1,0 +1,147 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 13",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Thực hiện phép tính $\\dfrac{1}{\\sqrt{2} + 1} + \\dfrac{1}{\\sqrt{3} + \\sqrt{2}}$.",
+     "choices": [],
+     "answer": "$\\sqrt{3} - 1$",
+     "solution": "Trục căn thức ở mẫu:\n$\\dfrac{1}{\\sqrt{2} + 1} = \\dfrac{\\sqrt{2} - 1}{(\\sqrt{2} + 1)(\\sqrt{2} - 1)} = \\dfrac{\\sqrt{2} - 1}{2 - 1} = \\sqrt{2} - 1$;\n$\\dfrac{1}{\\sqrt{3} + \\sqrt{2}} = \\dfrac{\\sqrt{3} - \\sqrt{2}}{(\\sqrt{3} + \\sqrt{2})(\\sqrt{3} - \\sqrt{2})} = \\dfrac{\\sqrt{3} - \\sqrt{2}}{3 - 2} = \\sqrt{3} - \\sqrt{2}$.\nDo đó biểu thức bằng $\\sqrt{2} - 1 + \\sqrt{3} - \\sqrt{2} = \\sqrt{3} - 1$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) $x \\in \\{5; -1/2\\}$; b) $x = 1$; c) $x \\leq 1/13$",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(15 - 3x)(2x + 1) = 0$.",
+       "answer": "$x \\in \\{5; -1/2\\}$",
+       "solution": "$(15 - 3x)(2x + 1) = 0 \\Leftrightarrow 15 - 3x = 0$ hoặc $2x + 1 = 0 \\Leftrightarrow x = 5$ hoặc $x = -\\dfrac{1}{2}$.\nVậy phương trình có hai nghiệm $x = 5; x = -\\dfrac{1}{2}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x}{x - 3} + \\dfrac{x^2 - 5x}{x^2 - 9} = \\dfrac{x - 1}{x + 3}$.",
+       "answer": "$x = 1$",
+       "solution": "Điều kiện xác định: $x \\neq 3$ và $x \\neq -3$.\nVì $x^2 - 9 = (x - 3)(x + 3)$ nên quy đồng mẫu và khử mẫu ta được:\n$x(x + 3) + x^2 - 5x = (x - 1)(x - 3)$\n$\\Leftrightarrow x^2 + 3x + x^2 - 5x = x^2 - 4x + 3$\n$\\Leftrightarrow 2x^2 - 2x = x^2 - 4x + 3$\n$\\Leftrightarrow x^2 + 2x - 3 = 0$\n$\\Leftrightarrow (x - 1)(x + 3) = 0$\n$\\Leftrightarrow x = 1$ (thỏa mãn) hoặc $x = -3$ (không thỏa mãn điều kiện xác định).\nVậy phương trình có nghiệm $x = 1$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{x + 2}{3} - 1 \\geq 2x + \\dfrac{x - 1}{2}$.",
+       "answer": "$x \\leq 1/13$",
+       "solution": "Nhân hai vế với 6: $2(x + 2) - 6 \\geq 12x + 3(x - 1)$\n$\\Leftrightarrow 2x + 4 - 6 \\geq 12x + 3x - 3$\n$\\Leftrightarrow 2x - 2 \\geq 15x - 3$\n$\\Leftrightarrow -13x \\geq -1$\n$\\Leftrightarrow x \\leq \\dfrac{1}{13}$.\nVậy nghiệm của bất phương trình là $x \\leq \\dfrac{1}{13}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Điểm hạ cánh $H$ của một máy bay ở giữa hai người quan sát $A$ và $B$. Biết khoảng cách giữa hai người là $2500$ m, góc nâng nhìn thấy máy bay tại vị trí $A$ là $37^\\circ$ và tại vị trí $B$ là $30^\\circ$. Hãy tính độ cao $CH$ của máy bay trong hình vẽ (kết quả làm tròn đến mét).",
+     "choices": [],
+     "answer": "$817$ m",
+     "solution": "Đặt $CH = h$ (m), $h > 0$.\nTam giác $ACH$ vuông tại $H$ có $\\widehat{CAH} = 37^\\circ$ nên $AH = \\dfrac{CH}{\\tan 37^\\circ} = h \\cdot \\cot 37^\\circ$.\nTam giác $BCH$ vuông tại $H$ có $\\widehat{CBH} = 30^\\circ$ nên $BH = h \\cdot \\cot 30^\\circ$.\nVì $H$ nằm giữa $A$ và $B$ nên $AH + BH = AB$, tức là $h(\\cot 37^\\circ + \\cot 30^\\circ) = 2500$.\nSuy ra $h = \\dfrac{2500}{\\cot 37^\\circ + \\cot 30^\\circ} \\approx 817$ (m).\nVậy máy bay đang ở độ cao khoảng $817$ m.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Tam giác ABC có đường cao CH hạ từ C xuống cạnh AB. Điểm H nằm giữa A và B. Đoạn AB có độ dài 2500 m được ký hiệu bên dưới bằng mũi tên hai đầu. Góc tại đỉnh A là 37 độ, góc tại đỉnh B là 30 độ.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Nhà Hằng lắp một tấm chắn phòng hình thang với đáy lớn $4x$, đáy bé $2x$ và chiều cao $h$. Trên đó khoét một ô hình tròn có bán kính $r$ làm ô thoáng cửa sổ (đơn vị mét, như hình vẽ).",
+     "choices": [],
+     "answer": "a) $3xh - \\pi r^2$; b) $25,97$ $m^2$",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức biểu thị diện tích của tấm chắn phòng (không tính phần ô thoáng cửa sổ).",
+       "answer": "$3xh - \\pi r^2$",
+       "solution": "Diện tích hình thang: $\\dfrac{(4x + 2x)h}{2} = 3xh$ ($m^2$).\nDiện tích ô thoáng hình tròn: $\\pi r^2$ ($m^2$).\nDiện tích tấm chắn phòng: $3xh - \\pi r^2$ ($m^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính giá trị diện tích trên khi $x = 2,5$ m; $h = 3,5$ m; $r = 0,3$ m (lấy $\\pi = 3,14$; làm tròn kết quả đến hàng phần trăm).",
+       "answer": "$25,97$ $m^2$",
+       "solution": "Thay số: $3 \\cdot 2,5 \\cdot 3,5 - 3,14 \\cdot 0,3^2 = 26,25 - 0,2826 = 25,9674 \\approx 25,97$ ($m^2$).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Một hình thang cân có đáy bé phía trên là 2x, đáy lớn phía dưới là 4x, chiều cao là h. Bên trong hình thang có một hình tròn bán kính r.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Mua 3 cây bút và 2 quyển vở hết $26\\,000$ đồng; mua 2 cây bút và 5 quyển vở hết $43\\,000$ đồng. Tính giá tiền một cây bút và một quyển vở.",
+     "choices": [],
+     "answer": "Bút: $4\\,000$ đồng, Vở: $7\\,000$ đồng",
+     "solution": "Gọi giá một cây bút là $x$ (nghìn đồng), giá một quyển vở là $y$ (nghìn đồng), $x > 0, y > 0$.\nTa có hệ phương trình: $\\begin{cases} 3x + 2y = 26 \\\\ 2x + 5y = 43 \\end{cases}$.\nNhân phương trình thứ nhất với 2, phương trình thứ hai với 3 rồi trừ vế theo vế: $11y = 77 \\Rightarrow y = 7$.\nSuy ra $3x = 26 - 14 = 12 \\Rightarrow x = 4$ (thỏa mãn).\nVậy một cây bút giá $4\\,000$ đồng, một quyển vở giá $7\\,000$ đồng.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho hai tiếp tuyến $PA$ và $PB$ của đường tròn $(O; R)$ ($A$ và $B$ là hai tiếp điểm).",
+     "choices": [],
+     "answer": "a) $OP \\perp AB$; b) $PA = PB = 2\\sqrt{3}$ cm",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh rằng $OP \\perp AB$.",
+       "answer": "$OP \\perp AB$",
+       "solution": "$PA, PB$ là hai tiếp tuyến cắt nhau tại $P$ nên $PA = PB$; lại có $OA = OB = R$.\nDo đó $P$ và $O$ cùng nằm trên đường trung trực của đoạn $AB$, tức $OP$ là đường trung trực của $AB$.\nVậy $OP \\perp AB$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính $PA$ và $PB$, biết $R = 2$ cm và $PO = 4$ cm.",
+       "answer": "$PA = PB = 2\\sqrt{3}$ cm",
+       "solution": "$PA$ là tiếp tuyến tại $A$ nên tam giác $OAP$ vuông tại $A$.\nTheo định lí Pythagore: $PA^2 = PO^2 - OA^2 = 4^2 - 2^2 = 12$, suy ra $PA = 2\\sqrt{3}$ cm.\nTheo tính chất hai tiếp tuyến cắt nhau: $PB = PA = 2\\sqrt{3}$ cm.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Đường tròn tâm O. Điểm P nằm ngoài đường tròn. Hai tiếp tuyến PA và PB được vẽ từ P đến đường tròn với A và B là các tiếp điểm. Đoạn thẳng OP nối tâm O với P, đoạn thẳng AB nối hai tiếp điểm."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

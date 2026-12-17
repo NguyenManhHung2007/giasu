@@ -1,0 +1,147 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 7 - NĂM HỌC 2026 – 2027",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức $A = \\sqrt{20} - \\dfrac{1}{3}\\sqrt{45} + 2\\sqrt{(1 - \\sqrt{5})^2}$.",
+     "choices": [],
+     "answer": "$3\\sqrt{5} - 2$",
+     "solution": "Ta có: $\\sqrt{20} = \\sqrt{4 \\cdot 5} = 2\\sqrt{5}$; $\\sqrt{45} = \\sqrt{9 \\cdot 5} = 3\\sqrt{5}$; $\\sqrt{(1 - \\sqrt{5})^2} = |1 - \\sqrt{5}| = \\sqrt{5} - 1$ (vì $\\sqrt{5} > 1$).\\\\Do đó: $A = 2\\sqrt{5} - \\dfrac{1}{3} \\cdot 3\\sqrt{5} + 2(\\sqrt{5} - 1) = 2\\sqrt{5} - \\sqrt{5} + 2\\sqrt{5} - 2 = 3\\sqrt{5} - 2$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) $x \\in \\{-\\dfrac{1}{2}; 2\\}$; b) $x = -1$; c) $x \\ge -21$",
+     "solution": "a) $(2x + 1)(3x - 6) = 0 \\Leftrightarrow 2x + 1 = 0$ hoặc $3x - 6 = 0 \\Leftrightarrow x = -\\dfrac{1}{2}$ hoặc $x = 2$. Vậy tập nghiệm là $S = \\{-\\dfrac{1}{2}; 2\\}$.\\\\b) Điều kiện xác định: $x \\neq 0$ và $x \\neq -2$.\\\\Quy đồng mẫu hai vế và khử mẫu: $2x - 4 + 2(x + 2) = x(3 - x) \\Leftrightarrow 2x - 4 + 2x + 4 = 3x - x^2 \\Leftrightarrow 4x = 3x - x^2 \\Leftrightarrow x^2 + x = 0 \\Leftrightarrow x(x + 1) = 0 \\Leftrightarrow x = 0$ (loại) hoặc $x = -1$ (thỏa mãn). Vậy nghiệm là $x = -1$.\\\\c) Nhân hai vế với 12: $3(3x + 5) + 2(x - 4) \\le 4(3x + 7) \\Leftrightarrow 9x + 15 + 2x - 8 \\le 12x + 28 \\Leftrightarrow 11x + 7 \\le 12x + 28 \\Leftrightarrow -x \\le 21 \\Leftrightarrow x \\ge -21$. Vậy nghiệm là $x \\ge -21$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(2x + 1)(3x - 6) = 0$.",
+       "answer": "$x \\in \\{-\\dfrac{1}{2}; 2\\}$",
+       "solution": "$(2x + 1)(3x - 6) = 0 \\Leftrightarrow 2x + 1 = 0$ hoặc $3x - 6 = 0 \\Leftrightarrow x = -\\dfrac{1}{2}$ hoặc $x = 2$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{2x - 4}{x(x + 2)} + \\dfrac{2}{x} = \\dfrac{3 - x}{x + 2}$.",
+       "answer": "$x = -1$",
+       "solution": "Điều kiện xác định: $x \\neq 0$ và $x \\neq -2$.\\\\Quy đồng mẫu hai vế và khử mẫu: $2x - 4 + 2(x + 2) = x(3 - x) \\Leftrightarrow 4x = 3x - x^2 \\Leftrightarrow x^2 + x = 0 \\Leftrightarrow x(x + 1) = 0 \\Leftrightarrow x = 0$ (loại) hoặc $x = -1$ (thỏa mãn).",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{3x + 5}{4} + \\dfrac{x - 4}{6} \\le \\dfrac{3x + 7}{3}$.",
+       "answer": "$x \\ge -21$",
+       "solution": "Nhân hai vế với 12: $3(3x + 5) + 2(x - 4) \\le 4(3x + 7) \\Leftrightarrow 11x + 7 \\le 12x + 28 \\Leftrightarrow -x \\le 21 \\Leftrightarrow x \\ge -21$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Flycam là cụm từ viết tắt của Fly camera, là thiết bị bay không người lái có lắp camera để quay phim, chụp ảnh từ trên cao. Một chiếc Flycam ở vị trí $A$ cách cây cầu $BC$ (theo phương thẳng đứng) một khoảng $AH = 120\\text{ m}$. Biết góc tạo bởi $AB, AC$ với phương $BC$ tại $B$, tại $C$ lần lượt là $\\widehat{ABH} = 60^\\circ$, $\\widehat{ACH} = 45^\\circ$ (hình vẽ). Tính độ dài $BC$ của cây cầu (kết quả làm tròn đến hàng đơn vị của mét).",
+     "choices": [],
+     "answer": "$51\\text{ m}$",
+     "solution": "Tam giác $AHC$ vuông tại $H$ có $\\widehat{ACH} = 45^\\circ$ nên là tam giác vuông cân tại $H$, suy ra $HC = AH = 120\\text{ m}$.\\\\Tam giác $AHB$ vuông tại $H$ có $\\tan \\widehat{ABH} = \\dfrac{AH}{HB} \\Rightarrow HB = \\dfrac{120}{\\tan 60^\\circ} \\approx 69,28\\text{ m}$.\\\\Do đó $BC = HC - HB \\approx 120 - 69,28 = 50,72\\text{ m}$.\\\\Vậy cây cầu dài khoảng $51\\text{ m}$.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ mô tả một tam giác vuông $AHC$ tại $H$. Điểm $B$ nằm trên đoạn $HC$. Đoạn $AH$ thẳng đứng có độ dài $120\\text{ m}$. Góc $\\widehat{ABH} = 60^\\circ$ và góc $\\widehat{ACH} = 45^\\circ$. Cây cầu là đoạn $BC$.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Nhà Lan có một khoảng sân hình vuông $ABCD$ có chu vi $120\\text{ m}$. Bố Lan thiết kế lại khoảng sân như hình vẽ: trồng hoa trong 4 nửa hình tròn có đường kính $20\\text{ m}$ (mỗi nửa hình tròn có đường kính nằm chính giữa một cạnh của hình vuông), làm một hồ bơi hình tròn bán kính $4\\text{ m}$ ở chính giữa sân, phần còn lại là lối đi.",
+     "choices": [],
+     "answer": "a) $900 - 216\\pi\\text{ (m}^2\\text{)}$; b) $26\\,611\\,200$ đồng",
+     "solution": "a) Cạnh hình vuông là $120 : 4 = 30\\text{ (m)}$, diện tích sân là $30^2 = 900\\text{ (m}^2\\text{)}$.\\\\Mỗi nửa hình tròn có bán kính $10\\text{ m}$; 4 nửa hình tròn có tổng diện tích bằng 2 hình tròn, tức $2 \\cdot \\pi \\cdot 10^2 = 200\\pi\\text{ (m}^2\\text{)}$.\\\\Diện tích hồ bơi là $\\pi \\cdot 4^2 = 16\\pi\\text{ (m}^2\\text{)}$.\\\\Diện tích lối đi là $900 - 200\\pi - 16\\pi = 900 - 216\\pi\\text{ (m}^2\\text{)}$.\\\\b) Số tiền mua gạch là $(900 - 216\\pi) \\cdot 120\\,000 \\approx (900 - 216 \\cdot 3,14) \\cdot 120\\,000 = 221,76 \\cdot 120\\,000 = 26\\,611\\,200$ (đồng).",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính diện tích lối đi theo $\\pi$.",
+       "answer": "$900 - 216\\pi\\text{ (m}^2\\text{)}$",
+       "solution": "Cạnh hình vuông: $120 : 4 = 30\\text{ (m)}$. Diện tích sân: $30^2 = 900\\text{ (m}^2\\text{)}$.\\\\Diện tích 4 nửa hình tròn: $2 \\cdot \\pi \\cdot 10^2 = 200\\pi\\text{ (m}^2\\text{)}$.\\\\Diện tích hồ bơi: $\\pi \\cdot 4^2 = 16\\pi\\text{ (m}^2\\text{)}$.\\\\Diện tích lối đi: $900 - 200\\pi - 16\\pi = 900 - 216\\pi\\text{ (m}^2\\text{)}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính số tiền mua gạch lát lối đi, biết $1\\text{ m}^2$ gạch có giá $120\\,000$ đồng (lấy $\\pi \\approx 3,14$).",
+       "answer": "$26\\,611\\,200$ đồng",
+       "solution": "Số tiền mua gạch: $(900 - 216 \\cdot 3,14) \\cdot 120\\,000 = 221,76 \\cdot 120\\,000 = 26\\,611\\,200$ (đồng).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ mô tả một sân hình vuông $ABCD$ cạnh $30\\text{ m}$. Bốn nửa hình tròn có đường kính $20\\text{ m}$ nằm dọc theo bốn cạnh của hình vuông, phần cong hướng vào tâm. Ở chính giữa sân là một hồ bơi hình tròn bán kính $4\\text{ m}$. Phần diện tích còn lại là lối đi.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một mảnh vườn hình chữ nhật có chu vi bằng $60\\text{ m}$. Nếu tăng chiều rộng thêm $3\\text{ m}$ và giảm chiều dài đi $2\\text{ m}$ thì diện tích mảnh vườn tăng thêm $24\\text{ m}^2$. Tính chiều dài và chiều rộng ban đầu của mảnh vườn.",
+     "choices": [],
+     "answer": "Chiều dài $18\\text{ m}$, chiều rộng $12\\text{ m}$",
+     "solution": "Gọi chiều dài và chiều rộng ban đầu của mảnh vườn lần lượt là $x\\text{ (m)}$ và $y\\text{ (m)}$ ($x > 2, y > 0$).\\\\Chu vi mảnh vườn bằng $60\\text{ m}$ nên $2(x + y) = 60 \\Leftrightarrow x + y = 30$ (1).\\\\Diện tích sau khi thay đổi là $(x - 2)(y + 3) = xy + 24 \\Leftrightarrow xy + 3x - 2y - 6 = xy + 24 \\Leftrightarrow 3x - 2y = 30$ (2).\\\\Từ (1) suy ra $x = 30 - y$, thay vào (2): $3(30 - y) - 2y = 30 \\Leftrightarrow 90 - 5y = 30 \\Leftrightarrow y = 12$.\\\\Suy ra $x = 18$ (thỏa mãn).\\\\Vậy chiều dài ban đầu là $18\\text{ m}$, chiều rộng ban đầu là $12\\text{ m}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho $\\triangle ABC$ vuông tại $A$, $AH$ là đường cao, $AB = 8\\text{ cm}, BC = 16\\text{ cm}$. Gọi $D$ là điểm đối xứng với $B$ qua $H$. Vẽ đường tròn đường kính $CD$ cắt $AC$ ở $E$ ($E \\neq C$).",
+     "choices": [],
+     "answer": "a) Chứng minh $HE \\perp OE$; b) $HE = 4\\sqrt{3} \\approx 6,93\\text{ cm}$",
+     "solution": "a) Gọi $O$ là trung điểm $CD$. $\\triangle ABC$ vuông tại $A$ có $\\sin C = \\dfrac{AB}{BC} = \\dfrac{8}{16} = \\dfrac{1}{2} \\Rightarrow \\widehat{C} = 30^\\circ, \\widehat{B} = 60^\\circ$.\\\\Trong $\\triangle ABH$ vuông tại $H$: $BH = AB \\cdot \\cos 60^\\circ = 4\\text{ cm}$. Vì $D$ đối xứng với $B$ qua $H$ nên $HD = BH = 4\\text{ cm}$.\\\\Suy ra $BD = 8\\text{ cm}, CD = BC - BD = 8\\text{ cm}$. Bán kính $OC = OE = OD = 4\\text{ cm}$.\\\\Trong $\\triangle CED$ vuông tại $E$ (do $CD$ là đường kính): $CE = CD \\cdot \\cos 30^\\circ = 4\\sqrt{3}\\text{ cm}$.\\\\Mà $AC = BC \\cdot \\cos 30^\\circ = 8\\sqrt{3}\\text{ cm}$ nên $E$ là trung điểm $AC$.\\\\Trong $\\triangle AHC$ vuông tại $H$, $HE$ là trung tuyến nên $HE = \\dfrac{AC}{2} = 4\\sqrt{3}\\text{ cm}$.\\\\Ta có $OH = HD + DO = 4 + 4 = 8\\text{ cm}$.\\\\Xét $\\triangle OEH$ có $OE^2 + HE^2 = 4^2 + (4\\sqrt{3})^2 = 16 + 48 = 64 = 8^2 = OH^2$.\\\\Suy ra $\\triangle OEH$ vuông tại $E$, hay $HE \\perp OE$. Vậy $HE$ là tiếp tuyến của đường tròn đường kính $CD$.\\\\b) Theo câu a, $HE = 4\\sqrt{3} \\approx 6,93\\text{ (cm)}$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh rằng $HE$ là tiếp tuyến của đường tròn đường kính $CD$.",
+       "answer": "Chứng minh được $HE \\perp OE$ tại $E$ thuộc đường tròn.",
+       "solution": "Gọi $O$ là trung điểm $CD$. Ta tính được $\\widehat{C} = 30^\\circ, BH = 4\\text{ cm}, HD = 4\\text{ cm}, CD = 8\\text{ cm}, OC = OE = 4\\text{ cm}$.\\\\Chứng minh được $E$ là trung điểm $AC$ và $HE = 4\\sqrt{3}\\text{ cm}$.\\\\Sử dụng định lý Pythagore đảo cho $\\triangle OEH$ với $OE=4, HE=4\\sqrt{3}, OH=8$ để suy ra $\\triangle OEH$ vuông tại $E$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính độ dài đoạn thẳng $HE$.",
+       "answer": "$4\\sqrt{3} \\approx 6,93\\text{ cm}$",
+       "solution": "$HE = \\dfrac{AC}{2} = \\dfrac{BC \\cdot \\cos 30^\\circ}{2} = \\dfrac{16 \\cdot \\frac{\\sqrt{3}}{2}}{2} = 4\\sqrt{3} \\approx 6,93\\text{ (cm)}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Tam giác $ABC$ vuông tại $A$, đường cao $AH$. Điểm $D$ nằm trên cạnh $BC$ sao cho $H$ là trung điểm của $BD$. Đường tròn tâm $O$ là trung điểm của $CD$ đi qua các điểm $C, D, E$ với $E$ nằm trên cạnh $AC$. Đoạn thẳng $HE$ được nối lại."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

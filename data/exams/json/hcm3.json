@@ -1,0 +1,154 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 3 - NĂM HỌC 2026 – 2027",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức $N = 5\\sqrt{20} - 2\\sqrt{45} - \\dfrac{1}{\\sqrt{5} + 2}$.",
+     "choices": [],
+     "answer": "3\\sqrt{5} + 2",
+     "solution": "Ta có $5\\sqrt{20} = 5 \\cdot 2\\sqrt{5} = 10\\sqrt{5}$; $2\\sqrt{45} = 2 \\cdot 3\\sqrt{5} = 6\\sqrt{5}$;\n$\\dfrac{1}{\\sqrt{5} + 2} = \\dfrac{\\sqrt{5} - 2}{(\\sqrt{5} + 2)(\\sqrt{5} - 2)} = \\dfrac{\\sqrt{5} - 2}{5 - 4} = \\sqrt{5} - 2$.\nDo đó $N = 10\\sqrt{5} - 6\\sqrt{5} - (\\sqrt{5} - 2) = 3\\sqrt{5} + 2$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) x = \\dfrac{3}{2}, x = -2; b) x = 1; c) x \\le \\dfrac{4}{3}",
+     "solution": "a) $(2x - 3)(x + 2) = 0$\n$2x - 3 = 0$ hoặc $x + 2 = 0$\n$x = \\dfrac{3}{2}$ hoặc $x = -2$.\nVậy phương trình có hai nghiệm $x = \\dfrac{3}{2}; x = -2$.\n\nb) Điều kiện xác định: $x \\neq 0$ và $x \\neq 2$.\nQuy đồng mẫu $x(x - 2)$ rồi khử mẫu: $x^2 - (x - 2) = 2$, tức là $x^2 - x = 0$, hay $x(x - 1) = 0$.\nSuy ra $x = 0$ (không thỏa mãn điều kiện) hoặc $x = 1$ (thỏa mãn).\nVậy phương trình có nghiệm $x = 1$.\n\nc) $(x - 2)^2 - x(x - 3) \\ge 2x$\n$x^2 - 4x + 4 - x^2 + 3x \\ge 2x$\n$-x + 4 \\ge 2x$\n$-3x \\ge -4$\n$x \\le \\dfrac{4}{3}$.\nVậy nghiệm của bất phương trình là $x \\le \\dfrac{4}{3}$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(2x - 3)(x + 2) = 0$.",
+       "answer": "x = \\dfrac{3}{2}, x = -2",
+       "solution": "$(2x - 3)(x + 2) = 0 \\Leftrightarrow \\left[ \\begin{array}{l} 2x - 3 = 0 \\\\ x + 2 = 0 \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} x = \\dfrac{3}{2} \\\\ x = -2 \\end{array} \\right.$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x}{x - 2} - \\dfrac{1}{x} = \\dfrac{2}{x^2 - 2x}$.",
+       "answer": "x = 1",
+       "solution": "ĐKXĐ: $x \\neq 0, x \\neq 2$. \\\\ $\\dfrac{x^2 - (x - 2)}{x(x - 2)} = \\dfrac{2}{x(x - 2)} \\Rightarrow x^2 - x + 2 = 2 \\Leftrightarrow x^2 - x = 0 \\Leftrightarrow x(x - 1) = 0 \\Leftrightarrow \\left[ \\begin{array}{l} x = 0 \\text{ (loại)} \\\\ x = 1 \\text{ (nhận)} \\end{array} \\right.$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$(x - 2)^2 - x(x - 3) \\ge 2x$.",
+       "answer": "x \\le \\dfrac{4}{3}",
+       "solution": "$x^2 - 4x + 4 - x^2 + 3x \\ge 2x \\Leftrightarrow -x + 4 \\ge 2x \\Leftrightarrow 3x \\le 4 \\Leftrightarrow x \\le \\dfrac{4}{3}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Trên một cái thang dài $4\\text{ m}$, người ta có dán nhãn cảnh báo: “Để đảm bảo an toàn khi dùng thang, cần đặt thang tạo với mặt đất một góc có độ lớn từ $60^\\circ$ đến $70^\\circ$”. Bác Nam đặt chân thang cách chân tường một khoảng bằng $1,5\\text{ m}$ (giả sử bức tường vuông góc với mặt đất). Hỏi bác Nam đặt thang như thế đã đảm bảo an toàn chưa? (Kết quả góc làm tròn đến độ.)",
+     "choices": [],
+     "answer": "Bác Nam đặt thang như thế đã đảm bảo an toàn.",
+     "solution": "Gọi $A$ là đỉnh thang, $B$ là chân thang, $C$ là chân tường.\nTam giác $ABC$ vuông tại $C$ có $AB = 4\\text{ m}$, $BC = 1,5\\text{ m}$ và $\\alpha = \\widehat{ABC}$ là góc tạo bởi thang và mặt đất.\n$\\cos \\alpha = \\dfrac{BC}{AB} = \\dfrac{1,5}{4} = \\dfrac{3}{8}$, suy ra $\\alpha \\approx 68^\\circ$.\nVì $60^\\circ < 68^\\circ < 70^\\circ$ nên bác Nam đặt thang như thế đã đảm bảo an toàn.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Một tam giác vuông biểu diễn thang dựa vào tường. Cạnh huyền (thang) dài 4m. Cạnh kề mặt đất (khoảng cách từ chân thang đến tường) dài 1,5m. Góc giữa thang và mặt đất được ký hiệu là alpha.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Nhà ông Năm có một khu vườn hình vuông cạnh $3x\\text{ (m)}$. Ông Năm xây một hồ cá hình tròn tiếp xúc với bốn cạnh của khu vườn (hình vẽ).",
+     "choices": [],
+     "answer": "a) S = \\dfrac{9\\pi}{4}x^2; b) 36\\text{ m}^2",
+     "solution": "a) Hồ cá là hình tròn nội tiếp hình vuông cạnh $3x$ nên có bán kính $r = \\dfrac{3x}{2}\\text{ (m)}$.\nDiện tích hồ cá là $S = \\pi \\left(\\dfrac{3x}{2}\\right)^2 = \\dfrac{9\\pi}{4}x^2\\text{ (m}^2\\text{)}$.\n\nb) Diện tích cỏ đã mua là $425\\,700 : 50\\,000 = 8,514\\text{ (m}^2\\text{)}$.\nVì hao hụt $10\\%$ nên diện tích cỏ đã mua bằng $110\\%$ diện tích cần trồng; diện tích cần trồng là $8,514 : 1,1 = 7,74\\text{ (m}^2\\text{)}$.\nMặt khác, diện tích cần trồng là $9x^2 - \\dfrac{9\\pi}{4}x^2 = \\dfrac{9(4 - 3,14)}{4}x^2 = 1,935x^2$.\nTa có $1,935x^2 = 7,74 \\Rightarrow x^2 = 4$, suy ra $x = 2$ (vì $x > 0$).\nCạnh khu vườn là $3x = 6\\text{ (m)}$, diện tích khu vườn là $6^2 = 36\\text{ (m}^2\\text{)}$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức $S$ biểu thị diện tích hồ cá theo $x$.",
+       "answer": "S = \\dfrac{9\\pi}{4}x^2",
+       "solution": "Bán kính hồ cá là $r = \\dfrac{3x}{2}$. Diện tích hồ cá là $S = \\pi r^2 = \\pi \\left(\\dfrac{3x}{2}\\right)^2 = \\dfrac{9\\pi}{4}x^2$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Sau khi xây hồ cá, ông Năm trồng cỏ nhân tạo trên phần đất còn lại của khu vườn. Trong quá trình thi công, cỏ hao hụt $10\\%$ (tính trên diện tích cỏ thực tế cần trồng). Ông Năm đã mua cỏ hết tổng cộng $425\\,700$ đồng, giá mỗi mét vuông cỏ là $50\\,000$ đồng. Tính diện tích khu vườn (lấy $\\pi \\approx 3,14$).",
+       "answer": "36\\text{ m}^2",
+       "solution": "Diện tích cỏ đã mua: $425700 / 50000 = 8,514\\text{ m}^2$. Diện tích cỏ thực tế cần trồng: $8,514 / 1,1 = 7,74\\text{ m}^2$. Ta có phương trình: $(3x)^2 - \\dfrac{9\\pi}{4}x^2 = 7,74 \\Leftrightarrow 9x^2 - \\dfrac{9 \\cdot 3,14}{4}x^2 = 7,74 \\Leftrightarrow 1,935x^2 = 7,74 \\Leftrightarrow x^2 = 4 \\Rightarrow x = 2$. Diện tích khu vườn: $(3 \\cdot 2)^2 = 36\\text{ m}^2$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Một hình vuông có cạnh ghi là 3x (m). Bên trong hình vuông có một hình tròn tiếp xúc với cả bốn cạnh, ghi nhãn 'Hồ cá'.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Giải bài toán bằng cách lập hệ phương trình: Theo các chuyên gia về sức khỏe, người trưởng thành cần đi bộ từ $5000$ bước mỗi ngày sẽ rất tốt cho sức khỏe. Để rèn luyện sức khỏe, anh Bình và chị Minh đề ra mục tiêu mỗi ngày một người phải đi bộ ít nhất $6100$ bước. Hai người cùng đi bộ ở công viên và thấy rằng, nếu cùng đi trong $2$ phút thì anh Bình bước nhiều hơn chị Minh $20$ bước. Hai người cùng giữ nguyên tốc độ đi như vậy nhưng chị Minh đi trong $5$ phút thì số bước nhiều hơn anh Bình đi trong $3$ phút là $160$ bước. Hỏi mỗi ngày anh Bình và chị Minh cùng đi bộ trong $1$ giờ thì họ đã đạt được số bước tối thiểu mà mục tiêu đề ra hay chưa? (Giả sử tốc độ đi bộ hằng ngày của hai người không đổi.)",
+     "choices": [],
+     "answer": "Anh Bình đã đạt mục tiêu, chị Minh chưa đạt mục tiêu.",
+     "solution": "Gọi số bước anh Bình và chị Minh đi được trong một phút lần lượt là $x, y$ (bước), $x, y$ nguyên dương.\nTrong $2$ phút anh Bình bước nhiều hơn chị Minh $20$ bước nên $2x - 2y = 20$, hay $x - y = 10$. (1)\nChị Minh đi trong $5$ phút nhiều hơn anh Bình đi trong $3$ phút là $160$ bước nên $5y - 3x = 160$. (2)\nTừ (1) suy ra $x = y + 10$, thay vào (2): $5y - 3y - 30 = 160$, suy ra $2y = 190, y = 95$; khi đó $x = 105$ (thỏa mãn).\nTrong $1$ giờ = $60$ phút, anh Bình đi được $60 \\cdot 105 = 6300$ bước, chị Minh đi được $60 \\cdot 95 = 5700$ bước.\nVì $6300 > 6100$ và $5700 < 6100$ nên anh Bình đã đạt mục tiêu, còn chị Minh chưa đạt mục tiêu đề ra.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho đường tròn $(O)$ và điểm $A$ nằm ngoài $(O)$. Kẻ các tiếp tuyến $AM, AN$ với đường tròn ($M, N$ là các tiếp điểm).",
+     "choices": [],
+     "answer": "a) OA \\perp MN; b) MC \\parallel AO; c) AM=4, AN=4, MN=4,8",
+     "solution": "a) Theo tính chất hai tiếp tuyến cắt nhau, $AM = AN$; lại có $OM = ON$ nên $OA$ là đường trung trực của $MN$. Vậy $OA \\perp MN$.\n\nb) Tam giác $MNC$ có $MO$ là đường trung tuyến và $MO = ON = OC = \\dfrac{1}{2}NC$ nên tam giác $MNC$ vuông tại $M$, tức $MC \\perp MN$. Kết hợp câu a ($AO \\perp MN$) suy ra $MC \\parallel AO$.\n\nc) Tam giác $OMA$ vuông tại $M$: $AM = \\sqrt{OA^2 - OM^2} = \\sqrt{25 - 9} = 4\\text{ (cm)}$, nên $AN = AM = 4\\text{ cm}$.\nGọi $H$ là giao điểm của $OA$ và $MN$; $MH$ là đường cao của tam giác vuông $OMA$ nên $MH \\cdot OA = OM \\cdot MA$, suy ra $MH = \\dfrac{3 \\cdot 4}{5} = \\dfrac{12}{5}\\text{ (cm)}$.\nVì $OA$ là đường trung trực của $MN$ nên $MN = 2MH = \\dfrac{24}{5} = 4,8\\text{ (cm)}$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $OA \\perp MN$.",
+       "answer": "OA \\perp MN",
+       "solution": "Ta có $AM = AN$ (tính chất hai tiếp tuyến cắt nhau) và $OM = ON$ (bán kính). Suy ra $OA$ là đường trung trực của $MN$, do đó $OA \\perp MN$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Vẽ đường kính $NC$ của $(O)$. Chứng minh $MC \\parallel AO$.",
+       "answer": "MC \\parallel AO",
+       "solution": "Tam giác $MNC$ nội tiếp đường tròn đường kính $NC$ nên $\\widehat{NMC} = 90^\\circ$, hay $MC \\perp MN$. Mà $OA \\perp MN$ (cmt), suy ra $MC \\parallel AO$.",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "Tính độ dài các cạnh của tam giác $AMN$, biết $OM = 3\\text{ cm}, OA = 5\\text{ cm}$.",
+       "answer": "AM = 4\\text{ cm}, AN = 4\\text{ cm}, MN = 4,8\\text{ cm}",
+       "solution": "Xét $\\triangle OMA$ vuông tại $M$: $AM = \\sqrt{OA^2 - OM^2} = \\sqrt{5^2 - 3^2} = 4\\text{ cm}$. Suy ra $AN = AM = 4\\text{ cm}$. Gọi $H$ là giao điểm của $OA$ và $MN$. Trong $\\triangle OMA$ vuông tại $M$, đường cao $MH$: $MH = \\dfrac{OM \\cdot MA}{OA} = \\dfrac{3 \\cdot 4}{5} = 2,4\\text{ cm}$. Vì $OA \\perp MN$ tại trung điểm $H$ nên $MN = 2MH = 4,8\\text{ cm}$.",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Đường tròn tâm O, điểm A nằm ngoài. Hai tiếp tuyến AM, AN. OA cắt MN tại H. Đường kính NC. Đoạn thẳng MC song song với OA."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

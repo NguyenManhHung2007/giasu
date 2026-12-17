@@ -1,0 +1,154 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 4 - NĂM HỌC 2026 – 2027 - Môn: Toán 9",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị của biểu thức $A = \\dfrac{7\\sqrt{2} - 2\\sqrt{7}}{\\sqrt{7} - \\sqrt{2}} + \\dfrac{10}{2 - \\sqrt{14}}$.",
+     "choices": [],
+     "answer": "-2",
+     "solution": "Ta có:\n$A = \\dfrac{\\sqrt{14}(\\sqrt{7} - \\sqrt{2})}{\\sqrt{7} - \\sqrt{2}} + \\dfrac{10(2 + \\sqrt{14})}{4 - 14}$\n$= \\sqrt{14} + \\dfrac{10(2 + \\sqrt{14})}{-10}$\n$= \\sqrt{14} - (2 + \\sqrt{14})$\n$= \\sqrt{14} - 2 - \\sqrt{14}$\n$= -2$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) x = -6; x = 1/2; b) x = 6; c) x >= -5",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(x + 6)(1 - 2x) = 0$.",
+       "answer": "$x = -6; x = \\dfrac{1}{2}$",
+       "solution": "$(x + 6)(1 - 2x) = 0$\n$\\Leftrightarrow x + 6 = 0$ hoặc $1 - 2x = 0$\n$\\Leftrightarrow x = -6$ hoặc $x = \\dfrac{1}{2}$.\nVậy phương trình có hai nghiệm $x = -6; x = \\dfrac{1}{2}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{2}{x + 3} - \\dfrac{1}{x - 2} = \\dfrac{2x - 13}{(x - 2)(x + 3)}$.",
+       "answer": "$x = 6$",
+       "solution": "Điều kiện xác định: $x \\neq -3$ và $x \\neq 2$.\nQuy đồng mẫu hai vế và khử mẫu:\n$2(x - 2) - (x + 3) = 2x - 13$\n$\\Leftrightarrow 2x - 4 - x - 3 = 2x - 13$\n$\\Leftrightarrow x - 7 = 2x - 13$\n$\\Leftrightarrow x = 6$ (thỏa mãn điều kiện xác định).\nVậy phương trình có nghiệm $x = 6$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{3x - 1}{7} - \\dfrac{x}{2} \\le \\dfrac{3}{14}$.",
+       "answer": "$x \\ge -5$",
+       "solution": "Nhân hai vế với 14:\n$2(3x - 1) - 7x \\le 3$\n$\\Leftrightarrow 6x - 2 - 7x \\le 3$\n$\\Leftrightarrow -x \\le 5$\n$\\Leftrightarrow x \\ge -5$.\nVậy nghiệm của bất phương trình là $x \\ge -5$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Để học sinh đi xe lăn vào được lớp học, nhà trường làm một lối dốc từ mặt sân lên bậc thềm cao $0,8$ m (như hình vẽ, $AB$ là mặt dốc, $BH$ vuông góc với mặt sân). Theo yêu cầu thiết kế, góc dốc $\\alpha = \\widehat{BAH}$ không được lớn hơn $5^\\circ$. Mặt dốc $AB$ phải dài ít nhất bao nhiêu mét? (làm tròn kết quả đến hàng phần mười)",
+     "choices": [],
+     "answer": "9,2 m",
+     "solution": "Tam giác $ABH$ vuông tại $H$ có $BH = 0,8$ m nên $BH = AB \\cdot \\sin \\alpha$, suy ra $AB = \\dfrac{0,8}{\\sin \\alpha}$.\nVì $0^\\circ < \\alpha \\le 5^\\circ$ nên $\\sin \\alpha \\le \\sin 5^\\circ$, do đó $AB \\ge \\dfrac{0,8}{\\sin 5^\\circ} \\approx 9,18$ (m).\nVậy mặt dốc phải dài ít nhất khoảng $9,2$ m.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ minh họa một tam giác vuông ABH tại H. Cạnh BH thẳng đứng có độ dài 0,8m. Cạnh AH nằm ngang trên mặt sân. Cạnh huyền AB là mặt dốc. Góc BAH được ký hiệu là alpha. Phía trên điểm H là một khối hình chữ nhật đại diện cho lớp học.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một xưởng in có tấm bìa carton hình chữ nhật chiều rộng $x$ (m), chiều dài $y$ (m). Người ta cắt bỏ ở mỗi đầu tấm bìa một nửa hình tròn có đường kính bằng chiều rộng tấm bìa để được tấm bìa trang trí (hình vẽ).",
+     "choices": [],
+     "answer": "a) A = xy - (pi*x^2)/4; b) Rộng 4m, dài 8m",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức $A$ biểu thị diện tích phần còn lại của tấm bìa sau khi cắt.",
+       "answer": "$A = xy - \\dfrac{\\pi x^2}{4}$ ($m^2$)",
+       "solution": "Hai nửa hình tròn cắt bỏ ghép lại thành một hình tròn bán kính $\\dfrac{x}{2}$, có diện tích $\\dfrac{\\pi x^2}{4}$.\nDiện tích phần còn lại là $A = xy - \\dfrac{\\pi x^2}{4}$ ($m^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Biết chiều dài gấp đôi chiều rộng và tấm bìa mới có diện tích $19,44$ m$^2$. Tính kích thước ban đầu của tấm bìa (lấy $\\pi \\approx 3,14$).",
+       "answer": "Chiều rộng $4$ m, chiều dài $8$ m",
+       "solution": "Ta có $y = 2x$ nên diện tích tấm bìa mới là:\n$2x^2 - \\dfrac{3,14x^2}{4} = 19,44$\n$\\Leftrightarrow 2x^2 - 0,785x^2 = 19,44$\n$\\Leftrightarrow 1,215x^2 = 19,44$\n$\\Leftrightarrow x^2 = 16$\nSuy ra $x = 4$ (vì $x > 0$) và $y = 2 \\cdot 4 = 8$.\nVậy tấm bìa ban đầu rộng $4$ m, dài $8$ m.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Một hình chữ nhật có chiều dài y (m) và chiều rộng x (m). Ở hai đầu chiều rộng, hai nửa hình tròn bị cắt lõm vào phía trong hình chữ nhật. Đường kính của mỗi nửa hình tròn này bằng đúng chiều rộng x của tấm bìa.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Hai người thợ quét sơn một ngôi nhà. Nếu họ cùng làm thì trong $6$ ngày xong việc. Nếu người thợ thứ nhất làm một mình trong $5$ ngày rồi nghỉ, người thứ hai làm tiếp $4$ ngày thì cả hai làm được $\\dfrac{7}{9}$ công việc. Hỏi nếu làm riêng thì mỗi người thợ phải làm trong bao nhiêu ngày để xong việc?",
+     "choices": [],
+     "answer": "Người thứ nhất 9 ngày, người thứ hai 18 ngày",
+     "solution": "Gọi thời gian người thứ nhất, người thứ hai làm riêng xong việc lần lượt là $x, y$ (ngày; $x > 6, y > 6$).\nMỗi ngày người thứ nhất làm được $\\dfrac{1}{x}$ công việc, người thứ hai làm được $\\dfrac{1}{y}$ công việc.\nHai người cùng làm thì $6$ ngày xong nên mỗi ngày cả hai làm được $\\dfrac{1}{6}$ công việc: $\\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{1}{6}$.\nNgười thứ nhất làm $5$ ngày, người thứ hai làm $4$ ngày thì được $\\dfrac{7}{9}$ công việc: $\\dfrac{5}{x} + \\dfrac{4}{y} = \\dfrac{7}{9}$.\nĐặt $u = \\dfrac{1}{x}, v = \\dfrac{1}{y}$, ta có hệ phương trình:\n$\\begin{cases} u + v = \\dfrac{1}{6} \\\\ 5u + 4v = \\dfrac{7}{9} \\end{cases}$\nTừ phương trình thứ nhất, $v = \\dfrac{1}{6} - u$. Thế vào phương trình thứ hai:\n$5u + 4\\left(\\dfrac{1}{6} - u\\right) = \\dfrac{7}{9} \\Leftrightarrow 5u + \\dfrac{2}{3} - 4u = \\dfrac{7}{9} \\Leftrightarrow u = \\dfrac{7}{9} - \\dfrac{2}{3} = \\dfrac{1}{9}$.\nSuy ra $v = \\dfrac{1}{6} - \\dfrac{1}{9} = \\dfrac{1}{18}$.\nDo đó $x = 9, y = 18$ (thỏa mãn điều kiện).\nVậy nếu làm riêng, người thứ nhất làm xong việc trong $9$ ngày, người thứ hai làm xong việc trong $18$ ngày.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Từ một điểm $A$ nằm ngoài đường tròn $(O; R)$, kẻ hai tiếp tuyến $AB, AC$ với $(O; R)$ ($B$ và $C$ là hai tiếp điểm).",
+     "choices": [],
+     "answer": "c) 9*sqrt(3) - 3*pi approx 6,2 cm^2",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $OA$ vuông góc với $BC$ tại $H$ và $AB^2 = AH \\cdot AO$.",
+       "answer": "$OA \\perp BC$ tại $H$ và $AB^2 = AH \\cdot AO$",
+       "solution": "Ta có $AB = AC$ (tính chất hai tiếp tuyến cắt nhau), $OB = OC = R$ nên $OA$ là đường trung trực của $BC$; gọi $H$ là giao điểm của $OA$ và $BC$ thì $OA \\perp BC$ tại $H$.\nTam giác $ABO$ vuông tại $B$ có đường cao $BH$ nên $\\triangle AHB \\sim \\triangle ABO$ (g.g), suy ra $\\dfrac{AH}{AB} = \\dfrac{AB}{AO}$, do đó $AB^2 = AH \\cdot AO$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Vẽ đường kính $BD$. Qua $O$ vẽ đường thẳng vuông góc với $AD$ tại $G$ và cắt tia $BC$ tại $E$. Chứng minh $DE$ là tiếp tuyến của $(O)$.",
+       "answer": "$DE$ là tiếp tuyến của $(O)$",
+       "solution": "Tam giác $ABO$ vuông tại $B$ có đường cao $BH$ nên $OH \\cdot OA = OB^2 = R^2$.\nXét $\\triangle OHE$ và $\\triangle OGA$ có $\\widehat{OHE} = \\widehat{OGA} = 90^\\circ$, $\\widehat{HOE} = \\widehat{GOA}$ (góc chung) nên $\\triangle OHE \\sim \\triangle OGA$ (g.g), suy ra $\\dfrac{OH}{OG} = \\dfrac{OE}{OA}$, hay $OG \\cdot OE = OH \\cdot OA = R^2 = OD^2$.\nDo đó $\\dfrac{OG}{OD} = \\dfrac{OD}{OE}$.\nXét $\\triangle OGD$ và $\\triangle ODE$ có $\\widehat{GOD} = \\widehat{DOE}$ (góc chung), $\\dfrac{OG}{OD} = \\dfrac{OD}{OE}$ nên $\\triangle OGD \\sim \\triangle ODE$ (c.g.c), suy ra $\\widehat{ODE} = \\widehat{OGD} = 90^\\circ$.\nVậy $DE \\perp OD$ tại $D$, suy ra $DE$ là tiếp tuyến của $(O)$.",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "Cho biết $OA = 6$ cm và $R = 3$ cm. Tính diện tích phần mặt phẳng giới hạn bởi $AB, AC$ và cung nhỏ $BC$ của $(O; R)$ (làm tròn kết quả đến hàng phần mười).",
+       "answer": "$\\approx 6,2$ cm$^2$",
+       "solution": "Tam giác $ABO$ vuông tại $B$: $AB = \\sqrt{OA^2 - OB^2} = \\sqrt{6^2 - 3^2} = 3\\sqrt{3}$ (cm).\n$\\cos \\widehat{AOB} = \\dfrac{OB}{OA} = \\dfrac{3}{6} = \\dfrac{1}{2}$ nên $\\widehat{AOB} = 60^\\circ$, suy ra $\\widehat{BOC} = 120^\\circ$.\nDiện tích tứ giác $ABOC$ là $2S_{ABO} = 2 \\cdot \\dfrac{1}{2} \\cdot OB \\cdot AB = 3 \\cdot 3\\sqrt{3} = 9\\sqrt{3}$ (cm$^2$).\nDiện tích hình quạt tròn ứng với cung nhỏ $BC$ là $S_q = \\dfrac{\\pi \\cdot R^2 \\cdot 120}{360} = \\dfrac{\\pi \\cdot 3^2}{3} = 3\\pi$ (cm$^2$).\nVậy diện tích phần cần tìm là $S = 9\\sqrt{3} - 3\\pi \\approx 15,588 - 9,425 \\approx 6,2$ (cm$^2$).",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Vẽ đường tròn tâm O. Từ điểm A nằm ngoài đường tròn, kẻ hai tiếp tuyến AB, AC. Nối BC cắt OA tại H. Vẽ đường kính BD. Kẻ OG vuông góc với AD tại G, OG cắt BC tại E. Nối DE."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

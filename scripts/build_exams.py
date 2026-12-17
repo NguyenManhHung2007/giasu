@@ -3,6 +3,7 @@ thành functions/_data/exams.js.  Cách dùng: python3 scripts/build_exams.py <t
 import json, sys, os, glob, re
 src, figdir = sys.argv[1], sys.argv[2]
 GROUPS = {
+    "dp": ("Bộ 6 đề ôn thi cuối học kì 1 – từ Trung bình đến Vận dụng cao", "Biên soạn và giảng dạy: Đăng Phong"),
     "hcm": ("Bộ 15 đề ôn tập cuối kì 1 (ma trận Sở GD&ĐT TP.HCM)", "Bộ đề của ThS. Trương Trần Thu Thủy"),
     "tk": ("Đề kiểm tra giữa kì 1 – THCS Thạch Khê (Hà Tĩnh)", "UBND xã Thạch Khê – Trường THCS Thạch Khê"),
     "lts": ("Đề kiểm tra giữa học kì – Lê Thánh Tông", "Đề kiểm tra giữa học kì môn Toán 9"),
@@ -14,7 +15,7 @@ exams = []
 for f in sorted(glob.glob(os.path.join(src, "*.json")), key=key):
     b = os.path.basename(f)[:-5]; m = re.match(r"([a-z]+)(\d*)", b); g, n = m.group(1), m.group(2)
     e = json.load(open(f, encoding="utf-8"))
-    title = {"hcm": f"Đề số {n}", "tk": f"Mã đề 0{n}", "lts": "Đề giữa kì"}[g]
+    title = {"dp": f"Đề 0{n} · {e.get('level', '')}", "hcm": f"Đề số {n}", "tk": f"Mã đề 0{n}", "lts": "Đề giữa kì"}[g]
     secs = []
     for si, s in enumerate(e["sections"]):
         qs = []

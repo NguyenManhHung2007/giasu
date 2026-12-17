@@ -1,0 +1,148 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 15 - NĂM HỌC 2026 - 2027",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức $\\dfrac{7\\sqrt{3}-7}{\\sqrt{3}-1} - \\dfrac{2}{\\sqrt{2}-1} + \\sqrt{(1-\\sqrt{2})^2}$.",
+     "choices": [],
+     "answer": "$4-\\sqrt{2}$",
+     "solution": "$\\dfrac{7\\sqrt{3}-7}{\\sqrt{3}-1} = \\dfrac{7(\\sqrt{3}-1)}{\\sqrt{3}-1} = 7$.\\\\$\\dfrac{2}{\\sqrt{2}-1} = \\dfrac{2(\\sqrt{2}+1)}{(\\sqrt{2}-1)(\\sqrt{2}+1)} = 2\\sqrt{2}+2$.\\\\$\\sqrt{(1-\\sqrt{2})^2} = |1-\\sqrt{2}| = \\sqrt{2}-1$ (vì $\\sqrt{2}>1$).\\\\Do đó biểu thức bằng $7 - (2\\sqrt{2}+2) + \\sqrt{2}-1 = 4-\\sqrt{2}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(4-2x)(x+3) = 0$.",
+       "answer": "$x = 2$ hoặc $x = -3$",
+       "solution": "$4-2x=0$ hoặc $x+3=0$\\\\ $\\Leftrightarrow x=2$ hoặc $x=-3$.\\\\Vậy phương trình có hai nghiệm $x=2; x=-3$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x}{x-3} = \\dfrac{x}{x+3} + \\dfrac{36}{x^2-9}$.",
+       "answer": "$x = 6$",
+       "solution": "Điều kiện xác định: $x \\neq 3; x \\neq -3$.\\\\Quy đồng mẫu hai vế với mẫu chung $(x-3)(x+3) = x^2-9$ rồi khử mẫu: $x(x+3) = x(x-3)+36$\\\\ $x^2+3x = x^2-3x+36$\\\\ $6x = 36$\\\\ $\\Leftrightarrow x = 6$ (thỏa mãn điều kiện xác định).\\\\Vậy phương trình có nghiệm $x=6$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{x+3}{6} - \\dfrac{x-2}{3} \\leq \\dfrac{5}{4}$.",
+       "answer": "$x \\geq -\\dfrac{1}{2}$",
+       "solution": "Nhân hai vế với 12: $2(x+3) - 4(x-2) \\leq 15$\\\\ $2x + 6 - 4x + 8 \\leq 15$\\\\ $-2x \\leq 1$\\\\ $x \\geq -\\dfrac{1}{2}$.\\\\Vậy nghiệm của bất phương trình là $x \\geq -\\dfrac{1}{2}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một người đứng ở mặt đất tại điểm $B$ cách chân tháp truyền hình $H$ một khoảng $40\\text{ m}$ nhìn lên đỉnh tháp $A$ với góc nâng $\\widehat{ACD} = 58^\\circ$ (hình vẽ minh họa). Biết khoảng cách từ mắt người quan sát đến mặt đất là $BC = 1,6\\text{ m}$ (với $C$ là vị trí mắt và $CD \\perp AH$). Hỏi ngọn tháp truyền hình cao bao nhiêu mét? (Làm tròn kết quả đến chữ số thập phân thứ nhất.)",
+     "choices": [],
+     "answer": "$65,6\\text{ m}$",
+     "solution": "Tứ giác $BCDH$ có ba góc vuông ($\\widehat{B} = \\widehat{H} = \\widehat{D} = 90^\\circ$) nên là hình chữ nhật, suy ra $CD = BH = 40\\text{ m}$ và $DH = BC = 1,6\\text{ m}$.\\\\Tam giác $ACD$ vuông tại $D$ có $AD = CD \\cdot \\tan \\widehat{ACD} = 40 \\cdot \\tan 58^\\circ \\approx 64,01\\text{ (m)}$.\\\\Chiều cao của tháp: $AH = AD + DH \\approx 64,01 + 1,6 \\approx 65,6\\text{ (m)}$.\\\\Vậy ngọn tháp cao khoảng $65,6\\text{ m}$.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ tam giác vuông ACD nằm trên hình chữ nhật BCDH, với B ở bên trái, H ở bên phải, C là điểm mắt nằm trên BC vuông góc mặt đất, góc ACD bằng 58 độ, đoạn BH bằng 40 m.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một người thợ thủ công làm một chiếc quạt giấy. Khi xòe ra hết cỡ, phần mặt giấy của chiếc quạt có dạng một hình quạt tròn với bán kính $20\\text{ cm}$ và góc ở tâm $162^\\circ$ (hình vẽ). Lấy $\\pi \\approx 3,14$; giả sử phần nếp gấp, mép dán và bề dày của các nan tre là không đáng kể.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính diện tích mặt giấy của chiếc quạt đó (làm tròn kết quả đến hàng đơn vị của $\\text{cm}^2$).",
+       "answer": "$565\\text{ cm}^2$",
+       "solution": "Diện tích hình quạt tròn bán kính $R = 20\\text{ cm}$, góc ở tâm $n^\\circ = 162^\\circ$:\\\\$S = \\dfrac{\\pi R^2 n}{360} \\approx \\dfrac{3,14 \\cdot 20^2 \\cdot 162}{360} = 565,2 \\approx 565\\text{ (cm}^2\\text{).}$",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Để làm khung, người thợ dùng các nan tre thẳng xếp cách đều nhau, trong đó hai nan ngoài cùng nằm sát hai mép biên thẳng của mặt giấy. Khi dùng thước dây đo dọc theo đường viền cong bên ngoài cùng của chiếc quạt, người thợ thấy khoảng cách giữa đỉnh của hai nan tre liên tiếp là $3,14\\text{ cm}$. Hỏi chiếc quạt đó được tạo nên từ bao nhiêu nan tre?",
+       "answer": "$19$ nan tre",
+       "solution": "Độ dài cung tròn của mép ngoài quạt: $l = \\dfrac{\\pi R n}{180} \\approx \\dfrac{3,14 \\cdot 20 \\cdot 162}{180} = 56,52\\text{ (cm)}$.\\\\Số khoảng giữa hai nan tre liên tiếp: $56,52 : 3,14 = 18$.\\\\Hai nan ngoài cùng nằm ở hai mép nên số nan tre nhiều hơn số khoảng là $1$.\\\\Vậy chiếc quạt được tạo nên từ $18 + 1 = 19$ nan tre.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình quạt tròn tâm O, bán kính 20 cm, góc ở tâm bằng 162 độ, có hai mép OA và OB, các nan tre chia đều.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một người đi xe máy từ $A$ đến $B$ với vận tốc $40\\text{ km/h}$. Lúc về, cũng trên quãng đường đó xe máy đi với vận tốc $30\\text{ km/h}$ nên thời gian về nhiều hơn thời gian đi là $45$ phút. Tính độ dài quãng đường $AB$.",
+     "choices": [],
+     "answer": "$90\\text{ km}$",
+     "solution": "Gọi độ dài quãng đường $AB$ là $x$ (km) và thời gian lúc đi là $y$ (giờ) ($x > 0, y > 0$).\\\\Đổi $45$ phút = $\\dfrac{3}{4}$ giờ, nên thời gian lúc về là $y + \\dfrac{3}{4}$ (giờ).\\\\Lúc đi: $x = 40y$.\\\\Lúc về: $x = 30\\left(y + \\dfrac{3}{4}\\right)$.\\\\Ta có hệ $\\begin{cases} x = 40y \\\\ x = 30y + \\dfrac{45}{2} \\end{cases}$.\\\\Suy ra $40y = 30y + \\dfrac{45}{2}$, tức $10y = \\dfrac{45}{2}$, nên $y = \\dfrac{9}{4}$.\\\\Khi đó $x = 40 \\cdot \\dfrac{9}{4} = 90$ (thỏa mãn điều kiện).\\\\Vậy quãng đường $AB$ dài $90\\text{ km}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho đường tròn $(O; 3\\text{ cm})$ và điểm $A$ có $AO = 5\\text{ cm}$. Kẻ các tiếp tuyến $AB, AC$ với đường tròn ($B, C$ là các tiếp điểm). Gọi $H$ là giao điểm của $AO$ và $BC$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính độ dài $OH$.",
+       "answer": "$1,8\\text{ cm}$",
+       "solution": "Theo tính chất hai tiếp tuyến cắt nhau, $AB = AC$; lại có $OB = OC$ nên $OA$ là đường trung trực của $BC$, tức $BH \\perp OA$.\\\\Tam giác $OBA$ vuông tại $B$ có đường cao $BH$ nên $\\triangle OHB \\sim \\triangle OBA$ (g.g), suy ra $\\dfrac{OH}{OB} = \\dfrac{OB}{OA}$,\\\\do đó $OB^2 = OH \\cdot OA$, suy ra $OH = \\dfrac{OB^2}{OA} = \\dfrac{9}{5} = 1,8\\text{ (cm)}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Qua điểm $M$ bất kì thuộc cung nhỏ $BC$, kẻ tiếp tuyến với đường tròn, cắt $AB$ và $AC$ lần lượt tại $D$ và $E$. Tính chu vi tam giác $ADE$.",
+       "answer": "$8\\text{ cm}$",
+       "solution": "Theo tính chất hai tiếp tuyến cắt nhau: $DM = DB$ và $EM = EC$.\\\\Chu vi tam giác $ADE$ là $AD + DE + EA = AD + DM + ME + EA = (AD + DB) + (EC + EA) = AB + AC$.\\\\Tam giác $OBA$ vuông tại $B$: $AB = \\sqrt{OA^2 - OB^2} = \\sqrt{25 - 9} = 4\\text{ (cm)}$, nên $AB + AC = 8\\text{ cm}$.\\\\Vậy chu vi tam giác $ADE$ bằng $8\\text{ cm}$ (không phụ thuộc vị trí của $M$).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Đường tròn tâm O, điểm A bên ngoài. Tiếp tuyến AB, AC. H là giao điểm AO và BC. M trên cung nhỏ BC, tiếp tuyến tại M cắt AB, AC tại D, E.",
+      "page": 2
+     }
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3.5-flash-lite"
+}

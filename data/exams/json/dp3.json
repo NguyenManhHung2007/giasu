@@ -1,0 +1,121 @@
+{
+ "title": "Đề 03",
+ "level": "Khá – Giỏi",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức: $C=\\sqrt{13-4\\sqrt3}+\\sqrt{28-16\\sqrt3}-\\dfrac{6}{2-\\sqrt3}$.",
+     "choices": [],
+     "answer": "$C=-9-6\\sqrt3$",
+     "solution": "**Bước 1.** $13-4\\sqrt3=12-2\\cdot2\\sqrt3\\cdot1+1=(2\\sqrt3-1)^2$, mà $2\\sqrt3>1$ nên $\\sqrt{13-4\\sqrt3}=2\\sqrt3-1$.\n\n**Bước 2.** $28-16\\sqrt3=16-2\\cdot4\\cdot2\\sqrt3+12=(4-2\\sqrt3)^2$, mà $4>2\\sqrt3$ (vì $16>12$) nên $\\sqrt{28-16\\sqrt3}=4-2\\sqrt3$.\n\n**Bước 3.** $\\dfrac{6}{2-\\sqrt3}=\\dfrac{6(2+\\sqrt3)}{4-3}=12+6\\sqrt3$.\n\n**Bước 4.** $C=(2\\sqrt3-1)+(4-2\\sqrt3)-(12+6\\sqrt3)=-9-6\\sqrt3$.",
+     "parts": []
+    },
+    {
+     "num": 2,
+     "points": 3,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$x^2-5x+6+(x-2)(2x+1)=0$",
+       "points": 1,
+       "answer": "$x=2$ hoặc $x=\\dfrac23$",
+       "solution": "**Bước 1.** Phân tích $x^2-5x+6=(x-2)(x-3)$.\n\n**Bước 2.** Phương trình thành $(x-2)(x-3)+(x-2)(2x+1)=0\\Leftrightarrow(x-2)(3x-2)=0$.\n\n**Bước 3.** $x=2$ hoặc $x=\\dfrac23$. **Kết luận:** $S=\\left\\{2;\\dfrac23\\right\\}$."
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x+1}{x-1}-\\dfrac{x-1}{x+1}=\\dfrac{12}{x^2-1}$",
+       "points": 1,
+       "answer": "$x=3$",
+       "solution": "**Bước 1. ĐKXĐ:** $x\\ne\\pm1$.\n\n**Bước 2.** Khử mẫu $x^2-1$: $(x+1)^2-(x-1)^2=12\\Leftrightarrow4x=12\\Leftrightarrow x=3$.\n\n**Bước 3.** $x=3$ thỏa mãn ĐKXĐ. **Kết luận:** $S=\\{3\\}$."
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{(x-2)^2}{4}-\\dfrac{x(x-1)}{4}\\ge\\dfrac{3-2x}{6}$",
+       "points": 1,
+       "answer": "$x\\le\\dfrac65$",
+       "solution": "**Bước 1.** Nhân hai vế với $12$: $3(x-2)^2-3x(x-1)\\ge2(3-2x)$.\n\n**Bước 2.** $3x^2-12x+12-3x^2+3x\\ge6-4x\\Leftrightarrow-9x+12\\ge6-4x$.\n\n**Bước 3.** $-5x\\ge-6\\Leftrightarrow x\\le\\dfrac65$.\n\n**Kết luận:** nghiệm là $x\\le\\dfrac65$."
+      }
+     ]
+    },
+    {
+     "num": 3,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Tại một công trường xây dựng, cần cẩu tháp có tay cần $AB$ dài $28$ m nghiêng một góc $38^\\circ$ so với phương ngang $AH$. Biết chân khớp xoay $A$ cách mặt đất $15$ m và dây cáp thả thẳng đứng từ đầu cần $B$ xuống khối bê tông $C$ dài $12$ m. Tính độ cao của khối bê tông $C$ so với mặt đất (kết quả làm tròn đến hàng phần mười của mét).",
+     "choices": [],
+     "answer": "$\\approx20{,}2$ m",
+     "solution": "**Bước 1.** Gọi $H$ là hình chiếu của $B$ trên đường ngang qua $A$. Tam giác $ABH$ vuông tại $H$: $BH=AB\\sin38^\\circ=28\\sin38^\\circ\\approx17{,}24$ (m).\n\n**Bước 2.** Độ cao của đầu cần $B$ so với mặt đất: $15+17{,}24=32{,}24$ (m).\n\n**Bước 3.** Khối bê tông treo thấp hơn $B$ đúng $12$ m nên độ cao của $C$ là $32{,}24-12\\approx20{,}2$ (m).",
+     "parts": []
+    },
+    {
+     "num": 4,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Một tấm biển quảng cáo hình chữ nhật có chiều dài $2x$ (m) và chiều rộng $x$ (m) ($x>0$). Ở một góc tấm biển, người ta trang trí một hình quạt tròn có bán kính bằng chiều rộng $x$ (m) và góc ở tâm là $90^\\circ$; phần còn lại của tấm biển được sơn màu xanh (lấy $\\pi\\approx3{,}14$).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức đại số thu gọn $S$ biểu thị diện tích phần sơn màu xanh theo $x$.",
+       "points": 0.75,
+       "answer": "$S=1{,}215x^2$ (m²)",
+       "solution": "**Bước 1.** Diện tích tấm biển: $2x\\cdot x=2x^2$.\n\n**Bước 2.** Hình quạt $90^\\circ$ bán kính $x$ bằng $\\dfrac14$ hình tròn: $\\dfrac{\\pi x^2}{4}=0{,}785x^2$.\n\n**Bước 3.** $S=2x^2-0{,}785x^2=1{,}215x^2$ (m²)."
+      },
+      {
+       "label": "b",
+       "text": "Biết diện tích phần sơn màu xanh là $19{,}44\\text{ m}^2$, tìm chiều rộng $x$ của tấm biển.",
+       "points": 0.75,
+       "answer": "$x=4$ m",
+       "solution": "$1{,}215x^2=19{,}44\\Leftrightarrow x^2=16\\Leftrightarrow x=4$ (vì $x>0$).\n\n**Kết luận:** chiều rộng tấm biển là $4$ m."
+      }
+     ]
+    },
+    {
+     "num": 6,
+     "points": 3.5,
+     "type": "tu_luan",
+     "stem": "Cho tam giác $ABC$ có ba góc nhọn ($AB<AC$) nội tiếp đường tròn $(O;R)$. Ba đường cao $AD$, $BE$, $CF$ cắt nhau tại $H$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh bốn điểm $B, C, E, F$ cùng thuộc một đường tròn và $AE\\cdot AC=AF\\cdot AB$.",
+       "points": 1,
+       "answer": "",
+       "solution": "**Bước 1.** $\\widehat{BEC}=\\widehat{BFC}=90^\\circ$ (vì $BE$, $CF$ là đường cao), nên $E$, $F$ cùng nhìn $BC$ dưới góc vuông. Vậy $B, C, E, F$ cùng thuộc đường tròn đường kính $BC$.\n\n**Bước 2.** Xét $\\triangle AEB$ và $\\triangle AFC$: $\\widehat{AEB}=\\widehat{AFC}=90^\\circ$, $\\widehat{A}$ chung, nên $\\triangle AEB\\backsim\\triangle AFC$ (g.g).\n\n**Bước 3.** Suy ra $\\dfrac{AE}{AF}=\\dfrac{AB}{AC}$, tức $AE\\cdot AC=AF\\cdot AB$."
+      },
+      {
+       "label": "b",
+       "text": "Vẽ đường kính $AK$ của đường tròn $(O)$. Gọi $I$ là trung điểm của $BC$. Chứng minh ba điểm $H, I, K$ thẳng hàng và $AH=2OI$.",
+       "points": 1.5,
+       "answer": "",
+       "solution": "**Bước 1.** $\\widehat{ABK}=90^\\circ$ (góc nội tiếp chắn nửa đường tròn) nên $BK\\perp AB$. Mà $CH\\perp AB$ ($CF$ là đường cao). Suy ra $BK\\parallel CH$.\n\n**Bước 2.** Tương tự $\\widehat{ACK}=90^\\circ$ nên $CK\\perp AC$, mà $BH\\perp AC$, suy ra $CK\\parallel BH$.\n\n**Bước 3.** Tứ giác $BHCK$ có các cặp cạnh đối song song nên là hình bình hành. Hai đường chéo $BC$ và $HK$ cắt nhau tại trung điểm mỗi đường; $I$ là trung điểm $BC$ nên $I$ cũng là trung điểm $HK$. Vậy $H, I, K$ thẳng hàng.\n\n**Bước 4.** Trong $\\triangle AHK$: $O$ là trung điểm $AK$, $I$ là trung điểm $HK$, nên $OI$ là đường trung bình, suy ra $OI=\\dfrac12AH$, tức $AH=2OI$."
+      },
+      {
+       "label": "c",
+       "text": "Chứng minh $OA\\perp EF$. Biết $\\widehat{BAC}=60^\\circ$, tính độ dài $EF$ theo $R$.",
+       "points": 1,
+       "answer": "$EF=\\dfrac{R\\sqrt3}{2}$",
+       "solution": "**Bước 1. Chứng minh $OA\\perp EF$.** Vẽ tiếp tuyến $Ax$ của $(O)$ tại $A$ (về phía $B$), có $Ax\\perp OA$.\nGóc tạo bởi tiếp tuyến và dây: $\\widehat{xAB}=\\widehat{ACB}$.\nTứ giác $BCEF$ nội tiếp (câu a) nên $\\widehat{AFE}=\\widehat{ACB}$ (cùng bù với $\\widehat{BFE}$).\nSuy ra $\\widehat{xAB}=\\widehat{AFE}$, hai góc ở vị trí so le trong nên $Ax\\parallel EF$. Do đó $OA\\perp EF$.\n\n**Bước 2. Tính $BC$.** $\\widehat{BOC}=2\\widehat{BAC}=120^\\circ$ (góc ở tâm). $\\triangle OBC$ cân tại $O$, $OI\\perp BC$ và $OI$ là phân giác nên $\\widehat{BOI}=60^\\circ$. Khi đó $BI=OB\\sin60^\\circ=\\dfrac{R\\sqrt3}{2}$, suy ra $BC=R\\sqrt3$.\n\n**Bước 3. Tính $EF$.** Từ câu a, $\\dfrac{AE}{AB}=\\dfrac{AF}{AC}$ và $\\widehat A$ chung nên $\\triangle AEF\\backsim\\triangle ABC$ (c.g.c), tỉ số $\\dfrac{AE}{AB}=\\cos\\widehat{BAE}=\\cos60^\\circ=\\dfrac12$ (vì $\\triangle ABE$ vuông tại $E$).\n\n**Bước 4.** $EF=\\dfrac12BC=\\dfrac{R\\sqrt3}{2}$."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

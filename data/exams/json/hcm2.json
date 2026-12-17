@@ -1,0 +1,155 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - MÔN TOÁN 9 - ĐỀ SỐ 2",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức $N = 5\\sqrt{48} - 3\\sqrt{27} + \\dfrac{1}{\\sqrt{3} - 2}$.",
+     "choices": [],
+     "answer": "$N = 10\\sqrt{3} - 2$",
+     "solution": "Ta có $5\\sqrt{48} = 5 \\cdot 4\\sqrt{3} = 20\\sqrt{3}$; $3\\sqrt{27} = 3 \\cdot 3\\sqrt{3} = 9\\sqrt{3}$;\n$\\dfrac{1}{\\sqrt{3} - 2} = \\dfrac{\\sqrt{3} + 2}{(\\sqrt{3} - 2)(\\sqrt{3} + 2)} = \\dfrac{\\sqrt{3} + 2}{3 - 4} = -\\sqrt{3} - 2$.\nDo đó $N = 20\\sqrt{3} - 9\\sqrt{3} - \\sqrt{3} - 2 = 10\\sqrt{3} - 2$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(3x + 1)(7 - x) = 0$.",
+       "answer": "$x = -\\dfrac{1}{3}$ hoặc $x = 7$",
+       "solution": "$3x + 1 = 0$ hoặc $7 - x = 0$\n$x = -\\dfrac{1}{3}$ hoặc $x = 7$.\nVậy phương trình có hai nghiệm $x = -\\dfrac{1}{3}; x = 7$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x + 2}{x - 2} = \\dfrac{x - 2}{x + 2} + \\dfrac{15 - x}{x^2 - 4}$.",
+       "answer": "$x = \\dfrac{5}{3}$",
+       "solution": "Điều kiện xác định: $x \\neq 2$ và $x \\neq -2$.\nQuy đồng mẫu hai vế và khử mẫu: $(x + 2)^2 = (x - 2)^2 + 15 - x$\n$x^2 + 4x + 4 = x^2 - 4x + 4 + 15 - x$\n$9x = 15$\n$x = \\dfrac{5}{3}$ (thỏa mãn điều kiện xác định).\nVậy phương trình có nghiệm $x = \\dfrac{5}{3}$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{x - 1}{2} + 1 \\ge \\dfrac{2x + 1}{3}$.",
+       "answer": "$x \\le 1$",
+       "solution": "Nhân hai vế với 6: $3(x - 1) + 6 \\ge 2(2x + 1)$\n$3x + 3 \\ge 4x + 2$\n$-x \\ge -1$\n$x \\le 1$.\nVậy nghiệm của bất phương trình là $x \\le 1$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Hằng ngày bạn Lan đi từ nhà (điểm $A$) đến trường (điểm $B$) phải đi qua một con dốc như hình vẽ. Cho biết khoảng cách từ nhà đến trường là $AB = 626\\text{ m}$, $\\widehat{A} = 5^\\circ$, $\\widehat{B} = 7^\\circ$. Tính chiều cao $HC$ của con dốc (đơn vị: mét, kết quả làm tròn đến hàng đơn vị).",
+     "choices": [],
+     "answer": "$HC \\approx 32\\text{ m}$",
+     "solution": "Tam giác $AHC$ vuông tại $H$: $AH = HC \\cdot \\cot 5^\\circ$. Tam giác $BHC$ vuông tại $H$: $BH = HC \\cdot \\cot 7^\\circ$.\n$AB = AH + BH = HC(\\cot 5^\\circ + \\cot 7^\\circ)$, suy ra $HC = \\dfrac{626}{\\cot 5^\\circ + \\cot 7^\\circ} \\approx 32\\text{ (m)}$.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Tam giác ABC với đường cao CH hạ từ C xuống cạnh AB. A ở bên trái, B ở bên phải, H nằm giữa A và B trên đoạn AB. Góc A bằng 5 độ, góc B bằng 7 độ, tổng độ dài AB = 626 m.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một sân vận động có dạng gồm một hình chữ nhật có chiều rộng $x\\text{ (m)}$, chiều dài $y\\text{ (m)}$ và hai nửa hình tròn bằng nhau có đường kính là chiều rộng $x$, ghép vào hai cạnh chiều rộng của hình chữ nhật như hình vẽ.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức tính chu vi $P$ của đường chạy bao quanh sân vận động theo $x$ và $y$.",
+       "answer": "$P = 2y + \\pi x\\text{ (m)}$",
+       "solution": "Đường chạy gồm hai đoạn thẳng dài $y$ và hai nửa đường tròn đường kính $x$ (ghép lại thành một đường tròn).\nVậy $P = 2y + \\pi x\\text{ (m)}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Biết chiều dài gấp 1,5 lần chiều rộng và chu vi đường chạy là $314,16\\text{ m}$. Ban quản lí dự định trải cỏ nhân tạo toàn bộ mặt sân với giá $250\\;000\\text{ đồng/m}^2$. Tính tổng chi phí trải cỏ (lấy $\\pi = 3,14$; độ dài và diện tích làm tròn đến hàng phần trăm).",
+       "answer": "1 495 517 500 đồng",
+       "solution": "Ta có $y = 1,5x$ nên $P = 3x + 3,14x = 6,14x$.\nSuy ra $6,14x = 314,16$, $x \\approx 51,17\\text{ (m)}$ và $y \\approx 76,75\\text{ (m)}$.\nDiện tích mặt sân là $S = xy + \\pi \\left(\\dfrac{x}{2}\\right)^2 = 1,5x^2 + 0,785x^2 = 2,285x^2 \\approx 5982,07\\text{ (m}^2\\text{)}$.\nTổng chi phí trải cỏ khoảng $5982,07 \\cdot 250\\;000 = 1\\;495\\;517\\;500\\text{ (đồng)}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình chữ nhật ở giữa có chiều dài y, chiều rộng x. Hai đầu là hai nửa hình tròn có đường kính x.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Giải bài toán sau bằng cách lập hệ phương trình: Một hợp tác xã nông nghiệp chuẩn bị tổng cộng $500\\text{ kg}$ hạt giống lúa gồm hai loại: giống lúa X và giống lúa Y. Qua kiểm tra, tổng khối lượng hạt giống nảy mầm của cả hai loại là $462\\text{ kg}$. Biết tỉ lệ nảy mầm của giống lúa X là $90\\%$ và của giống lúa Y là $95\\%$. Tính khối lượng hạt giống mỗi loại lúc ban đầu.",
+     "choices": [],
+     "answer": "Giống lúa X: 260 kg; Giống lúa Y: 240 kg",
+     "solution": "Gọi $x, y\\text{ (kg)}$ lần lượt là khối lượng hạt giống lúa X và lúa Y lúc ban đầu ($0 < x < 500$, $0 < y < 500$).\nTổng khối lượng là $500\\text{ kg}$ nên $x + y = 500\\text{ (1)}$.\nKhối lượng hạt nảy mầm là $462\\text{ kg}$ nên $0,9x + 0,95y = 462\\text{ (2)}$.\nTừ (1) suy ra $y = 500 - x$, thay vào (2): $0,9x + 0,95(500 - x) = 462$\n$475 - 0,05x = 462$\n$x = 260$, suy ra $y = 240$ (thỏa mãn).\nVậy ban đầu có $260\\text{ kg}$ giống lúa X và $240\\text{ kg}$ giống lúa Y.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho đường tròn $(O; 3\\text{ cm})$. Hai điểm $B, C$ thuộc $(O)$ sao cho $\\widehat{BOC} = 120^\\circ$. Tiếp tuyến của $(O)$ tại $B$ và $C$ cắt nhau tại $A$. Đoạn thẳng $OA$ cắt $BC$ tại $H$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $OA$ là đường trung trực của $BC$ và bốn điểm $A, B, O, C$ cùng thuộc một đường tròn.",
+       "answer": "",
+       "solution": "Ta có $AB = AC$ (tính chất hai tiếp tuyến cắt nhau) và $OB = OC = 3\\text{ cm}$ nên $A$ và $O$ cùng nằm trên đường trung trực của $BC$, tức $OA$ là đường trung trực của $BC$.\nGọi $I$ là trung điểm của $OA$.\nTam giác $ABO$ vuông tại $B$ có $BI$ là đường trung tuyến nên $IB = \\dfrac{OA}{2}$; tương tự $IC = \\dfrac{OA}{2}$.\nDo đó $IA = IB = IO = IC$, bốn điểm $A, B, O, C$ cùng thuộc đường tròn tâm $I$ đường kính $OA$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Kẻ đường kính $CE$ của $(O)$; $AE$ cắt $(O)$ tại $D$ ($D$ khác $E$). Chứng minh $AC^2 = AD \\cdot AE$.",
+       "answer": "",
+       "solution": "Tam giác $CDE$ có $DO$ là đường trung tuyến và $DO = OC = OE = \\dfrac{CE}{2}$ nên tam giác $CDE$ vuông tại $D$, tức $CD \\perp AE$.\nTam giác $ACE$ vuông tại $C$ (vì $AC \\perp CE$, $AC$ là tiếp tuyến) có đường cao $CD$ nên $\\triangle ADC \\sim \\triangle ACE$ (g.g), suy ra $\\dfrac{AD}{AC} = \\dfrac{AC}{AE}$, do đó $AC^2 = AD \\cdot AE$ (hệ thức lượng trong tam giác vuông).",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "Tính diện tích hình viên phân giới hạn bởi dây $BC$ và cung nhỏ $BC$ (làm tròn kết quả đến hàng phần trăm).",
+       "answer": "$\\approx 5,53\\text{ cm}^2$",
+       "solution": "Hình quạt tròn ứng với cung nhỏ $BC$ có số đo $120^\\circ$ nên $S_q = \\dfrac{\\pi \\cdot 3^2 \\cdot 120}{360} = 3\\pi\\text{ (cm}^2\\text{)}$.\nTam giác $OBC$ cân tại $O$ có đường cao $OH$ nên $OH$ cũng là tia phân giác: $\\widehat{BOH} = 60^\\circ$.\nTam giác $OBH$ vuông tại $H$: $OH = OB \\cdot \\cos 60^\\circ = 1,5\\text{ cm}$, $BH = OB \\cdot \\sin 60^\\circ = \\dfrac{3\\sqrt{3}}{2}\\text{ cm}$, nên $BC = 2BH = 3\\sqrt{3}\\text{ cm}$.\nDo đó $S_{OBC} = \\dfrac{1}{2} \\cdot BC \\cdot OH = \\dfrac{1}{2} \\cdot 3\\sqrt{3} \\cdot 1,5 = \\dfrac{9\\sqrt{3}}{4}\\text{ (cm}^2\\text{)}$.\nVậy diện tích hình viên phân là $3\\pi - \\dfrac{9\\sqrt{3}}{4} \\approx 5,53\\text{ (cm}^2\\text{)}$.",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Đường tròn tâm O bán kính 3cm. Điểm B và C thuộc đường tròn, góc BOC = 120 độ. Tiếp tuyến tại B và C cắt nhau tại A. OA cắt BC tại H. Có đường kính CE và dây AD trên cát tuyến AE.",
+      "page": 2
+     }
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3.5-flash-lite"
+}

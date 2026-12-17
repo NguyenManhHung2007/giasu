@@ -1,0 +1,154 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 12 - NĂM HỌC 2026 – 2027",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Rút gọn: $\\sqrt{12} - \\sqrt{5} + \\sqrt{(\\sqrt{5} - \\sqrt{3})^2}$.",
+     "choices": [],
+     "answer": "$\\sqrt{3}$",
+     "solution": "Ta có $\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt{3}$.\nVì $\\sqrt{5} > \\sqrt{3}$ nên $\\sqrt{(\\sqrt{5} - \\sqrt{3})^2} = |\\sqrt{5} - \\sqrt{3}| = \\sqrt{5} - \\sqrt{3}$.\nDo đó:\n$\\sqrt{12} - \\sqrt{5} + \\sqrt{(\\sqrt{5} - \\sqrt{3})^2} = 2\\sqrt{3} - \\sqrt{5} + \\sqrt{5} - \\sqrt{3} = \\sqrt{3}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) $x \\in \\left\\{\\dfrac{4}{5}; -\\dfrac{3}{2}\\right\\}$; b) $x = \\dfrac{13}{2}$; c) $x \\leq \\dfrac{3}{2}$",
+     "solution": "a) $(5x - 4)(4x + 6) = 0 \\Leftrightarrow 5x - 4 = 0$ hoặc $4x + 6 = 0$.\n- Với $5x - 4 = 0 \\Leftrightarrow x = \\dfrac{4}{5}$.\n- Với $4x + 6 = 0 \\Leftrightarrow x = -\\dfrac{3}{2}$.\nVậy phương trình có hai nghiệm $x = \\dfrac{4}{5}$ và $x = -\\dfrac{3}{2}$.\n\nb) Điều kiện xác định: $x \\neq 2$ và $x \\neq -3$.\nQuy đồng mẫu $(x - 2)(x + 3)$ và khử mẫu ta được:\n$3x = 3(x + 3) - 2(x - 2)$\n$3x = 3x + 9 - 2x + 4$\n$3x = x + 13$\n$2x = 13 \\Leftrightarrow x = \\dfrac{13}{2}$ (thỏa mãn ĐKXĐ).\nVậy phương trình có nghiệm $x = \\dfrac{13}{2}$.\n\nc) $x^2 - 3x + 1 \\geq 2(x - 1) - x(3 - x)$\n$x^2 - 3x + 1 \\geq 2x - 2 - 3x + x^2$\n$-3x + 1 \\geq -x - 2$\n$-2x \\geq -3 \\Leftrightarrow x \\leq \\dfrac{3}{2}$.\nVậy nghiệm của bất phương trình là $x \\leq \\dfrac{3}{2}$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(5x - 4)(4x + 6) = 0$.",
+       "answer": "$x \\in \\left\\{\\dfrac{4}{5}; -\\dfrac{3}{2}\\right\\}$",
+       "solution": "Ta có $5x - 4 = 0$ hoặc $4x + 6 = 0$.\nVới $5x - 4 = 0$ thì $x = \\dfrac{4}{5}$.\nVới $4x + 6 = 0$ thì $x = -\\dfrac{3}{2}$.\nVậy phương trình có hai nghiệm $x = \\dfrac{4}{5}$ và $x = -\\dfrac{3}{2}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{3x}{(x - 2)(x + 3)} = \\dfrac{3}{x - 2} - \\dfrac{2}{x + 3}$.",
+       "answer": "$x = \\dfrac{13}{2}$",
+       "solution": "Điều kiện xác định: $x \\neq 2$ và $x \\neq -3$.\nQuy đồng mẫu $(x - 2)(x + 3)$ và khử mẫu ta được: $3x = 3(x + 3) - 2(x - 2)$\n$3x = x + 13$\n$2x = 13 \\Leftrightarrow x = \\dfrac{13}{2}$ (thỏa mãn điều kiện xác định).\nVậy phương trình có nghiệm $x = \\dfrac{13}{2}$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$x^2 - 3x + 1 \\geq 2(x - 1) - x(3 - x)$.",
+       "answer": "$x \\leq \\dfrac{3}{2}$",
+       "solution": "$x^2 - 3x + 1 \\geq 2x - 2 - 3x + x^2$\n$-3x + 1 \\geq -x - 2$\n$-2x \\geq -3 \\Leftrightarrow x \\leq \\dfrac{3}{2}$.\nVậy nghiệm của bất phương trình là $x \\leq \\dfrac{3}{2}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một tòa tháp có bóng trên mặt đất dài 59 m, biết rằng góc tạo bởi tia nắng mặt trời với mặt đất là $32^\\circ$ (hình bên: $AC$ là tòa tháp, $BC$ là bóng của tháp). Hỏi tòa tháp cao bao nhiêu mét? (làm tròn đến hàng phần mười)",
+     "choices": [],
+     "answer": "36,9 m",
+     "solution": "Tam giác $ABC$ vuông tại $C$, $BC = 59$ m, $\\widehat{ABC} = 32^\\circ$.\nChiều cao tòa tháp là cạnh $AC$:\n$AC = BC \\cdot \\tan B = 59 \\cdot \\tan 32^\\circ \\approx 36,9$ (m).\nVậy tòa tháp cao khoảng 36,9 m.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Tam giác ABC vuông tại C. Cạnh BC nằm ngang có độ dài 59 m. Góc ABC bằng 32 độ. Cạnh AC thẳng đứng đại diện cho tòa tháp.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một viên gạch lát nền hình vuông $ABCD$ có cạnh $x$ (cm) có hoa văn là hai nửa hình tròn bằng nhau có đường kính là hai cạnh $AD$ và $BC$ (như hình vẽ), phần còn lại tô đậm.",
+     "choices": [],
+     "answer": "a) $S = \\left(1 - \\dfrac{\\pi}{4}\\right) x^2$; b) 63 000 000 đồng",
+     "solution": "a) Hai nửa hình tròn có bán kính $\\dfrac{x}{2}$, tổng diện tích bằng diện tích một hình tròn: $\\pi \\left(\\dfrac{x}{2}\\right)^2 = \\dfrac{\\pi x^2}{4}$.\nDiện tích phần tô đậm: $S = S_{ABCD} - S_{tròn} = x^2 - \\dfrac{\\pi x^2}{4} = \\left(1 - \\dfrac{\\pi}{4}\\right) x^2$ (cm$^2$).\n\nb) Với $\\pi \\approx 3,14$, ta có $1 - \\dfrac{\\pi}{4} \\approx 1 - 0,785 = 0,215$.\nTheo đề bài: $0,215x^2 = 344 \\Rightarrow x^2 = 1600 \\Rightarrow x = 40$ (cm) $= 0,4$ m.\nDiện tích một viên gạch: $0,4^2 = 0,16$ m$^2$.\nDiện tích mặt sàn 5 phòng học: $5 \\cdot 8 \\cdot 6 = 240$ m$^2$.\nSố viên gạch lát kín mặt sàn: $240 : 0,16 = 1500$ (viên).\nSố gạch cần chuẩn bị (bao gồm 4% hao hụt): $1500 \\cdot 104\\% = 1560$ (viên).\nSố thùng gạch cần mua: $1560 : 10 = 156$ (thùng).\nTiền mua gạch: $156 \\cdot 250\\,000 = 39\\,000\\,000$ (đồng).\nTiền công thợ: $240 \\cdot 100\\,000 = 24\\,000\\,000$ (đồng).\nTổng số tiền nhà trường cần chuẩn bị: $39\\,000\\,000 + 24\\,000\\,000 = 63\\,000\\,000$ (đồng).",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết công thức tính diện tích phần tô đậm trong viên gạch.",
+       "answer": "$S = \\left(1 - \\dfrac{\\pi}{4}\\right) x^2$",
+       "solution": "Hai nửa hình tròn có bán kính $\\dfrac{x}{2}$, tổng diện tích bằng diện tích một hình tròn: $\\pi \\left(\\dfrac{x}{2}\\right)^2 = \\dfrac{\\pi x^2}{4}$.\nDiện tích phần tô đậm là hiệu diện tích hình vuông và diện tích hình tròn: $S = x^2 - \\dfrac{\\pi x^2}{4} = \\left(1 - \\dfrac{\\pi}{4}\\right) x^2$ (cm$^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Biết diện tích phần tô đậm trong một viên gạch là 344 cm$^2$ (lấy $\\pi \\approx 3,14$). Nhà trường dự định dùng loại gạch này để lát nền cho một dãy gồm 5 phòng học, mỗi phòng có dạng hình chữ nhật với chiều dài 8 m và chiều rộng 6 m. Khi thi công, do phải cắt ghép ở các góc tường nên lượng gạch cần chuẩn bị phải cộng thêm 4% hao hụt so với tổng số lượng gạch lát kín mặt sàn. Cửa hàng vật liệu xây dựng bán gạch theo quy cách đóng gói là 10 viên/thùng với giá 250 000 đồng/thùng. Biết tiền công thợ lát nền (đã bao gồm vật tư phụ như xi măng, cát,...) là 100 000 đồng/m$^2$ và tiền công thợ chỉ tính trên diện tích mặt sàn thực tế của các phòng học. Hỏi nhà trường cần chuẩn bị tổng cộng bao nhiêu tiền để hoàn thiện việc lát nền?",
+       "answer": "63 000 000 đồng",
+       "solution": "Từ diện tích phần tô đậm: $(1 - 0,785)x^2 = 344 \\Rightarrow 0,215x^2 = 344 \\Rightarrow x^2 = 1600 \\Rightarrow x = 40$ (cm) $= 0,4$ m.\nDiện tích một viên gạch: $0,4^2 = 0,16$ m$^2$.\nDiện tích mặt sàn 5 phòng: $5 \\cdot 8 \\cdot 6 = 240$ m$^2$.\nSố viên gạch lát kín mặt sàn: $240 : 0,16 = 1500$ (viên).\nSố gạch cần chuẩn bị: $1500 \\cdot 104\\% = 1560$ (viên), tương ứng 156 thùng.\nTiền gạch: $156 \\cdot 250\\,000 = 39\\,000\\,000$ (đồng).\nTiền công thợ: $240 \\cdot 100\\,000 = 24\\,000\\,000$ (đồng).\nTổng số tiền: $39\\,000\\,000 + 24\\,000\\,000 = 63\\,000\\,000$ (đồng).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình vuông ABCD cạnh x. Có hai nửa hình tròn đường kính AD và BC hướng vào phía trong hình vuông. Phần diện tích của hình vuông nằm ngoài hai nửa hình tròn này được tô đậm.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Hai tổ sản xuất cùng may một loại áo. Nếu tổ thứ nhất may trong 3 ngày, tổ thứ hai may trong 5 ngày thì cả hai tổ may được 1310 chiếc áo. Biết rằng mỗi ngày tổ thứ nhất may nhiều hơn tổ thứ hai 10 chiếc áo. Hỏi mỗi tổ may trong một ngày được bao nhiêu chiếc áo?",
+     "choices": [],
+     "answer": "Tổ 1: 170 chiếc, Tổ 2: 160 chiếc",
+     "solution": "Gọi số áo tổ thứ nhất và tổ thứ hai may được trong một ngày lần lượt là $x, y$ (chiếc; $x, y \\in \\mathbb{N}^*$).\nTheo đề bài, tổ thứ nhất may 3 ngày, tổ thứ hai may 5 ngày được 1310 chiếc nên ta có phương trình: $3x + 5y = 1310$ (1).\nMỗi ngày tổ thứ nhất may nhiều hơn tổ thứ hai 10 chiếc nên: $x - y = 10 \\Rightarrow x = y + 10$ (2).\nThay (2) vào (1) ta được: $3(y + 10) + 5y = 1310 \\Leftrightarrow 8y + 30 = 1310 \\Leftrightarrow 8y = 1280 \\Leftrightarrow y = 160$.\nKhi đó $x = 160 + 10 = 170$ (thỏa mãn điều kiện).\nVậy mỗi ngày tổ thứ nhất may được 170 chiếc áo, tổ thứ hai may được 160 chiếc áo.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho tam giác vuông $ABC$ ($\\widehat{A} = 90^\\circ$) có $\\widehat{C} = 30^\\circ$ và $AB = 3$ cm. Đường phân giác của góc $B$ cắt $AC$ tại $D$.",
+     "choices": [],
+     "answer": "a) Chứng minh xong; b) $l = \\dfrac{2\\sqrt{3}}{3}\\pi$ cm, $S = \\pi$ cm$^2$; c) $9\\pi$ cm$^2$",
+     "solution": "a) Kẻ $DK \\perp BC$ tại $K$. Vì $D$ nằm trên đường phân giác của góc $B$ nên $D$ cách đều hai cạnh $BA$ và $BC$, tức là $DK = DA$. Do đó $K$ thuộc đường tròn $(D; DA)$ và $BC \\perp DK$ tại $K$, nên $BC$ là tiếp tuyến của đường tròn $(D; DA)$, tức là đường tròn $(D; DA)$ tiếp xúc với cạnh $BC$.\n\nb) $\\widehat{ABC} = 90^\\circ - 30^\\circ = 60^\\circ$. Vì $BD$ là phân giác nên $\\widehat{ABD} = \\widehat{DBC} = 30^\\circ$.\nTrong $\\triangle ABD$ vuông tại $A$: $DA = AB \\cdot \\tan 30^\\circ = 3 \\cdot \\dfrac{\\sqrt{3}}{3} = \\sqrt{3}$ (cm).\nTrong $\\triangle BDC$ có $\\widehat{DBC} = 30^\\circ, \\widehat{C} = 30^\\circ \\Rightarrow \\widehat{BDC} = 180^\\circ - 30^\\circ - 30^\\circ = 120^\\circ$.\nĐộ dài cung: $l = \\dfrac{120}{180} \\cdot \\pi \\cdot \\sqrt{3} = \\dfrac{2\\sqrt{3}}{3}\\pi$ (cm).\nDiện tích hình quạt tròn tương ứng: $S = \\dfrac{120}{360} \\cdot \\pi \\cdot (\\sqrt{3})^2 = \\pi$ (cm$^2$).\n\nc) Vì $\\widehat{DBC} = \\widehat{DCB} = 30^\\circ$ nên $\\triangle DBC$ cân tại $D$, suy ra $DC = DB$.\nTrong $\\triangle ABD$ vuông tại $A$: $BD = \\dfrac{AB}{\\cos 30^\\circ} = \\dfrac{3}{\\sqrt{3}/2} = 2\\sqrt{3}$ (cm). Vậy $DC = 2\\sqrt{3}$ cm.\nDiện tích hình vành khuyên tạo bởi $(D; DA)$ và $(D; DC)$ là:\n$S = \\pi(DC^2 - DA^2) = \\pi((2\\sqrt{3})^2 - (\\sqrt{3})^2) = \\pi(12 - 3) = 9\\pi$ (cm$^2$).",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh rằng đường tròn $(D; DA)$ tiếp xúc với cạnh $BC$.",
+       "answer": "Chứng minh xong",
+       "solution": "Kẻ $DK \\perp BC$ tại $K$. Vì $D$ nằm trên đường phân giác của góc $B$ nên $D$ cách đều hai cạnh $BA$ và $BC$, tức là $DK = DA$. Do đó $K$ thuộc đường tròn $(D; DA)$ và $BC \\perp DK$ tại $K$, nên $BC$ là tiếp tuyến của đường tròn $(D; DA)$, tức là đường tròn $(D; DA)$ tiếp xúc với cạnh $BC$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính độ dài cung nằm trong góc $\\widehat{BDC}$ của đường tròn $(D; DA)$ và diện tích hình quạt tròn tương ứng với cung ấy.",
+       "answer": "$l = \\dfrac{2\\sqrt{3}}{3}\\pi$ cm, $S = \\pi$ cm$^2$",
+       "solution": "$\\widehat{ABC} = 60^\\circ \\Rightarrow \\widehat{ABD} = \\widehat{DBC} = 30^\\circ$. Trong $\\triangle ABD$ vuông tại $A$: $DA = AB \\tan 30^\\circ = \\sqrt{3}$ cm.\n$\\widehat{BDC} = 180^\\circ - 30^\\circ - 30^\\circ = 120^\\circ$.\nĐộ dài cung $l = \\dfrac{120}{180} \\pi \\sqrt{3} = \\dfrac{2\\sqrt{3}}{3}\\pi$ (cm).\nDiện tích quạt $S = \\dfrac{120}{360} \\pi (\\sqrt{3})^2 = \\pi$ (cm$^2$).",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "Tính diện tích hình vành khuyên tạo bởi hai đường tròn $(D; DA)$ và $(D; DC)$.",
+       "answer": "$9\\pi$ cm$^2$",
+       "solution": "$\\triangle DBC$ cân tại $D$ nên $DC = DB = \\dfrac{AB}{\\cos 30^\\circ} = 2\\sqrt{3}$ cm.\nDiện tích hình vành khuyên: $S = \\pi(DC^2 - DA^2) = \\pi((2\\sqrt{3})^2 - (\\sqrt{3})^2) = 9\\pi$ (cm$^2$).",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Tam giác ABC vuông tại A, góc C = 30 độ. Phân giác BD của góc B cắt AC tại D. Kẻ DK vuông góc với BC tại K. Vẽ đường tròn tâm D bán kính DA."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}
