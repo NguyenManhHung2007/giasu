@@ -372,6 +372,8 @@ async function assignPage() {
     <div class="card"><h2>Đã chọn <span id="pc">0</span> câu</h2><div id="picked"></div><button class="btn ok" id="send" style="width:100%">📤 Giao bài</button></div>
   </div>
   <div>
+    <div class="card"><h3>📝 Giao đề từ Luyện đề</h3><p class="small muted" style="margin-top:0">Chọn một đề có sẵn: cả đề (kèm hình vẽ, đáp án, lời giải và điểm từng câu) được thêm vào bài ở cột bên trái. Học sinh làm như bài giao thường, nộp ảnh cả bài được.</p>
+      <div class="row"><select id="exsel"><option value="">Đang tải danh sách đề…</option></select><button class="btn sm auto" id="exadd" disabled>➕ Thêm cả đề</button></div></div>
     <div class="card"><h3>📄 Lấy câu hỏi từ file đề</h3><p class="small muted" style="margin-top:0">Tải lên PDF hoặc ảnh chụp đề (tối đa 10 trang). AI đọc đề, tách từng câu, tự giải đáp án và lời giải; câu có hình được cắt hình từ ảnh chụp. Các câu được thêm vào bài ở cột bên trái để thầy cô <b>xem lại và sửa</b> trước khi giao.</p>
       <div class="row"><label class="btn sm white auto" style="margin:0">➕ Chọn file đề<input type="file" accept="image/*,application/pdf" multiple hidden id="xf"></label><button class="btn sm auto" id="xgo" disabled>🤖 AI đọc đề và thêm câu</button></div>
       <div class="pages" id="xp"></div></div>
@@ -400,6 +402,24 @@ async function assignPage() {
     const b = $("#gen"); b.disabled = true; b.innerHTML = '<span class="spin"></span> Đang tạo…';
     try { const items = await api("ai/generate", { body: { topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value } }); picked.push(...items); drawPicked(); toast(`Đã thêm ${items.length} câu do AI tạo`); } catch (e) { toast(e.message, 5000); }
     b.disabled = false; b.innerHTML = "✨ Tạo và thêm vào bài";
+  };
+  // Giao đề từ tab Luyện đề
+  api("exams").then((d) => {
+    const ex = d.exams || d, groups = [...new Set(ex.map((e) => e.group))];
+    $("#exsel").innerHTML = '<option value="">– Chọn đề –</option>' + groups.map((g) => `<optgroup label="${esc(g)}">${ex.filter((e) => e.group === g).map((e) => `<option value="${e.id}">${esc(e.title)} (${e.duration} phút, ${e.questionCount} câu)</option>`).join("")}</optgroup>`).join("");
+    $("#exsel").onchange = () => ($("#exadd").disabled = !$("#exsel").value);
+  }).catch(() => ($("#exsel").innerHTML = '<option value="">Không tải được danh sách đề</option>'));
+  $("#exadd").onclick = async () => {
+    const b = $("#exadd"); b.disabled = true; b.innerHTML = '<span class="spin"></span>';
+    try {
+      const { exam: e } = await api(`exams/${$("#exsel").value}?full=1`);
+      const items = await examToQuestions(e);
+      picked.push(...items); drawPicked(); drawList();
+      if (!$("#title").value.trim()) $("#title").value = "Luyện đề: " + e.title;
+      if (!$("#desc").value.trim()) $("#desc").value = `Làm trong ${e.duration} phút như thi thật. Làm ra giấy, ghi rõ Câu 1, Câu 2a… rồi chụp ảnh nộp cả bài.`;
+      toast(`Đã thêm ${items.length} câu của ${e.title} (tổng ${items.reduce((a, q) => a + q.points, 0)} điểm)`);
+    } catch (err) { toast(err.message, 5000); }
+    b.disabled = false; b.textContent = "➕ Thêm cả đề";
   };
   // Tải file đề: AI tách câu hỏi
   const xpages = [];
@@ -444,6 +464,40 @@ async function assignPage() {
     } catch (e) { toast(e.message); }
   };
   drawPicked(); drawList();
+}
+
+// Vẽ hình đề (SVG) ra ảnh PNG để lưu kèm câu hỏi trong bài giao
+function svgToPng(svg, scale = 2) {
+  return new Promise((res, rej) => {
+    if (!/xmlns=/.test(svg)) svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth || 400, h = img.naturalHeight || 300;
+      const c = document.createElement("canvas"); c.width = w * scale; c.height = h * scale;
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      let out = c.toDataURL("image/png");
+      if (out.length > 550_000) out = c.toDataURL("image/jpeg", 0.85);
+      res(out);
+    };
+    img.onerror = rej;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  });
+}
+// Đổi một đề Luyện đề thành các câu của bài giao (mỗi câu của đề = một câu, các ý a, b, c gộp chung)
+async function examToQuestions(e) {
+  const out = [];
+  for (const s of e.sections) for (const q of s.questions) {
+    const mcq = q.type === "trac_nghiem" && q.choices?.length;
+    const parts = q.parts || [];
+    const question = (q.stem || "") + parts.map((p) => `\n\n**${p.label})** ${p.text}${p.points ? ` *(${String(p.points).replace(".", ",")} điểm)*` : ""}`).join("");
+    const answer = parts.length ? parts.filter((p) => p.answer).map((p) => `${p.label}) ${p.answer}`).join("; ") : q.answer || "";
+    const solution = parts.length ? parts.map((p) => `**${p.label})**\n\n${p.solution || ""}`).join("\n\n") : q.solution || "";
+    let image;
+    if (q.figure) { try { image = await svgToPng(window.renderFigure(q.figure)); } catch {} }
+    out.push({ id: `ex_${e.id}_${out.length}`, question: question.trim(), type: mcq ? "trac_nghiem" : "tu_luan", choices: mcq ? q.choices : [], answer, solution,
+      topic: "", difficulty: 2, hasFigure: !!q.figure && !image, image, points: q.points || 1, source: `${e.title} – Câu ${q.num}` });
+  }
+  return out;
 }
 
 // Cắt hình từ ảnh trang đề theo khung [ymin, xmin, ymax, xmax] (thang 0–1000) do AI trả về
