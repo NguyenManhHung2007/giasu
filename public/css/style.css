@@ -92,3 +92,4 @@ img.thumb{max-width:260px;max-height:260px;border-radius:8px;border:1px solid va
 .lb tr.me{background:#eef2ff}
 @media(max-width:820px){.side{position:fixed;left:-260px;z-index:50;transition:.2s}.side.open{left:0}.hamb{display:inline-flex}.main{padding:16px}h1{font-size:21px}}
 .choice:disabled{color:inherit;cursor:default}
+.row>select,.row>input[type=text],.row>input[type=number]{width:auto}
