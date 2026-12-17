@@ -1,0 +1,165 @@
+// Tiện ích dùng chung cho các API (chạy trên Cloudflare Pages Functions).
+// Dữ liệu lưu trong KV binding tên DB. Key Gemini nằm trong biến bí mật GEMINI_API_KEY.
+
+export const json = (data, status = 200, headers = {}) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
+  });
+
+export const bad = (msg, status = 400) => json({ error: msg }, status);
+
+export const uid = (n = 10) => {
+  const a = new Uint8Array(n);
+  crypto.getRandomValues(a);
+  return Array.from(a, (b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
+};
+
+const enc = new TextEncoder();
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const fromB64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+
+export async function sha256(text) {
+  return b64u(await crypto.subtle.digest("SHA-256", enc.encode(text)));
+}
+
+export async function hashPassword(password, salt) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(salt), iterations: 100000 }, key, 256);
+  return b64u(bits);
+}
+
+export async function getJSON(env, key, fallback = null) {
+  const v = await env.DB.get(key, "json");
+  return v ?? fallback;
+}
+export const putJSON = (env, key, value) => env.DB.put(key, JSON.stringify(value));
+
+async function secret(env) {
+  if (env.SESSION_SECRET) return env.SESSION_SECRET;
+  let s = await env.DB.get("config:secret");
+  if (!s) {
+    s = uid(40);
+    await env.DB.put("config:secret", s);
+  }
+  return s;
+}
+
+async function hmac(env, data) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(await secret(env)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC", key, enc.encode(data)));
+}
+
+export async function makeSessionCookie(env, payload, days = 30) {
+  const body = b64u(enc.encode(JSON.stringify({ ...payload, exp: Date.now() + days * 864e5 })));
+  const token = body + "." + (await hmac(env, body));
+  return `sess=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${days * 86400}`;
+}
+export const clearCookie = "sess=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
+
+export async function getSession(request, env) {
+  const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)sess=([^;]+)/);
+  if (!m) return null;
+  const [body, sig] = m[1].split(".");
+  if (!body || !sig || sig !== (await hmac(env, body))) return null;
+  try {
+    const p = JSON.parse(new TextDecoder().decode(fromB64u(body)));
+    if (p.exp < Date.now()) return null;
+    if (p.role === "student") {
+      const students = await getJSON(env, "students", []);
+      const s = students.find((x) => x.id === p.id);
+      if (!s) return null;
+      p.name = s.name;
+    }
+    return p;
+  } catch {
+    return null;
+  }
+}
+
+export async function readBody(request) {
+  try {
+    return await request.json();
+  } catch {
+    return {};
+  }
+}
+
+export const requireRole = (sess, ...roles) => sess && roles.includes(sess.role);
+
+// ---------- Gemini ----------
+// flash-lite: nhanh, hạn mức miễn phí cao nhất; các model sau chỉ dùng khi model trước quá tải/hết hạn mức.
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash"];
+
+export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096 }) {
+  if (!env.GEMINI_API_KEY) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
+  const models = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_MODELS;
+  const body = {
+    contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: { temperature, maxOutputTokens: maxTokens },
+  };
+  if (system) body.systemInstruction = { parts: [{ text: system }] };
+  if (schema) {
+    body.generationConfig.responseMimeType = "application/json";
+    body.generationConfig.responseSchema = schema;
+  }
+  let lastErr;
+  for (let round = 0; round < 2; round++) {
+    for (const model of models) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: JSON.stringify(body),
+      });
+      if (r.ok) {
+        const d = await r.json();
+        const text = (d.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
+        if (!text) {
+          lastErr = new Error("Gemini không trả lời (có thể bị chặn nội dung).");
+          continue;
+        }
+        return schema ? JSON.parse(text) : text;
+      }
+      lastErr = new Error(`Gemini lỗi ${r.status}: ${(await r.text()).slice(0, 200)}`);
+      if (![429, 500, 503, 404].includes(r.status)) throw lastErr;
+    }
+    await new Promise((res) => setTimeout(res, 1500));
+  }
+  throw lastErr;
+}
+
+export const TUTOR_STYLE = `Bạn là gia sư Toán lớp 9 thân thiện, kiên nhẫn, dạy theo chương trình SGK Toán 9 "Kết nối tri thức với cuộc sống" (Việt Nam).
+Luôn trả lời bằng tiếng Việt. Viết công thức bằng LaTeX: inline trong $...$, công thức riêng dòng trong $$...$$. Dùng Markdown (in đậm, gạch đầu dòng) cho dễ đọc.
+Trình bày từng bước ngắn gọn, rõ ràng, khích lệ học sinh.`;
+
+// ---------- Gamification ----------
+export async function addXP(env, studentId, amount, reason) {
+  const key = `stats:${studentId}`;
+  const st = await getJSON(env, key, { xp: 0, streak: 0, lastDay: "", badges: [], history: [], practiced: 0, correct: 0 });
+  st.xp += amount;
+  const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); // giờ Việt Nam
+  if (st.lastDay !== today) {
+    const y = new Date(Date.now() + 7 * 3600e3 - 864e5).toISOString().slice(0, 10);
+    st.streak = st.lastDay === y ? st.streak + 1 : 1;
+    st.lastDay = today;
+  }
+  st.history = [{ t: Date.now(), xp: amount, reason }, ...st.history].slice(0, 50);
+  return st;
+}
+
+export function awardBadges(st) {
+  const rules = [
+    ["first", "Bước đầu tiên", st.practiced + (st.submitted || 0) >= 1],
+    ["p10", "Chăm chỉ (10 câu luyện tập)", st.practiced >= 10],
+    ["p50", "Siêng năng (50 câu)", st.practiced >= 50],
+    ["c20", "Tay giải chuẩn (20 câu đúng)", st.correct >= 20],
+    ["s3", "Lửa 3 ngày liên tiếp", st.streak >= 3],
+    ["s7", "Lửa 7 ngày liên tiếp", st.streak >= 7],
+    ["xp500", "500 XP", st.xp >= 500],
+    ["xp2000", "Cao thủ 2000 XP", st.xp >= 2000],
+    ["perfect", "Điểm 10 tuyệt đối", !!st.perfect],
+  ];
+  const newly = [];
+  for (const [id, name, ok] of rules) if (ok && !st.badges.includes(id)) { st.badges.push(id); newly.push(name); }
+  return newly;
+}
