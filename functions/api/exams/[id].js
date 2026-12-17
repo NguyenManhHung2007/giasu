@@ -2,7 +2,7 @@ import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole, ad
 import { gradeWhole, gradeAnswers } from "../../_grade.js";
 import EXAMS from "../../_data/exams.js";
 
-const hide = (e) => ({ ...e, sections: e.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, solution, parts, ...q }) => ({ ...q, parts: parts.map(({ answer, solution, ...p }) => p) })) })) });
+const hide = (e) => ({ ...e, sections: e.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, solution, parts, solFigure, ...q }) => ({ ...q, parts: parts.map(({ answer, solution, ...p }) => p) })) })) });
 // Các ô chấm điểm: mỗi ý (hoặc cả câu nếu không có ý) là một ô, khoá "s.q" hoặc "s.q.p"
 export function slots(e) {
   const out = [];

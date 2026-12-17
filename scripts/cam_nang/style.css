@@ -1,0 +1,32 @@
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+body{font-family:Inter,'DejaVu Sans',sans-serif;font-size:10.6pt;line-height:1.5;color:#1f2937;margin:0}
+.katex{font-size:1.06em}
+.cover{page-break-after:always;padding-top:20mm}
+.kicker{color:#4f46e5;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10pt}
+h1{font-size:28pt;line-height:1.15;margin:6px 0 12px;color:#111827}
+.sub{font-size:11.5pt;color:#4b5563;max-width:150mm}
+table.map{border-collapse:collapse;width:100%;margin:18px 0;font-size:10.5pt}
+.map th,.map td{border:1px solid #d1d5db;padding:7px 9px;text-align:left}.map th{background:#eef2ff}
+.map td:first-child,.map td:nth-child(3){text-align:center;font-weight:700}
+.tip{background:#ecfdf5;border-left:4px solid #10b981;padding:10px 14px;border-radius:6px}
+.time{color:#374151}
+section{page-break-before:always}
+h2{font-size:17pt;color:#111827;border-bottom:3px solid #4f46e5;padding-bottom:6px;margin:0 0 12px}
+h2 span{display:inline-block;background:#4f46e5;color:#fff;font-size:10.5pt;padding:2px 9px;border-radius:5px;margin-right:8px;vertical-align:middle}
+h3{font-size:13pt;color:#3730a3;margin:16px 0 6px}
+.box{border-radius:8px;padding:8px 13px;margin:9px 0;break-inside:avoid}
+.box p{margin:4px 0}.box ul{margin:4px 0;padding-left:20px}.box li{margin:3px 0}
+.bh{font-weight:700;margin-bottom:3px}
+.id{background:#f3f4f6}.st{background:#eff6ff;border-left:4px solid #3b82f6}
+.fm{background:#fefce8;border-left:4px solid #eab308}.tr{background:#fef2f2;border-left:4px solid #ef4444}
+.ex{border:1.5px solid #4f46e5;border-radius:8px;padding:0 13px 8px;margin:12px 0}
+.exh{background:#4f46e5;color:#fff;font-weight:700;margin:0 -13px 6px;padding:5px 13px;border-radius:6px 6px 0 0}
+.stem{font-weight:500}.ex p{margin:4px 0}.pt{margin-top:8px!important}
+.sol{border-left:3px solid #c7d2fe;padding-left:10px;margin:3px 0 6px}
+.prac{background:#f5f3ff;border-radius:8px;padding:8px 13px;margin:12px 0}
+.prh{font-weight:700;color:#5b21b6}.prac ol{margin:4px 0;padding-left:20px}.prac li{margin:5px 0;break-inside:avoid}
+.ans{display:block;color:#047857;font-size:9.6pt}
+.figs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;break-inside:avoid}
+figure{margin:0;text-align:center}figcaption{font-size:9.4pt;color:#4b5563}
+ul.check li{margin:6px 0}
+.ex{break-inside:avoid-page}.exh,.stem{break-after:avoid}

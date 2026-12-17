@@ -36,7 +36,7 @@
         const got = att.scores?.[key];
         const tr = att.transcripts?.[key], pg = att.pagesOf?.[key];
         const work = `<div class="fb info"><b>${mode === "grade" ? "Bài làm" : "Bài làm của em"}${tr != null ? " (máy chép lại từ ảnh)" : ""}:</b>${pg?.length ? ` <span class="tag gray">📄 trang ${pg.join(", ")}</span>` : ""}<div class="md">${a.trim() ? md(a) : ""}${tr ? md(tr) : ""}${!a.trim() && !tr ? `<span class="muted">${att.pageCount ? "(xem ảnh bài làm ở trên)" : "(bỏ trống)"}</span>` : ""}</div></div>`;
-        const solHTML = `<details class="ex-sol" ${mode === "review" ? "open" : ""}><summary>Đáp án & lời giải</summary><div class="fb ok md"><b>Đáp án:</b> ${mdi(sol.answer || "")}<div class="sol">${md(sol.solution || "")}</div></div></details>`;
+        const solHTML = `<details class="ex-sol" ${mode === "review" ? "open" : ""}><summary>Đáp án & lời giải</summary><div class="fb ok md">${sol.answer ? `<b>Đáp án:</b> ${mdi(sol.answer)}` : ""}<div class="sol">${md(sol.solution || "")}</div></div></details>`;
         const fb = att.feedback?.[key];
         const aiS = att.ai?.scores?.[key], aiF = att.ai?.feedback?.[key];
         const aiLine = aiS != null ? `<div class="fb info small md">🤖 <b>AI chấm: ${pts(aiS)} / ${pts(points)}</b>${aiF ? `<details><summary>Nhận xét của AI</summary>${md(aiF)}</details>` : ""}</div>` : "";
@@ -51,7 +51,7 @@
             <input type="number" step="0.25" min="0" max="${points}" class="sg" placeholder="hoặc nhập" style="width:110px"></div>`}
         </div>`;
       }
-      if (mode === "teacher") { const sol = p || q; return `<details class="ex-sol"><summary>Đáp án & lời giải</summary><div class="fb ok md"><b>Đáp án:</b> ${mdi(sol.answer || "")}<div>${md(sol.solution || "")}</div></div></details>`; }
+      if (mode === "teacher") { const sol = p || q; return `<details class="ex-sol"><summary>Đáp án & lời giải</summary><div class="fb ok md">${sol.answer ? `<b>Đáp án:</b> ${mdi(sol.answer)}` : ""}<div>${md(sol.solution || "")}</div></div></details>`; }
       return "";
     };
     const qHTML = (q, si, qi) => {
@@ -66,7 +66,9 @@
       }
       const fig = q.figure ? `<div class="ex-fig">${window.renderFigure(q.figure)}</div>` : "";
       const head = `<b class="ex-num">Câu ${q.num}.</b> <i class="muted">(${pts(q.points)})</i> `;
-      let body = `<div class="ex-q" id="q-${si}-${qi}"><div class="md">${md(head + (q.stem || ""))}</div>${fig}`;
+      // Hình minh hoạ lời giải (vd Câu 6 hình học): chỉ hiện khi đã được xem lời giải
+      const sfig = q.solFigure && ["review", "teacher", "grade"].includes(mode) ? `<details class="ex-sol ex-solfig"${mode === "review" ? " open" : ""}><summary>📐 Hình vẽ cho lời giải</summary><div class="ex-fig">${window.renderFigure(q.solFigure)}</div></details>` : "";
+      let body = `<div class="ex-q" id="q-${si}-${qi}"><div class="md">${md(head + (q.stem || ""))}</div>${fig}${sfig}`;
       if (q.parts?.length) {
         body += q.parts.map((p, pi) => `<div class="ex-part"><div class="md">${md(`**${p.label})** ${p.text}${p.points ? ` *(${pts(p.points)})*` : ""}`)}</div>${slotBody(`${si}.${qi}.${pi}`, q, p, p.points || q.points / q.parts.length)}</div>`).join("");
       } else body += mcqReview || slotBody(key, q, null, q.points);

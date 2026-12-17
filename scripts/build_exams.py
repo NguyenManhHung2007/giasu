@@ -25,13 +25,15 @@ for f in sorted(glob.glob(os.path.join(src, "*.json")), key=key):
             sp = os.path.join(figdir, f"{b}.{si}.{qi}.svg")  # hình vẽ lại từ nét vector của PDF (scripts/pdf_figs.py)
             if os.path.exists(sp): fig = {"svg": open(sp, encoding="utf-8").read()}
             elif os.path.exists(fp): fig = json.load(open(fp, encoding="utf-8"))
+            solp = os.path.join(figdir, f"{b}.{si}.{qi}.sol.svg")  # hình minh hoạ cho lời giải (chỉ hiện khi xem lời giải)
+            solfig = {"svg": open(solp, encoding="utf-8").read()} if os.path.exists(solp) else None
             parts = [{"label": p["label"].strip(").").strip(), "text": p["text"], "points": float(p.get("points") or 0) or None,
                       "answer": p.get("answer", ""), "solution": p.get("solution", "")} for p in q.get("parts") or []]
             if parts and sum(p["points"] or 0 for p in parts) and abs(sum(p["points"] or 0 for p in parts) - q["points"]) > 0.01:
                 for p in parts: p["points"] = None  # điểm từng ý không khớp tổng → chia đều
             qs.append({"num": q["num"], "points": float(q["points"]), "type": q["type"], "stem": q.get("stem", ""),
                        "choices": [re.sub(r"^\s*[A-D][\.\)]\s*", "", c) for c in q.get("choices") or []] if q["type"] == "trac_nghiem" else [],
-                       "answer": q.get("answer", ""), "solution": q.get("solution", ""), "parts": parts, "figure": fig,
+                       "answer": q.get("answer", ""), "solution": q.get("solution", ""), "parts": parts, "figure": fig, "solFigure": solfig,
                        "figureNote": q.get("solutionFigure") or None})
         secs.append({"title": s["title"], "questions": qs})
     total = round(sum(q["points"] for s in secs for q in s["questions"]), 2)
@@ -42,7 +44,7 @@ with open("functions/_data/exams.js", "w", encoding="utf-8") as fo:
     def fixc(o):  # 141,76 trong công thức -> 141{,}76 để KaTeX không chèn khoảng trắng
         if isinstance(o, str): return re.sub(r"\$[^$]+\$", lambda m: re.sub(r"(\d),(\d)", r"\1{,}\2", m.group(0)), o)
         if isinstance(o, list): return [fixc(x) for x in o]
-        if isinstance(o, dict): return {k: (v if k == "figure" else fixc(v)) for k, v in o.items()}
+        if isinstance(o, dict): return {k: (v if k in ("figure", "solFigure") else fixc(v)) for k, v in o.items()}
         return o
     exams = fixc(exams)
     json.dump(exams, fo, ensure_ascii=False, separators=(",", ":")); fo.write(";\n")
