@@ -11,7 +11,7 @@ export async function onRequestGet({ request, env }) {
       const status = {};
       a.studentIds.forEach((sid, i) => {
         const s = subs[i];
-        status[sid] = s ? { submittedAt: s.submittedAt, score: s.finalScore ?? s.score, reviewed: !!s.reviewed, pending: s.grading?.some((g) => g.pending) } : null;
+        status[sid] = s ? { submittedAt: s.submittedAt, score: s.finalScore ?? s.score, reviewed: !!s.reviewed, pending: s.grading?.some((g) => g.pending) || (a.grading === "teacher" && !s.reviewed), pages: s.pageCount || 0 } : null;
       });
       return { ...a, questions: undefined, questionCount: a.questions.length, status };
     }));
@@ -21,7 +21,8 @@ export async function onRequestGet({ request, env }) {
   const out = await Promise.all(mine.map(async (a) => {
     const s = await getJSON(env, `sub:${a.id}:${sess.id}`);
     return { id: a.id, title: a.title, description: a.description, dueAt: a.dueAt, createdAt: a.createdAt, questionCount: a.questions.length,
-      submitted: s ? { submittedAt: s.submittedAt, score: s.finalScore ?? s.score } : null };
+      grading: a.grading || "ai",
+      submitted: s ? { submittedAt: s.submittedAt, score: a.grading === "teacher" && !s.reviewed ? null : s.finalScore ?? s.score, waiting: a.grading === "teacher" && !s.reviewed } : null };
   }));
   return json(out);
 }
@@ -35,7 +36,7 @@ export async function onRequestPost({ request, env }) {
   if (!Array.isArray(b.studentIds) || !b.studentIds.length) return bad("Chưa chọn học sinh.");
   const a = {
     id: uid(8), title: b.title.trim().slice(0, 120), description: (b.description || "").slice(0, 1000),
-    dueAt: b.dueAt || null, createdAt: Date.now(), studentIds: b.studentIds,
+    dueAt: b.dueAt || null, createdAt: Date.now(), studentIds: b.studentIds, grading: b.grading === "teacher" ? "teacher" : "ai",
     questions: b.questions.slice(0, 50).map((q) => ({
       id: q.id || uid(6), question: q.question, type: q.type, choices: q.choices || [], answer: q.answer || "", solution: q.solution || "",
       topic: q.topic || "", difficulty: q.difficulty || 1, hasFigure: !!q.hasFigure, source: q.source || "", points: +q.points || 1,

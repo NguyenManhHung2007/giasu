@@ -118,6 +118,29 @@ function resizeImage(file, max = 1280) {
   });
 }
 
+// Ảnh/PDF bài làm "nộp cả bài"
+function pagesHTML(pages, title = "Ảnh bài làm") {
+  if (!pages?.length) return "";
+  return `<div class="card"><h3>📸 ${title} (${pages.length} trang)</h3><div class="pages">${pages.map((p, k) => p.startsWith("data:application/pdf")
+    ? `<button class="pg pdf" data-pg="${k}"><span>📄</span>Trang ${k + 1} (PDF)</button>`
+    : `<button class="pg" data-pg="${k}"><img src="${p}" alt="Trang ${k + 1}"><span class="pgn">${k + 1}</span></button>`).join("")}</div><p class="small muted">Bấm vào trang để xem to.</p></div>`;
+}
+function bindPages(pages) {
+  $$("[data-pg]").forEach((b) => (b.onclick = () => {
+    const p = pages[+b.dataset.pg];
+    if (p.startsWith("data:application/pdf")) { fetch(p).then((r) => r.blob()).then((bl) => window.open(URL.createObjectURL(bl), "_blank")); return; }
+    const ov = document.createElement("div"); ov.className = "lightbox";
+    ov.innerHTML = `<img src="${p}"><div class="lb-bar"><button class="btn sm white" data-d="-1">‹ Trang trước</button><span>Trang ${+b.dataset.pg + 1}/${pages.length}</span><button class="btn sm white" data-d="1">Trang sau ›</button><button class="btn sm red">✕ Đóng</button></div>`;
+    let k = +b.dataset.pg;
+    const show = () => { $("img", ov).src = pages[k]; $(".lb-bar span", ov).textContent = `Trang ${k + 1}/${pages.length}`; };
+    ov.onclick = (e) => { if (e.target === ov || e.target.classList.contains("red")) ov.remove(); };
+    $$("[data-d]", ov).forEach((x) => (x.onclick = () => { k = (k + +x.dataset.d + pages.length) % pages.length; if (pages[k].startsWith("data:application/pdf")) return; show(); }));
+    document.body.appendChild(ov);
+  }));
+}
+const pageTags = (ans) => ans?.pages?.length ? ` <span class="tag gray">📄 trang ${ans.pages.join(", ")}</span>` : "";
+const readAsDataURL = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+
 const fmtDate = (t) => t ? new Date(t).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" }) : "";
 const loading = (msg = "Đang tải…") => `<div class="empty"><span class="spin"></span> ${msg}</div>`;
 
@@ -338,6 +361,11 @@ async function assignPage() {
     <div class="card"><label>Tên bài</label><input type="text" id="title" placeholder="vd: Ôn tập hệ phương trình – tuần 1">
       <label>Lời dặn</label><textarea id="desc" placeholder="Các em làm cẩn thận, trình bày đầy đủ…"></textarea>
       <label>Hạn nộp</label><input type="datetime-local" id="due">
+      <label>Cách chấm</label>
+      <div class="modes">
+        <label class="mode"><input type="radio" name="gm" value="ai" checked><b>🤖 AI chấm ngay</b><span class="small muted">Nộp xong học sinh có điểm và nhận xét liền. Thầy cô vẫn xem lại, sửa điểm được.</span></label>
+        <label class="mode"><input type="radio" name="gm" value="teacher"><b>👩‍🏫 Giáo viên chấm</b><span class="small muted">Trắc nghiệm tự chấm; tự luận chờ thầy cô chấm (có nút nhờ AI gợi ý). Học sinh thấy điểm khi thầy cô chấm xong.</span></label>
+      </div>
       <label>Giao cho</label>${students.length ? `<div><label class="small"><input type="checkbox" id="all"> Chọn tất cả</label>${students.map((s) => `<label class="small" style="font-weight:400"><input type="checkbox" class="stu" value="${s.id}"> ${esc(s.name)} ${s.className ? `(${esc(s.className)})` : ""}</label>`).join("")}</div>` : '<p class="muted">Chưa có học sinh. <a href="#/students">Thêm học sinh</a></p>'}
     </div>
     <div class="card"><h2>Đã chọn <span id="pc">0</span> câu</h2><div id="picked"></div><button class="btn ok" id="send" style="width:100%">📤 Giao bài</button></div>
@@ -371,7 +399,7 @@ async function assignPage() {
   $("#send").onclick = async () => {
     const studentIds = $$(".stu").filter((c) => c.checked).map((c) => c.value);
     try {
-      await api("assignments", { body: { title: $("#title").value, description: $("#desc").value, dueAt: $("#due").value ? new Date($("#due").value).toISOString() : null, studentIds, questions: picked } });
+      await api("assignments", { body: { title: $("#title").value, description: $("#desc").value, grading: $("[name=gm]:checked").value, dueAt: $("#due").value ? new Date($("#due").value).toISOString() : null, studentIds, questions: picked } });
       toast("Đã giao bài 🎉"); location.hash = "#/assignments";
     } catch (e) { toast(e.message); }
   };
@@ -386,30 +414,43 @@ async function assignmentsPage(id) {
   view().innerHTML = `<div class="top"><h1>${id ? "Chi tiết bài giao" : "Bài đã giao"}</h1><a class="btn" href="#/assign">➕ Giao bài mới</a></div>
   ${!items.length ? '<div class="card empty">Chưa có bài nào</div>' : items.map((a) => {
     const done = a.studentIds.filter((s) => a.status[s]).length;
-    return `<div class="card"><div class="row"><div><h2 style="margin:0">${esc(a.title)}</h2><div class="small muted">${a.questionCount} câu · giao ${fmtDate(a.createdAt)}${a.dueAt ? " · hạn " + fmtDate(a.dueAt) : ""}</div></div><div class="auto"><span class="tag ${done === a.studentIds.length ? "ok" : "warn"}">${done}/${a.studentIds.length} đã nộp</span> <button class="btn sm red" data-del="${a.id}">Xoá bài</button></div></div>
+    return `<div class="card"><div class="row"><div><h2 style="margin:0">${esc(a.title)}</h2><div class="small muted">${a.grading === "teacher" ? '<span class="tag warn">👩‍🏫 GV chấm</span>' : '<span class="tag">🤖 AI chấm</span>'} ${a.questionCount} câu · giao ${fmtDate(a.createdAt)}${a.dueAt ? " · hạn " + fmtDate(a.dueAt) : ""}</div></div><div class="auto"><span class="tag ${done === a.studentIds.length ? "ok" : "warn"}">${done}/${a.studentIds.length} đã nộp</span> <button class="btn sm red" data-del="${a.id}">Xoá bài</button></div></div>
     ${a.description ? `<p class="small">${esc(a.description)}</p>` : ""}
     <div class="progress" style="margin:10px 0"><div style="width:${(done / a.studentIds.length) * 100}%"></div></div>
-    <table>${a.studentIds.map((sid) => { const s = a.status[sid]; return `<tr><td>${esc(name(sid))}</td><td>${s ? `<span class="tag ${s.score >= 8 ? "ok" : s.score >= 5 ? "warn" : "bad"}">${s.score} điểm</span> <span class="small muted">nộp ${fmtDate(s.submittedAt)}</span> ${s.pending ? '<span class="tag warn">cần GV chấm</span>' : ""}${s.reviewed ? '<span class="tag ok">đã xem</span>' : ""}` : '<span class="tag gray">Chưa làm</span>'}</td><td>${s ? `<a class="btn sm ghost" href="#/review/${a.id}/${sid}">Xem bài làm</a>` : ""}</td></tr>`; }).join("")}</table></div>`;
+    <table>${a.studentIds.map((sid) => { const s = a.status[sid]; return `<tr><td>${esc(name(sid))}</td><td>${s ? `${a.grading === "teacher" && !s.reviewed ? "" : `<span class="tag ${s.score >= 8 ? "ok" : s.score >= 5 ? "warn" : "bad"}">${s.score} điểm</span> `}<span class="small muted">nộp ${fmtDate(s.submittedAt)}</span> ${s.pages ? `<span class="tag gray">📸 ${s.pages} trang</span> ` : ""}${s.pending ? '<span class="tag warn">⏳ cần GV chấm</span>' : ""}${s.reviewed ? '<span class="tag ok">đã xem</span>' : ""}` : '<span class="tag gray">Chưa làm</span>'}</td><td>${s ? `<a class="btn sm ${s.pending ? "" : "ghost"}" href="#/review/${a.id}/${sid}">${s.pending ? "✍️ Chấm bài" : "Xem bài làm"}</a>` : ""}</td></tr>`; }).join("")}</table></div>`;
   }).join("")}`;
   $$("[data-del]").forEach((b) => (b.onclick = async () => { if (!confirm("Xoá bài này và toàn bộ bài làm của học sinh?")) return; await api("assignments/" + b.dataset.del, { method: "DELETE" }); assignmentsPage(); }));
 }
 
 async function reviewPage(aid, sid) {
   view().innerHTML = loading();
-  const [{ assignment: a, submission: sub }, students] = await Promise.all([api(`assignments/${aid}?student=${sid}`), getStudents()]);
+  const [{ assignment: a, submission: sub, pages }, students] = await Promise.all([api(`assignments/${aid}?student=${sid}`), getStudents()]);
+  const tmode = a.grading === "teacher";
   const stu = students.find((s) => s.id === sid);
   if (!sub) { view().innerHTML = '<div class="card empty">Học sinh chưa nộp bài.</div>'; return; }
   view().innerHTML = `<div class="top"><h1>${esc(stu?.name)} – ${esc(a.title)}</h1><div><span class="tag ok" style="font-size:18px">${sub.finalScore ?? sub.score} / 10</span></div></div>
-  <p class="muted small">Nộp lúc ${fmtDate(sub.submittedAt)} ${sub.late ? '<span class="tag bad">nộp muộn</span>' : ""}. AI đã chấm sơ bộ; thầy cô có thể sửa điểm từng câu (0–1) và nhận xét.</p>
+  <p class="muted small">Nộp lúc ${fmtDate(sub.submittedAt)} ${sub.late ? '<span class="tag bad">nộp muộn</span>' : ""}. ${tmode
+    ? (sub.reviewed ? "Thầy cô đã chấm bài này; có thể sửa lại." : "<b>Chế độ giáo viên chấm:</b> trắc nghiệm đã tự chấm, các câu tự luận chờ thầy cô cho điểm (0–1 mỗi câu). Có thể bấm “AI chấm gợi ý” rồi sửa lại.")
+    : "AI đã chấm sơ bộ; thầy cô có thể sửa điểm từng câu (0–1) và nhận xét."}</p>
+  ${sub.pageCount ? `<div class="fb info small">📸 Học sinh nộp cả bài bằng ${sub.pageCount} trang ảnh. ${sub.splitError ? "AI chưa tách được bài theo câu (" + esc(sub.splitError) + "), thầy cô xem ảnh bên dưới để chấm." : "AI đã tách bài làm theo từng câu (chép lại bên dưới mỗi câu, kèm số trang) để thầy cô đối chiếu với ảnh gốc."}</div><p></p>` : ""}
+  ${pagesHTML(pages, "Ảnh bài làm của học sinh")}
   ${a.questions.map((q, i) => {
     const ans = sub.answers[i] || {}, g = sub.grading[i] || {};
     return qHTML(q, i, { body: `${choicesHTML(q, ans.choice, { answer: q.answer })}
-      ${q.type !== "trac_nghiem" ? `<div class="fb info"><b>Bài làm:</b><div class="md">${md(ans.text || "(không gõ chữ)")}</div>${ans.image ? `<img class="thumb" src="${ans.image}">` : ""}</div>` : ""}
+      ${q.type !== "trac_nghiem" ? `<div class="fb info"><b>Bài làm${ans.fromWhole ? " (AI chép lại từ ảnh)" : ""}:</b>${pageTags(ans)}<div class="md">${md(ans.text || (ans.fromWhole ? "(xem ảnh bài làm ở trên)" : "(không gõ chữ)"))}</div>${ans.image ? `<img class="thumb" src="${ans.image}">` : ""}</div>` : ans.fromWhole && ans.choice ? `<div class="small muted">AI đọc từ ảnh: chọn ${esc(ans.choice)}${pageTags(ans)}</div>` : ""}
       <details><summary class="small" style="cursor:pointer;color:var(--brand)">Đáp án tham khảo</summary><div class="md small"><b>${mdi(q.answer)}</b><br>${md(q.solution)}</div></details>
-      <div class="row" style="margin-top:8px"><div class="auto"><label>Điểm (0–1)</label><input type="number" step="0.25" min="0" max="1" class="gs" value="${g.score ?? 0}" style="width:90px"></div><div><label>Nhận xét ${g.ai ? '<span class="tag">AI</span>' : ""}</label><textarea class="gf" style="min-height:60px">${esc(g.feedback || "")}</textarea></div></div>` });
+      <div class="row" style="margin-top:8px"><div class="auto"><label>Điểm (0–1) ${g.pending ? '<span class="tag warn">chờ chấm</span>' : ""}</label><div class="qsrow"><input type="number" step="0.25" min="0" max="1" class="gs" value="${g.score ?? 0}" style="width:80px">${[0, 0.5, 1].map((v) => `<button class="btn sm white qs" data-v="${v}" style="padding:6px 8px">${v}</button>`).join("")}</div></div><div><label>Nhận xét ${g.suggested ? '<span class="tag">AI gợi ý</span>' : g.ai ? '<span class="tag">AI</span>' : ""}</label><textarea class="gf" style="min-height:60px">${esc(g.feedback || "")}</textarea></div></div>` });
   }).join("")}
   <div class="card"><label>Nhận xét chung</label><textarea id="cm">${esc(sub.comment || "")}</textarea>
-  <div class="row"><button class="btn ok auto" id="save">💾 Lưu chấm điểm</button><button class="btn white auto" id="redo">↺ Cho làm lại</button><button class="btn ghost auto" id="ai">🤖 AI gợi ý nhận xét chung</button></div></div>`;
+  <div class="row"><button class="btn ok auto" id="save">💾 Lưu chấm điểm</button><button class="btn white auto" id="redo">↺ Cho làm lại</button><button class="btn ghost auto" id="aig">🤖 AI chấm gợi ý</button><button class="btn ghost auto" id="ai">💬 AI viết nhận xét chung</button></div></div>`;
+  bindPages(pages);
+  $$(".qs").forEach((b) => (b.onclick = () => { b.parentElement.querySelector(".gs").value = b.dataset.v; }));
+  $("#aig").onclick = async () => {
+    if (!confirm("Nhờ AI chấm gợi ý toàn bộ các câu? Điểm/nhận xét đang nhập (chưa lưu) sẽ được thay bằng gợi ý của AI.")) return;
+    const b = $("#aig"); b.disabled = true; b.innerHTML = '<span class="spin"></span> AI đang chấm…';
+    try { await api(`assignments/${aid}`, { method: "PUT", body: { studentId: sid, aiGrade: true } }); toast("AI đã chấm gợi ý, thầy cô kiểm tra rồi bấm Lưu nhé"); reviewPage(aid, sid); }
+    catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = "🤖 AI chấm gợi ý"; }
+  };
   $("#save").onclick = async () => {
     const grading = $$(".gs").map((x, i) => ({ score: +x.value, feedback: $$(".gf")[i].value }));
     await api(`assignments/${aid}`, { method: "PUT", body: { studentId: sid, grading, comment: $("#cm").value } });
@@ -445,7 +486,7 @@ async function studentHome() {
   <div class="grid g2">
     <div class="card"><h2>📋 Bài thầy cô giao</h2>${!list.length ? '<div class="empty">Chưa có bài nào. Vào Luyện tập để tích XP nhé!</div>' : ""}
       ${todo.map((a) => { const late = a.dueAt && Date.now() > new Date(a.dueAt); return `<div class="q"><div class="qh"><b>${esc(a.title)}</b><span class="tag ${late ? "bad" : "warn"}">${late ? "Quá hạn" : "Chưa làm"}</span></div><div class="small muted">${a.questionCount} câu${a.dueAt ? " · hạn " + fmtDate(a.dueAt) : ""}</div><a class="btn sm" style="margin-top:8px" href="#/do/${a.id}">Làm bài ✍️</a></div>`; }).join("")}
-      ${done.map((a) => `<div class="q"><div class="qh"><b>${esc(a.title)}</b><span class="tag ok">${a.submitted.score} điểm</span></div><a class="btn sm ghost" href="#/do/${a.id}">Xem kết quả</a></div>`).join("")}
+      ${done.map((a) => `<div class="q"><div class="qh"><b>${esc(a.title)}</b>${a.submitted.waiting ? '<span class="tag warn">⏳ Chờ thầy cô chấm</span>' : `<span class="tag ok">${a.submitted.score} điểm</span>`}</div><a class="btn sm ghost" href="#/do/${a.id}">Xem kết quả</a></div>`).join("")}
     </div>
     <div>
       <div class="card"><h2>🏅 Huy hiệu</h2><div class="grid g3">${Object.entries(BADGES).map(([k, [i, n]]) => `<div style="text-align:center;opacity:${st.badges?.includes(k) ? 1 : 0.25}"><div style="font-size:34px">${i}</div><div class="small">${n}</div></div>`).join("")}</div></div>
@@ -463,12 +504,18 @@ async function rankPage() {
 
 async function doPage(aid) {
   view().innerHTML = loading();
-  const { assignment: a, submission: sub, draft } = await api("assignments/" + aid);
-  if (sub) return showResult(a, sub);
+  const { assignment: a, submission: sub, draft, pages: oldPages } = await api("assignments/" + aid);
+  if (sub) return showResult(a, sub, oldPages);
+  const pages = [];
   const answers = a.questions.map((_, i) => ({ text: draft?.answers?.[i]?.text || "", choice: draft?.answers?.[i]?.choice || "", image: "" }));
   view().innerHTML = `<div class="top"><h1>${esc(a.title)}</h1><span class="tag">${a.questions.length} câu</span></div>
   ${a.description ? `<div class="fb info">${esc(a.description)}</div><p></p>` : ""}
-  <p class="small muted">Câu tự luận: gõ lời giải (viết công thức kiểu $x^2$ nếu muốn) hoặc chụp ảnh bài làm trên giấy. Bài được tự lưu nháp.</p>
+  <div class="card whole">
+    <div class="row"><div><h3 style="margin:0">📸 Nộp cả bài</h3><div class="small muted">Làm hết ra giấy rồi chụp tất cả các trang một lần (tối đa 12 trang, ảnh hoặc PDF). ${a.grading === "teacher" ? "Hệ thống tự tách bài theo từng câu để thầy cô chấm." : "AI tự tách bài theo từng câu và chấm luôn."} Nhớ ghi rõ “Câu 1, Câu 2…” trên giấy nhé.</div></div>
+    <label class="btn auto" style="margin:0">➕ Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
+    <div class="pages" id="wp"></div>
+  </div>
+  <p class="small muted">Hoặc làm từng câu ngay bên dưới: gõ lời giải (công thức kiểu $x^2$) hoặc chụp ảnh riêng từng câu. Câu trắc nghiệm thì bấm chọn đáp án. Bài được tự lưu nháp. ${a.grading === "teacher" ? "<b>Bài này thầy cô chấm</b>, em sẽ thấy điểm khi thầy cô chấm xong." : ""}</p>
   ${a.questions.map((q, i) => qHTML(q, i, { body: q.type === "trac_nghiem" && q.choices?.length ? choicesHTML(q, answers[i].choice) : `<textarea class="ans" data-i="${i}" placeholder="Trình bày lời giải…">${esc(answers[i].text)}</textarea><div class="prev md small muted" data-i="${i}"></div><div class="row" style="margin-top:6px"><label class="btn sm white auto" style="margin:0">📷 Chụp/tải ảnh bài làm<input type="file" accept="image/*" capture="environment" hidden class="img" data-i="${i}"></label><button class="btn sm ghost auto hint" data-i="${i}">💡 Gợi ý</button></div><div class="imgprev" data-i="${i}"></div><div class="hintbox" data-i="${i}"></div>` })).join("")}
   <div class="card row"><span class="muted">Kiểm tra lại trước khi nộp nhé!</span><button class="btn ok auto" id="submit">📤 Nộp bài</button></div>`;
   $$(".q").forEach((el) => {
@@ -487,24 +534,42 @@ async function doPage(aid) {
     try { const r = await api("ai/explain", { body: { question: a.questions[i].question, mode: "hint" } }); $(`.hintbox[data-i="${i}"]`).innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
     b.disabled = false;
   }));
+  const drawPages = () => {
+    $("#wp").innerHTML = pages.map((p, k) => `<div class="pg">${p.startsWith("data:application/pdf") ? '<span class="pdfi">📄 PDF</span>' : `<img src="${p}">`}<span class="pgn">${k + 1}</span><div class="pgb">${k ? `<button data-up="${k}" title="Lên trước">◀</button>` : ""}<button data-rmp="${k}" title="Bỏ trang">✕</button>${k < pages.length - 1 ? `<button data-dn="${k}" title="Xuống sau">▶</button>` : ""}</div></div>`).join("");
+    $$("[data-rmp]").forEach((b) => (b.onclick = () => { pages.splice(+b.dataset.rmp, 1); drawPages(); }));
+    $$("[data-up]").forEach((b) => (b.onclick = () => { const k = +b.dataset.up; [pages[k - 1], pages[k]] = [pages[k], pages[k - 1]]; drawPages(); }));
+    $$("[data-dn]").forEach((b) => (b.onclick = () => { const k = +b.dataset.dn; [pages[k + 1], pages[k]] = [pages[k], pages[k + 1]]; drawPages(); }));
+  };
+  $("#wf").onchange = async (e) => {
+    for (const f of [...e.target.files]) {
+      if (pages.length >= 12) { toast("Tối đa 12 trang"); break; }
+      try {
+        if (f.type === "application/pdf") { if (f.size > 4_000_000) { toast("File PDF quá 4MB, em chụp ảnh từng trang nhé"); continue; } pages.push(await readAsDataURL(f)); }
+        else pages.push(await resizeImage(f, 1600));
+      } catch { toast("Không đọc được file " + f.name); }
+    }
+    e.target.value = ""; drawPages();
+  };
   let timer;
   function saveDraft() { clearTimeout(timer); timer = setTimeout(() => api("assignments/" + aid, { body: { draft: true, answers } }).catch(() => {}), 3000); }
   $("#submit").onclick = async () => {
-    const empty = answers.filter((x) => !x.text.trim() && !x.choice && !x.image).length;
-    if (!confirm(empty ? `Còn ${empty} câu chưa làm. Vẫn nộp?` : "Nộp bài? Sau khi nộp sẽ không sửa được.")) return;
+    const empty = pages.length ? 0 : answers.filter((x) => !x.text.trim() && !x.choice && !x.image).length;
+    if (!confirm(pages.length ? `Nộp cả bài gồm ${pages.length} trang ảnh? Sau khi nộp sẽ không sửa được.` : empty ? `Còn ${empty} câu chưa làm. Vẫn nộp?` : "Nộp bài? Sau khi nộp sẽ không sửa được.")) return;
     clearTimeout(timer);
-    const b = $("#submit"); b.disabled = true; b.innerHTML = '<span class="spin"></span> AI đang chấm…';
-    try { const r = await api("assignments/" + aid, { body: { answers } }); celebrate(r.newBadges, r.xp); if (r.submission.score >= 8) confetti(); showResult(r.assignment, r.submission); } catch (e) { toast(e.message); b.disabled = false; b.textContent = "📤 Nộp bài"; }
+    const b = $("#submit"); b.disabled = true;
+    b.innerHTML = `<span class="spin"></span> ${pages.length ? (a.grading === "teacher" ? "Đang tách bài theo câu…" : "AI đang đọc và chấm bài…") : a.grading === "teacher" ? "Đang nộp…" : "AI đang chấm…"}`;
+    try { const r = await api("assignments/" + aid, { body: { answers, pages } }); celebrate(r.newBadges, r.xp); if (r.submission.score >= 8) confetti(); showResult(r.assignment, r.submission, r.pages); } catch (e) { toast(e.message); b.disabled = false; b.textContent = "📤 Nộp bài"; }
   };
 }
 
-function showResult(a, sub) {
-  view().innerHTML = `<div class="top"><h1>${esc(a.title)}</h1><span class="tag ${sub.score >= 8 ? "ok" : sub.score >= 5 ? "warn" : "bad"}" style="font-size:20px;padding:6px 14px">${sub.finalScore ?? sub.score} / 10</span></div>
+function showResult(a, sub, pages = []) {
+  view().innerHTML = `<div class="top"><h1>${esc(a.title)}</h1>${sub.waiting ? '<span class="tag warn" style="font-size:16px;padding:6px 14px">⏳ Chờ thầy cô chấm</span>' : `<span class="tag ${sub.score >= 8 ? "ok" : sub.score >= 5 ? "warn" : "bad"}" style="font-size:20px;padding:6px 14px">${sub.finalScore ?? sub.score} / 10</span>`}</div>
   ${sub.comment ? `<div class="card"><h3>💬 Nhận xét của thầy cô</h3><div class="md">${md(sub.comment)}</div></div>` : ""}
-  ${!sub.reviewed ? '<p class="small muted">Điểm do AI chấm sơ bộ, thầy cô có thể xem lại và điều chỉnh.</p>' : ""}
+  ${sub.waiting ? '<div class="fb info">Em đã nộp bài rồi 👍 Bài này do <b>thầy cô chấm</b>: phần trắc nghiệm đã có kết quả, phần tự luận em sẽ thấy điểm và nhận xét khi thầy cô chấm xong.</div><p></p>' : !sub.reviewed ? '<p class="small muted">Điểm do AI chấm sơ bộ, thầy cô có thể xem lại và điều chỉnh.</p>' : ""}
+  ${pagesHTML(pages, "Bài em đã nộp")}
   ${a.questions.map((q, i) => { const ans = sub.answers[i] || {}, g = sub.grading[i] || {}; return qHTML(q, i, { body: `${choicesHTML(q, ans.choice, { answer: q.answer })}
-    ${q.type !== "trac_nghiem" ? `<div class="fb info"><b>Bài làm của em:</b><div class="md">${md(ans.text || "")}</div>${ans.image ? `<img class="thumb" src="${ans.image}">` : ""}</div>` : ""}
-    <div class="fb ${g.score >= 1 ? "ok" : g.score > 0 ? "warn" : "bad"} md"><b>${g.score >= 1 ? "✅ Đúng" : g.score > 0 ? "🟡 Đúng một phần" : "❌ Chưa đúng"}</b> ${md(g.feedback || "")}</div>
+    ${q.type !== "trac_nghiem" ? `<div class="fb info"><b>Bài làm của em${ans.fromWhole ? " (máy chép lại từ ảnh)" : ""}:</b>${pageTags(ans)}<div class="md">${md(ans.text || "")}</div>${ans.image ? `<img class="thumb" src="${ans.image}">` : ""}</div>` : ""}
+    ${g.pending ? '<div class="fb warn">⏳ Câu này chờ thầy cô chấm.</div>' : `<div class="fb ${g.score >= 1 ? "ok" : g.score > 0 ? "warn" : "bad"} md"><b>${g.score >= 1 ? "✅ Đúng" : g.score > 0 ? "🟡 Đúng một phần" : "❌ Chưa đúng"}</b> ${md(g.feedback || "")}</div>`}
     <details><summary class="small" style="cursor:pointer;color:var(--brand)">Xem lời giải</summary><div class="md"><b>Đáp án:</b> ${mdi(q.answer)}<br>${md(q.solution)}</div></details>
     <button class="btn sm ghost explain" data-i="${i}" style="margin-top:8px">🤖 Giải thích kỹ hơn</button><div class="exp" data-i="${i}"></div>` }); }).join("")}`;
   $$(".explain").forEach((b) => (b.onclick = async () => {
@@ -512,6 +577,7 @@ function showResult(a, sub) {
     try { const r = await api("ai/explain", { body: { question: a.questions[i].question, studentAnswer: ans.text || ans.choice, mode: ans.text || ans.choice ? "mistake" : "solution" } }); $(`.exp[data-i="${i}"]`).innerHTML = `<div class="fb info md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
     b.disabled = false; b.textContent = "🤖 Giải thích kỹ hơn";
   }));
+  bindPages(pages);
 }
 
 // ---------- Luyện tập ----------

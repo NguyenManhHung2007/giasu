@@ -1,6 +1,6 @@
 import { json, bad, readBody, getJSON, putJSON, getSession, requireRole, addXP, awardBadges } from "../../_lib.js";
 import { strip } from "../bank.js";
-import { gradeAnswers } from "../../_grade.js";
+import { gradeAnswers, gradeLocalOnly, gradeWhole } from "../../_grade.js";
 
 const findA = async (env, id) => (await getJSON(env, "assignments", [])).find((a) => a.id === id);
 const total = (a, grading) => {
@@ -8,6 +8,17 @@ const total = (a, grading) => {
   const got = a.questions.reduce((s, q, i) => s + (q.points || 1) * (grading[i]?.score || 0), 0);
   return Math.round((got / max) * 100) / 10; // thang 10
 };
+
+const isTeacherMode = (a) => a.grading === "teacher";
+// HS chỉ thấy điểm tự luận khi GV đã chấm (chế độ GV chấm)
+const forStudent = (a, sub) => {
+  if (!isTeacherMode(a) || sub.reviewed) return sub;
+  return { ...sub, score: null, waiting: true, grading: sub.grading.map((g) => (g.pending || g.ai ? { pending: true, score: 0, feedback: "" } : g)) };
+};
+const MAX_PAGES = 12;
+const cleanPages = (pages) => (Array.isArray(pages) ? pages : [])
+  .filter((p) => typeof p === "string" && /^data:(image\/(jpeg|png|webp)|application\/pdf);base64,/.test(p) && p.length < 6_000_000)
+  .slice(0, MAX_PAGES);
 
 // GET: chi tiết bài. GV có ?student= để xem bài làm của HS.
 export async function onRequestGet({ request, env, params }) {
@@ -17,13 +28,14 @@ export async function onRequestGet({ request, env, params }) {
   if (!a) return bad("Không tìm thấy bài.", 404);
   if (sess.role === "teacher") {
     const sid = new URL(request.url).searchParams.get("student");
-    if (sid) return json({ assignment: a, submission: await getJSON(env, `sub:${a.id}:${sid}`) });
+    if (sid) return json({ assignment: a, submission: await getJSON(env, `sub:${a.id}:${sid}`), pages: await getJSON(env, `subpages:${a.id}:${sid}`, []) });
     return json({ assignment: a });
   }
   if (!a.studentIds.includes(sess.id)) return bad("Bài này không giao cho bạn.", 403);
   const sub = await getJSON(env, `sub:${a.id}:${sess.id}`);
   const draft = sub ? null : await getJSON(env, `draft:${a.id}:${sess.id}`);
-  return json({ assignment: sub ? a : { ...a, questions: a.questions.map(strip), studentIds: undefined }, submission: sub, draft });
+  const pages = sub?.pageCount ? await getJSON(env, `subpages:${a.id}:${sess.id}`, []) : [];
+  return json({ assignment: sub ? { ...a, studentIds: undefined } : { ...a, questions: a.questions.map(strip), studentIds: undefined }, submission: sub ? forStudent(a, sub) : null, draft, pages });
 }
 
 // POST: HS nộp bài (hoặc lưu nháp với {draft:true})
@@ -41,17 +53,33 @@ export async function onRequestPost({ request, env, params }) {
     await putJSON(env, `draft:${a.id}:${sess.id}`, { answers: answers.map((x) => ({ ...x, image: "" })), savedAt: Date.now() });
     return json({ ok: true });
   }
-  const grading = await gradeAnswers(env, a.questions, answers);
+  const pages = cleanPages(b.pages);
+  if (pages.reduce((n, p) => n + p.length, 0) > 20_000_000) return bad("Ảnh quá nặng, em bớt số trang hoặc chụp lại nhỏ hơn nhé.");
+  const teacherMode = isTeacherMode(a);
+  let grading, finalAnswers = answers, splitError = "";
+  if (pages.length) {
+    try {
+      ({ answers: finalAnswers, grading } = await gradeWhole(env, a.questions, answers, pages, { score: !teacherMode }));
+    } catch (e) {
+      splitError = e.message; // không tách được: vẫn nhận bài, GV xem ảnh và chấm tay
+      finalAnswers = answers.map((x) => ({ ...x, fromWhole: true }));
+      grading = gradeLocalOnly(a.questions, finalAnswers);
+    }
+  } else grading = teacherMode ? gradeLocalOnly(a.questions, answers) : await gradeAnswers(env, a.questions, answers);
   const score = total(a, grading);
-  const sub = { answers, grading, score, submittedAt: Date.now(), late: a.dueAt ? Date.now() > new Date(a.dueAt).getTime() : false };
+  const sub = { answers: finalAnswers, grading, score, mode: teacherMode ? "teacher" : "ai", pageCount: pages.length, splitError: splitError || undefined,
+    submittedAt: Date.now(), late: a.dueAt ? Date.now() > new Date(a.dueAt).getTime() : false };
+  if (pages.length) await putJSON(env, `subpages:${a.id}:${sess.id}`, pages);
+  const xp = teacherMode ? 20 : Math.round(20 + score * 8);
+  sub.xpGiven = !teacherMode;
   await putJSON(env, `sub:${a.id}:${sess.id}`, sub);
   await env.DB.delete(`draft:${a.id}:${sess.id}`);
-  const st = await addXP(env, sess.id, Math.round(20 + score * 8), `Nộp bài: ${a.title}`);
+  const st = await addXP(env, sess.id, xp, `Nộp bài: ${a.title}`);
   st.submitted = (st.submitted || 0) + 1;
-  if (score >= 10) st.perfect = true;
+  if (!teacherMode && score >= 10) st.perfect = true;
   const newBadges = awardBadges(st);
   await putJSON(env, `stats:${sess.id}`, st);
-  return json({ submission: sub, assignment: a, newBadges, xp: Math.round(20 + score * 8) });
+  return json({ submission: forStudent(a, sub), assignment: { ...a, studentIds: undefined }, newBadges, xp, pages });
 }
 
 // PUT: GV sửa điểm / nhận xét. Body {studentId, grading:[{score,feedback}], comment}
@@ -63,6 +91,16 @@ export async function onRequestPut({ request, env, params }) {
   const key = `sub:${params.id}:${b.studentId}`;
   const sub = await getJSON(env, key);
   if (!a || !sub) return bad("Không tìm thấy bài làm.", 404);
+  if (b.aiGrade) { // GV nhờ AI chấm gợi ý (chưa tính là GV đã chấm)
+    const pages = sub.pageCount ? await getJSON(env, `subpages:${a.id}:${b.studentId}`, []) : [];
+    const r = pages.length
+      ? await gradeWhole(env, a.questions, sub.answers.map((x) => ({ ...x, text: x.fromWhole ? "" : x.text })), pages, { score: true })
+      : { answers: sub.answers, grading: await gradeAnswers(env, a.questions, sub.answers) };
+    sub.answers = r.answers; sub.grading = r.grading.map((g) => ({ ...g, suggested: !!g.ai }));
+    sub.score = total(a, sub.grading);
+    await putJSON(env, key, sub);
+    return json(sub);
+  }
   if (Array.isArray(b.grading)) b.grading.forEach((g, i) => {
     if (!sub.grading[i]) return;
     if (typeof g.score === "number") sub.grading[i].score = Math.max(0, Math.min(1, g.score));
@@ -73,6 +111,15 @@ export async function onRequestPut({ request, env, params }) {
   if (typeof b.finalScore === "number") sub.finalScore = b.finalScore; else delete sub.finalScore;
   sub.comment = (b.comment || "").slice(0, 2000);
   sub.reviewed = true;
+  sub.grading.forEach((g) => delete g.suggested);
+  if (!sub.xpGiven) { // chế độ GV chấm: cộng XP theo điểm khi GV chấm xong
+    sub.xpGiven = true;
+    const sc = sub.finalScore ?? sub.score;
+    const st = await addXP(env, b.studentId, Math.round(sc * 8), `Thầy cô đã chấm: ${a.title}`);
+    if (sc >= 10) st.perfect = true;
+    awardBadges(st);
+    await putJSON(env, `stats:${b.studentId}`, st);
+  }
   await putJSON(env, key, sub);
   return json(sub);
 }
@@ -84,11 +131,12 @@ export async function onRequestDelete({ request, env, params }) {
   const sid = url.searchParams.get("student");
   if (sid) { // cho HS làm lại
     await env.DB.delete(`sub:${params.id}:${sid}`);
+    await env.DB.delete(`subpages:${params.id}:${sid}`);
     return json({ ok: true });
   }
   const list = await getJSON(env, "assignments", []);
   const a = list.find((x) => x.id === params.id);
   await putJSON(env, "assignments", list.filter((x) => x.id !== params.id));
-  if (a) await Promise.all(a.studentIds.map((sid) => env.DB.delete(`sub:${a.id}:${sid}`)));
+  if (a) await Promise.all(a.studentIds.flatMap((sid) => [env.DB.delete(`sub:${a.id}:${sid}`), env.DB.delete(`subpages:${a.id}:${sid}`)]));
   return json({ ok: true });
 }
