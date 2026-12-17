@@ -92,7 +92,12 @@ export const requireRole = (sess, ...roles) => sess && roles.includes(sess.role)
 const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash"];
 
 export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096 }) {
-  if (!env.GEMINI_API_KEY) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
+  // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
+  const key = String(env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  if (!key) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
+  // Gemini chặn một số vùng (vd. Hồng Kông). Có thể đặt GEMINI_BASE_URL là URL Cloudflare AI Gateway:
+  // https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway>/google-ai-studio
+  const base = String(env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com").trim().replace(/\/+$/, "");
   const models = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_MODELS;
   const body = {
     contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
@@ -106,9 +111,9 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   let lastErr;
   for (let round = 0; round < 2; round++) {
     for (const model of models) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      const r = await fetch(`${base}/v1beta/models/${model}:generateContent`, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        headers: { "content-type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify(body),
       });
       if (r.ok) {
@@ -120,7 +125,13 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
         }
         return schema ? JSON.parse(text) : text;
       }
-      lastErr = new Error(`Gemini lỗi ${r.status}: ${(await r.text()).slice(0, 200)}`);
+      const detail = (await r.text()).slice(0, 300);
+      lastErr = new Error(
+        r.status === 429 ? "Gemini đã hết lượt miễn phí (thử lại sau ít phút hoặc ngày mai)."
+        : r.status === 400 && /API key/i.test(detail) ? "Key Gemini không hợp lệ, kiểm tra lại secret GEMINI_API_KEY trên Cloudflare."
+        : r.status === 400 && /location is not supported/i.test(detail) ? "Gemini không hỗ trợ vùng máy chủ đang chạy web (cần bật Placement hoặc AI Gateway trên Cloudflare)."
+        : r.status === 403 ? "Key Gemini bị từ chối (403): " + detail.slice(0, 150)
+        : `Gemini lỗi ${r.status}: ${detail.slice(0, 200)}`);
       if (![429, 500, 503, 404].includes(r.status)) throw lastErr;
     }
     await new Promise((res) => setTimeout(res, 1500));
