@@ -89,19 +89,22 @@ export const requireRole = (sess, ...roles) => sess && roles.includes(sess.role)
 
 // ---------- Gemini ----------
 // flash-lite: nhanh, hạn mức miễn phí cao nhất; các model sau chỉ dùng khi model trước quá tải/hết hạn mức.
+// Làm sạch token dán vào secret: bỏ "Bearer ", khoảng trắng, xuống dòng, dấu nháy, ký tự vô hình
+export const cleanToken = (t) => String(t || "").trim().replace(/^Bearer\s+/i, "").replace(/[^A-Za-z0-9_.\-]/g, "");
+
 const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash"];
 
 export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096 }) {
   // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
-  const key = String(env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const key = cleanToken(env.GEMINI_API_KEY);
   if (!key) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
   // Gemini chặn một số vùng (vd. Hồng Kông). Có thể đặt GEMINI_BASE_URL là URL Cloudflare AI Gateway:
   // https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway>/google-ai-studio
   const base = String(env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com").trim().replace(/\/+$/, "");
   const headers = { "content-type": "application/json", "x-goog-api-key": key };
   // AI Gateway có bật xác thực: gửi kèm token nếu có secret GEMINI_GATEWAY_TOKEN
-  const gwToken = String(env.GEMINI_GATEWAY_TOKEN || "").trim();
-  if (gwToken) headers["cf-aig-authorization"] = "Bearer " + gwToken.replace(/^Bearer\s+/i, "");
+  const gwToken = cleanToken(env.GEMINI_GATEWAY_TOKEN);
+  if (gwToken) headers["cf-aig-authorization"] = "Bearer " + gwToken;
   const models = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_MODELS;
   const body = {
     contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
