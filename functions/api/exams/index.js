@@ -13,11 +13,18 @@ export async function onRequestGet({ request, env }) {
     const atts = await getJSON(env, `examatt:${sess.id}`, []);
     return json(list.map((e) => {
       const mine = atts.filter((a) => a.examId === e.id && a.status === "done");
-      return { ...e, attempts: mine.length, best: mine.length ? Math.max(...mine.map((a) => a.score)) : null, pending: atts.find((a) => a.examId === e.id && a.status === "selfcheck")?.id || null };
+      return { ...e, attempts: mine.length, best: mine.length ? Math.max(...mine.map((a) => a.score)) : null, pending: atts.find((a) => a.examId === e.id && a.status === "selfcheck")?.id || null,
+        waiting: atts.find((a) => a.examId === e.id && a.status === "teacher")?.id || null };
     }));
   }
   const students = await getJSON(env, "students", []);
   const results = await Promise.all(students.map(async (s) => ({ id: s.id, name: s.name,
     attempts: (await getJSON(env, `examatt:${s.id}`, [])).filter((a) => a.status === "done").map(({ id, examId, score, total, finishedAt, timeUsed }) => ({ id, examId, score, total, finishedAt, timeUsed })) })));
-  return json({ exams: list, results });
+  // Bài HS gửi thầy cô chấm
+  const queue = [];
+  await Promise.all(students.map(async (s) => {
+    for (const a of await getJSON(env, `examatt:${s.id}`, [])) if (a.status === "teacher") queue.push({ studentId: s.id, name: s.name, id: a.id, examId: a.examId, submittedAt: a.submittedAt, pageCount: a.pageCount || 0 });
+  }));
+  queue.sort((a, b) => a.submittedAt - b.submittedAt);
+  return json({ exams: list, results, queue });
 }

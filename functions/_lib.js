@@ -92,7 +92,7 @@ export const requireRole = (sess, ...roles) => sess && roles.includes(sess.role)
 // Làm sạch token dán vào secret: bỏ "Bearer ", khoảng trắng, xuống dòng, dấu nháy, ký tự vô hình
 export const cleanToken = (t) => String(t || "").trim().replace(/^Bearer\s+/i, "").replace(/[^A-Za-z0-9_.\-]/g, "");
 
-const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash"];
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash"];
 
 export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096 }) {
   // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
@@ -141,7 +141,7 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
         : `Gemini lỗi ${r.status}: ${detail.slice(0, 200)}`);
       if (![429, 500, 503, 404].includes(r.status)) throw lastErr;
     }
-    await new Promise((res) => setTimeout(res, 1500));
+    await new Promise((res) => setTimeout(res, 4000)); // hạn mức 15 lượt/phút của gói miễn phí: chờ rồi thử lại
   }
   throw lastErr;
 }

@@ -683,8 +683,27 @@ function simsPage(which) {
   cur.mount($("#simbox"), { md, mdi });
 }
 
+// ---------- Bàn phím ký hiệu toán cho mọi ô gõ lời giải ----------
+const MATH_KEYS = [["√", "√()", 2], ["x²", "²"], ["x³", "³"], ["a/b", "()/()", 1], ["π", "π"], ["≤", "≤"], ["≥", "≥"], ["≠", "≠"], ["±", "±"], ["Δ", "Δ"], ["°", "°"], ["⇒", "⇒"], ["⇔", "⇔"], ["∈", "∈"], ["∠", "∠"], ["⊥", "⊥"], ["∥", "∥"], ["△", "△"], ["·", "·"], ["≈", "≈"]];
+function attachMathKeys(t) {
+  if (t.dataset.mk) return; t.dataset.mk = 1;
+  const bar = document.createElement("div"); bar.className = "mathkeys";
+  bar.innerHTML = MATH_KEYS.map(([l], k) => `<button type="button" data-k="${k}" tabindex="-1">${l}</button>`).join("");
+  bar.onmousedown = (ev) => ev.preventDefault();
+  bar.onclick = (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    const [, ins, back = 0] = MATH_KEYS[+b.dataset.k];
+    const a = t.selectionStart ?? t.value.length, z = t.selectionEnd ?? a;
+    t.value = t.value.slice(0, a) + ins + t.value.slice(z);
+    const pos = a + (back || ins.length);
+    t.focus(); t.setSelectionRange(pos, pos); t.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  t.insertAdjacentElement("beforebegin", bar);
+}
+new MutationObserver(() => document.querySelectorAll("textarea.ans, textarea.ex-ans, textarea#ta").forEach(attachMathKeys)).observe(document.body, { childList: true, subtree: true });
+
 // ---------- Router ----------
-const EXCTX = { api, view, loading, state, md, mdi, toast, celebrate, confetti };
+const EXCTX = { api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages };
 async function route() {
   if (!state.me) return;
   const [page, a, b] = location.hash.slice(2).split("/");

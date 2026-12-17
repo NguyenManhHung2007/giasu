@@ -138,3 +138,9 @@ img.thumb{max-width:260px;max-height:260px;border-radius:8px;border:1px solid va
 .lb-bar{display:flex;gap:8px;align-items:center;color:#fff;flex-wrap:wrap;justify-content:center}
 .qsrow{display:flex;gap:4px;align-items:center}
 .qsrow>*{flex:0 0 auto;margin:0}
+
+.mathkeys{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.mathkeys button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;min-width:34px;padding:4px 8px;font-size:15px;cursor:pointer;font-family:'Times New Roman',serif}
+.mathkeys button:hover{background:#eef2ff;border-color:#a5b4fc}
+.tgrade{margin-top:8px;padding:8px 10px;background:#fffbeb;border-radius:10px}
+@media print{.mathkeys{display:none}}
