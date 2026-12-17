@@ -7,6 +7,7 @@ GROUPS = {
     "hcm": ("Bộ 15 đề ôn tập cuối kì 1 (ma trận Sở GD&ĐT TP.HCM)", "Bộ đề của ThS. Trương Trần Thu Thủy"),
     "tk": ("Đề kiểm tra giữa kì 1 – THCS Thạch Khê (Hà Tĩnh)", "UBND xã Thạch Khê – Trường THCS Thạch Khê"),
     "lts": ("Đề kiểm tra giữa học kì – Lê Thánh Tông", "Đề kiểm tra giữa học kì môn Toán 9"),
+    "tm": ("Đề các trường năm học 2026–2027", "thcs.toanmath.com"),  # đề lớp 6–8, mỗi file có "meta"
 }
 def key(f):
     b = os.path.basename(f)[:-5]; m = re.match(r"([a-z]+)(\d*)", b)
@@ -15,7 +16,8 @@ exams = []
 for f in sorted(glob.glob(os.path.join(src, "*.json")), key=key):
     b = os.path.basename(f)[:-5]; m = re.match(r"([a-z]+)(\d*)", b); g, n = m.group(1), m.group(2)
     e = json.load(open(f, encoding="utf-8"))
-    title = {"dp": f"Đề 0{n} · {e.get('level', '')}", "hcm": f"Đề số {n}", "tk": f"Mã đề 0{n}", "lts": "Đề giữa kì"}[g]
+    meta = e.get("meta") or {}
+    title = meta.get("title") or {"dp": f"Đề 0{n} · {e.get('level', '')}", "hcm": f"Đề số {n}", "tk": f"Mã đề 0{n}", "lts": "Đề giữa kì"}[g]
     secs = []
     for si, s in enumerate(e["sections"]):
         qs = []
@@ -37,7 +39,7 @@ for f in sorted(glob.glob(os.path.join(src, "*.json")), key=key):
                        "figureNote": q.get("solutionFigure") or None})
         secs.append({"title": s["title"], "questions": qs})
     total = round(sum(q["points"] for s in secs for q in s["questions"]), 2)
-    exams.append({"id": b, "title": title, "group": GROUPS[g][0], "source": GROUPS[g][1], "duration": int(e.get("duration") or 90), "totalPoints": total, "sections": secs})
+    exams.append({"id": b, "grade": int(meta.get("grade") or 9), "title": title, "group": meta.get("group") or GROUPS[g][0], "source": meta.get("source") or GROUPS[g][1], "url": meta.get("url"), "duration": int(e.get("duration") or 90), "totalPoints": total, "sections": secs})
     print(b, title, total, "điểm,", sum(len(s["questions"]) for s in secs), "câu,", sum(1 for s in secs for q in s["questions"] if q["figure"]), "hình")
 with open("functions/_data/exams.js", "w", encoding="utf-8") as fo:
     fo.write("// Các đề thi gõ lại từ PDF (tự sinh bởi scripts/build_exams.py)\nexport default ")

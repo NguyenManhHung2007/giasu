@@ -76,7 +76,7 @@
       return body + "</div>";
     };
     return `<div class="paper">
-      <div class="ex-head"><div><div class="small muted">${esc(e.source)}</div><h2>${esc(e.title)}</h2></div><div class="small" style="text-align:right">Thời gian: <b>${e.duration} phút</b><br>Tổng: <b>${pts(e.totalPoints)}</b></div></div>
+      <div class="ex-head"><div><div class="small muted">${esc(e.source)}${e.url ? ` · <a class="no-print" href="${esc(e.url)}" target="_blank" rel="noopener">xem đề gốc</a>` : ""}</div><h2>${esc(e.title)}</h2></div><div class="small" style="text-align:right">Thời gian: <b>${e.duration} phút</b><br>Tổng: <b>${pts(e.totalPoints)}</b></div></div>
       ${e.sections.map((s, si) => `${e.sections.length > 1 || s.title !== "Tự luận" ? `<h3 class="ex-sec">${esc(s.title)}</h3>` : ""}${s.questions.map((q, qi) => qHTML(q, si, qi)).join("")}`).join("")}
       <div class="ex-end">— HẾT —</div></div>`;
   }

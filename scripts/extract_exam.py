@@ -1,7 +1,7 @@
 import sys, json, base64, urllib.request, time
 pdf, out, title = sys.argv[1], sys.argv[2], sys.argv[3]
 import os; key = os.environ['GEMINI_API_KEY']
-prompt = f"""Đây là một đề kiểm tra Toán lớp 9 ("{title}"), có thể kèm hướng dẫn chấm/đáp án ở các trang sau.
+prompt = f"""Đây là một đề kiểm tra Toán THCS ("{title}"), có thể kèm hướng dẫn chấm/đáp án ở các trang sau.
 Hãy GÕ LẠI ĐỀ THẬT CHÍNH XÁC (không thêm bớt, không đổi số liệu) thành JSON, kèm đáp án và lời giải.
 Quy tắc:
 - Mọi công thức viết LaTeX trong $...$ (hoặc $$...$$ cho công thức lớn). Hệ phương trình: $\\begin{{cases}} ... \\\\ ... \\end{{cases}}$. Phân số dùng \\dfrac. Góc dùng \\widehat{{ABC}}. Độ dùng ^\\circ.
@@ -22,7 +22,7 @@ schema = {"type":"OBJECT","properties":{"title":S,"duration":{"type":"INTEGER"},
 body = {"contents":[{"parts":[{"inline_data":{"mime_type":"application/pdf","data":base64.b64encode(open(pdf,'rb').read()).decode()}},{"text":prompt}]}],
  "generationConfig":{"responseMimeType":"application/json","responseSchema":schema,"temperature":0.1,"maxOutputTokens":32000}}
 data = json.dumps(body).encode()
-for attempt, model in enumerate(["gemini-3-flash-preview","gemini-3-flash-preview","gemini-3.5-flash-lite","gemini-3-flash-preview","gemini-3.5-flash-lite"]):
+for attempt, model in enumerate(["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3-flash-preview"]):
   try:
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=data, headers={"Content-Type":"application/json","x-goog-api-key":key})
     r = json.load(urllib.request.urlopen(req, timeout=400))
@@ -31,5 +31,5 @@ for attempt, model in enumerate(["gemini-3-flash-preview","gemini-3-flash-previe
     json.dump(ex, open(out,'w'), ensure_ascii=False, indent=1)
     print(out, model, sum(len(s["questions"]) for s in ex["sections"])); sys.exit(0)
   except Exception as e:
-    print("retry", out, model, e, getattr(e,'read',lambda:b'')()[:200], file=sys.stderr); time.sleep(8)
+    print("retry", out, model, e, getattr(e,'read',lambda:b'')()[:200], file=sys.stderr); time.sleep(20)
 print("FAIL", out)

@@ -1,0 +1,333 @@
+{
+ "title": "ĐỀ KIỂM TRA HỌC KỲ 1 NĂM HỌC 2026 - 2027 MÔN: TOÁN 7",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "I. PHẦN TRẮC NGHIỆM",
+   "questions": [
+    {
+     "num": 1,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Kết quả của phép tính $6,3 + (-3,7) + 2,4 + (-0,3)$ là:",
+     "choices": [
+      "$5$",
+      "$4$",
+      "$4,7$",
+      "$-4,7$"
+     ],
+     "answer": "C",
+     "solution": "Ta có $6,3 + (-3,7) + 2,4 + (-0,3) = [6,3 + (-0,3)] + [(-3,7) + 2,4] = 6 + (-1,3) = 4,7$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Giá trị của $x$ thỏa mãn $x - 2\\dfrac{1}{5} = 0,25$ là:",
+     "choices": [
+      "$\\dfrac{20}{49}$",
+      "$\\dfrac{49}{20}$",
+      "$-\\dfrac{39}{20}$",
+      "Một kết quả khác"
+     ],
+     "answer": "B",
+     "solution": "Ta có $x = 0,25 + 2\\dfrac{1}{5} = \\dfrac{1}{4} + \\dfrac{11}{5} = \\dfrac{5}{20} + \\dfrac{44}{20} = \\dfrac{49}{20}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Số nào sau đây là số vô tỉ?",
+     "choices": [
+      "$\\sqrt{0,64}$",
+      "$-2,0(1)$",
+      "$\\sqrt{4,9}$",
+      "$0$"
+     ],
+     "answer": "C",
+     "solution": "Ta có $\\sqrt{0,64} = 0,8$ là số hữu tỉ; $-2,0(1)$ là số thập phân vô hạn tuần hoàn nên là số hữu tỉ; $0$ là số hữu tỉ. Vậy $\\sqrt{4,9}$ là số vô tỉ.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Khi tính $\\left(-\\dfrac{1}{3}\\right)^4$ ta được kết quả là:",
+     "choices": [
+      "$\\dfrac{1}{81}$",
+      "$\\dfrac{4}{81}$",
+      "$-\\dfrac{1}{81}$",
+      "$-\\dfrac{4}{81}$"
+     ],
+     "answer": "A",
+     "solution": "Ta có $\\left(-\\dfrac{1}{3}\\right)^4 = \\dfrac{(-1)^4}{3^4} = \\dfrac{1}{81}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 5,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho hình vẽ bên. Khẳng định nào sau đây là sai:",
+     "choices": [
+      "$\\widehat{MOP}$ đối đỉnh với $\\widehat{QON}$",
+      "$\\widehat{MOP}$ kề bù với $\\widehat{PON}$",
+      "$\\widehat{MOQ}$ đối đỉnh với $\\widehat{PON}$",
+      "$\\widehat{NOQ}$ kề bù với $\\widehat{MOP}$"
+     ],
+     "answer": "D",
+     "solution": "Hai đường thẳng $MN$ và $PQ$ cắt nhau tại $O$ nên $\\widehat{NOQ}$ và $\\widehat{MOP}$ là hai góc đối đỉnh, không phải hai góc kề bù.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hai đường thẳng MN và PQ cắt nhau tại O. Các góc tạo thành là MOP, PON, NOQ, QOM.",
+      "page": 1
+     }
+    },
+    {
+     "num": 6,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho biểu đồ về tỉ lệ các loại phương tiện của học sinh ở một trường Tiểu học. Biết trường có 360 học sinh đăng kí đi xe đạp. Số học sinh của trường này là:",
+     "choices": [
+      "800 học sinh",
+      "162 học sinh",
+      "1440 học sinh",
+      "2000 học sinh"
+     ],
+     "answer": "A",
+     "solution": "Số học sinh đi xe đạp chiếm 45% số học sinh của trường. Số học sinh của trường là $360 : 45\\% = 800$ (học sinh).",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Biểu đồ hình quạt tròn chia thành 4 phần: Xe đạp (45%), Xe buýt (12%), Đi bộ (18%), Xe máy (25%).",
+      "page": 1
+     }
+    },
+    {
+     "num": 7,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Trong các khẳng định sau, khẳng định sai là:",
+     "choices": [
+      "Nếu một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng còn lại.",
+      "Nếu một đường thẳng cắt hai đường thẳng thì hai góc so le trong bằng nhau.",
+      "Hai góc đối đỉnh thì bằng nhau.",
+      "Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó."
+     ],
+     "answer": "B",
+     "solution": "Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc so le trong bằng nhau. Khẳng định B thiếu điều kiện hai đường thẳng song song nên sai.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 8,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Dữ liệu nào sau đây là dữ liệu định tính?",
+     "choices": [
+      "Số lượng xe máy bán được trong một quý của một cửa hàng.",
+      "Kỉ lục thế giới về chạy cự li 100m của một vận động viên.",
+      "Màu sắc yêu thích của các bạn học sinh lớp 7A.",
+      "Số học sinh biết bơi trong một lớp học."
+     ],
+     "answer": "C",
+     "solution": "Màu sắc yêu thích không phải là số nên là dữ liệu định tính.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    }
+   ]
+  },
+  {
+   "title": "II. PHẦN TỰ LUẬN",
+   "questions": [
+    {
+     "num": 1,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị của các biểu thức sau (bằng cách hợp lý nếu có):",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$\\dfrac{1}{3} + \\dfrac{12}{67} + \\dfrac{13}{41} - \\dfrac{79}{67} + \\dfrac{28}{41}$",
+       "answer": "$\\dfrac{1}{3}$",
+       "solution": "$\\left(\\dfrac{12}{67} - \\dfrac{79}{67}\\right) + \\left(\\dfrac{13}{41} + \\dfrac{28}{41}\\right) + \\dfrac{1}{3} = -1 + 1 + \\dfrac{1}{3} = \\dfrac{1}{3}$",
+       "points": 0.5
+      },
+      {
+       "label": "b",
+       "text": "$\\left(-\\dfrac{2}{7}\\right)^2 \\cdot \\sqrt{49} - \\left(\\dfrac{2026}{2027}\\right)^0 + 64 \\cdot \\left(\\dfrac{1}{2}\\right)^3$",
+       "answer": "$\\dfrac{53}{7}$",
+       "solution": "$\\dfrac{4}{49} \\cdot 7 - 1 + 64 \\cdot \\dfrac{1}{8} = \\dfrac{4}{7} - 1 + 8 = \\dfrac{4}{7} + 7 = \\dfrac{53}{7}$",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{2}{7} : \\dfrac{3}{2} + \\dfrac{5}{7} : \\dfrac{3}{2}$",
+       "answer": "$\\dfrac{2}{3}$",
+       "solution": "$\\left(\\dfrac{2}{7} + \\dfrac{5}{7}\\right) : \\dfrac{3}{2} = 1 : \\dfrac{3}{2} = \\dfrac{2}{3}$",
+       "points": 0.5
+      },
+      {
+       "label": "d",
+       "text": "$\\dfrac{3}{13} \\cdot \\dfrac{2}{5} - \\dfrac{7}{13} \\cdot \\dfrac{3}{5} - \\left|\\dfrac{23}{13}\\right|$",
+       "answer": "-2",
+       "solution": "$\\dfrac{6}{65} - \\dfrac{21}{65} - \\dfrac{23}{13} = -\\dfrac{15}{65} - \\dfrac{23}{13} = -\\dfrac{3}{13} - \\dfrac{23}{13} = -\\dfrac{26}{13} = -2$",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Tìm số hữu tỉ $x$, biết:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$\\dfrac{3}{2}x + \\dfrac{1}{3} = -\\dfrac{11}{12}$",
+       "answer": "$x = -\\dfrac{5}{6}$",
+       "solution": "$\\dfrac{3}{2}x = -\\dfrac{11}{12} - \\dfrac{1}{3} = -\\dfrac{15}{12} = -\\dfrac{5}{4} \\Rightarrow x = -\\dfrac{5}{4} : \\dfrac{3}{2} = -\\dfrac{5}{6}$",
+       "points": 0.5
+      },
+      {
+       "label": "b",
+       "text": "$\\left(x - \\dfrac{4}{15}\\right)^3 = \\dfrac{-27}{125}$",
+       "answer": "$x = -\\dfrac{1}{3}$",
+       "solution": "$\\left(x - \\dfrac{4}{15}\\right)^3 = \\left(-\\dfrac{3}{5}\\right)^3 \\Rightarrow x - \\dfrac{4}{15} = -\\dfrac{3}{5} \\Rightarrow x = -\\dfrac{9}{15} + \\dfrac{4}{15} = -\\dfrac{5}{15} = -\\dfrac{1}{3}$",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{2}{3} - \\dfrac{5}{3}|x - 1| = \\dfrac{1}{2}$",
+       "answer": "$x \\in \\left\\{\\dfrac{11}{10}; \\dfrac{9}{10}\\right\\}$",
+       "solution": "$\\dfrac{5}{3}|x - 1| = \\dfrac{2}{3} - \\dfrac{1}{2} = \\dfrac{1}{6} \\Rightarrow |x - 1| = \\dfrac{1}{6} : \\dfrac{5}{3} = \\dfrac{1}{10} \\Rightarrow x - 1 = \\pm \\dfrac{1}{10} \\Rightarrow x = \\dfrac{11}{10}$ hoặc $x = \\dfrac{9}{10}$",
+       "points": 0.5
+      },
+      {
+       "label": "d",
+       "text": "$\\dfrac{x + 3}{-4} = \\dfrac{5 - x}{5}$",
+       "answer": "$x = -35$",
+       "solution": "$5(x + 3) = -4(5 - x) \\Rightarrow 5x + 15 = -20 + 4x \\Rightarrow x = -35$",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một cửa hàng trong trung tâm thương mại mở bán Lightstick. Cửa hàng đã nhập về 2000 chiếc, với giá nhập 1 700 000 đồng một chiếc và dự định bán toàn bộ số hàng trên với giá niêm yết cao hơn 25% so với giá nhập.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính giá niêm yết một chiếc Lightstick của cửa hàng đó.",
+       "answer": "2 125 000 đồng",
+       "solution": "Giá niêm yết cao hơn giá nhập là $1 700 000 \\cdot 25\\% = 425 000$ (đồng). Giá niêm yết là $1 700 000 + 425 000 = 2 125 000$ (đồng).",
+       "points": 0.5
+      },
+      {
+       "label": "b",
+       "text": "Hãy tính tổng số tiền lãi mà cửa hàng thu được khi bán hết 2000 chiếc Lightstick nói trên theo đúng giá niêm yết.",
+       "answer": "850 000 000 đồng",
+       "solution": "Mỗi chiếc lãi 425 000 đồng. Tổng lãi là $425 000 \\cdot 2000 = 850 000 000$ (đồng).",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.5,
+     "type": "tu_luan",
+     "stem": "Cho tam giác nhọn ABC có AB < AC. Tia phân giác của góc BAC cắt cạnh BC tại điểm D. Lấy điểm E trên cạnh AC sao cho AE = AB.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $\\Delta ABD = \\Delta AED$ và DB = DE.",
+       "answer": "Chứng minh theo c.g.c",
+       "solution": "Xét $\\Delta ABD$ và $\\Delta AED$ có: $AB = AE$ (gt), $\\widehat{BAD} = \\widehat{EAD}$ (AD là phân giác), $AD$ chung. Vậy $\\Delta ABD = \\Delta AED$ (c.g.c). Suy ra $DB = DE$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Gọi I là giao điểm của AD và BE. Chứng minh BE vuông góc với AD tại I.",
+       "answer": "Chứng minh $\\Delta BDI = \\Delta EDI$",
+       "solution": "Từ $\\Delta ABD = \\Delta AED \\Rightarrow \\widehat{ADB} = \\widehat{ADE}$. Xét $\\Delta BDI$ và $\\Delta EDI$ có: $DB = DE$, $\\widehat{BDI} = \\widehat{EDI}$, $DI$ chung. Vậy $\\Delta BDI = \\Delta EDI$ (c.g.c). Suy ra $\\widehat{DIB} = \\widehat{DIE} = 90^\\circ$. Vậy $BE \\perp AD$.",
+       "points": 0.75
+      },
+      {
+       "label": "c",
+       "text": "Vẽ đường thẳng CH vuông góc với AD kéo dài (điểm H thuộc đường thẳng AD). Trên tia đối của tia HC lấy điểm K sao cho HK = HC. Chứng minh E, D, K thẳng hàng.",
+       "answer": "Chứng minh $\\Delta DHK = \\Delta DHC$",
+       "solution": "Xét $\\Delta DHK$ và $\\Delta DHC$ có: $\\widehat{DHK} = \\widehat{DHC} = 90^\\circ$, $DH$ chung, $HK = HC$. Vậy $\\Delta DHK = \\Delta DHC$ (c.g.v). Suy ra $\\widehat{HDK} = \\widehat{HDC}$. Mà $\\widehat{HDC} = \\widehat{ADB}$ (đối đỉnh) và $\\widehat{ADB} = \\widehat{ADE}$ (câu a) nên $\\widehat{HDK} = \\widehat{ADE}$. Ta có $\\widehat{ADE} + \\widehat{EDH} = 180^\\circ \\Rightarrow \\widehat{HDK} + \\widehat{EDH} = 180^\\circ$. Vậy $E, D, K$ thẳng hàng.",
+       "points": 0.75
+      }
+     ],
+     "figure": {
+      "has": false,
+      "description": "Tam giác ABC nhọn, AB < AC. AD là phân giác góc A. E trên AC sao cho AE = AB. I là giao điểm AD và BE. H là hình chiếu của C trên AD. K trên tia đối tia HC sao cho HK = HC."
+     }
+    },
+    {
+     "num": 5,
+     "points": 0.5,
+     "type": "tu_luan",
+     "stem": "Tìm $x$ biết: $2026x - |1011x + 2| = |1012x + 3|$",
+     "choices": [],
+     "answer": "$x = \\dfrac{5}{3}$",
+     "solution": "Ta có $2026x = |1011x + 2| + |1012x + 3|$. Vì $|1011x + 2| \\ge 0$ và $|1012x + 3| \\ge 0$ nên $2026x \\ge 0 \\Rightarrow x \\ge 0$. Khi đó $1011x + 2 > 0$ và $1012x + 3 > 0$. Phương trình trở thành $2026x = 1011x + 2 + 1012x + 3 \\Rightarrow 2026x = 2023x + 5 \\Rightarrow 3x = 5 \\Rightarrow x = \\dfrac{5}{3}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "grade": 7,
+  "title": "Cuối kì 1 · Marie Curie (Hà Nội)",
+  "group": "Đề các trường năm học 2026–2027 · TP.HCM, Hà Nội, Đà Nẵng",
+  "source": "Đề Marie Curie – Hà Nội, năm học 2026–2027 · nguồn thcs.toanmath.com",
+  "url": "https://thcs.toanmath.com/2026/12/de-kiem-tra-hoc-ky-1-toan-7-nam-2026-2027-truong-marie-curie-ha-noi.html"
+ },
+ "reviewed": true
+}

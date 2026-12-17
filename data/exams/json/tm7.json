@@ -1,0 +1,146 @@
+{
+ "title": "ĐỀ KIỂM TRA ĐÁNH GIÁ GIỮA HỌC KÌ I NĂM HỌC 2026 – 2027 MÔN: TOÁN – LỚP 8",
+ "duration": 60,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 2.5,
+     "type": "tu_luan",
+     "stem": "Thực hiện phép tính:",
+     "choices": [],
+     "answer": "a) -28x^3y^4; b) 3xy + 2x - 4y; c) 9x^2 - 4y^2",
+     "solution": "a) $N = 7xy^3 \\cdot (-4x^2y) = [7 \\cdot (-4)] \\cdot (x \\cdot x^2) \\cdot (y^3 \\cdot y) = -28x^3y^4$.\n\nb) $(24x^2y^2 + 16x^2y - 32xy^2) : 8xy = (24x^2y^2 : 8xy) + (16x^2y : 8xy) - (32xy^2 : 8xy) = 3xy + 2x - 4y$.\n\nc) $(3x - 2y)(3x + 2y) = (3x)^2 - (2y)^2 = 9x^2 - 4y^2$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Thu gọn đơn thức sau: $N = 7xy^3 \\cdot (-4x^2y)$",
+       "answer": "-28x^3y^4",
+       "solution": "$N = 7xy^3 \\cdot (-4x^2y) = [7 \\cdot (-4)] \\cdot (x \\cdot x^2) \\cdot (y^3 \\cdot y) = -28x^3y^4$."
+      },
+      {
+       "label": "b",
+       "text": "Thực hiện phép chia: $(24x^2y^2 + 16x^2y - 32xy^2) : 8xy$",
+       "answer": "3xy + 2x - 4y",
+       "solution": "$(24x^2y^2 + 16x^2y - 32xy^2) : 8xy = (24x^2y^2 : 8xy) + (16x^2y : 8xy) - (32xy^2 : 8xy) = 3xy + 2x - 4y$."
+      },
+      {
+       "label": "c",
+       "text": "Thực hiện phép nhân và thu gọn: $(3x - 2y)(3x + 2y)$",
+       "answer": "9x^2 - 4y^2",
+       "solution": "$(3x - 2y)(3x + 2y) = (3x)^2 - (2y)^2 = 9x^2 - 4y^2$."
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Cho đa thức: $P = 2x^2y - 3xy + 7 + 3x^2y + 5xy$",
+     "choices": [],
+     "answer": "a) P = 5x^2y + 2xy + 7; b) 13",
+     "solution": "a) $P = 2x^2y - 3xy + 7 + 3x^2y + 5xy = (2x^2y + 3x^2y) + (-3xy + 5xy) + 7 = 5x^2y + 2xy + 7$.\n\nb) Thay $x = -1, y = 2$ vào đa thức $P$, ta được: $P = 5 \\cdot (-1)^2 \\cdot 2 + 2 \\cdot (-1) \\cdot 2 + 7 = 10 - 4 + 7 = 13$. Vậy giá trị của đa thức $P$ tại $x = -1, y = 2$ là 13.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Thu gọn đa thức $P$",
+       "answer": "P = 5x^2y + 2xy + 7",
+       "solution": "$P = 2x^2y - 3xy + 7 + 3x^2y + 5xy = (2x^2y + 3x^2y) + (-3xy + 5xy) + 7 = 5x^2y + 2xy + 7$."
+      },
+      {
+       "label": "b",
+       "text": "Tính giá trị của đa thức $P$ tại $x = -1, y = 2$",
+       "answer": "13",
+       "solution": "Thay $x = -1, y = 2$ vào đa thức $P$, ta được: $P = 5 \\cdot (-1)^2 \\cdot 2 + 2 \\cdot (-1) \\cdot 2 + 7 = 10 - 4 + 7 = 13$. Vậy giá trị của đa thức $P$ tại $x = -1, y = 2$ là 13."
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 0.5,
+     "type": "tu_luan",
+     "stem": "Một mảnh vườn hình chữ nhật có chiều dài là $(2x + 5)$ mét và chiều rộng là $(x + y)$ mét. Viết và thực hiện phép tính biểu thức tính diện tích mảnh vườn.",
+     "choices": [],
+     "answer": "2x^2 + 2xy + 5x + 5y (m^2)",
+     "solution": "Biểu thức tính diện tích mảnh vườn là: $S = (2x + 5)(x + y) = 2x \\cdot x + 2x \\cdot y + 5 \\cdot x + 5 \\cdot y = 2x^2 + 2xy + 5x + 5y$ ($m^2$).",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Một hình chữ nhật nằm ngang. Cạnh bên trái (chiều rộng) có nhãn 'Chiều rộng: (x + y) mét'. Cạnh dưới (chiều dài) có nhãn 'Chiều dài: (2x + 5) mét'.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 4.5,
+     "type": "tu_luan",
+     "stem": "Cho tam giác $ABC$ vuông tại $C$ có $CA < CB$. Gọi $M$ là trung điểm $AB$.",
+     "choices": [],
+     "answer": "a) 15 cm; b) CNME là hình chữ nhật; c) AHNM là hình bình hành; d) N là trung điểm HE",
+     "solution": "a) Tam giác $ABC$ vuông tại $C$ có $CM$ là đường trung tuyến ứng với cạnh huyền $AB$ nên $CM = \\dfrac{AB}{2} = \\dfrac{30}{2} = 15$ (cm).\n\nb) Tứ giác $CNME$ có $\\widehat{NCE} = 90^\\circ$ (tam giác $ABC$ vuông tại $C$), $\\widehat{CNM} = 90^\\circ$ ($MN \\perp AC$), $\\widehat{CEM} = 90^\\circ$ ($ME \\perp CB$). Tứ giác $CNME$ có ba góc vuông nên $CNME$ là hình chữ nhật.\n\nc) Tứ giác $AHNM$ có $AH \\parallel MN$ và $HN \\parallel AM$ nên $AHNM$ là hình bình hành.\n\nd) Theo câu a, $MC = \\dfrac{AB}{2}$. Vì $M$ là trung điểm của $AB$ nên $MA = \\dfrac{AB}{2}$. Do đó $MC = MA$, suy ra tam giác $MAC$ cân tại $M$. Tam giác $MAC$ cân tại $M$ có $MN$ là đường cao nên $MN$ cũng là đường trung tuyến, suy ra $N$ là trung điểm của $AC$. Vì $AHNM$ là hình bình hành nên $AH \\parallel MN$ và $AH = MN$. Vì $CNME$ là hình chữ nhật nên $MN \\parallel CE$ và $MN = CE$. Suy ra $AH \\parallel CE$ và $AH = CE$. Do đó $AHCE$ là hình bình hành. Hình bình hành $AHCE$ có hai đường chéo $AC$ và $HE$ cắt nhau tại trung điểm của mỗi đường. Mà $N$ là trung điểm của $AC$ nên $N$ là trung điểm của $HE$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính $CM$ biết $AB = 30\\text{cm}$.",
+       "answer": "15 cm",
+       "solution": "Tam giác $ABC$ vuông tại $C$ có $CM$ là đường trung tuyến ứng với cạnh huyền $AB$ nên $CM = \\dfrac{AB}{2} = \\dfrac{30}{2} = 15$ (cm)."
+      },
+      {
+       "label": "b",
+       "text": "Kẻ $MN$ vuông góc $AC$ tại $N$, $ME$ vuông góc $CB$ tại $E$. Chứng minh $CNME$ là hình chữ nhật.",
+       "answer": "CNME là hình chữ nhật",
+       "solution": "Tứ giác $CNME$ có $\\widehat{NCE} = 90^\\circ$ (tam giác $ABC$ vuông tại $C$), $\\widehat{CNM} = 90^\\circ$ ($MN \\perp AC$), $\\widehat{CEM} = 90^\\circ$ ($ME \\perp CB$). Tứ giác $CNME$ có ba góc vuông nên $CNME$ là hình chữ nhật."
+      },
+      {
+       "label": "c",
+       "text": "Qua $A$ kẻ đường thẳng song song với $MN$, qua $N$ kẻ đường thẳng song song với $AM$, hai đường thẳng này cắt nhau tại $H$. Chứng minh $AHNM$ là hình bình hành.",
+       "answer": "AHNM là hình bình hành",
+       "solution": "Tứ giác $AHNM$ có $AH \\parallel MN$ và $HN \\parallel AM$ nên $AHNM$ là hình bình hành."
+      },
+      {
+       "label": "d",
+       "text": "Chứng minh $N$ là trung điểm $HE$.",
+       "answer": "N là trung điểm HE",
+       "solution": "Theo câu a, $MC = \\dfrac{AB}{2}$. Vì $M$ là trung điểm của $AB$ nên $MA = \\dfrac{AB}{2}$. Do đó $MC = MA$, suy ra tam giác $MAC$ cân tại $M$. Tam giác $MAC$ cân tại $M$ có $MN$ là đường cao nên $MN$ cũng là đường trung tuyến, suy ra $N$ là trung điểm của $AC$. Vì $AHNM$ là hình bình hành nên $AH \\parallel MN$ và $AH = MN$. Vì $CNME$ là hình chữ nhật nên $MN \\parallel CE$ và $MN = CE$. Suy ra $AH \\parallel CE$ và $AH = CE$. Do đó $AHCE$ là hình bình hành. Hình bình hành $AHCE$ có hai đường chéo $AC$ và $HE$ cắt nhau tại trung điểm của mỗi đường. Mà $N$ là trung điểm của $AC$ nên $N$ là trung điểm của $HE$."
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Vẽ tam giác ABC vuông tại C (CA < CB). Gọi M là trung điểm của AB. Kẻ MN vuông góc với AC tại N, ME vuông góc với CB tại E. Vẽ điểm H sao cho AH song song với MN và NH song song với AM."
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Để đo khoảng cách giữa hai điểm $A$ và $B$ bị ngăn cách bởi một hồ nước, người ta chọn một điểm $C$ sao cho $A, B, C$ không thẳng hàng. Gọi $D, E$ lần lượt là trung điểm của $AC$ và $BC$. Đo được $DE = 60\\text{ m}$. Tính khoảng cách $AB$.",
+     "choices": [],
+     "answer": "120 m",
+     "solution": "Vì $D, E$ lần lượt là trung điểm của $AC$ và $BC$ nên $DE$ là đường trung bình của tam giác $ABC$. Suy ra $DE = \\dfrac{AB}{2}$, do đó $AB = 2 \\cdot DE = 2 \\cdot 60 = 120$ (m). Vậy khoảng cách $AB$ là 120 m.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ minh họa một tam giác ABC với một hồ nước nằm giữa hai điểm A và B. Điểm D là trung điểm của AC, điểm E là trung điểm của BC. Đoạn thẳng DE nối hai điểm D và E có độ dài 60 m. Trên các cạnh AC và BC có các ký hiệu đánh dấu trung điểm (đoạn AD và DC có một gạch chéo, đoạn BE và EC có hai gạch chéo). Khoảng cách AB được đánh dấu bằng dấu chấm hỏi và đơn vị m.",
+      "page": 2
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "grade": 8,
+  "title": "Giữa kì 1 · THCS Trường Chinh (TP.HCM)",
+  "group": "Đề các trường năm học 2026–2027 · TP.HCM, Hà Nội, Đà Nẵng",
+  "source": "Đề THCS Trường Chinh – TP.HCM, năm học 2026–2027 · nguồn thcs.toanmath.com",
+  "url": "https://thcs.toanmath.com/2026/11/de-giua-hoc-ki-1-toan-8-nam-2026-2027-truong-thcs-truong-chinh-tp-hcm.html"
+ },
+ "reviewed": true
+}

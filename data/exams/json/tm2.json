@@ -1,0 +1,321 @@
+{
+ "title": "ĐỀ KIỂM TRA HỌC KÌ I Môn Toán Lớp 6 Năm học 2026 - 2027 TRƯỜNG THCS & THPT LƯƠNG THẾ VINH",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "I. TRẮC NGHIỆM (3,0 điểm)",
+   "questions": [
+    {
+     "num": 1,
+     "points": 0.3,
+     "type": "trac_nghiem",
+     "stem": "Cho $A$ là tập hợp các số tự nhiên chẵn nhỏ hơn 9. Số các phần tử của tập hợp $A$ là:",
+     "choices": [
+      "$9$",
+      "$8$",
+      "$4$",
+      "$5$"
+     ],
+     "answer": "D",
+     "solution": "$A = \\{0; 2; 4; 6; 8\\}$ nên tập hợp $A$ có 5 phần tử.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 0.3,
+     "type": "trac_nghiem",
+     "stem": "Biểu thức chia hết cho 2 là:",
+     "choices": [
+      "$15 + 16^0$",
+      "$-123 + 2 \\cdot 5$",
+      "$3^4 + 2026$",
+      "$5^2 - 4^2$"
+     ],
+     "answer": "A",
+     "solution": "$15 + 16^0 = 15 + 1 = 16$ chia hết cho 2.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 0.3,
+     "type": "trac_nghiem",
+     "stem": "Trong các hình sau đây, hình không có trục đối xứng là:",
+     "choices": [
+      "Hình thoi",
+      "Hình bình hành",
+      "Hình thang cân",
+      "Hình tam giác đều"
+     ],
+     "answer": "B",
+     "solution": "Hình bình hành không có trục đối xứng.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 0.3,
+     "type": "trac_nghiem",
+     "stem": "Số hình tam giác đều trong hình vẽ bên là:",
+     "choices": [
+      "$8$",
+      "$9$",
+      "$10$",
+      "$11$"
+     ],
+     "answer": "C",
+     "solution": "Hình vẽ có 8 tam giác đều nhỏ và 2 tam giác đều lớn. Vậy có $8 + 2 = 10$ tam giác đều.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Một hình lục giác lớn được chia thành các tam giác đều nhỏ, tạo thành một lưới tam giác đều.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 0.3,
+     "type": "trac_nghiem",
+     "stem": "**Đúng hay Sai?** Một hình vuông có chu vi bằng $32\\text{cm}$. Diện tích của hình vuông đó là $36\\text{cm}^2$.",
+     "choices": [
+      "Đúng",
+      "Sai"
+     ],
+     "answer": "B",
+     "solution": "Cạnh hình vuông là $32 : 4 = 8$ (cm). Diện tích hình vuông là $8 \\cdot 8 = 64$ (cm$^2$). Khẳng định Sai.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 0.3,
+     "type": "trac_nghiem",
+     "stem": "**Đúng hay Sai?** Trong chữ in hoa \"HÀ NỘI\" có 3 chữ cái tiếng Việt có tâm đối xứng.",
+     "choices": [
+      "Đúng",
+      "Sai"
+     ],
+     "answer": "A",
+     "solution": "Trong cụm chữ in hoa \"HÀ NỘI\", các chữ H, N, I có tâm đối xứng. Vậy có 3 chữ cái có tâm đối xứng. Khẳng định Đúng.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 7,
+     "points": 0.3,
+     "type": "trac_nghiem",
+     "stem": "**Đúng hay Sai?** Một thiết bị lặn không người lái khảo sát hệ sinh thái biển đang hoạt động ở độ cao $-18\\text{ m}$ so với mực nước biển. Để thu thập mẫu nước, thiết bị tiếp tục lặn sâu thêm $24\\text{ m}$, sau đó nổi lên $15\\text{ m}$ để ghi hình rạn san hô. Ở vị trí cuối cùng, thiết bị ở độ cao $27\\text{ m}$ so với mực nước biển.",
+     "choices": [
+      "Đúng",
+      "Sai"
+     ],
+     "answer": "B",
+     "solution": "Độ cao của thiết bị ở vị trí cuối cùng là $-18 - 24 + 15 = -27$ (m). Khẳng định Sai.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 8,
+     "points": 0.3,
+     "type": "trac_nghiem",
+     "stem": "**Đúng hay Sai?** Hình lục giác đều có 6 đường chéo.",
+     "choices": [
+      "Đúng",
+      "Sai"
+     ],
+     "answer": "B",
+     "solution": "Số đường chéo của hình lục giác đều là $(6 \\cdot 3) : 2 = 9$. Khẳng định Sai.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 9,
+     "points": 0.3,
+     "type": "tu_luan",
+     "stem": "Biết $x$ là số tự nhiên và 3 là bội của $x - 1$. Tính tổng các giá trị của $x$. *(Ghi đáp số)*",
+     "choices": [],
+     "answer": "$6$",
+     "solution": "$x - 1 \\in \\text{Ư}(3) = \\{1; -1; 3; -3\\}$. Suy ra $x \\in \\{2; 0; 4; -2\\}$. Vì $x$ là số tự nhiên nên $x \\in \\{0; 2; 4\\}$. Tổng là $0 + 2 + 4 = 6$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 10,
+     "points": 0.3,
+     "type": "tu_luan",
+     "stem": "Một mảnh đất hình chữ nhật có chiều dài gấp 2 lần chiều rộng. Chu vi của mảnh đất là $240\\text{m}$. Tính diện tích của mảnh đất đó (đơn vị: $\\text{m}^2$). *(Ghi đáp số)*",
+     "choices": [],
+     "answer": "$3200$",
+     "solution": "Nửa chu vi là $240 : 2 = 120$ (m). Chiều rộng là $120 : (2 + 1) = 40$ (m), chiều dài là $80$ (m). Diện tích là $80 \\cdot 40 = 3200$ (m$^2$).",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    }
+   ]
+  },
+  {
+   "title": "II. TỰ LUẬN",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Thực hiện phép tính:",
+     "choices": [],
+     "answer": "a) 4; b) 800; c) 27",
+     "solution": "Giải chi tiết từng câu.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$13 - (-14) - 23$",
+       "answer": "4",
+       "solution": "$13 + 14 - 23 = 27 - 23 = 4$",
+       "points": 0.5
+      },
+      {
+       "label": "b",
+       "text": "$13 \\cdot (-22) - (-8) \\cdot 78 + 22 \\cdot 21$",
+       "answer": "800",
+       "solution": "$-286 + 624 + 462 = 800$",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "$15 - (-24) : [11 - (-2 + 5)^2 \\cdot (-1)^{2026}]$",
+       "answer": "27",
+       "solution": "$15 - (-24) : [11 - 3^2 \\cdot 1] = 15 + 24 : 2 = 15 + 12 = 27$",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Tìm các số nguyên $x$, biết:",
+     "choices": [],
+     "answer": "a) $x = -8$; b) $x = 5$; c) $x \\in \\{1; -2\\}$",
+     "solution": "Giải phương trình.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$x - 5 = 7 \\cdot (-2) + 1$",
+       "answer": "$x = -8$",
+       "solution": "$x - 5 = -14 + 1 \\Rightarrow x - 5 = -13 \\Rightarrow x = -8$",
+       "points": 0.5
+      },
+      {
+       "label": "b",
+       "text": "$1 - 2(x + 2) = -13$",
+       "answer": "$x = 5$",
+       "solution": "$2(x + 2) = 14 \\Rightarrow x + 2 = 7 \\Rightarrow x = 5$",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "$5 \\cdot 7 - 2 \\cdot (2x + 1)^2 = 17$",
+       "answer": "$x \\in \\{1; -2\\}$",
+       "solution": "$35 - 2(2x + 1)^2 = 17 \\Rightarrow 2(2x + 1)^2 = 18 \\Rightarrow (2x + 1)^2 = 9 \\Rightarrow 2x + 1 = \\pm 3 \\Rightarrow x = 1$ hoặc $x = -2$",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Trong khuôn khổ Lễ hội Ánh sáng Quốc tế Hà Nội - Chào năm mới Xuân Bính Ngọ 2026, ban tổ chức triển khai một phân đội thiết bị bay không người lái (Drone) để trình diễn nghệ thuật ánh sáng. Khi lập trình thử nghiệm xếp đội hình, đội ngũ kỹ thuật ghi nhận: nếu các Drone này xếp thành các hàng ngang 25 chiếc, 27 chiếc hoặc 15 chiếc đều vừa đủ. Biết rằng số lượng Drone của phân đội này nằm trong khoảng từ 2000 đến 2100 chiếc. Tính số lượng Drone của phân đội tham gia trình diễn.",
+     "choices": [],
+     "answer": "2025",
+     "solution": "Gọi số Drone là $a$. $a \\in \\text{BC}(25, 27, 15)$. $\\text{BCNN}(25, 27, 15) = 675$. $a \\in \\{0, 675, 1350, 2025, 2700, \\dots\\}$. Vì $2000 \\le a \\le 2100$ nên $a = 2025$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.5,
+     "type": "tu_luan",
+     "stem": "Hưởng ứng mô hình \"Trường học Xanh – Không gian giáo dục STEM ngoài trời\", một trường quy hoạch khu đất trống $ABCDEG$ như hình vẽ bên thành các phân khu chức năng như sau:\n\n- Sân chơi thể thao là hình vuông $HGFP$ có diện tích $324\\text{ m}^2$.\n- Khu vườn ươm sinh học STEM là hình chữ nhật $MLPH$ có chiều dài $HM = 20\\text{ m}$.\n- Khu nhà đa năng là hình chữ nhật $FPQE$ có chiều dài $FE = 32\\text{ m}$.\n- Lối đi bộ là hình $ABCDQPLM$, có bề rộng không đổi bằng $2\\text{ m}$ (với $AM = DQ = 2\\text{ m}$).",
+     "choices": [],
+     "answer": "a) 18m, 576m$^2$; b) 76 chậu; c) 25200000 đồng",
+     "solution": "Giải bài toán hình học.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính độ dài cạnh sân chơi thể thao $HGFP$ và diện tích khu nhà đa năng $FPQE$.",
+       "answer": "Cạnh $18\\text{ m}$; diện tích $576\\text{ m}^2$",
+       "solution": "**Bước 1.** Gọi cạnh sân chơi hình vuông $HGFP$ là $a$ (m). Diện tích hình vuông bằng cạnh nhân cạnh nên $a \\cdot a = 324$.\n\nVì $18 \\cdot 18 = 324$ nên $a = 18$. Vậy cạnh sân chơi dài $18\\text{ m}$.\n\n**Bước 2.** Khu nhà đa năng $FPQE$ là hình chữ nhật có chiều dài $FE = 32\\text{ m}$, chiều rộng $FP = 18\\text{ m}$ (cạnh hình vuông).\n\nDiện tích: $32 \\cdot 18 = 576\\ (\\text{m}^2)$.",
+       "points": 0.75
+      },
+      {
+       "label": "b",
+       "text": "Để tạo cảnh quan xanh cho khu vườn ươm sinh học $MLPH$, nhà trường đặt các chậu hoa dọc theo cạnh của khu vườn với khoảng cách giữa 2 chậu liên tiếp là $1\\text{ m}$. Hỏi nhà trường cần mua bao nhiêu chậu hoa để vừa đủ trang trí cho vườn?",
+       "answer": "$76$ chậu",
+       "solution": "**Bước 1.** Vườn ươm $MLPH$ là hình chữ nhật dài $HM = 20\\text{ m}$, rộng $HP = 18\\text{ m}$ (cạnh hình vuông $HGFP$).\n\n**Bước 2.** Chu vi vườn: $2 \\cdot (20 + 18) = 76\\ (\\text{m})$.\n\n**Bước 3.** Chậu hoa đặt dọc một đường **khép kín**, cứ $1\\text{ m}$ một chậu nên số chậu bằng số khoảng: $76 : 1 = 76$ (chậu).\n\n📌 Đường khép kín: số cây = số khoảng (không cộng thêm 1).",
+       "points": 0.75
+      },
+      {
+       "label": "c",
+       "text": "Để chống trơn trượt và thấm nước mưa tốt, nhà trường lát toàn bộ lối đi bộ $ABCDQPLM$ bằng gạch lát hình vuông cạnh $50\\text{ cm}$ (coi diện tích mạch vữa không đáng kể). Biết giá mỗi viên gạch là $25\\,000$ đồng và chi phí nhân công lát gạch là $80\\,000$ đồng cho mỗi mét vuông. Tính tổng số tiền để hoàn thiện lối đi bộ này.",
+       "answer": "$25\\,200\\,000$ đồng",
+       "solution": "**Bước 1. Tính diện tích lối đi.** Lối đi rộng $2\\text{ m}$ nên $AB = ML + 2 = 18 + 2 = 20$ (m). Chia lối đi thành 3 hình chữ nhật rộng $2\\text{ m}$:\n- dọc theo $AB$: dài $20\\text{ m}$ → $20 \\cdot 2 = 40\\ (\\text{m}^2)$;\n- dọc theo $LP$ (phần ở giữa): dài $20 - 2 = 18\\text{ m}$ → $18 \\cdot 2 = 36\\ (\\text{m}^2)$;\n- dọc theo $PQ$: dài $32\\text{ m}$ → $32 \\cdot 2 = 64\\ (\\text{m}^2)$.\n\nDiện tích lối đi: $40 + 36 + 64 = 140\\ (\\text{m}^2)$.\n\n**Bước 2. Số viên gạch.** $1\\text{ m} = 100\\text{ cm} = 2 \\cdot 50\\text{ cm}$ nên mỗi $\\text{m}^2$ lát được $2 \\cdot 2 = 4$ viên. Số viên: $140 \\cdot 4 = 560$ (viên).\n\n**Bước 3. Tiền.** Gạch: $560 \\cdot 25\\,000 = 14\\,000\\,000$ (đồng). Nhân công: $140 \\cdot 80\\,000 = 11\\,200\\,000$ (đồng).\n\nTổng: $14\\,000\\,000 + 11\\,200\\,000 = 25\\,200\\,000$ (đồng).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ khu đất $ABCDEG$ gồm các hình chữ nhật ghép lại. $HGFP$ là hình vuông, $MLPH$ và $FPQE$ là hình chữ nhật.",
+      "page": 2
+     }
+    },
+    {
+     "num": 5,
+     "points": 0.5,
+     "type": "tu_luan",
+     "stem": "Một cầu thang gồm 9 bậc, được đánh số từ 1 đến 9 theo thứ tự từ dưới lên trên. Một con châu chấu đang đứng ở mặt đất (coi là bậc 0) và muốn nhảy lên bậc thứ 9. Biết rằng mỗi lần nhảy, con châu chấu chỉ có thể nhảy tiến lên 1 bậc hoặc 2 bậc. Vì bậc thứ 5 bị ướt nên con châu chấu không được đặt chân lên bậc này. Hỏi con châu chấu có tất cả bao nhiêu cách nhảy khác nhau để lên tới bậc thứ 9?",
+     "choices": [],
+     "answer": "15",
+     "solution": "Số cách lên bậc $n$ là $S_n = S_{n-1} + S_{n-2}$. $S_0=1, S_1=1, S_2=2, S_3=3, S_4=5, S_5=0, S_6=5, S_7=5, S_8=10, S_9=15$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "grade": 6,
+  "title": "Cuối kì 1 · Lương Thế Vinh (Hà Nội)",
+  "group": "Đề các trường năm học 2026–2027 · TP.HCM, Hà Nội, Đà Nẵng",
+  "source": "Đề Lương Thế Vinh – Hà Nội, năm học 2026–2027 · nguồn thcs.toanmath.com",
+  "url": "https://thcs.toanmath.com/2026/12/de-hoc-ki-1-toan-6-nam-2026-2027-truong-luong-the-vinh-ha-noi.html"
+ },
+ "reviewed": true
+}
