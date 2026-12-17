@@ -3,7 +3,7 @@
 
 const TOPICS = ["Phương trình và hệ phương trình bậc nhất hai ẩn", "Phương trình và bất phương trình bậc nhất một ẩn", "Căn bậc hai và căn bậc ba", "Hệ thức lượng trong tam giác vuông", "Đường tròn", "Hàm số y = ax² và phương trình bậc hai", "Tần số và tần số tương đối", "Xác suất", "Đường tròn ngoại tiếp và nội tiếp", "Đa giác đều và phép quay", "Hình trụ, hình nón, hình cầu", "Khác"];
 const DIFF = ["", "Cơ bản", "Vận dụng", "Nâng cao"];
-const BADGES = { first: ["🌱", "Bước đầu tiên"], p10: ["📝", "Chăm chỉ (10 câu)"], p50: ["📚", "Siêng năng (50 câu)"], c20: ["🎯", "Tay giải chuẩn"], s3: ["🔥", "Lửa 3 ngày"], s7: ["🌋", "Lửa 7 ngày"], xp500: ["⭐", "500 XP"], xp2000: ["🏆", "Cao thủ 2000 XP"], perfect: ["💯", "Điểm 10"] };
+const BADGES = { first: ["🌱", "Bước đầu tiên"], p10: ["📝", "Chăm chỉ (10 câu)"], p50: ["📚", "Siêng năng (50 câu)"], c20: ["🎯", "Tay giải chuẩn"], s3: ["🔥", "Lửa 3 ngày"], s7: ["🌋", "Lửa 7 ngày"], xp500: ["⭐", "500 XP"], xp2000: ["🏆", "Cao thủ 2000 XP"], perfect: ["💯", "Điểm 10"], exam1: ["📝", "Luyện đề đầu tiên"], exam5: ["🎓", "Luyện 5 đề"] };
 const LEVEL = (xp) => { let lv = 1, need = 100, x = xp; while (x >= need) { x -= need; lv++; need = Math.round(need * 1.25); } return { lv, cur: x, need }; };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -132,13 +132,14 @@ async function getStudents(force) {
 
 // ---------- Khung trang ----------
 const NAV = {
-  teacher: [["home", "🏠", "Tổng quan"], ["students", "👩‍🎓", "Học sinh"], ["assignments", "📋", "Bài đã giao"], ["assign", "➕", "Giao bài mới"], ["bank", "📚", "Kho bài tập"], ["generate", "✨", "Tạo bài bằng AI"], ["practice", "🎯", "Luyện tập"], ["sims", "🧪", "Mô phỏng"], ["formulas", "📐", "Sổ tay công thức"], ["chat", "🤖", "Trợ lý AI"]],
-  student: [["home", "🏠", "Trang của em"], ["practice", "🎯", "Luyện tập"], ["sims", "🧪", "Mô phỏng"], ["formulas", "📐", "Sổ tay công thức"], ["chat", "🤖", "Gia sư AI"], ["rank", "🏆", "Bảng xếp hạng"]],
+  teacher: [["home", "🏠", "Tổng quan"], ["students", "👩‍🎓", "Học sinh"], ["assignments", "📋", "Bài đã giao"], ["assign", "➕", "Giao bài mới"], ["bank", "📚", "Kho bài tập"], ["generate", "✨", "Tạo bài bằng AI"], ["exams", "📝", "Luyện đề"], ["practice", "🎯", "Luyện tập"], ["sims", "🧪", "Mô phỏng"], ["formulas", "📐", "Sổ tay công thức"], ["chat", "🤖", "Trợ lý AI"]],
+  student: [["home", "🏠", "Trang của em"], ["exams", "📝", "Luyện đề"], ["practice", "🎯", "Luyện tập"], ["sims", "🧪", "Mô phỏng"], ["formulas", "📐", "Sổ tay công thức"], ["chat", "🤖", "Gia sư AI"], ["rank", "🏆", "Bảng xếp hạng"]],
 };
 
 function shell(content) {
   const me = state.me;
-  const cur = location.hash.slice(2).split("/")[0] || "home";
+  let cur = location.hash.slice(2).split("/")[0] || "home";
+  if (cur === "exam") cur = "exams";
   $("#app").innerHTML = `<div class="layout">
     <aside class="side" id="side">
       <div class="logo">📐 <div>Dạy Tốt<small>Gia sư Toán 9</small></div></div>
@@ -434,7 +435,7 @@ async function studentHome() {
   const L = LEVEL(st.xp);
   const todo = list.filter((a) => !a.submitted), done = list.filter((a) => a.submitted);
   const weak = Object.entries(st.topics || {}).filter(([, v]) => v.n >= 3).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).slice(0, 3);
-  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)} 👋</h1><a class="btn" href="#/practice">🎯 Luyện tập ngay</a></div>
+  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)} 👋</h1><div class="row" style="flex:0 0 auto"><a class="btn ghost auto" href="#/exams">📝 Luyện đề</a><a class="btn auto" href="#/practice">🎯 Luyện tập ngay</a></div></div>
   <div class="grid g4" style="margin-bottom:16px">
     <div class="stat s1"><b>Lv ${L.lv}</b>${st.xp} XP<div class="progress" style="margin-top:6px;background:rgba(255,255,255,.3)"><div style="width:${(L.cur / L.need) * 100}%;background:#fff"></div></div><span class="small">còn ${L.need - L.cur} XP lên cấp</span></div>
     <div class="stat s3"><b>🔥 ${st.streak}</b>ngày học liên tiếp</div>
@@ -617,13 +618,14 @@ function simsPage(which) {
 }
 
 // ---------- Router ----------
+const EXCTX = { api, view, loading, state, md, mdi, toast, celebrate, confetti };
 async function route() {
   if (!state.me) return;
   const [page, a, b] = location.hash.slice(2).split("/");
   const T = state.me.role === "teacher";
   const routes = T
-    ? { home: teacherHome, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage }
-    : { home: studentHome, do: () => doPage(a), practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage };
+    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage }
+    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, do: () => doPage(a), practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage };
   shell("");
   try { await (routes[page] || routes.home)(); } catch (e) { view().innerHTML = `<div class="card fb bad">${esc(e.message)}</div>`; }
   scrollTo(0, 0);

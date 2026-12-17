@@ -1,0 +1,23 @@
+import { json, bad, getJSON, getSession } from "../../_lib.js";
+import EXAMS from "../../_data/exams.js";
+
+const meta = (e) => ({ id: e.id, title: e.title, group: e.group, source: e.source, duration: e.duration, totalPoints: e.totalPoints,
+  questionCount: e.sections.reduce((s, x) => s + x.questions.length, 0), hasMcq: e.sections.some((s) => s.questions.some((q) => q.type === "trac_nghiem")) });
+
+// Danh sách đề. HS: kèm điểm cao nhất của mình. GV: kèm kết quả của từng HS.
+export async function onRequestGet({ request, env }) {
+  const sess = await getSession(request, env);
+  if (!sess) return bad("Cần đăng nhập.", 401);
+  const list = EXAMS.map(meta);
+  if (sess.role === "student") {
+    const atts = await getJSON(env, `examatt:${sess.id}`, []);
+    return json(list.map((e) => {
+      const mine = atts.filter((a) => a.examId === e.id && a.status === "done");
+      return { ...e, attempts: mine.length, best: mine.length ? Math.max(...mine.map((a) => a.score)) : null, pending: atts.find((a) => a.examId === e.id && a.status === "selfcheck")?.id || null };
+    }));
+  }
+  const students = await getJSON(env, "students", []);
+  const results = await Promise.all(students.map(async (s) => ({ id: s.id, name: s.name,
+    attempts: (await getJSON(env, `examatt:${s.id}`, [])).filter((a) => a.status === "done").map(({ id, examId, score, total, finishedAt, timeUsed }) => ({ id, examId, score, total, finishedAt, timeUsed })) })));
+  return json({ exams: list, results });
+}

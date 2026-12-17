@@ -176,6 +176,8 @@ export function awardBadges(st) {
     ["xp500", "500 XP", st.xp >= 500],
     ["xp2000", "Cao thủ 2000 XP", st.xp >= 2000],
     ["perfect", "Điểm 10 tuyệt đối", !!st.perfect],
+    ["exam1", "Luyện đề đầu tiên", (st.exams || 0) >= 1],
+    ["exam5", "Luyện 5 đề", (st.exams || 0) >= 5],
   ];
   const newly = [];
   for (const [id, name, ok] of rules) if (ok && !st.badges.includes(id)) { st.badges.push(id); newly.push(name); }
