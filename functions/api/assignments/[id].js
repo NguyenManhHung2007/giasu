@@ -9,11 +9,15 @@ const total = (a, grading) => {
   return Math.round((got / max) * 100) / 10; // thang 10
 };
 
-const isTeacherMode = (a) => a.grading === "teacher";
-// HS chỉ thấy điểm tự luận khi GV đã chấm (chế độ GV chấm)
+// Cách chấm: "ai" | "teacher" | "both" (AI chấm ngay, GV chấm lại; lưu riêng sub.ai và điểm GV)
+const modeOf = (a) => (a.grading === "teacher" || a.grading === "both" ? a.grading : "ai");
+const isTeacherMode = (a) => modeOf(a) === "teacher";
+const clone = (x) => JSON.parse(JSON.stringify(x));
+// Chế độ chỉ GV chấm: HS chỉ thấy điểm tự luận khi GV đã chấm. Chế độ cả hai: HS thấy điểm AI ngay, chờ điểm GV.
 const forStudent = (a, sub) => {
-  if (!isTeacherMode(a) || sub.reviewed) return sub;
-  return { ...sub, score: null, waiting: true, grading: sub.grading.map((g) => (g.pending || g.ai ? { pending: true, score: 0, feedback: "" } : g)) };
+  const waitTeacher = modeOf(a) !== "ai" && !sub.reviewed;
+  if (!isTeacherMode(a) || sub.reviewed) return { ...sub, waitingTeacher: waitTeacher };
+  return { ...sub, ai: undefined, score: null, waiting: true, waitingTeacher: true, grading: sub.grading.map((g) => (g.pending || g.ai ? { pending: true, score: 0, feedback: "" } : g)) };
 };
 const MAX_PAGES = 12;
 const cleanPages = (pages) => (Array.isArray(pages) ? pages : [])
@@ -67,8 +71,9 @@ export async function onRequestPost({ request, env, params }) {
     }
   } else grading = teacherMode ? gradeLocalOnly(a.questions, answers) : await gradeAnswers(env, a.questions, answers);
   const score = total(a, grading);
-  const sub = { answers: finalAnswers, grading, score, mode: teacherMode ? "teacher" : "ai", pageCount: pages.length, splitError: splitError || undefined,
+  const sub = { answers: finalAnswers, grading, score, mode: modeOf(a), pageCount: pages.length, splitError: splitError || undefined,
     submittedAt: Date.now(), late: a.dueAt ? Date.now() > new Date(a.dueAt).getTime() : false };
+  if (!teacherMode && !splitError) sub.ai = { grading: clone(grading), score, at: Date.now() };
   if (pages.length) await putJSON(env, `subpages:${a.id}:${sess.id}`, pages);
   const xp = teacherMode ? 20 : Math.round(20 + score * 8);
   sub.xpGiven = !teacherMode;
@@ -96,11 +101,15 @@ export async function onRequestPut({ request, env, params }) {
     const r = pages.length
       ? await gradeWhole(env, a.questions, sub.answers.map((x) => ({ ...x, text: x.fromWhole ? "" : x.text })), pages, { score: true })
       : { answers: sub.answers, grading: await gradeAnswers(env, a.questions, sub.answers) };
-    sub.answers = r.answers; sub.grading = r.grading.map((g) => ({ ...g, suggested: !!g.ai }));
-    sub.score = total(a, sub.grading);
+    // Lưu riêng điểm AI; điểm GV (nếu đã chấm) giữ nguyên. Trình duyệt điền gợi ý vào ô để GV sửa rồi lưu.
+    sub.answers = r.answers;
+    sub.ai = { grading: r.grading, score: total(a, r.grading), at: Date.now() };
+    if (!sub.reviewed) { sub.grading = r.grading.map((g) => ({ ...g, suggested: !!g.ai })); sub.score = sub.ai.score; }
     await putJSON(env, key, sub);
     return json(sub);
   }
+  // Bài cũ (trước khi tách 2 điểm) do AI chấm: giữ lại điểm AI trước khi ghi điểm GV
+  if (!sub.ai && !sub.reviewed && modeOf(a) !== "teacher" && sub.grading.some((g) => g.ai)) sub.ai = { grading: clone(sub.grading), score: sub.score, at: sub.submittedAt };
   if (Array.isArray(b.grading)) b.grading.forEach((g, i) => {
     if (!sub.grading[i]) return;
     if (typeof g.score === "number") sub.grading[i].score = Math.max(0, Math.min(1, g.score));
@@ -110,8 +119,8 @@ export async function onRequestPut({ request, env, params }) {
   sub.score = total(a, sub.grading);
   if (typeof b.finalScore === "number") sub.finalScore = b.finalScore; else delete sub.finalScore;
   sub.comment = (b.comment || "").slice(0, 2000);
-  sub.reviewed = true;
-  sub.grading.forEach((g) => delete g.suggested);
+  sub.reviewed = true; sub.reviewedAt = Date.now();
+  sub.grading.forEach((g) => { delete g.suggested; g.ai = false; });
   if (!sub.xpGiven) { // chế độ GV chấm: cộng XP theo điểm khi GV chấm xong
     sub.xpGiven = true;
     const sc = sub.finalScore ?? sub.score;

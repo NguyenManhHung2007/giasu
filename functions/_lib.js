@@ -94,7 +94,7 @@ export const cleanToken = (t) => String(t || "").trim().replace(/^Bearer\s+/i, "
 
 const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash"];
 
-export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096 }) {
+export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096, prefer }) {
   // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
   const key = cleanToken(env.GEMINI_API_KEY);
   if (!key) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
@@ -105,7 +105,9 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   // AI Gateway có bật xác thực: gửi kèm token nếu có secret GEMINI_GATEWAY_TOKEN
   const gwToken = cleanToken(env.GEMINI_GATEWAY_TOKEN);
   if (gwToken) headers["cf-aig-authorization"] = "Bearer " + gwToken;
-  const models = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_MODELS;
+  let models = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_MODELS;
+  // Việc hiếm nhưng cần chính xác (vd đọc đề) có thể ưu tiên model mạnh hơn; hết lượt thì tự lùi về model mặc định
+  if (prefer) models = [prefer, ...models.filter((m) => m !== prefer)];
   const body = {
     contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { temperature, maxOutputTokens: maxTokens },

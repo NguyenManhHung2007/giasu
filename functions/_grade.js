@@ -34,7 +34,7 @@ export async function gradeAnswers(env, questions, answers) {
     free.forEach((i, k) => {
       const q = questions[i], a = answers[i] || {};
       parts.push({
-        text: `\n### Câu ${k + 1} (index ${i})\nĐề: ${q.question}\nĐáp án tham khảo: ${q.answer || "(không có, hãy tự giải)"}\nLời giải tham khảo: ${q.solution || ""}\nBài làm của học sinh (chữ): ${a.text || "(không có, xem ảnh)"}`,
+        text: `\n### Câu ${k + 1} (index ${i})\nĐề: ${q.question}${q.figureNote ? "\nHình vẽ của đề: " + q.figureNote : ""}\nĐáp án tham khảo: ${q.answer || "(không có, hãy tự giải)"}\nLời giải tham khảo: ${q.solution || ""}\nBài làm của học sinh (chữ): ${a.text || "(không có, xem ảnh)"}`,
       });
       if (a.image?.startsWith("data:image/")) {
         const [meta, data] = a.image.split(",");
@@ -90,7 +90,7 @@ const toPart = (url) => {
 export async function gradeWhole(env, questions, answers, pages, { score = true } = {}) {
   const list = questions.map((q, i) => {
     const mcq = q.type === "trac_nghiem" && q.choices?.length;
-    let s = `\n### index ${i} – Câu ${i + 1}${mcq ? " (trắc nghiệm)" : " (tự luận)"}\nĐề: ${q.question}`;
+    let s = `\n### index ${i} – Câu ${i + 1}${mcq ? " (trắc nghiệm)" : " (tự luận)"}\nĐề: ${q.question}${q.figureNote ? "\nHình vẽ của đề: " + q.figureNote : ""}`;
     if (mcq) s += `\nCác lựa chọn: ${q.choices.map((c, k) => "ABCD"[k] + ". " + c).join("   ")}`;
     if (score) s += `\nĐáp án tham khảo: ${q.answer || "(không có, hãy tự giải)"}\nLời giải tham khảo: ${q.solution || ""}`;
     return s;
