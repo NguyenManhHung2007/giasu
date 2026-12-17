@@ -98,6 +98,10 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   // Gemini chặn một số vùng (vd. Hồng Kông). Có thể đặt GEMINI_BASE_URL là URL Cloudflare AI Gateway:
   // https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway>/google-ai-studio
   const base = String(env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com").trim().replace(/\/+$/, "");
+  const headers = { "content-type": "application/json", "x-goog-api-key": key };
+  // AI Gateway có bật xác thực: gửi kèm token nếu có secret GEMINI_GATEWAY_TOKEN
+  const gwToken = String(env.GEMINI_GATEWAY_TOKEN || "").trim();
+  if (gwToken) headers["cf-aig-authorization"] = "Bearer " + gwToken.replace(/^Bearer\s+/i, "");
   const models = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_MODELS;
   const body = {
     contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
@@ -113,7 +117,7 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
     for (const model of models) {
       const r = await fetch(`${base}/v1beta/models/${model}:generateContent`, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": key },
+        headers,
         body: JSON.stringify(body),
       });
       if (r.ok) {
