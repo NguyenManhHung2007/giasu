@@ -1,4 +1,5 @@
-import { json, bad, readBody, getSession, gemini, TUTOR_STYLE } from "../../_lib.js";
+import { gradeOf } from "../../_grades.js";
+import { json, bad, readBody, getSession, gemini, TUTOR_STYLE, gradeLine } from "../../_lib.js";
 
 // Gia sư AI trò chuyện. Body {messages:[{role:"user"|"model", text, image?}]}
 export async function onRequestPost({ request, env }) {
@@ -19,7 +20,7 @@ export async function onRequestPost({ request, env }) {
     ? "\nVới học sinh: ưu tiên hỏi gợi mở và gợi ý từng bước để em tự nghĩ (phương pháp Socrates); chỉ đưa lời giải đầy đủ khi em đã thử hoặc xin rõ ràng. Nếu câu hỏi không liên quan học tập, nhẹ nhàng hướng em quay lại bài học."
     : "\nVới giáo viên: trả lời như trợ lý chuyên môn, có thể soạn đề, giáo án, nhận xét, ma trận đề.";
   try {
-    const text = await gemini(env, { system: TUTOR_STYLE + style, contents, temperature: 0.6 });
+    const text = await gemini(env, { system: TUTOR_STYLE + gradeLine(gradeOf(sess.grade || b.grade)) + style, contents, temperature: 0.6 });
     return json({ text });
   } catch (e) {
     return bad(e.message, 502);

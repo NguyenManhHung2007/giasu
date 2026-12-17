@@ -3,7 +3,7 @@ import { json, bad, readBody, getJSON, putJSON, hashPassword, uid, makeSessionCo
 export async function onRequestGet({ request, env }) {
   const sess = await getSession(request, env);
   const t = await getJSON(env, "config:teacher");
-  return json({ teacherSetup: !!t, role: sess?.role || null, name: sess?.name || null, id: sess?.id || null, teacherName: t?.name || "Giáo viên" });
+  return json({ teacherSetup: !!t, role: sess?.role || null, name: sess?.name || null, id: sess?.id || null, grade: sess?.grade || null, teacherName: t?.name || "Giáo viên" });
 }
 
 export async function onRequestPost({ request, env }) {

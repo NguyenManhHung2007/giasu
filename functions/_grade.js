@@ -24,7 +24,7 @@ export async function gradeAnswers(env, questions, answers) {
     const parts = [
       {
         text:
-          "Chấm các câu tự luận sau của học sinh lớp 9. Với mỗi câu, so sánh bài làm với đáp án/lời giải tham khảo. " +
+          "Chấm các câu tự luận sau của học sinh THCS. Với mỗi câu, so sánh bài làm với đáp án/lời giải tham khảo. " +
           "Cho điểm score từ 0 đến 1 (cho điểm từng phần nếu đúng một phần, đúng hướng nhưng sai tính toán thì vẫn có điểm), " +
           "correct = true nếu kết quả cuối cùng đúng. feedback: nhận xét ngắn (2-4 câu) chỉ ra chỗ đúng, chỗ sai và gợi ý sửa, dùng LaTeX trong $...$. " +
           "Nếu học sinh gửi ảnh bài làm viết tay thì đọc ảnh để chấm. Không bịa nội dung học sinh không viết. " +
@@ -96,7 +96,7 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
     return s;
   }).join("\n");
   const prompt =
-    `Dưới đây là ${pages.length} trang ảnh/PDF bài làm viết tay của một học sinh lớp 9 cho cả bài kiểm tra (đánh số trang theo thứ tự gửi, bắt đầu từ 1). ` +
+    `Dưới đây là ${pages.length} trang ảnh/PDF bài làm viết tay của một học sinh THCS cho cả bài kiểm tra (đánh số trang theo thứ tự gửi, bắt đầu từ 1). ` +
     "Nhiệm vụ: tách bài làm ra theo từng câu của đề. Học sinh có thể ghi 'Câu 1', 'Bài 1', '1)', 'a)'... hoặc làm không theo thứ tự; hãy đối chiếu nội dung với đề để biết đoạn nào thuộc câu nào. " +
     "Với mỗi câu (theo index): found = có tìm thấy bài làm không; pages = các số trang chứa bài làm câu đó; " +
     "work = chép lại trung thực bài làm của học sinh cho câu đó (giữ nguyên cả chỗ sai, công thức viết LaTeX trong $...$, xuống dòng giữa các bước; không tự sửa, không thêm bước học sinh không viết; chữ không đọc được ghi [không đọc được]); " +

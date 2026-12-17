@@ -1,3 +1,4 @@
+import { studentGrade } from "./_grades.js";
 // Tiện ích dùng chung cho các API (chạy trên Cloudflare Pages Functions).
 // Dữ liệu lưu trong KV binding tên DB. Key Gemini nằm trong biến bí mật GEMINI_API_KEY.
 
@@ -70,6 +71,7 @@ export async function getSession(request, env) {
       const s = students.find((x) => x.id === p.id);
       if (!s) return null;
       p.name = s.name;
+      p.grade = studentGrade(s);
     }
     return p;
   } catch {
@@ -148,7 +150,8 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   throw lastErr;
 }
 
-export const TUTOR_STYLE = `Bạn là gia sư Toán lớp 9 thân thiện, kiên nhẫn, dạy theo chương trình SGK Toán 9 "Kết nối tri thức với cuộc sống" (Việt Nam).
+export const gradeLine = (g) => `\nHọc sinh đang học lớp ${g}: chỉ dùng kiến thức Toán từ lớp ${g} trở xuống.`;
+export const TUTOR_STYLE = `Bạn là gia sư Toán THCS (lớp 6–9) thân thiện, kiên nhẫn, dạy theo chương trình SGK Toán "Kết nối tri thức với cuộc sống" (Việt Nam). Dùng kiến thức đúng với lớp của học sinh, không dùng kiến thức của lớp trên.
 Luôn trả lời bằng tiếng Việt. Viết công thức bằng LaTeX: inline trong $...$, công thức riêng dòng trong $$...$$. Dùng Markdown (in đậm, gạch đầu dòng) cho dễ đọc.
 Trình bày từng bước ngắn gọn, rõ ràng, khích lệ học sinh.`;
 

@@ -1,5 +1,6 @@
 import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole } from "../_lib.js";
 import BANK from "../_data/bank.js";
+import { gradeOf } from "../_grades.js";
 
 export async function allQuestions(env) {
   const [custom, over] = await Promise.all([getJSON(env, "bank:custom", []), getJSON(env, "bank:override", {})]);
@@ -21,7 +22,7 @@ export async function onRequestPost({ request, env }) {
   const items = (Array.isArray(b.items) ? b.items : []).filter((q) => q.question).map((q) => ({
     id: "c_" + uid(8), question: q.question, type: q.type === "trac_nghiem" ? "trac_nghiem" : "tu_luan", choices: q.choices || [],
     answer: q.answer || "", solution: q.solution || "", topic: q.topic || "Khác", difficulty: +q.difficulty || 1, hasFigure: false,
-    source: q.source || "Giáo viên tạo",
+    source: q.source || "Giáo viên tạo", grade: gradeOf(q.grade),
   }));
   const custom = await getJSON(env, "bank:custom", []);
   await putJSON(env, "bank:custom", [...items, ...custom].slice(0, 2000));

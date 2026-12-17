@@ -1,3 +1,4 @@
+import { gradeOf } from "../_grades.js";
 import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole } from "../_lib.js";
 
 export async function onRequest({ request, env }) {
@@ -14,7 +15,7 @@ export async function onRequest({ request, env }) {
     if (!b.name?.trim()) return bad("Thiếu tên học sinh.");
     let code;
     do code = uid(6); while (students.some((s) => s.code === code));
-    const s = { id: uid(), name: b.name.trim().slice(0, 80), className: (b.className || "").slice(0, 40), note: (b.note || "").slice(0, 500), code, createdAt: Date.now() };
+    const s = { id: uid(), name: b.name.trim().slice(0, 80), className: (b.className || "").slice(0, 40), note: (b.note || "").slice(0, 500), grade: gradeOf(b.grade || String(b.className || "").match(/[6-9]/)?.[0]), code, createdAt: Date.now() };
     students.push(s);
     await putJSON(env, "students", students);
     return json(s);
@@ -23,6 +24,7 @@ export async function onRequest({ request, env }) {
     const s = students.find((x) => x.id === b.id);
     if (!s) return bad("Không tìm thấy.", 404);
     for (const k of ["name", "className", "note"]) if (typeof b[k] === "string") s[k] = b[k].slice(0, 500);
+    if (b.grade) s.grade = gradeOf(b.grade);
     if (b.resetCode) { let code; do code = uid(6); while (students.some((x) => x.code === code)); s.code = code; }
     await putJSON(env, "students", students);
     return json(s);

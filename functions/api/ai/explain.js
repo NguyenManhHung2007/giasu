@@ -1,4 +1,5 @@
-import { json, bad, readBody, getSession, gemini, TUTOR_STYLE } from "../../_lib.js";
+import { gradeOf } from "../../_grades.js";
+import { json, bad, readBody, getSession, gemini, TUTOR_STYLE, gradeLine } from "../../_lib.js";
 import { allQuestions } from "../bank.js";
 
 // mode: "hint" (gợi ý, không lộ đáp án) | "solution" (giải chi tiết) | "mistake" (phân tích lỗi trong bài làm)
@@ -18,7 +19,7 @@ export async function onRequestPost({ request, env }) {
     similar: "Tạo 1 bài tập tương tự (cùng dạng, số liệu khác) để học sinh luyện thêm, kèm lời giải ngắn ở cuối trong mục **Lời giải** .",
   }[mode] || "Giải chi tiết.";
   const text = await gemini(env, {
-    system: TUTOR_STYLE,
+    system: TUTOR_STYLE + gradeLine(gradeOf(q?.grade || sess.grade || b.grade)),
     prompt: `${task}\n\nĐề bài:\n${question}${ref}${b.studentAnswer ? `\n\nBài làm của học sinh:\n${String(b.studentAnswer).slice(0, 4000)}` : ""}`,
   }).catch((e) => ({ error: e.message }));
   if (text.error) return bad(text.error, 502);

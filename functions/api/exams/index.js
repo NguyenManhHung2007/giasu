@@ -1,7 +1,7 @@
 import { json, bad, getJSON, getSession } from "../../_lib.js";
 import EXAMS from "../../_data/exams.js";
 
-const meta = (e) => ({ id: e.id, title: e.title, group: e.group, source: e.source, duration: e.duration, totalPoints: e.totalPoints,
+const meta = (e) => ({ grade: e.grade || 9, id: e.id, title: e.title, group: e.group, source: e.source, duration: e.duration, totalPoints: e.totalPoints,
   questionCount: e.sections.reduce((s, x) => s + x.questions.length, 0), hasMcq: e.sections.some((s) => s.questions.some((q) => q.type === "trac_nghiem")) });
 
 // Danh sách đề. HS: kèm điểm cao nhất của mình. GV: kèm kết quả của từng HS.
