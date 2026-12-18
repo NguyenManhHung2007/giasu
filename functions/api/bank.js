@@ -1,10 +1,15 @@
 import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole } from "../_lib.js";
+import { checkQuestions } from "../_aicheck.js";
 import BANK from "../_data/bank.js";
 import { gradeOf } from "../_grades.js";
 
 export async function allQuestions(env) {
   const [custom, over] = await Promise.all([getJSON(env, "bank:custom", []), getJSON(env, "bank:override", {})]);
-  return [...custom, ...BANK.map((q) => (over[q.id] ? { ...q, ...over[q.id], edited: true } : q))];
+  // Câu AI tự lưu khi luyện tập (id c_) trước khi có bộ lọc: ẩn câu lỗi, sửa lệnh LaTeX bịa.
+  const auto = (q) => String(q.source || "").startsWith("AI tạo khi luyện tập") && !q.edited;
+  const ai = checkQuestions(custom.filter(auto)).good;
+  const mine = custom.filter((q) => !auto(q));
+  return [...mine, ...ai, ...BANK.map((q) => (over[q.id] ? { ...q, ...over[q.id], edited: true } : q))];
 }
 export const strip = ({ answer, solution, ...q }) => q;
 
@@ -37,11 +42,13 @@ export async function onRequestPut({ request, env }) {
   const patch = {};
   for (const k of ["question", "answer", "solution", "topic"]) if (typeof b[k] === "string") patch[k] = b[k].slice(0, 8000);
   if (b.difficulty) patch.difficulty = Math.max(1, Math.min(3, +b.difficulty));
+  if (b.type === "trac_nghiem" || b.type === "tu_luan") patch.type = b.type;
+  if (Array.isArray(b.choices)) patch.choices = b.type === "tu_luan" ? [] : b.choices.map((c) => String(c).slice(0, 1000)).slice(0, 6);
   if (String(b.id).startsWith("c_")) {
     const custom = await getJSON(env, "bank:custom", []);
     const q = custom.find((x) => x.id === b.id);
     if (!q) return bad("Không tìm thấy.", 404);
-    Object.assign(q, patch);
+    Object.assign(q, patch, { edited: true });
     await putJSON(env, "bank:custom", custom);
     return json(q);
   }

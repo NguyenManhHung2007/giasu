@@ -62,6 +62,8 @@ function confetti() {
 // - Dấu \ bị nhân đôi (\\begin, \\frac) làm KaTeX hiện "begincases"
 // - Công thức thiếu dấu $ (hay gặp ở phương án trắc nghiệm)
 const TEXCMD = "begin|end|frac|dfrac|tfrac|sqrt|cdot|times|div|le|ge|leq|geq|neq|ne|pi|alpha|beta|gamma|Delta|delta|text|textbf|left|right|Rightarrow|Leftrightarrow|Leftarrow|iff|implies|pm|mp|infty|circ|angle|triangle|widehat|overline|sin|cos|tan|cot|in|notin|mathbb|quad|qquad|approx|perp|parallel|cup|cap|emptyset|varnothing|cdots|ldots|dots|hat|vec|log|max|min|sim|equiv|over|limits|sum|prod|int|lt|gt|%";
+// Lệnh "bịa" mà model nhẹ đôi khi viết (câu cũ đã lưu trong kho) → đổi sang lệnh chuẩn
+const KMACROS = { "\\raiz": "\\sqrt", "\\rox": "\\approx", "\\aprox": "\\approx", "\\can": "\\sqrt" };
 const VN = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 function fixTex(s) {
   s = String(s ?? "")
@@ -79,7 +81,7 @@ function md(text) {
   html = html.replace(/<script/gi, "&lt;script").replace(/ on\w+=/gi, " data-x=");
   return html.replace(/@@M(\d+)@@/g, (_, i) => {
     const [tex, display] = maths[+i];
-    try { return window.katex ? katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false }) : esc(tex); } catch { return esc(tex); }
+    try { return window.katex ? katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false, macros: KMACROS }) : esc(tex); } catch { return esc(tex); }
   });
 }
 const mdi = (t) => md(t).replace(/^<p>([\s\S]*)<\/p>\s*$/, "$1");
@@ -308,13 +310,17 @@ function editQuestion(q, done) {
   d.className = "badge-pop";
   d.innerHTML = `<div class="card" style="max-width:700px;width:95%;text-align:left;max-height:90vh;overflow:auto"><h2>Sửa câu hỏi</h2>
     <label>Đề bài</label><textarea id="eq" style="min-height:120px">${esc(q.question)}</textarea>
-    <label>Đáp án</label><input type="text" id="ea" value="${esc(q.answer)}">
+    <label>Dạng</label><select id="ey"><option value="tu_luan">Tự luận</option><option value="trac_nghiem" ${q.type === "trac_nghiem" ? "selected" : ""}>Trắc nghiệm</option></select>
+    <div id="ecw"><label>Các phương án (mỗi dòng một phương án, không ghi "A.")</label><textarea id="ec" style="min-height:90px">${esc((q.choices || []).join("\n"))}</textarea></div>
+    <label>Đáp án <span class="small muted" style="font-weight:400">(trắc nghiệm ghi A, B, C hoặc D)</span></label><input type="text" id="ea" value="${esc(q.answer)}">
     <label>Lời giải</label><textarea id="es" style="min-height:140px">${esc(q.solution)}</textarea>
     <div class="row"><div><label>Chủ đề</label><select id="et">${TOPICS.map((t) => `<option ${t === q.topic ? "selected" : ""}>${t}</option>`).join("")}</select></div>
     <div class="auto"><label>Mức độ</label><select id="ed">${[1, 2, 3].map((x) => `<option value="${x}" ${x == q.difficulty ? "selected" : ""}>${DIFF[x]}</option>`).join("")}</select></div></div>
     <p class="small muted">Viết công thức trong $...$, ví dụ $x^2 - 5x + 6 = 0$.</p>
     <div class="row"><button class="btn ok auto" id="esv">Lưu</button><button class="btn ghost auto" id="eai">🤖 Nhờ AI giải lại</button><button class="btn white auto" id="ecl">Huỷ</button></div></div>`;
   document.body.appendChild(d);
+  const ety = () => ($("#ecw").style.display = $("#ey").value === "trac_nghiem" ? "" : "none");
+  ety(); $("#ey").onchange = ety;
   $("#ecl").onclick = () => d.remove();
   $("#eai").onclick = async () => {
     $("#eai").disabled = true; $("#eai").innerHTML = '<span class="spin"></span>';
@@ -322,7 +328,10 @@ function editQuestion(q, done) {
     $("#eai").disabled = false; $("#eai").textContent = "🤖 Nhờ AI giải lại";
   };
   $("#esv").onclick = async () => {
-    const patch = { id: q.id, question: $("#eq").value, answer: $("#ea").value, solution: $("#es").value, topic: $("#et").value, difficulty: +$("#ed").value };
+    const type = $("#ey").value;
+    const choices = type === "trac_nghiem" ? $("#ec").value.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 4) : [];
+    if (type === "trac_nghiem" && choices.length < 2) return toast("Trắc nghiệm cần ít nhất 2 phương án");
+    const patch = { id: q.id, question: $("#eq").value, type, choices, answer: $("#ea").value, solution: $("#es").value, topic: $("#et").value, difficulty: +$("#ed").value };
     try { await api("bank", { method: "PUT", body: patch }); Object.assign(q, patch, { edited: true }); d.remove(); toast("Đã lưu"); done && done(); } catch (e) { toast(e.message); }
   };
 }
@@ -344,12 +353,20 @@ async function generatePage() {
     const btn = $("#go"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Gemini đang soạn…';
     try {
       const items = await api("ai/generate", { body: { grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value, extra: $("#gx").value } });
-      $("#out").innerHTML = `<div class="card"><div class="row"><h2>${items.length} câu mới</h2><button class="btn ok auto" id="save">💾 Lưu tất cả vào kho</button></div>${items.map((q, i) => qHTML(q, i, { body: `${choicesHTML(q)}<div class="fb info md"><b>Đáp án:</b> ${mdi(q.answer)}<br>${md(q.solution)}</div><label class="small"><input type="checkbox" class="keep" data-i="${i}" checked> Giữ câu này</label>` })).join("")}</div>`;
-      $("#save").onclick = async () => {
-        const keep = $$(".keep").filter((c) => c.checked).map((c) => items[+c.dataset.i]);
-        await api("bank", { body: { items: keep } }); state.bank = null;
-        toast(`Đã lưu ${keep.length} câu vào kho`); $("#save").disabled = true;
+      const keep = items.map(() => true);
+      const draw = () => {
+        $("#out").innerHTML = `<div class="card"><div class="row"><h2>${items.length} câu mới</h2><button class="btn ok auto" id="save">💾 Lưu các câu đã chọn vào kho</button></div>
+        <p class="small muted">AI có thể sai: đọc lại từng câu, bấm ✏️ Sửa để chỉnh đề, phương án, đáp án hoặc lời giải trước khi lưu.</p>${items.map((q, i) => qHTML(q, i, { body: `${choicesHTML(q)}<div class="fb info md"><b>Đáp án:</b> ${mdi(q.answer)}<br>${md(q.solution)}</div><div class="row" style="margin-top:8px"><label class="small auto" style="margin:0"><input type="checkbox" class="keep" data-i="${i}" ${keep[i] ? "checked" : ""}> Giữ câu này</label><button class="btn sm white auto" data-ged="${i}">✏️ Sửa</button>${q.edited ? '<span class="tag ok auto">đã sửa</span>' : ""}</div>` })).join("")}</div>`;
+        $$(".keep").forEach((c) => (c.onchange = () => (keep[+c.dataset.i] = c.checked)));
+        $$("[data-ged]").forEach((b) => (b.onclick = () => editPicked(items, +b.dataset.ged, draw, { bank: true })));
+        $("#save").onclick = async () => {
+          const list = items.filter((_, i) => keep[i]);
+          if (!list.length) return toast("Chưa chọn câu nào");
+          await api("bank", { body: { items: list } }); state.bank = null;
+          toast(`Đã lưu ${list.length} câu vào kho`); $("#save").disabled = true;
+        };
       };
+      draw();
     } catch (e) { toast(e.message, 5000); }
     btn.disabled = false; btn.innerHTML = "✨ Tạo bài";
   };
@@ -528,7 +545,7 @@ function cropImage(src, box, max = 900) {
 }
 
 // Sửa một câu trong bài sắp giao (không đụng tới kho)
-function editPicked(picked, i, done) {
+function editPicked(picked, i, done, opts = {}) {
   const q = picked[i];
   let image = q.image || "";
   const d = document.createElement("div");
@@ -543,15 +560,16 @@ function editPicked(picked, i, done) {
     <label>Hình vẽ ${q.figureNote ? `<span class="small muted" style="font-weight:400">(AI mô tả: ${esc(q.figureNote)})</span>` : ""}</label>
     <div id="pim"></div>
     <div class="row"><label class="btn sm white auto" style="margin:0">📷 ${image ? "Thay ảnh hình" : "Thêm ảnh hình"}<input type="file" accept="image/*" hidden id="pif"></label><button class="btn sm white auto" id="pir">Bỏ ảnh hình</button></div>
-    <p class="small muted">Công thức viết trong $...$, ví dụ $x^2 - 5x + 6 = 0$. Sửa ở đây chỉ áp dụng cho bài giao này.</p>
+    <p class="small muted">Công thức viết trong $...$, ví dụ $x^2 - 5x + 6 = 0$. ${opts.bank ? "Trắc nghiệm: đáp án ghi A, B, C hoặc D." : "Sửa ở đây chỉ áp dụng cho bài giao này."}</p>
     <div class="md small" id="pv"></div>
     <div class="row"><button class="btn ok auto" id="psv">Lưu</button><button class="btn ghost auto" id="pai">🤖 Nhờ AI giải lại</button><button class="btn white auto" id="pcl">Huỷ</button></div></div>`;
   document.body.appendChild(d);
   const drawImg = () => { $("#pim").innerHTML = image ? `<img class="qimg" src="${image}">` : '<span class="small muted">Chưa có ảnh hình.</span>'; $("#pir").style.display = image ? "" : "none"; };
-  const prev = () => { $("#pv").innerHTML = `<div class="fb info"><b>Xem trước:</b> ${md($("#pq").value)}</div>`; };
+  const prev = () => { $("#pv").innerHTML = `<div class="fb info"><b>Xem trước:</b> ${md($("#pq").value)}${$("#py").value === "trac_nghiem" ? $("#pc").value.split("\n").filter((x) => x.trim()).map((c, k) => `<div>${"ABCD"[k]}. ${mdi(c)}</div>`).join("") : ""}<div><b>Đáp án:</b> ${mdi($("#pa").value)}</div>${md($("#ps").value)}</div>`; };
   const ty = () => ($("#pcw").style.display = $("#py").value === "trac_nghiem" ? "" : "none");
   drawImg(); prev(); ty();
-  $("#py").onchange = ty; $("#pq").oninput = prev;
+  if (opts.bank) { $("#pp").parentElement.style.display = "none"; $("#pim").previousElementSibling.style.display = $("#pim").style.display = $("#pif").closest(".row").style.display = "none"; }
+  $("#py").onchange = () => { ty(); prev(); }; ["#pq", "#pc", "#pa", "#ps"].forEach((id) => ($(id).oninput = prev));
   $("#pif").onchange = async (ev) => { if (ev.target.files[0]) { image = await resizeImage(ev.target.files[0], 900); drawImg(); } };
   $("#pir").onclick = () => { image = ""; drawImg(); };
   $("#pcl").onclick = () => d.remove();

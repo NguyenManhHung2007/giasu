@@ -218,3 +218,23 @@ a.db-cta:hover{border-color:var(--brand)}
 .db-uses .tag{text-decoration:none}
 @media print{.db-kt{break-inside:avoid}.db-group{break-before:page;box-shadow:none;border:0}.db-uses{display:none}}
 .db-map td:nth-child(2){min-width:210px}.db-map td:nth-child(3){white-space:nowrap}
+
+/* Thư viện PDF */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.docs h3.dk{font-size:15px;margin:16px 0 8px}
+.files{display:grid;gap:8px}
+.file{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
+.file:hover{border-color:var(--brand);background:#eef2ff}
+.file .fi{font-size:22px}
+.file .fm{flex:1;min-width:0}
+.file .fm b{display:block;font-weight:600;font-size:14px}
+.file .fm small{color:var(--muted);font-size:12px}
+.file .fa{display:flex;gap:6px;flex-shrink:0}
+@media (max-width:700px){.file{flex-wrap:wrap}.file .fa{width:100%}.file .fa .btn{flex:1;text-align:center}}
+.pdfpop .card{max-width:1000px;width:96%;height:92vh;display:flex;flex-direction:column;text-align:left;padding:12px}
+.pdfpop iframe{flex:1;width:100%;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#fff}
+.pdfbar{display:flex;align-items:center;gap:8px}
+.pdfbar b{flex:1;min-width:0}
+.pdfbar .btn{width:auto;flex:0 0 auto}
