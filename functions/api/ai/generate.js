@@ -1,6 +1,7 @@
 import { json, bad, readBody, getSession, gemini, TUTOR_STYLE, gradeLine, getJSON, putJSON } from "../../_lib.js";
 import { GRADES, gradeOf } from "../../_grades.js";
 import { allQuestions } from "../bank.js";
+import { checkQuestions } from "../../_aicheck.js";
 
 export const TOPICS = GRADES[9].topics; // giữ cho mã cũ
 
@@ -20,17 +21,22 @@ export async function onRequestPost({ request, env }) {
     `loại: ${type === "tron" ? "trộn trắc nghiệm 4 phương án và tự luận" : type === "trac_nghiem" ? "trắc nghiệm 4 phương án" : "tự luận"}. ` +
     `${b.extra ? "Yêu cầu thêm của giáo viên: " + String(b.extra).slice(0, 500) + ". " : ""}` +
     `Bám sát chương trình SGK Kết nối tri thức và phong cách đề kiểm tra của các trường THCS (TP.HCM, Hà Nội và các tỉnh). Ưu tiên bài gắn thực tế. Không cần hình vẽ (mô tả bằng lời nếu cần). ` +
-    `Số liệu phải đẹp, đáp án phải chính xác: hãy giải nháp và kiểm tra kỹ TRƯỚC khi viết, chỉ ghi lời giải cuối cùng gọn gàng, tuyệt đối không ghi suy nghĩ nháp hay câu kiểu "chờ chút", "sửa lại". ` +
+    `Số liệu phải đẹp, đáp án phải chính xác: hãy giải nháp và kiểm tra kỹ TRƯỚC khi viết, chỉ ghi lời giải cuối cùng gọn gàng theo từng bước, không chào hỏi, tuyệt đối không ghi suy nghĩ nháp hay câu kiểu "chờ chút", "sửa lại". Viết lời giải xong rồi mới ghi answer, answer phải khớp kết luận của lời giải. ` +
     `Với trắc nghiệm: choices là 4 phương án không có chữ "A." đầu, đúng 1 phương án đúng, answer là A/B/C/D. ` +
-    `MỌI công thức (kể cả trong choices) phải đặt trong $...$; dùng đúng một dấu \\ trước lệnh LaTeX (vd \\frac, \\begin{cases}), xuống dòng trong hệ dùng \\\\.\n\n` +
+    `MỌI công thức (kể cả trong choices) phải đặt trong $...$; chỉ dùng lệnh LaTeX chuẩn (\\sqrt cho căn, \\approx cho xấp xỉ, \\frac, \\cdot, \\begin{cases}), dùng đúng một dấu \\ trước lệnh, xuống dòng trong hệ dùng \\\\.\n\n` +
     (samples.length ? `Một vài bài mẫu từ đề cương của các trường:\n${samples.map((q, i) => `${i + 1}. ${q.question}`).join("\n")}` : "");
+  const ask = (n) => gemini(env, {
+    system: TUTOR_STYLE + gradeLine(grade), prompt: n === count ? prompt : prompt.replace(`Tạo ${count} bài`, `Tạo ${n} bài`), temperature: 0.5, maxTokens: 8192,
+    schema: { type: "ARRAY", items: { type: "OBJECT", properties: {
+      question: { type: "STRING" }, type: { type: "STRING", enum: ["tu_luan", "trac_nghiem"] }, choices: { type: "ARRAY", items: { type: "STRING" } },
+      solution: { type: "STRING" }, answer: { type: "STRING" } }, required: ["question", "type", "choices", "solution", "answer"],
+      propertyOrdering: ["question", "type", "choices", "solution", "answer"] } },
+  });
   try {
-    const items = await gemini(env, {
-      system: TUTOR_STYLE + gradeLine(grade), prompt, temperature: 0.8, maxTokens: 8192,
-      schema: { type: "ARRAY", items: { type: "OBJECT", properties: {
-        question: { type: "STRING" }, type: { type: "STRING", enum: ["tu_luan", "trac_nghiem"] }, choices: { type: "ARRAY", items: { type: "STRING" } },
-        answer: { type: "STRING" }, solution: { type: "STRING" } }, required: ["question", "type", "choices", "answer", "solution"] } },
-    });
+    // Lọc câu lỗi (LaTeX lạ, lời giải tự sửa, đáp án mâu thuẫn); thiếu thì hỏi thêm đúng 1 lần.
+    let items = checkQuestions(await ask(count)).good;
+    if (items.length < count) items = items.concat(checkQuestions(await ask(count - items.length).catch(() => [])).good).slice(0, count);
+    if (!items.length) return bad("AI tạo câu chưa đạt (đáp án không khớp lời giải). Bấm tạo lại nhé.", 502);
     const out = items.map((q, i) => ({ ...q, id: "g_" + Date.now().toString(36) + i, topic, difficulty, grade, hasFigure: false, source: "Gemini tạo" }));
     // Luyện tập: lưu câu AI vừa tạo vào kho chung của khối để lần sau dùng lại, đỡ tốn lượt gọi Gemini.
     if (b.save) {

@@ -76,7 +76,7 @@
       return body + "</div>";
     };
     return `<div class="paper">
-      <div class="ex-head"><div><div class="small muted">${esc(e.source)}${e.url ? ` · <a class="no-print" href="${esc(e.url)}" target="_blank" rel="noopener">xem đề gốc</a>` : ""}</div><h2>${esc(e.title)}</h2></div><div class="small" style="text-align:right">Thời gian: <b>${e.duration} phút</b><br>Tổng: <b>${pts(e.totalPoints)}</b></div></div>
+      <div class="ex-head"><div><div class="small muted">${esc(e.source)}${e.url ? ` · <a class="no-print" href="${esc(e.url)}" target="_blank" rel="noopener">📄 đề gốc (PDF)</a>` : ""}</div><h2>${esc(e.title)}</h2></div><div class="small" style="text-align:right">Thời gian: <b>${e.duration} phút</b><br>Tổng: <b>${pts(e.totalPoints)}</b></div></div>
       ${e.sections.map((s, si) => `${e.sections.length > 1 || s.title !== "Tự luận" ? `<h3 class="ex-sec">${esc(s.title)}</h3>` : ""}${s.questions.map((q, qi) => qHTML(q, si, qi)).join("")}`).join("")}
       <div class="ex-end">— HẾT —</div></div>`;
   }
@@ -107,7 +107,7 @@
         return `<tr><td><b>${esc(r.name)}</b></td><td>${new Set(r.attempts.map((a) => a.examId)).size}</td><td>${avg.toFixed(1)}/10</td><td class="small">${esc(allEx.find((e) => e.id === last.examId)?.title || "")}: <b>${last.score}/${last.total}</b> (${new Date(last.finishedAt).toLocaleDateString("vi-VN")})</td></tr>`;
       }).join("")}</table><p class="small muted">Điểm tự luận do AI chấm, thầy cô chấm hoặc học sinh tự chấm (tuỳ học sinh chọn khi nộp).</p>`}</div>`;
     }
-    if (exams.length) html += `<details class="card"><summary style="cursor:pointer"><b>📂 Thêm đề thi lớp ${G} của TP.HCM, Hà Nội và các tỉnh</b> <span class="small muted">(link sang thcs.toanmath.com)</span></summary><div style="margin-top:10px">${ctx.docsHTML(G).replace('class="card docs"', 'class="docs"')}</div></details>`;
+    if (exams.length) html += `<details class="card"><summary style="cursor:pointer"><b>📂 Thêm đề thi lớp ${G} của TP.HCM, Hà Nội và các tỉnh</b> <span class="small muted">(file PDF, xem và tải ngay)</span></summary><div style="margin-top:10px">${ctx.docsHTML(G).replace('class="card docs"', 'class="docs"')}</div></details>`;
     view().innerHTML = html;
     if (document.getElementById("docs")) ctx.bindDocs(G);
   }

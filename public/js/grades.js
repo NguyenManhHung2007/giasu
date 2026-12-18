@@ -1,4 +1,4 @@
-/* Dạy Tốt Học Tốt – trang chủ, trang từng khối lớp 6–9 và thư viện tài liệu (link sang thcs.toanmath.com). */
+/* Dạy Tốt Học Tốt – trang chủ, trang từng khối lớp 6–9 và thư viện đề thi, tài liệu (PDF lưu trên web). */
 "use strict";
 
 // Dữ liệu chủ đề lấy từ /api/grades (tĩnh, trình duyệt lưu đệm). Bản dự phòng nếu chưa tải được.
@@ -18,45 +18,47 @@ function curGrade() {
 }
 function setGrade(g) { localStorage.setItem("grade", g); }
 
-// ---------- Thư viện tài liệu thcs.toanmath.com ----------
-const TM = "https://thcs.toanmath.com/";
-const REGIONS = [["hcm", "🏙️ TP.HCM", "TP HCM"], ["hn", "🏛️ Hà Nội", "Hà Nội"], ["tinh", "🗺️ Tỉnh khác", ""]];
-const PROVINCES = ["Hải Phòng", "Đà Nẵng", "Huế", "Cần Thơ", "An Giang", "Bắc Ninh", "Cà Mau", "Cao Bằng", "Đắk Lắk", "Điện Biên", "Đồng Nai", "Đồng Tháp", "Gia Lai", "Hà Tĩnh", "Hưng Yên", "Khánh Hòa", "Lai Châu", "Lâm Đồng", "Lạng Sơn", "Lào Cai", "Nghệ An", "Ninh Bình", "Phú Thọ", "Quảng Ngãi", "Quảng Ninh", "Quảng Trị", "Sơn La", "Tây Ninh", "Thái Nguyên", "Thanh Hóa", "Tuyên Quang", "Vĩnh Long"];
-// [nhãn, mục trên toanmath, từ khoá tìm kiếm]
-function docKinds(g) {
-  const k = [
-    ["📝 Đề giữa học kì 1", `de-thi-giua-hk1-toan-${g}`, "giữa học kì 1"],
-    ["📝 Đề cuối học kì 1", `de-thi-hk1-toan-${g}`, "học kì 1"],
-    ["📝 Đề giữa học kì 2", `de-thi-giua-hk2-toan-${g}`, "giữa học kì 2"],
-    ["📝 Đề cuối học kì 2", `de-thi-hk2-toan-${g}`, "học kì 2"],
-    ["📒 Đề cương ôn tập", `de-cuong-on-tap-toan-${g}`, "đề cương"],
-    ["📊 Khảo sát chất lượng", `khao-sat-chat-luong-toan-${g}`, "khảo sát"],
-    ["🏅 Đề học sinh giỏi", `de-thi-hsg-toan-${g}`, "học sinh giỏi"],
-  ];
-  if (g === 9) k.push(["🎯 Đề thi vào lớp 10", "de-thi-tuyen-sinh-lop-10-mon-toan", "tuyển sinh lớp 10"]);
-  return k;
+// ---------- Thư viện đề thi và tài liệu (file PDF lưu ngay trên web, /tl/<lớp>/...) ----------
+const REGIONS = [["hcm", "🏙️ TP.HCM"], ["hn", "🏛️ Hà Nội"], ["tinh", "🗺️ Tỉnh khác"], ["tl", "📚 Tài liệu"]];
+const KINDS = { gk1: "📝 Giữa học kì 1", ck1: "📝 Cuối học kì 1", gk2: "📝 Giữa học kì 2", ck2: "📝 Cuối học kì 2", dc: "📒 Đề cương ôn tập", ks: "📊 Khảo sát chất lượng", hsg: "🏅 Học sinh giỏi", v10: "🎯 Thi vào lớp 10", tl: "📚 Tài liệu học tập", tl10: "📘 Ôn thi vào lớp 10" };
+let LIB = null;
+async function loadLib() {
+  if (!LIB) try { LIB = await (await fetch("/tl/index.json")).json(); } catch { LIB = []; }
+  return LIB;
 }
-// toanmath không chia mục theo tỉnh (tỉnh chỉ có trong tên bài), nên lọc theo tỉnh bằng Google giới hạn trong trang này.
-const regionURL = (g, kw, place) => "https://www.google.com/search?q=" + encodeURIComponent(`site:thcs.toanmath.com "Toán ${g}" ${kw} "${place}"`);
-
 function docsHTML(g) {
-  return `<div class="card docs" id="docs"><h2>📂 Tài liệu và đề thi Toán ${g}</h2>
-    <p class="small muted" style="margin-top:-6px">Nguồn: <a href="${TM}" target="_blank" rel="noopener">thcs.toanmath.com</a>. Web chỉ dẫn đường link (mở tab mới), không sao chép tài liệu. Chọn nơi rồi chọn loại đề.</p>
+  return `<div class="card docs" id="docs"><h2>📂 Đề thi và tài liệu Toán ${g}</h2>
+    <p class="small muted" style="margin-top:-6px">Bấm 👁 Xem để mở đề ngay trên web, hoặc ⬇ Tải về để in.</p>
     <div class="tabs" id="rg">${REGIONS.map(([k, t]) => `<button data-r="${k}" class="${k === "hcm" ? "on" : ""}">${t}</button>`).join("")}</div>
-    <div id="prov" style="display:none;margin-bottom:10px"><select id="provs">${PROVINCES.map((p) => `<option>${p}</option>`).join("")}</select></div>
-    <div class="grid g4 doclinks" id="dl"></div>
-    <details style="margin-top:12px"><summary class="small" style="cursor:pointer;color:var(--brand)">📚 Xem tất cả tỉnh thành (theo mục của toanmath)</summary>
-      <div class="grid g4 doclinks" style="margin-top:8px">${docKinds(g).map(([t, slug]) => `<a class="doclink" href="${TM}${slug}" target="_blank" rel="noopener">${t}</a>`).join("")}<a class="doclink" href="${TM}tai-lieu-toan-${g}" target="_blank" rel="noopener">📚 Tài liệu Toán ${g}</a>${g === 9 ? `<a class="doclink" href="${TM}tai-lieu-toan-on-thi-vao-lop-10" target="_blank" rel="noopener">📘 Tài liệu ôn thi vào 10</a>` : ""}</div></details></div>`;
+    <div class="chips" id="kf"></div><div id="dl"><div class="muted small">Đang tải…</div></div></div>`;
 }
-function bindDocs(g) {
-  let reg = "hcm";
+function pdfViewer(f, title) {
+  const d = document.createElement("div");
+  d.className = "badge-pop pdfpop";
+  d.innerHTML = `<div class="card"><div class="pdfbar"><b>${esc(title)}</b><a class="btn sm white" href="${f}" target="_blank" rel="noopener">↗ Toàn màn hình</a><a class="btn sm ghost" href="${f}" download>⬇ Tải về</a><button class="btn sm red" id="pdfx">✕</button></div><iframe src="${f}#view=FitH" title="${esc(title)}"></iframe></div>`;
+  document.body.appendChild(d);
+  const close = () => d.remove();
+  d.querySelector("#pdfx").onclick = close;
+  d.onclick = (e) => { if (e.target === d) close(); };
+}
+async function bindDocs(g) {
+  const all = (await loadLib()).filter((x) => x.g === g);
+  if (!document.getElementById("docs")) return;
+  let reg = "hcm", kind = "";
+  const mobile = matchMedia("(max-width: 700px)").matches;
   const draw = () => {
-    const place = reg === "tinh" ? $("#provs").value : REGIONS.find((r) => r[0] === reg)[2];
-    $("#prov").style.display = reg === "tinh" ? "" : "none";
-    $("#dl").innerHTML = docKinds(g).map(([t, , kw]) => `<a class="doclink" href="${regionURL(g, kw, place)}" target="_blank" rel="noopener">${t}<small>${esc(place)}</small></a>`).join("");
+    const pool = all.filter((x) => (reg === "tl" ? x.r === "all" : x.r === reg));
+    const kinds = Object.keys(KINDS).filter((k) => pool.some((x) => x.k === k));
+    if (kind && !kinds.includes(kind)) kind = "";
+    $("#kf").innerHTML = kinds.length > 1 ? `<button class="chip ${kind ? "" : "on"}" data-k="">Tất cả</button>` + kinds.map((k) => `<button class="chip ${k === kind ? "on" : ""}" data-k="${k}">${KINDS[k]}</button>`).join("") : "";
+    $$("#kf .chip").forEach((b) => (b.onclick = () => { kind = b.dataset.k; draw(); }));
+    const show = kinds.filter((k) => !kind || k === kind);
+    $("#dl").innerHTML = !pool.length ? '<div class="empty">Mục này chưa có file.</div>' : show.map((k) => `<h3 class="dk">${KINDS[k]}</h3><div class="files">${pool.filter((x) => x.k === k).map((x) => `
+      <div class="file"><span class="fi">📄</span><div class="fm"><b>${esc(x.t)}</b><small>${reg === "tinh" ? esc(x.p) + " · " : ""}${x.n} trang · ${x.s} MB</small></div>
+      <div class="fa">${mobile ? `<a class="btn sm ghost" href="${x.f}" target="_blank" rel="noopener">👁 Xem</a>` : `<button class="btn sm ghost" data-v="${x.f}" data-t="${esc(x.t)}">👁 Xem</button>`}<a class="btn sm white" href="${x.f}" download>⬇ Tải về</a></div></div>`).join("")}</div>`).join("");
+    $$("#dl [data-v]").forEach((b) => (b.onclick = () => pdfViewer(b.dataset.v, b.dataset.t)));
   };
-  $$("#rg button").forEach((b) => (b.onclick = () => { reg = b.dataset.r; $$("#rg button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
-  $("#provs").onchange = draw;
+  $$("#rg button").forEach((b) => (b.onclick = () => { reg = b.dataset.r; kind = ""; $$("#rg button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
   draw();
 }
 
@@ -119,7 +121,7 @@ async function publicPage() {
       <div class="card"><b>🎯 Luyện tập theo chủ đề</b><p class="small muted">Mỗi câu đúng được XP, giữ chuỗi ngày học, nhận huy hiệu.</p></div>
       <div class="card"><b>📝 Luyện đề như thi thật</b><p class="small muted">Có đồng hồ, chụp ảnh bài làm, AI hoặc thầy cô chấm.</p></div>
       <div class="card"><b>🤖 Gia sư AI</b><p class="small muted">Gợi ý từng bước, chỉ ra chỗ sai, chụp ảnh bài để hỏi.</p></div>
-      <div class="card"><b>📂 Đề thi các tỉnh</b><p class="small muted">Đề giữa kì, cuối kì, HSG, vào 10 của TP.HCM, Hà Nội, 34 tỉnh thành.</p></div>
-    </div></main><footer class="pubfoot small muted">Dạy Tốt Học Tốt · Toán THCS theo SGK Kết nối tri thức · Tài liệu tham khảo từ thcs.toanmath.com</footer></div>`;
+      <div class="card"><b>📂 Đề thi các tỉnh</b><p class="small muted">Đề giữa kì, cuối kì, HSG, vào 10 của TP.HCM, Hà Nội và các tỉnh, xem và tải ngay trên web.</p></div>
+    </div></main><footer class="pubfoot small muted">Dạy Tốt Học Tốt · Toán THCS theo SGK Kết nối tri thức</footer></div>`;
   scrollTo(0, 0);
 }

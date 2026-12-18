@@ -7,7 +7,7 @@ GROUPS = {
     "hcm": ("Bộ 15 đề ôn tập cuối kì 1 (ma trận Sở GD&ĐT TP.HCM)", "Bộ đề của ThS. Trương Trần Thu Thủy"),
     "tk": ("Đề kiểm tra giữa kì 1 – THCS Thạch Khê (Hà Tĩnh)", "UBND xã Thạch Khê – Trường THCS Thạch Khê"),
     "lts": ("Đề kiểm tra giữa học kì – Lê Thánh Tông", "Đề kiểm tra giữa học kì môn Toán 9"),
-    "tm": ("Đề các trường năm học 2026–2027", "thcs.toanmath.com"),  # đề lớp 6–8, mỗi file có "meta"
+    "tm": ("Đề các trường năm học 2026–2027", ""),  # đề lớp 6–8, mỗi file có "meta"
 }
 def key(f):
     b = os.path.basename(f)[:-5]; m = re.match(r"([a-z]+)(\d*)", b)
