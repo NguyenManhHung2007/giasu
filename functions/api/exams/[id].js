@@ -22,7 +22,7 @@ const cleanPages = (pages) => (Array.isArray(pages) ? pages : [])
 const asQuestions = (S) => S.map((s) => ({
   question: (s.p ? `${s.q.stem || ""}\nÝ ${s.p.label}) ${s.p.text}` : s.q.stem || "") + ` (tối đa ${s.points} điểm)`,
   type: s.q.type === "trac_nghiem" && s.q.choices?.length ? "trac_nghiem" : "tu_luan", choices: s.q.choices || [],
-  answer: (s.p || s.q).answer || "", solution: (s.p || s.q).solution || "",
+  answer: (s.p || s.q).answer || "", solution: (s.p || s.q).solution || "", points: s.points,
 }));
 const sum = (o) => Math.round(Object.values(o).reduce((a, x) => a + (+x || 0), 0) * 100) / 100;
 
