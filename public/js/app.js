@@ -885,18 +885,26 @@ function formulasPage() {
   const F = (window.FORMULAS || []).filter((c) => (c.grade || 9) === curGrade());
   view().innerHTML = `<div class="top"><h1>📐 Sổ tay công thức Toán ${curGrade()}</h1><input type="text" id="fs" placeholder="Tìm công thức…" style="max-width:260px"></div>
   <div class="row small" style="margin-bottom:12px">${F.map((c, i) => `<a class="tag" href="#f${i}" style="text-decoration:none;flex:0 0 auto">${mdi(c.title)}</a>`).join("")}</div>
-  <div id="fl">${F.map((c, i) => `<div class="card" id="f${i}"><h2>${c.icon} ${mdi(c.title)}</h2>${c.items.map(([n, f]) => `<div class="fi"><b>${mdi(n)}</b><div class="formula md">${md(f)}</div></div>`).join("")}${c.sim ? `<a class="btn sm ghost" href="#/sims/${c.sim}">🧪 Xem mô phỏng</a>` : ""} <a class="btn sm white" href="#/practice/${encodeURIComponent(c.topic)}">🎯 Luyện tập chủ đề này</a></div>`).join("")}</div>`;
+  <div id="fl">${F.map((c, i) => `<div class="card" id="f${i}"><h2>${c.icon} ${mdi(c.title)}</h2>${c.items.map(([n, f]) => `<div class="fi"><b>${mdi(n)}</b><div class="formula md">${md(f)}</div></div>`).join("")}${simsFor(curGrade(), c.topic).map((m) => `<a class="btn sm ghost" href="#/sims/${m.id}">🧪 ${esc(m.title)}</a> `).join("")} <a class="btn sm white" href="#/practice/${encodeURIComponent(c.topic)}">🎯 Luyện tập chủ đề này</a></div>`).join("")}</div>`;
   document.querySelectorAll('a[href^="#f"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); }));
   $("#fs").oninput = (e) => { const q = e.target.value.toLowerCase(); $$(".fi").forEach((x) => (x.style.display = x.textContent.toLowerCase().includes(q) ? "" : "none")); };
 }
 
+const simTopic = (m, g) => (m.topics && m.topics[g]) || m.topic;
+const simsFor = (g, topic) => (window.SIMS || []).filter((m) => m.grades.includes(g) && (!topic || simTopic(m, g) === topic));
 function simsPage(which) {
-  const S = window.SIMS || [];
-  const cur = S.find((s) => s.id === which) || S[0];
-  view().innerHTML = `<div class="top"><h1>🧪 Mô phỏng tương tác</h1></div>
-  <div class="row" style="margin-bottom:12px">${S.map((s) => `<a class="btn sm ${s === cur ? "" : "ghost"} auto" href="#/sims/${s.id}">${s.icon} ${s.title}</a>`).join("")}</div>
-  <div class="card sim" id="simbox"></div>`;
-  cur.mount($("#simbox"), { md, mdi });
+  const all = window.SIMS || [];
+  const pick = all.find((m) => m.id === which);
+  // Mở link mô phỏng của khối khác (giáo viên): chuyển khối đang xem theo mô phỏng đó
+  if (pick && !pick.grades.includes(curGrade()) && state.me.role === "teacher") setGrade(pick.grades[0]);
+  const g = curGrade(), S = simsFor(g);
+  const cur = (pick && pick.grades.includes(g) ? pick : null) || S[0];
+  const topics = (gInfo(g).topics || []).filter((t) => S.some((m) => simTopic(m, g) === t));
+  view().innerHTML = `<div class="top"><h1>🧪 Mô phỏng Toán ${g}</h1><span class="small muted">${S.length} mô phỏng theo SGK Kết nối tri thức</span></div>
+  <div class="card simnav">${topics.map((t) => `<div class="simgrp"><div class="small muted">${esc(t)}</div><div class="row">${S.filter((m) => simTopic(m, g) === t).map((m) => `<a class="btn sm ${m === cur ? "" : "ghost"} auto" href="#/sims/${m.id}">${m.icon} ${esc(m.title)}</a>`).join("")}</div></div>`).join("")}</div>
+  ${cur ? `<div class="card sim"><div class="row" style="margin-bottom:6px"><h2 class="auto" style="flex:1;margin:0">${cur.icon} ${esc(cur.title)}</h2><span class="tag gray auto">${esc(simTopic(cur, g))}</span></div><div id="simbox"></div>
+    <div class="row" style="margin-top:12px"><a class="btn sm auto" href="#/practice/${encodeURIComponent(simTopic(cur, g))}">🎯 Luyện tập chủ đề này</a><a class="btn sm white auto" href="#/formulas">📐 Công thức lớp ${g}</a><a class="btn sm white auto" href="#/lop/${g}">📂 Đề và tài liệu lớp ${g}</a></div></div>` : '<div class="card empty">Chưa có mô phỏng cho khối này.</div>'}`;
+  if (cur) cur.mount($("#simbox"), { md, mdi });
 }
 
 // ---------- Bàn phím ký hiệu toán cho mọi ô gõ lời giải ----------

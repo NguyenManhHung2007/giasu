@@ -207,3 +207,12 @@ a.logo{color:#fff;text-decoration:none}
 .pdfbar{display:flex;align-items:center;gap:8px}
 .pdfbar b{flex:1;min-width:0}
 .pdfbar .btn{width:auto;flex:0 0 auto}
+.simnav{display:grid;gap:10px}
+.simgrp .row{gap:6px;margin-top:4px}
+.sgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}
+.sgrid span{display:grid;place-items:center;height:38px;border-radius:8px;background:#f3f4f6;font-weight:600;border:2px solid transparent}
+.sgrid span.mul{background:#c7d2fe}
+.sgrid span.div{background:#bbf7d0}
+.sgrid span.mul.div{background:linear-gradient(135deg,#c7d2fe 50%,#bbf7d0 50%)}
+.sgrid span.x{color:#cbd5e1;text-decoration:line-through}
+.sgrid span.pr{border-color:#e11d48;color:#be123c}
