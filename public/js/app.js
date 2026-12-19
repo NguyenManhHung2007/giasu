@@ -1027,6 +1027,7 @@ function chatPage() {
 function formulasPage() {
   const F = (window.FORMULAS || []).filter((c) => (c.grade || 9) === curGrade());
   view().innerHTML = `<div class="top"><h1>Sổ tay công thức Toán ${curGrade()}</h1><input type="text" id="fs" placeholder="Tìm công thức…" style="max-width:260px"></div>
+  ${curGrade() === 9 && window.DANG_BAI ? '<a class="card db-cta" href="#/dangbai"><span><b>Công thức làm bài theo dạng (đề cuối học kì 1)</b><br><span class="small muted">Mỗi câu trong đề thi là dạng gì, dùng công thức nào, làm theo mấy bước, bẫy hay gặp.</span></span></a>' : ""}
   <div class="row small" style="margin-bottom:12px">${F.map((c, i) => `<a class="tag" href="#f${i}" style="text-decoration:none;flex:0 0 auto">${mdi(c.title)}</a>`).join("")}</div>
   <div id="fl">${F.map((c, i) => `<div class="card" id="f${i}"><h2>${mdi(c.title)}</h2>${c.items.map(([n, f]) => `<div class="fi"><b>${mdi(n)}</b><div class="formula md">${md(f)}</div></div>`).join("")}${simsFor(curGrade(), c.topic).map((m) => `<a class="btn sm ghost" href="#/sims/${m.id}">${esc(m.title)}</a> `).join("")} <a class="btn sm white" href="#/practice/${encodeURIComponent(c.topic)}">Luyện tập chủ đề này</a></div>`).join("")}</div>`;
   document.querySelectorAll('a[href^="#f"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); }));
@@ -1079,8 +1080,8 @@ async function route() {
   const [page, a, b] = location.hash.slice(2).split("/");
   const T = state.me.role === "teacher";
   const routes = T
-    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage }
-    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), do: () => doPage(a), practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage };
+    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) }
+    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), do: () => doPage(a), practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) };
   shell("");
   try { await (routes[page] || routes.home)(); } catch (e) { view().innerHTML = `<div class="card fb bad">${esc(e.message)}</div>`; }
   scrollTo(0, 0);

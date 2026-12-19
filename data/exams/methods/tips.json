@@ -1,0 +1,3128 @@
+{
+"hcm1": {
+"1": {
+"d": [
+"c1-nhantu",
+"c1-truc"
+],
+"ct": [
+"$2\\sqrt3-\\sqrt{21}=\\sqrt3(2-\\sqrt7)$",
+"$\\dfrac{6}{3+\\sqrt3}=\\dfrac{6(3-\\sqrt3)}{3^2-(\\sqrt3)^2}$"
+],
+"b": [
+"Phân số thứ nhất: đặt $\\sqrt3$ làm nhân tử chung ở tử rồi rút gọn với mẫu $2-\\sqrt7$.",
+"Phân số thứ hai: nhân cả tử và mẫu với liên hợp $3-\\sqrt3$, mẫu bằng $9-3=6$.",
+"Cộng hai kết quả: các số hạng chứa $\\sqrt3$ triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $x-5=0$ hoặc $8x+4=0$.",
+"Giải từng phương trình bậc nhất rồi kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2-4=(x-2)(x+2)$",
+"$\\dfrac{x+2}{2-x}=-\\dfrac{x+2}{x-2}$"
+],
+"b": [
+"ĐKXĐ: $x\\ne 2$ và $x\\ne -2$.",
+"Đổi dấu phân thức có mẫu $2-x$, quy đồng với mẫu chung $(x-2)(x+2)$ rồi khử mẫu.",
+"Thu gọn được phương trình bậc hai, đưa về tích $(x-a)(x-b)=0$.",
+"Đối chiếu ĐKXĐ: một nghiệm bị loại."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [],
+"b": [
+"Bỏ ngoặc: $3x-3-2\\ge x+3$.",
+"Chuyển vế: $3x-x\\ge 3+5$.",
+"Chia hai vế cho hệ số dương $2$ (giữ chiều)."
+]
+},
+"3": {
+"d": [
+"c3-haigoc",
+"c3-tslg"
+],
+"ct": [
+"$AH=\\dfrac{HC}{\\tan30^\\circ}$",
+"$HT=AH\\cdot\\tan70^\\circ$",
+"Chiều cao cột $=HT+HC$"
+],
+"b": [
+"Từ đỉnh tòa nhà $A$ kẻ đường ngang $AH$ tới cột: $HC$ bằng chiều cao tòa nhà $30$ m.",
+"Tam giác $AHC$ vuông tại $H$ (góc $30^\\circ$): tính khoảng cách $AH$.",
+"Tam giác $AHT$ vuông tại $H$ (góc $70^\\circ$): tính $HT$ theo $AH$.",
+"Cộng $HT+HC$, làm tròn đến mét."
+]
+},
+"4a": {
+"d": [
+"c4-conlai",
+"c4-ct"
+],
+"ct": [
+"$S_{\\text{vườn}}=xy$",
+"Hồ tiếp xúc hai cạnh dài ⇒ $d=x$, $r=\\dfrac x2$",
+"$S_{\\text{hồ}}=\\pi\\left(\\dfrac x2\\right)^2$"
+],
+"b": [
+"Viết diện tích khu vườn và diện tích hồ.",
+"Phần còn lại = vườn − hồ."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$y=3x$",
+"$\\dfrac{3{,}14}{4}=0{,}785$"
+],
+"b": [
+"Thay $y=3x$ vào biểu thức ý a, thu gọn thành $k\\cdot x^2$.",
+"Giải $kx^2=141{,}76$, lấy $x>0$.",
+"Tính chiều dài $y=3x$ và trả lời cả hai kích thước."
+]
+},
+"5": {
+"d": [
+"c5-phantram",
+"c5-buoc"
+],
+"ct": [
+"$x+y=800$",
+"Vượt 15% → $1{,}15x$; vượt 20% → $1{,}2y$"
+],
+"b": [
+"Gọi $x$, $y$ (tấn) là sản lượng **năm ngoái** của hai đơn vị.",
+"Phương trình 1: tổng năm ngoái. Phương trình 2: tổng năm nay $=945$.",
+"Rút $y=800-x$ thế vào phương trình 2 và giải."
+]
+},
+"6a": {
+"d": [
+"c6-tieptuyen",
+"c6-haitt"
+],
+"ct": [
+"Đường kính ⊥ dây thì đi qua trung điểm dây",
+"$\\triangle OAC=\\triangle OBC$ (c.c.c)"
+],
+"b": [
+"Gọi $H$ là giao điểm $OC$ và $AB$: $H$ là trung điểm $AB$, nên $OC$ là trung trực của $AB$ ⇒ $CA=CB$.",
+"Chứng minh $\\triangle OAC=\\triangle OBC$ (c.c.c) ⇒ $\\widehat{OBC}=\\widehat{OAC}=90^\\circ$.",
+"$CB\\perp OB$ tại $B\\in(O)$ ⇒ $CB$ là tiếp tuyến."
+]
+},
+"6b": {
+"d": [
+"c6-dodai",
+"c6-hethuc"
+],
+"ct": [
+"$AH=\\dfrac{AB}2$, $\\;OH=\\sqrt{OA^2-AH^2}$",
+"$OA^2=OH\\cdot OC$ (tam giác $OAC$ vuông tại $A$, đường cao $AH$)"
+],
+"b": [
+"Tính $AH$ rồi $OH$ bằng Pythagore trong tam giác $OAH$.",
+"Dùng hệ thức $OA^2=OH\\cdot OC$ suy ra $OC=\\dfrac{OA^2}{OH}$."
+]
+}
+},
+"hcm2": {
+"1": {
+"d": [
+"c1-dua-ra",
+"c1-truc"
+],
+"ct": [
+"$\\sqrt{48}=4\\sqrt3$, $\\;\\sqrt{27}=3\\sqrt3$",
+"$\\dfrac{1}{\\sqrt3-2}=\\dfrac{\\sqrt3+2}{3-4}$"
+],
+"b": [
+"Đưa thừa số ra ngoài dấu căn rồi gom hai số hạng chứa $\\sqrt3$.",
+"Trục căn ở mẫu: mẫu bằng $-1$ nên đổi dấu cả tử.",
+"Cộng lại, kết quả dạng $a\\sqrt3+b$."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $3x+1=0$ hoặc $7-x=0$.",
+"Chú ý $7-x=0\\Rightarrow x=7$."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2-4=(x-2)(x+2)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne\\pm2$.",
+"Quy đồng mẫu chung $(x-2)(x+2)$: $(x+2)^2=(x-2)^2+15-x$.",
+"Khai triển, $x^2$ triệt tiêu, giải phương trình bậc nhất.",
+"Đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $6$"
+],
+"b": [
+"Nhân hai vế với $6$: $3(x-1)+6\\ge 2(2x+1)$ (nhớ nhân cả số $1$).",
+"Bỏ ngoặc, chuyển vế.",
+"Hệ số của $x$ âm thì chia và **đổi chiều**."
+]
+},
+"3": {
+"d": [
+"c3-haigoc"
+],
+"ct": [
+"$AH=HC\\cdot\\cot5^\\circ$, $\\;BH=HC\\cdot\\cot7^\\circ$",
+"$AB=AH+BH=HC(\\cot5^\\circ+\\cot7^\\circ)$"
+],
+"b": [
+"$H$ nằm giữa $A$ và $B$; hai tam giác vuông $AHC$, $BHC$ chung chiều cao $HC$.",
+"Biểu diễn $AH$, $BH$ theo $HC$ bằng cot.",
+"$HC=\\dfrac{626}{\\cot5^\\circ+\\cot7^\\circ}$, bấm máy ($\\cot=\\dfrac1{\\tan}$), làm tròn đến mét."
+]
+},
+"4a": {
+"d": [
+"c4-chuvi"
+],
+"ct": [
+"Hai nửa đường tròn đường kính $x$ = một đường tròn: $\\pi x$",
+"$P=2y+\\pi x$"
+],
+"b": [
+"Đường chạy gồm hai cạnh dài $y$ và hai nửa đường tròn.",
+"Cộng lại (không tính hai cạnh rộng vì nằm bên trong)."
+]
+},
+"4b": {
+"d": [
+"c4-giaix",
+"c4-tien",
+"c4-ct"
+],
+"ct": [
+"$y=1{,}5x$",
+"$S_{\\text{sân}}=xy+\\pi\\left(\\dfrac x2\\right)^2$",
+"Chi phí $=S\\times 250\\,000$"
+],
+"b": [
+"Thay $y=1{,}5x$ vào $P$: $6{,}14x=314{,}16$, tìm $x$ rồi $y$ (làm tròn đến hàng phần trăm).",
+"Mặt sân = hình chữ nhật + một hình tròn bán kính $\\dfrac x2$.",
+"Nhân diện tích với đơn giá."
+]
+},
+"5": {
+"d": [
+"c5-phantram",
+"c5-buoc"
+],
+"ct": [
+"$x+y=500$",
+"$0{,}9x+0{,}95y=462$"
+],
+"b": [
+"Gọi $x$, $y$ (kg) là khối lượng giống lúa X, Y ban đầu.",
+"Lượng nảy mầm = tỉ lệ nảy mầm × khối lượng ban đầu.",
+"Thế $y=500-x$ và giải."
+]
+},
+"6a": {
+"d": [
+"c6-haitt",
+"c6-4diem"
+],
+"ct": [
+"$AB=AC$, $OB=OC$ ⇒ $OA$ là trung trực của $BC$",
+"$\\widehat{ABO}=\\widehat{ACO}=90^\\circ$"
+],
+"b": [
+"Dùng tính chất hai tiếp tuyến cắt nhau để có $OA$ là trung trực của $BC$.",
+"Gọi $I$ là trung điểm $OA$; trong hai tam giác vuông $ABO$, $ACO$ có $IB=IC=\\dfrac{OA}2$.",
+"Kết luận bốn điểm thuộc đường tròn đường kính $OA$."
+]
+},
+"6b": {
+"d": [
+"c6-duongkinh",
+"c6-hethuc"
+],
+"ct": [
+"$\\widehat{CDE}=90^\\circ$ (chắn đường kính $CE$) ⇒ $CD\\perp AE$",
+"$\\triangle ACE$ vuông tại $C$, đường cao $CD$: $AC^2=AD\\cdot AE$"
+],
+"b": [
+"Chứng minh $CD\\perp AE$ nhờ đường kính $CE$.",
+"$AC\\perp CE$ (tiếp tuyến) nên $\\triangle ACE$ vuông tại $C$.",
+"Chứng minh $\\triangle ADC\\backsim\\triangle ACE$ (g.g), lập tỉ số rồi nhân chéo."
+]
+},
+"6c": {
+"d": [
+"c6-quat"
+],
+"ct": [
+"$S_{\\text{quạt}}=\\dfrac{\\pi\\cdot 3^2\\cdot 120}{360}$",
+"$S_{\\triangle OBC}=\\dfrac12 BC\\cdot OH$",
+"$S_{\\text{viên phân}}=S_{\\text{quạt}}-S_{\\triangle OBC}$"
+],
+"b": [
+"Tính diện tích quạt $BOC$ ($120^\\circ$).",
+"$OH$ là phân giác nên $\\widehat{BOH}=60^\\circ$: tính $OH=OB\\cos60^\\circ$, $BH=OB\\sin60^\\circ$, $BC=2BH$.",
+"Lấy quạt trừ tam giác, làm tròn đến hàng phần trăm."
+]
+}
+},
+"hcm3": {
+"1": {
+"d": [
+"c1-dua-ra",
+"c1-truc"
+],
+"ct": [
+"$\\sqrt{20}=2\\sqrt5$, $\\;\\sqrt{45}=3\\sqrt5$",
+"$\\dfrac{1}{\\sqrt5+2}=\\dfrac{\\sqrt5-2}{5-4}$"
+],
+"b": [
+"Đưa thừa số ra ngoài dấu căn, gom các số hạng chứa $\\sqrt5$.",
+"Trục căn ở mẫu (mẫu bằng 1).",
+"Chú ý dấu trừ đứng trước phân số khi bỏ ngoặc."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $2x-3=0$ hoặc $x+2=0$.",
+"Giải và kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2-2x=x(x-2)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne0$ và $x\\ne2$.",
+"Mẫu chung $x(x-2)$: $x\\cdot x-(x-2)=2$.",
+"Đưa về tích để giải phương trình bậc hai.",
+"Đối chiếu ĐKXĐ: có nghiệm bị loại."
+]
+},
+"2c": {
+"d": [
+"c2-bpt-x2"
+],
+"ct": [
+"$(x-2)^2=x^2-4x+4$"
+],
+"b": [
+"Khai triển $(x-2)^2$ và $x(x-3)$; $x^2$ triệt tiêu.",
+"Còn lại bất phương trình bậc nhất: chuyển vế.",
+"Chia hệ số của $x$ (âm thì đổi chiều)."
+]
+},
+"3": {
+"d": [
+"c3-goc"
+],
+"ct": [
+"$\\cos\\alpha=\\dfrac{\\text{khoảng cách chân thang tới tường}}{\\text{chiều dài thang}}=\\dfrac{1{,}5}{4}$"
+],
+"b": [
+"Thang, tường, mặt đất tạo tam giác vuông tại chân tường; $\\alpha$ là góc giữa thang và mặt đất.",
+"Tính $\\cos\\alpha$ rồi SHIFT cos để ra $\\alpha$ (làm tròn đến độ).",
+"So sánh $\\alpha$ với khoảng $60^\\circ$ – $70^\\circ$ và kết luận an toàn hay chưa."
+]
+},
+"4a": {
+"d": [
+"c4-ct"
+],
+"ct": [
+"Hồ tiếp xúc 4 cạnh hình vuông ⇒ $r=\\dfrac{3x}{2}$",
+"$S=\\pi r^2$"
+],
+"b": [
+"Bán kính hồ bằng nửa cạnh hình vuông.",
+"Thay vào $S=\\pi r^2$ và thu gọn."
+]
+},
+"4b": {
+"d": [
+"c4-tien",
+"c4-conlai",
+"c4-giaix"
+],
+"ct": [
+"Diện tích cỏ mua $=\\dfrac{425\\,700}{50\\,000}$",
+"Diện tích cần trồng $=\\dfrac{\\text{diện tích mua}}{1{,}1}$",
+"$(3x)^2-\\dfrac{9\\pi}{4}x^2=$ diện tích cần trồng"
+],
+"b": [
+"Từ số tiền và đơn giá, tính diện tích cỏ đã mua.",
+"Hao hụt 10% tính trên diện tích thật: chia $1{,}1$ để ra diện tích cần trồng.",
+"Phần trồng cỏ = vườn − hồ: lập phương trình $k x^2=\\dots$, tìm $x>0$.",
+"Đề hỏi **diện tích khu vườn** $(3x)^2$, không phải $x$."
+]
+},
+"5": {
+"d": [
+"c5-tonghieu",
+"c5-buoc"
+],
+"ct": [
+"$2x-2y=20$",
+"$5y-3x=160$",
+"Mục tiêu: $60x\\ge 6100$? $\\;60y\\ge 6100$?"
+],
+"b": [
+"Gọi $x$, $y$ là số bước anh Bình, chị Minh đi trong **1 phút**.",
+"Lập hệ từ hai dữ kiện, giải ra $x$, $y$.",
+"Nhân với $60$ phút, so với $6100$ bước rồi trả lời cho từng người."
+]
+},
+"6a": {
+"d": [
+"c6-haitt"
+],
+"ct": [
+"$AM=AN$, $OM=ON$ ⇒ $OA$ là trung trực của $MN$"
+],
+"b": [
+"Nêu tính chất hai tiếp tuyến cắt nhau và bán kính bằng nhau.",
+"Suy ra $OA$ là trung trực của $MN$, nên $OA\\perp MN$."
+]
+},
+"6b": {
+"d": [
+"c6-duongkinh",
+"c6-songsong"
+],
+"ct": [
+"$\\widehat{NMC}=90^\\circ$ (chắn đường kính $NC$)",
+"Cùng vuông góc với $MN$ ⇒ song song"
+],
+"b": [
+"Chứng minh $MC\\perp MN$ nhờ đường kính $NC$.",
+"Kết hợp $OA\\perp MN$ (ý a) suy ra $MC\\parallel AO$."
+]
+},
+"6c": {
+"d": [
+"c6-dodai",
+"c6-hethuc"
+],
+"ct": [
+"$AM=\\sqrt{OA^2-OM^2}$",
+"$MH=\\dfrac{OM\\cdot MA}{OA}$, $\\;MN=2MH$"
+],
+"b": [
+"Tam giác $OMA$ vuông tại $M$: tính $AM$ bằng Pythagore, $AN=AM$.",
+"Đường cao $MH$ tính bằng diện tích hai cách.",
+"$H$ là trung điểm $MN$ nên $MN=2MH$."
+]
+}
+},
+"hcm4": {
+"1": {
+"d": [
+"c1-nhantu",
+"c1-truc"
+],
+"ct": [
+"$7\\sqrt2-2\\sqrt7=\\sqrt{14}(\\sqrt7-\\sqrt2)$",
+"$\\dfrac{10}{2-\\sqrt{14}}=\\dfrac{10(2+\\sqrt{14})}{4-14}$"
+],
+"b": [
+"Phân số thứ nhất: đặt $\\sqrt{14}$ làm nhân tử chung ở tử ($\\sqrt{14}\\cdot\\sqrt7=7\\sqrt2$, $\\sqrt{14}\\cdot\\sqrt2=2\\sqrt7$).",
+"Phân số thứ hai: trục căn, mẫu bằng $-10$.",
+"Cộng lại: các số hạng $\\sqrt{14}$ triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $x+6=0$ hoặc $1-2x=0$.",
+"Cẩn thận dấu khi giải $1-2x=0$."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [],
+"b": [
+"ĐKXĐ: $x\\ne2$ và $x\\ne-3$.",
+"Mẫu chung $(x-2)(x+3)$: $2(x-2)-(x+3)=2x-13$.",
+"Giải phương trình bậc nhất.",
+"Đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $14$"
+],
+"b": [
+"Nhân hai vế với $14$: $2(3x-1)-7x\\le 3$.",
+"Bỏ ngoặc, thu gọn.",
+"Hệ số của $x$ âm thì chia và đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-goc",
+"c3-tslg"
+],
+"ct": [
+"$BH=AB\\sin\\alpha\\Rightarrow AB=\\dfrac{0{,}8}{\\sin\\alpha}$",
+"$\\alpha\\le5^\\circ\\Rightarrow\\sin\\alpha\\le\\sin5^\\circ$"
+],
+"b": [
+"Tam giác $ABH$ vuông tại $H$: biểu diễn $AB$ theo $\\sin\\alpha$.",
+"Góc dốc càng nhỏ thì mặt dốc càng dài: $AB\\ge\\dfrac{0{,}8}{\\sin5^\\circ}$.",
+"Bấm máy, làm tròn đến hàng phần mười, trả lời “ít nhất”."
+]
+},
+"4a": {
+"d": [
+"c4-conlai",
+"c4-ct"
+],
+"ct": [
+"Hai nửa hình tròn đường kính $x$ = một hình tròn bán kính $\\dfrac x2$",
+"$A=xy-\\pi\\left(\\dfrac x2\\right)^2$"
+],
+"b": [
+"Diện tích tấm bìa ban đầu là $xy$.",
+"Trừ đi **một** hình tròn (hai nửa ghép lại)."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$y=2x$"
+],
+"b": [
+"Thay $y=2x$: $(2-0{,}785)x^2=19{,}44$.",
+"Tìm $x>0$ rồi $y=2x$."
+]
+},
+"5": {
+"d": [
+"c5-congviec"
+],
+"ct": [
+"$\\dfrac1x+\\dfrac1y=\\dfrac16$",
+"$\\dfrac5x+\\dfrac4y=\\dfrac79$",
+"Đặt $u=\\dfrac1x$, $v=\\dfrac1y$"
+],
+"b": [
+"Gọi $x$, $y$ (ngày) là thời gian mỗi người làm riêng xong ($x,y>6$).",
+"Lập hệ theo phần công việc mỗi ngày.",
+"Giải hệ theo $u$, $v$, rồi $x=\\dfrac1u$, $y=\\dfrac1v$."
+]
+},
+"6a": {
+"d": [
+"c6-haitt",
+"c6-hethuc"
+],
+"ct": [
+"$OA$ là trung trực của $BC$",
+"$\\triangle AHB\\backsim\\triangle ABO$ (g.g) ⇒ $AB^2=AH\\cdot AO$"
+],
+"b": [
+"Chứng minh $OA\\perp BC$ tại $H$ bằng tính chất hai tiếp tuyến.",
+"Tam giác $ABO$ vuông tại $B$ có đường cao $BH$: chứng minh đồng dạng rồi nhân chéo."
+]
+},
+"6b": {
+"d": [
+"c6-tieptuyen",
+"c6-dongdang",
+"c6-hethuc"
+],
+"ct": [
+"$OH\\cdot OA=R^2=OD^2$",
+"$\\triangle OHE\\backsim\\triangle OGA$ (g.g) ⇒ $OG\\cdot OE=OH\\cdot OA$",
+"$\\triangle OGD\\backsim\\triangle ODE$ (c.g.c)"
+],
+"b": [
+"Từ hệ thức lượng: $OH\\cdot OA=R^2$.",
+"Hai tam giác vuông $OHE$, $OGA$ chung góc $O$ ⇒ $OG\\cdot OE=OH\\cdot OA=OD^2$.",
+"Lập tỉ số $\\dfrac{OG}{OD}=\\dfrac{OD}{OE}$, chứng minh $\\triangle OGD\\backsim\\triangle ODE$ (c.g.c) ⇒ $\\widehat{ODE}=90^\\circ$.",
+"$DE\\perp OD$ tại $D\\in(O)$ ⇒ tiếp tuyến."
+]
+},
+"6c": {
+"d": [
+"c6-quat",
+"c6-dodai"
+],
+"ct": [
+"$AB=\\sqrt{OA^2-R^2}$, $\\;\\cos\\widehat{AOB}=\\dfrac{R}{OA}$",
+"$S=S_{ABOC}-S_{\\text{quạt }BOC}=AB\\cdot R-\\dfrac{\\pi R^2n}{360}$"
+],
+"b": [
+"Tính $AB$ và góc $\\widehat{AOB}$, suy ra $\\widehat{BOC}=2\\widehat{AOB}$.",
+"Diện tích tứ giác $ABOC=2S_{\\triangle ABO}$.",
+"Trừ diện tích quạt $BOC$, làm tròn hàng phần mười."
+]
+}
+},
+"hcm5": {
+"1": {
+"d": [
+"c1-nhantu",
+"c1-truc"
+],
+"ct": [
+"$6-\\sqrt6=\\sqrt6(\\sqrt6-1)$",
+"$\\dfrac{4}{\\sqrt6-2}=\\dfrac{4(\\sqrt6+2)}{6-4}$"
+],
+"b": [
+"Phân số thứ nhất: viết $6=\\sqrt6\\cdot\\sqrt6$, đặt $\\sqrt6$ làm nhân tử chung rồi rút gọn.",
+"Phân số thứ hai: trục căn, mẫu bằng 2.",
+"Cộng lại, gom các số hạng chứa $\\sqrt6$."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $x-5=0$ hoặc $5x-1=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [],
+"b": [
+"ĐKXĐ: $x\\ne2$ và $x\\ne5$.",
+"Mẫu chung $(x-2)(x-5)$: $6x+1+5(x-5)=3(x-2)$.",
+"Giải phương trình bậc nhất.",
+"Đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [],
+"b": [
+"Bỏ ngoặc: $-15x+8x-4\\ge 10x+30$.",
+"Chuyển vế: hệ số của $x$ là số **âm**.",
+"Chia cho số âm thì **đổi chiều** bất đẳng thức."
+]
+},
+"3": {
+"d": [
+"c3-tslg"
+],
+"ct": [
+"Chiều cao $=$ bóng $\\times\\tan42^\\circ$"
+],
+"b": [
+"Cột đèn, bóng và tia nắng tạo tam giác vuông tại chân cột; bóng là cạnh kề góc $42^\\circ$.",
+"Chiều cao là cạnh đối: dùng tan.",
+"Làm tròn đến hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-conlai"
+],
+"ct": [
+"Chiều rộng sân $=x+x+2=2x+2$",
+"$S=(2x+2)(1{,}57x+10)-3{,}14x^2$"
+],
+"b": [
+"Bồn hoa tiếp xúc hai cạnh nên chiều rộng sân gồm đường kính $2x$ và khoảng $2$ m.",
+"Nhân ra diện tích sân, trừ diện tích bồn hoa: $x^2$ triệt tiêu.",
+"Biểu thức thu gọn là bậc nhất theo $x$."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$kx+b=54{,}57\\Rightarrow x=\\dfrac{54{,}57-b}{k}$"
+],
+"b": [
+"Cho biểu thức ý a bằng $54{,}57$.",
+"Giải phương trình bậc nhất, làm tròn đến hàng phần trăm."
+]
+},
+"5": {
+"d": [
+"c5-phantram",
+"c5-buoc"
+],
+"ct": [
+"$x+y=150$",
+"$1{,}2x+1{,}1y=172$"
+],
+"b": [
+"Gọi $x$, $y$ là số sách hai lớp đăng kí **theo kế hoạch**.",
+"Vượt 20% → $1{,}2x$; vượt 10% → $1{,}1y$.",
+"Thế $y=150-x$, giải."
+]
+},
+"6a": {
+"d": [
+"c6-dongdang",
+"c6-haitt",
+"c6-songsong"
+],
+"ct": [
+"$O$ là trung điểm $BC$ (tam giác vuông nội tiếp)",
+"$OM\\perp AB$, $AC\\perp AB$ ⇒ $OM\\parallel AC$ ⇒ $\\widehat{MOB}=\\widehat{ACB}$"
+],
+"b": [
+"$OM$ là trung trực của $AB$ (hai tiếp tuyến) nên $OM\\perp AB$, suy ra $OM\\parallel AC$.",
+"Có cặp góc đồng vị $\\widehat{MOB}=\\widehat{ACH}$.",
+"Hai tam giác vuông $MBO$ (tại $B$) và $AHC$ (tại $H$) có thêm một góc nhọn bằng nhau ⇒ đồng dạng (g.g)."
+]
+},
+"6b": {
+"d": [
+"c6-songsong"
+],
+"ct": [
+"Gọi $N=CA\\cap BM$: $O$ trung điểm $BC$, $OM\\parallel CN$ ⇒ $M$ trung điểm $BN$",
+"$AH\\parallel BN$ ⇒ $\\dfrac{IH}{MB}=\\dfrac{CI}{CM}=\\dfrac{IA}{MN}$"
+],
+"b": [
+"Kéo dài $CA$ cắt $BM$ tại $N$, dùng đường trung bình chứng minh $MB=MN$.",
+"$AH\\parallel BN$ (cùng vuông góc $BC$): áp dụng hệ quả Thalès trong hai tam giác $CBM$, $CNM$.",
+"Hai tỉ số có mẫu bằng nhau ⇒ $IH=IA$."
+]
+},
+"6c": {
+"d": [
+"c6-dodai",
+"c6-hethuc",
+"c6-songsong"
+],
+"ct": [
+"$BM=\\sqrt{x^2-R^2}$",
+"$BJ\\cdot OM=OB\\cdot BM$, $\\;AB=2BJ$",
+"$OJ=\\dfrac{R^2}{x}$, $\\;AC=2OJ$, $\\;AH=\\dfrac{AB\\cdot AC}{BC}$"
+],
+"b": [
+"Tam giác $OBM$ vuông tại $B$: tính $BM$, rồi đường cao $BJ$ (diện tích hai cách), $AB=2BJ$.",
+"$OB^2=OJ\\cdot OM$ cho $OJ$; $OJ$ là đường trung bình của $\\triangle ABC$ nên $AC=2OJ$.",
+"Trong $\\triangle ABC$ vuông tại $A$: $AH\\cdot BC=AB\\cdot AC$."
+]
+}
+},
+"hcm6": {
+"1": {
+"d": [
+"c1-long",
+"c1-tri"
+],
+"ct": [
+"$11+6\\sqrt2=(3+\\sqrt2)^2$",
+"$41-24\\sqrt2=(3-4\\sqrt2)^2$",
+"$\\sqrt{(3-4\\sqrt2)^2}=|3-4\\sqrt2|$"
+],
+"b": [
+"Viết mỗi biểu thức dưới căn thành một bình phương $(p\\pm q\\sqrt2)^2$.",
+"Khai căn ra trị tuyệt đối; xét dấu: $4\\sqrt2=\\sqrt{32}>3$.",
+"Bỏ trị tuyệt đối rồi trừ hai kết quả."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $2x+3=0$ hoặc $3-5x=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^3+8=(x+2)(x^2-2x+4)$",
+"$x^2-2x+4=(x-1)^2+3>0$"
+],
+"b": [
+"ĐKXĐ: chỉ cần $x\\ne-2$ (vì $x^2-2x+4$ luôn dương).",
+"Mẫu chung $x^3+8$: $3(x^2-2x+4)+x(x+2)=4x^2$.",
+"Thu gọn, $x^2$ triệt tiêu, giải phương trình bậc nhất.",
+"Đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [],
+"b": [
+"Bỏ ngoặc: $8x-6x-9\\le 10x+20$.",
+"Chuyển vế: hệ số của $x$ âm.",
+"Chia cho số âm thì đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-tslg",
+"c3-congthem"
+],
+"ct": [
+"$AC=AB\\cdot\\tan38^\\circ$",
+"Độ cao $=AC+1{,}5$"
+],
+"b": [
+"$ABDE$ là hình chữ nhật: $AB=DE=250$ m, $AE=BD=1{,}5$ m.",
+"Tam giác $ABC$ vuông tại $A$: tính $AC$ bằng tan.",
+"Cộng chiều cao người, làm tròn đến mét."
+]
+},
+"4a": {
+"d": [
+"c4-conlai",
+"c4-ct"
+],
+"ct": [
+"Quạt $ABD$ = $\\dfrac14$ hình tròn bán kính $30$: $\\dfrac{\\pi\\cdot30^2}{4}$",
+"Nửa hình tròn đường kính $AE=2x$: $\\dfrac{\\pi x^2}{2}$"
+],
+"b": [
+"Phần thân = quạt $90^\\circ$ bán kính 30 − nửa hình tròn bán kính $x$.",
+"Viết biểu thức theo $\\pi$ (hoặc thay $\\pi\\approx3{,}14$)."
+]
+},
+"4b": {
+"d": [
+"c4-giaix",
+"c4-ct"
+],
+"ct": [
+"$706{,}5-1{,}57x^2=549{,}5$",
+"$EB=30-2x$",
+"Nửa hình tròn: $\\dfrac{\\pi r^2}{2}$"
+],
+"b": [
+"Giải phương trình tìm $x>0$.",
+"Phần đầu: nửa hình tròn đường kính $EB$; phần đuôi: nửa hình tròn đường kính $AD=30$.",
+"Diện tích cả mô hình = thân + đầu + đuôi."
+]
+},
+"5": {
+"d": [
+"c5-tonghieu"
+],
+"ct": [
+"$x+y=500$",
+"$x-20=y+20$"
+],
+"b": [
+"Gọi $x$, $y$ là số sách hai ngăn lúc đầu ($x>20$).",
+"Chuyển 20 cuốn: ngăn 1 bớt 20, ngăn 2 thêm 20 thì bằng nhau.",
+"Cộng từng vế hai phương trình để giải."
+]
+},
+"6a": {
+"d": [
+"c6-duongkinh",
+"c6-songsong",
+"c6-hethuc"
+],
+"ct": [
+"$\\widehat{CBD}=90^\\circ$ (chắn đường kính $CD$)",
+"$DB\\perp BC$, $OA\\perp BC$ ⇒ $DB\\parallel OA$",
+"$AB^2=AH\\cdot AO$"
+],
+"b": [
+"Chứng minh $DB\\perp BC$ nhờ đường kính $CD$; kết hợp $OA\\perp BC$ (giả thiết) để có song song.",
+"Tam giác $ABO$ vuông tại $B$, đường cao $BH$: chứng minh $\\triangle ABH\\backsim\\triangle AOB$ (g.g)."
+]
+},
+"6b": {
+"d": [
+"c6-tieptuyen"
+],
+"ct": [
+"$OH$ là trung trực của $BC$ ⇒ $AB=AC$",
+"$\\triangle ABO=\\triangle ACO$ (c.c.c)"
+],
+"b": [
+"Tam giác $OBC$ cân có đường cao $OH$ nên $OH$ là trung trực, $A$ nằm trên đó ⇒ $AB=AC$.",
+"Hai tam giác bằng nhau ⇒ $\\widehat{ACO}=\\widehat{ABO}=90^\\circ$ ⇒ $AC$ là tiếp tuyến."
+]
+},
+"6c": {
+"d": [
+"c6-quat",
+"c6-dodai"
+],
+"ct": [
+"$OA=2R$ ⇒ $\\cos\\widehat{AOB}=\\dfrac12$",
+"$S=AB\\cdot R-\\dfrac{\\pi R^2\\cdot120}{360}$"
+],
+"b": [
+"Tính $\\widehat{AOB}$, suy ra $\\widehat{BOC}$; tính $AB$ bằng Pythagore.",
+"Diện tích tứ giác $ABOC$ trừ diện tích quạt $BOC$.",
+"Làm tròn đến chữ số thập phân thứ nhất."
+]
+}
+},
+"hcm7": {
+"1": {
+"d": [
+"c1-dua-ra",
+"c1-tri"
+],
+"ct": [
+"$\\sqrt{20}=2\\sqrt5$, $\\;\\dfrac13\\sqrt{45}=\\sqrt5$",
+"$\\sqrt{(1-\\sqrt5)^2}=|1-\\sqrt5|=\\sqrt5-1$"
+],
+"b": [
+"Đưa thừa số ra ngoài dấu căn.",
+"Bỏ căn bình phương thành trị tuyệt đối; $1<\\sqrt5$ nên đổi dấu.",
+"Nhân 2 rồi gom các số hạng chứa $\\sqrt5$."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $2x+1=0$ hoặc $3x-6=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [],
+"b": [
+"ĐKXĐ: $x\\ne0$ và $x\\ne-2$.",
+"Mẫu chung $x(x+2)$: $2x-4+2(x+2)=x(3-x)$.",
+"Đưa về phương trình tích để giải.",
+"Đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $12$"
+],
+"b": [
+"Nhân hai vế với $12$: $3(3x+5)+2(x-4)\\le 4(3x+7)$.",
+"Bỏ ngoặc, chuyển vế.",
+"Chia hệ số (âm thì đổi chiều)."
+]
+},
+"3": {
+"d": [
+"c3-haigoc"
+],
+"ct": [
+"$\\widehat{ACH}=45^\\circ$ ⇒ $HC=AH$",
+"$HB=\\dfrac{AH}{\\tan60^\\circ}$",
+"$BC=HC-HB$"
+],
+"b": [
+"Tam giác $AHC$ vuông cân tại $H$ nên $HC=AH=120$ m.",
+"Tam giác $AHB$ vuông tại $H$: tính $HB$ bằng tan.",
+"$B$ nằm giữa $H$ và $C$: lấy hiệu, làm tròn đến mét."
+]
+},
+"4a": {
+"d": [
+"c4-conlai",
+"c4-ct"
+],
+"ct": [
+"Cạnh $=120:4$",
+"4 nửa hình tròn đường kính 20 = 2 hình tròn bán kính 10",
+"Lối đi $=S_{\\text{sân}}-S_{\\text{hoa}}-S_{\\text{hồ}}$"
+],
+"b": [
+"Tính cạnh và diện tích sân hình vuông.",
+"Diện tích phần trồng hoa (2 hình tròn) và hồ bơi (bán kính 4).",
+"Trừ, để kết quả theo $\\pi$."
+]
+},
+"4b": {
+"d": [
+"c4-tien"
+],
+"ct": [
+"Tiền $=S_{\\text{lối đi}}\\times120\\,000$"
+],
+"b": [
+"Thay $\\pi\\approx3{,}14$ vào diện tích ý a.",
+"Nhân đơn giá."
+]
+},
+"5": {
+"d": [
+"c5-hinh"
+],
+"ct": [
+"$x+y=30$",
+"$(x-2)(y+3)=xy+24$"
+],
+"b": [
+"Gọi chiều dài $x$, chiều rộng $y$ ($x>2$, $y>0$); chu vi 60 ⇒ nửa chu vi 30.",
+"Nhân ra phương trình diện tích mới, $xy$ triệt tiêu: còn $3x-2y=30$.",
+"Giải hệ bậc nhất."
+]
+},
+"6a": {
+"d": [
+"c6-tieptuyen",
+"c6-giaitgv",
+"c6-dodai"
+],
+"ct": [
+"$\\sin C=\\dfrac{AB}{BC}$, $\\;BH=AB\\cos B$",
+"Tâm $O$ là trung điểm $CD$",
+"Pythagore đảo: $OE^2+HE^2=OH^2$ ⇒ $\\widehat{OEH}=90^\\circ$"
+],
+"b": [
+"Tính các góc, $BH$, $HD=BH$, $CD$, bán kính $OC=OE$ ($O$ là trung điểm $CD$); thấy $D$ là trung điểm $BC$.",
+"$\\widehat{DEC}=90^\\circ$ (chắn đường kính $CD$) ⇒ $DE\\perp AC$ ⇒ $DE\\parallel AB$ ⇒ $E$ là trung điểm $AC$ (đường trung bình) ⇒ $HE=\\dfrac{AC}2$.",
+"Kiểm tra $OE^2+HE^2=OH^2$ ⇒ $HE\\perp OE$ tại $E$ ⇒ $HE$ là tiếp tuyến."
+]
+},
+"6b": {
+"d": [
+"c6-dodai",
+"c6-giaitgv"
+],
+"ct": [
+"$AC=BC\\cos30^\\circ$",
+"$HE=\\dfrac{AC}{2}$ (trung tuyến ứng với cạnh huyền của $\\triangle AHC$)"
+],
+"b": [
+"Tính $AC$ trong tam giác vuông $ABC$.",
+"$E$ là trung điểm $AC$, tam giác $AHC$ vuông tại $H$ ⇒ $HE=\\dfrac{AC}2$."
+]
+}
+},
+"hcm8": {
+"1": {
+"d": [
+"c1-tri",
+"c1-dua-ra",
+"c1-truc"
+],
+"ct": [
+"$\\sqrt{(2-\\sqrt5)^2}=\\sqrt5-2$",
+"$\\sqrt{45}=3\\sqrt5$",
+"$\\dfrac{10}{\\sqrt5}=\\dfrac{10\\sqrt5}{5}$"
+],
+"b": [
+"Bỏ căn bình phương: $2<\\sqrt5$ nên đổi dấu.",
+"Đưa thừa số ra ngoài và trục căn $\\dfrac{10}{\\sqrt5}$.",
+"Gom các số hạng chứa $\\sqrt5$: chúng triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $3x+5=0$ hoặc $x-2=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2+x-2=(x-1)(x+2)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne1$ và $x\\ne-2$.",
+"Mẫu chung $(x-1)(x+2)$: $3-(x+2)=-7(x-1)$.",
+"Giải phương trình bậc nhất.",
+"Đối chiếu ĐKXĐ: nếu giá trị tìm được bị loại thì phương trình **vô nghiệm**."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [],
+"b": [
+"Bỏ ngoặc: $10x-15+1\\ge 4x-28$.",
+"Chuyển vế, thu gọn.",
+"Chia hệ số dương, giữ chiều."
+]
+},
+"3": {
+"d": [
+"c3-haigoc"
+],
+"ct": [
+"$h=x\\tan60^\\circ$",
+"$h=(x+20)\\tan30^\\circ$"
+],
+"b": [
+"Gọi $x$ là khoảng cách từ $M$ đến chân tháp, $h$ là chiều cao tháp.",
+"Viết $h$ theo $x$ ở hai vị trí $M$, $N$.",
+"Cho hai biểu thức bằng nhau, giải $x$; khoảng cách từ $N$ là $x+20$."
+]
+},
+"4a": {
+"d": [
+"c4-conlai"
+],
+"ct": [
+"$S_{\\text{công viên}}=x\\cdot1{,}5x$",
+"Đài phun nước bán kính $\\dfrac x2$"
+],
+"b": [
+"Viết diện tích công viên và đài phun nước theo $x$.",
+"Trừ, thu gọn thành $\\left(1{,}5-\\dfrac\\pi4\\right)x^2$."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$(1{,}5-0{,}785)x^2=286$"
+],
+"b": [
+"Giải tìm $x>0$.",
+"Chiều dài $=1{,}5x$; trả lời cả hai kích thước."
+]
+},
+"5": {
+"d": [
+"c5-phantram",
+"c5-giatien"
+],
+"ct": [
+"$x+y=8\\,610\\,000$",
+"$0{,}95x+2\\cdot0{,}94y=13\\,527\\,000$"
+],
+"b": [
+"Gọi $x$, $y$ là giá niêm yết lò vi sóng, máy rửa bát.",
+"Anh Nam mua **1** lò vi sóng và **2** máy rửa bát với giá đã giảm.",
+"Nhân phương trình 1 với $0{,}95$ rồi trừ để khử $x$."
+]
+},
+"6a": {
+"d": [
+"c6-tieptuyen"
+],
+"ct": [
+"$\\triangle OAB$ cân, $OH\\perp AB$ ⇒ $\\widehat{AOM}=\\widehat{BOM}$",
+"$\\triangle AOM=\\triangle BOM$ (c.g.c)"
+],
+"b": [
+"Gọi $H=MO\\cap AB$; đường cao trong tam giác cân cũng là phân giác.",
+"Chứng minh hai tam giác bằng nhau ⇒ $\\widehat{OBM}=\\widehat{OAM}=90^\\circ$.",
+"Kết luận $MB$ là tiếp tuyến."
+]
+},
+"6b": {
+"d": [
+"c6-quat",
+"c6-dodai"
+],
+"ct": [
+"$\\triangle MAB$ đều ⇒ $\\widehat{AOB}=360^\\circ-90^\\circ-90^\\circ-60^\\circ$",
+"$OM=\\dfrac{OA}{\\cos60^\\circ}$, $AM=OA\\tan60^\\circ$",
+"$S=S_{AOBM}-S_{\\text{quạt }AOB}$"
+],
+"b": [
+"$MA=MB$ và $\\widehat{MAB}=60^\\circ$ ⇒ tam giác đều; tổng góc tứ giác $AOBM$ cho $\\widehat{AOB}$.",
+"Tam giác $AOM$ vuông tại $A$ với $\\widehat{AOM}=\\dfrac12\\widehat{AOB}$: tính $OM$, $AM$.",
+"Phần tam giác nằm ngoài đường tròn = tứ giác $AOBM$ − quạt $AOB$."
+]
+}
+},
+"hcm9": {
+"1": {
+"d": [
+"c1-tri",
+"c1-long"
+],
+"ct": [
+"$\\sqrt{(1-\\sqrt7)^2}=\\sqrt7-1$",
+"$16+6\\sqrt7=(3+\\sqrt7)^2$"
+],
+"b": [
+"Bỏ căn bình phương ($1<\\sqrt7$ nên đổi dấu).",
+"Viết $16+6\\sqrt7$ thành bình phương rồi khai căn.",
+"Trừ hai kết quả: các số hạng $\\sqrt7$ triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $x-2=0$ hoặc $1-2x=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2-9=(x-3)(x+3)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne\\pm3$.",
+"Mẫu chung $(x-3)(x+3)$: $4(x+3)+2(x-3)=5x+1$.",
+"Giải phương trình bậc nhất.",
+"Đối chiếu ĐKXĐ rồi kết luận."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [],
+"b": [
+"Bỏ ngoặc: $2x-8-3x>5$.",
+"Thu gọn được $-x>13$.",
+"Nhân (chia) cho $-1$: **đổi chiều**."
+]
+},
+"3": {
+"d": [
+"c3-tslg"
+],
+"ct": [
+"$AB=AC\\tan28^\\circ$",
+"$BC=\\dfrac{AC}{\\cos28^\\circ}$",
+"Chiều cao cây $=AB+BC$"
+],
+"b": [
+"Tam giác $ABC$ vuông tại $A$: $AB$ là đoạn còn đứng, $BC$ là đoạn bị gãy.",
+"Tính $AB$ (cạnh đối) bằng tan, $BC$ (cạnh huyền) bằng cos.",
+"Cộng lại, làm tròn đến hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-conlai"
+],
+"ct": [
+"Hồ tiếp xúc hai cạnh dài ⇒ $d=y$",
+"$S=xy-\\dfrac{\\pi y^2}{4}-2^2$"
+],
+"b": [
+"Diện tích vườn trừ hồ (đường kính bằng chiều rộng $y$) trừ kho hình vuông cạnh 2."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$x=3y$",
+"$(3-0{,}785)y^2-4=1380{,}375$"
+],
+"b": [
+"Thay $x=3y$, chuyển $4$ sang vế phải.",
+"Giải $ky^2=\\dots$, lấy $y>0$, rồi $x=3y$."
+]
+},
+"5": {
+"d": [
+"c5-tonghieu"
+],
+"ct": [
+"$5x+4y=1900$",
+"$x-y=20$"
+],
+"b": [
+"Gọi $x$, $y$ là số linh kiện tổ A, tổ B làm trong 1 ngày.",
+"Sản phẩm = năng suất × số ngày.",
+"Thế $x=y+20$ vào phương trình đầu."
+]
+},
+"6a": {
+"d": [
+"c6-giaitgv"
+],
+"ct": [
+"$\\widehat B=90^\\circ-30^\\circ$",
+"$BC=\\dfrac{AB}{\\sin30^\\circ}$, $\\;AC=\\dfrac{AB}{\\tan30^\\circ}$"
+],
+"b": [
+"Tính góc $B$.",
+"Tính $BC$, $AC$ bằng sin, tan."
+]
+},
+"6b": {
+"d": [
+"c6-tieptuyen"
+],
+"ct": [
+"$AB\\perp AC$ tại $A$, $AC$ là đường kính"
+],
+"b": [
+"$A$ nằm trên đường tròn (đầu mút đường kính).",
+"$AB$ vuông góc với bán kính $OA$ tại $A$ ⇒ tiếp tuyến."
+]
+},
+"6c": {
+"d": [
+"c6-quat",
+"c6-duongkinh"
+],
+"ct": [
+"$R=\\dfrac{AC}{2}$",
+"$\\widehat{AOH}=2\\widehat{ACH}$ (tam giác $OHC$ cân)",
+"$l=\\dfrac{\\pi Rn}{180}$"
+],
+"b": [
+"Bán kính bằng nửa $AC$.",
+"Tam giác $OHC$ cân tại $O$ có $\\widehat C=30^\\circ$ ⇒ góc ngoài $\\widehat{AOH}=60^\\circ$.",
+"Áp dụng công thức độ dài cung."
+]
+}
+},
+"hcm10": {
+"1": {
+"d": [
+"c1-truc",
+"c1-nhantu"
+],
+"ct": [
+"$\\dfrac{1}{\\sqrt{10}+3}=\\dfrac{\\sqrt{10}-3}{10-9}$",
+"$5\\sqrt2-2\\sqrt5=\\sqrt{10}(\\sqrt5-\\sqrt2)=-\\sqrt{10}(\\sqrt2-\\sqrt5)$"
+],
+"b": [
+"Trục căn phân số thứ nhất (mẫu bằng 1).",
+"Phân số thứ hai: đặt $\\sqrt{10}$ làm nhân tử chung; tử và mẫu ngược dấu nên kết quả mang dấu trừ.",
+"Cộng lại: $\\sqrt{10}$ triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $x+10=0$ hoặc $2x-7=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$2x(x-2)+3x-6=(x-2)(2x+3)$",
+"$\\dfrac{5-3x}{2-x}=\\dfrac{3x-5}{x-2}$"
+],
+"b": [
+"Phân tích mẫu vế phải; ĐKXĐ: $x\\ne2$, $x\\ne-\\dfrac32$.",
+"Đổi dấu phân thức thứ hai, quy đồng mẫu chung $(x-2)(2x+3)$.",
+"Khai triển, đưa về phương trình tích.",
+"Đối chiếu ĐKXĐ: loại giá trị làm mẫu bằng 0."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $\\text{BCNN}(6{,}4,7)=84$"
+],
+"b": [
+"Nhân hai vế với $84$ (nhớ nhân cả số $-5$).",
+"Bỏ ngoặc, chuyển vế, thu gọn.",
+"Chia hệ số (âm thì đổi chiều)."
+]
+},
+"3": {
+"d": [
+"c3-tslg"
+],
+"ct": [
+"Chiều cao $=8{,}5\\tan64^\\circ$"
+],
+"b": [
+"Tháp, bóng tháp, tia nắng tạo tam giác vuông tại chân tháp.",
+"Bóng là cạnh kề góc $64^\\circ$, chiều cao là cạnh đối: dùng tan.",
+"Làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-conlai"
+],
+"ct": [
+"$S=x^2-\\pi\\left(\\dfrac x2\\right)^2=\\dfrac{(4-\\pi)x^2}{4}$"
+],
+"b": [
+"Phần bỏ đi = hình vuông − hình tròn đường kính $x$."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$\\dfrac{(4-\\pi)x^2}{4}=900\\Rightarrow x^2=\\dfrac{3600}{4-\\pi}$"
+],
+"b": [
+"Giải tìm $x>0$.",
+"Làm tròn đến hàng đơn vị."
+]
+},
+"5": {
+"d": [
+"c5-giatien"
+],
+"ct": [
+"$x+y=80$",
+"$32x+38y=35\\cdot80$"
+],
+"b": [
+"Gọi $x$, $y$ là số giáo viên nữ, nam.",
+"Tổng tuổi = số người × tuổi trung bình (nữ, nam, cả trường).",
+"Giải hệ."
+]
+},
+"6a": {
+"d": [
+"c6-haitt"
+],
+"ct": [
+"$PA=PB$, $PO$ là phân giác $\\widehat{APB}$"
+],
+"b": [
+"Tam giác $PAB$ cân tại $P$ có $PO$ là phân giác nên cũng là đường cao.",
+"Kết luận $PO\\perp AB$."
+]
+},
+"6b": {
+"d": [
+"c6-duongkinh",
+"c6-songsong"
+],
+"ct": [
+"$AC$ là đường kính ⇒ $\\widehat{ABC}=90^\\circ$",
+"$BC\\perp AB$, $PO\\perp AB$ ⇒ $BC\\parallel PO$"
+],
+"b": [
+"$C$ đối xứng $A$ qua $O$ nên $AC$ là đường kính.",
+"Dùng góc chắn đường kính, rồi “cùng vuông góc với $AB$”."
+]
+},
+"6c": {
+"d": [
+"c6-dodai",
+"c6-hethuc"
+],
+"ct": [
+"$PA=\\sqrt{OP^2-OA^2}$",
+"$AH=\\dfrac{OA\\cdot PA}{OP}$, $\\;AB=2AH$"
+],
+"b": [
+"Pythagore trong tam giác $OAP$ vuông tại $A$; $PB=PA$.",
+"Tính đường cao $AH$ bằng diện tích hai cách, nhân đôi để có $AB$."
+]
+}
+},
+"hcm11": {
+"1": {
+"d": [
+"c1-long",
+"c1-tri"
+],
+"ct": [
+"$3\\sqrt{32}=12\\sqrt2$, $\\;17+12\\sqrt2=(3+2\\sqrt2)^2$",
+"$\\sqrt8=2\\sqrt2<3$ ⇒ $\\sqrt{(\\sqrt8-3)^2}=3-2\\sqrt2$"
+],
+"b": [
+"Đưa $3\\sqrt{32}$ về $12\\sqrt2$, viết $17+12\\sqrt2$ thành bình phương.",
+"Khai căn thứ hai ra trị tuyệt đối, xét dấu.",
+"Nhân hai kết quả: dùng $(a+b)(a-b)=a^2-b^2$."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $2x-1=0$ hoặc $6+x=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$3x-x^2=-x(x-3)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne0$ và $x\\ne3$.",
+"Đổi dấu: $\\dfrac{3}{3x-x^2}=-\\dfrac{3}{x(x-3)}$; mẫu chung $x(x-3)$.",
+"Khai triển, đưa về phương trình tích.",
+"Đối chiếu ĐKXĐ: loại nghiệm làm mẫu bằng 0."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $12$"
+],
+"b": [
+"Nhân hai vế với 12: $(2x-7)-4(x-1)\\ge 3(x+2)$.",
+"Bỏ ngoặc (chú ý dấu trừ), chuyển vế.",
+"Hệ số âm thì đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-haigoc"
+],
+"ct": [
+"$BC=AB\\tan50^\\circ$, $\\;BD=AB\\tan58^\\circ$",
+"$CD=BD-BC=25(\\tan58^\\circ-\\tan50^\\circ)$"
+],
+"b": [
+"Hai tam giác vuông $ABC$, $ABD$ chung cạnh $AB=25$ m.",
+"Tính chiều cao tới đỉnh tòa nhà và tới đỉnh cột cờ.",
+"Lấy hiệu, làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-ct"
+],
+"ct": [
+"Bán kính khăn $=2+x$",
+"$S=\\pi(2+x)^2$"
+],
+"b": [
+"Bán kính khăn lớn hơn bán kính bàn $x$ m.",
+"Áp dụng công thức diện tích hình tròn."
+]
+},
+"4b": {
+"d": [
+"c4-giaix",
+"c4-ct"
+],
+"ct": [
+"Phần rủ xuống $=\\pi(2+x)^2-\\pi\\cdot2^2$ (hình vành khuyên)",
+"$k(x+a)^2=S\\Rightarrow x+a=\\sqrt{\\dfrac Sk}$"
+],
+"b": [
+"Lập phương trình $3{,}14[(2+x)^2-4]=12{,}0576$.",
+"Tính $(2+x)^2$, lấy căn dương ra $2+x$.",
+"Suy ra $x$."
+]
+},
+"5": {
+"d": [
+"c5-giatien"
+],
+"ct": [
+"$x+y=12$",
+"$45x+30y=465$"
+],
+"b": [
+"Gọi $x$, $y$ là số xe lớn, xe nhỏ (nguyên dương).",
+"Số chỗ = số chỗ mỗi xe × số xe; chia phương trình 2 cho 15 cho gọn.",
+"Giải hệ."
+]
+},
+"6a": {
+"d": [
+"c6-haitt"
+],
+"ct": [
+"$AB=AC$, $OB=OC$ ⇒ $OA$ là trung trực của $BC$"
+],
+"b": [
+"Tính chất hai tiếp tuyến cắt nhau.",
+"$A$, $O$ cùng thuộc trung trực của $BC$ ⇒ $OA\\perp BC$ tại $H$."
+]
+},
+"6b": {
+"d": [
+"c6-duongkinh",
+"c6-dongdang",
+"c6-cattuyen"
+],
+"ct": [
+"$\\widehat{BED}=90^\\circ$ (chắn đường kính $BD$) ⇒ $BE\\perp AD$",
+"$\\widehat{ABE}$, $\\widehat{ADB}$ cùng phụ $\\widehat{BAD}$",
+"$\\triangle ABD$ vuông tại $B$, đường cao $BE$: $AB^2=AE\\cdot AD$"
+],
+"b": [
+"Chứng minh $BE\\perp AD$ nhờ đường kính.",
+"Trong tam giác vuông $ABD$: hai góc cùng phụ với góc $A$ nên bằng nhau.",
+"Chứng minh $\\triangle ABE\\backsim\\triangle ADB$ (g.g), suy ra hệ thức."
+]
+},
+"6c": {
+"d": [
+"c6-quat"
+],
+"ct": [
+"$\\cos\\widehat{AOB}=\\dfrac{R}{OA}=\\dfrac12$",
+"$\\widehat{BOC}=2\\widehat{AOB}$, $\\;\\widehat{COD}=180^\\circ-\\widehat{BOC}$",
+"$S=\\dfrac{\\pi R^2n}{360}$"
+],
+"b": [
+"Tính $\\widehat{AOB}$, suy ra $\\widehat{BOC}$.",
+"$B$, $O$, $D$ thẳng hàng nên $\\widehat{COD}$ là góc kề bù.",
+"Áp dụng công thức diện tích quạt."
+]
+}
+},
+"hcm12": {
+"1": {
+"d": [
+"c1-dua-ra",
+"c1-tri"
+],
+"ct": [
+"$\\sqrt{12}=2\\sqrt3$",
+"$\\sqrt{(\\sqrt5-\\sqrt3)^2}=\\sqrt5-\\sqrt3$ (vì $\\sqrt5>\\sqrt3$)"
+],
+"b": [
+"Đưa thừa số ra ngoài dấu căn.",
+"Bỏ căn bình phương (biểu thức dương nên giữ nguyên dấu).",
+"Gom: $\\sqrt5$ triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $5x-4=0$ hoặc $4x+6=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [],
+"b": [
+"ĐKXĐ: $x\\ne2$ và $x\\ne-3$.",
+"Mẫu chung $(x-2)(x+3)$: $3x=3(x+3)-2(x-2)$.",
+"Giải phương trình bậc nhất, đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt-x2"
+],
+"ct": [
+"$-x(3-x)=-3x+x^2$"
+],
+"b": [
+"Khai triển vế phải, $x^2$ hai vế triệt tiêu.",
+"Chuyển vế, thu gọn: hệ số của $x$ âm.",
+"Chia và đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-tslg"
+],
+"ct": [
+"$AC=BC\\tan B=59\\tan32^\\circ$"
+],
+"b": [
+"Tam giác $ABC$ vuông tại $C$; bóng $BC$ là cạnh kề góc $32^\\circ$.",
+"Chiều cao tháp $AC$ là cạnh đối: dùng tan, làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-conlai"
+],
+"ct": [
+"Hai nửa hình tròn đường kính $x$ = một hình tròn",
+"$S=x^2-\\dfrac{\\pi x^2}{4}$"
+],
+"b": [
+"Phần tô đậm = hình vuông − một hình tròn bán kính $\\dfrac x2$."
+]
+},
+"4b": {
+"d": [
+"c4-giaix",
+"c4-tien"
+],
+"ct": [
+"$0{,}215x^2=344$",
+"Số viên $=\\dfrac{S_{\\text{sàn}}}{S_{\\text{1 viên}}}$, cộng 4% hao hụt",
+"Tổng tiền = tiền gạch + tiền công ($100\\,000$ đ/m² sàn)"
+],
+"b": [
+"Giải tìm cạnh viên gạch $x$ (cm), đổi ra mét, tính diện tích 1 viên.",
+"Diện tích sàn 5 phòng $=5\\cdot8\\cdot6$; số viên lát kín, nhân $1{,}04$.",
+"Số thùng = số viên : 10 (làm tròn lên); tiền gạch = số thùng × $250\\,000$.",
+"Tiền công tính trên diện tích sàn thật (không cộng hao hụt). Cộng hai khoản."
+]
+},
+"5": {
+"d": [
+"c5-tonghieu"
+],
+"ct": [
+"$3x+5y=1310$",
+"$x-y=10$"
+],
+"b": [
+"Gọi $x$, $y$ là số áo mỗi tổ may trong 1 ngày.",
+"Lập hệ, thế $x=y+10$."
+]
+},
+"6a": {
+"d": [
+"c6-tieptuyen"
+],
+"ct": [
+"Điểm trên tia phân giác cách đều hai cạnh của góc"
+],
+"b": [
+"Kẻ $DK\\perp BC$ tại $K$.",
+"$D$ nằm trên phân giác góc $B$ ⇒ $DK=DA$ ⇒ $K$ thuộc đường tròn $(D;DA)$.",
+"$BC\\perp DK$ tại $K$ ⇒ $BC$ tiếp xúc đường tròn."
+]
+},
+"6b": {
+"d": [
+"c6-quat",
+"c6-giaitgv"
+],
+"ct": [
+"$DA=AB\\tan30^\\circ$",
+"$\\widehat{BDC}=180^\\circ-\\widehat{DBC}-\\widehat C$",
+"$l=\\dfrac{\\pi Rn}{180}$, $\\;S=\\dfrac{\\pi R^2n}{360}$"
+],
+"b": [
+"$\\widehat B=60^\\circ$ nên mỗi nửa $30^\\circ$; tính bán kính $DA$ trong tam giác $ABD$.",
+"Tính góc ở tâm $\\widehat{BDC}$.",
+"Áp dụng công thức độ dài cung và diện tích quạt."
+]
+},
+"6c": {
+"d": [
+"c6-quat"
+],
+"ct": [
+"$\\triangle DBC$ cân tại $D$ ⇒ $DC=DB=\\dfrac{AB}{\\cos30^\\circ}$",
+"$S=\\pi(DC^2-DA^2)$"
+],
+"b": [
+"Chứng minh tam giác $DBC$ cân để có $DC=DB$, tính $DB$.",
+"Áp dụng công thức hình vành khuyên."
+]
+}
+},
+"hcm13": {
+"1": {
+"d": [
+"c1-truc"
+],
+"ct": [
+"$\\dfrac{1}{\\sqrt2+1}=\\sqrt2-1$",
+"$\\dfrac{1}{\\sqrt3+\\sqrt2}=\\sqrt3-\\sqrt2$"
+],
+"b": [
+"Trục căn từng phân số bằng liên hợp (mẫu đều bằng 1).",
+"Cộng lại: $\\sqrt2$ triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $15-3x=0$ hoặc $2x+1=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2-9=(x-3)(x+3)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne\\pm3$.",
+"Mẫu chung $(x-3)(x+3)$: $x(x+3)+x^2-5x=(x-1)(x-3)$.",
+"Khai triển, đưa về phương trình tích.",
+"Đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $6$"
+],
+"b": [
+"Nhân hai vế với 6 (nhớ nhân cả $-1$ và $2x$).",
+"Bỏ ngoặc, chuyển vế: hệ số của $x$ âm.",
+"Chia và đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-haigoc"
+],
+"ct": [
+"$AH=h\\cot37^\\circ$, $\\;BH=h\\cot30^\\circ$",
+"$h(\\cot37^\\circ+\\cot30^\\circ)=2500$"
+],
+"b": [
+"Đặt $CH=h$; $H$ nằm giữa $A$ và $B$.",
+"Biểu diễn $AH$, $BH$ theo $h$.",
+"Cộng lại bằng $2500$, giải $h$, làm tròn đến mét."
+]
+},
+"4a": {
+"d": [
+"c4-conlai",
+"c4-ct"
+],
+"ct": [
+"$S_{\\text{thang}}=\\dfrac{(4x+2x)h}{2}$",
+"$S=3xh-\\pi r^2$"
+],
+"b": [
+"Diện tích hình thang trừ diện tích ô tròn."
+]
+},
+"4b": {
+"d": [
+"c4-ct"
+],
+"ct": [],
+"b": [
+"Thay $x=2{,}5$; $h=3{,}5$; $r=0{,}3$; $\\pi=3{,}14$ vào biểu thức ý a.",
+"Làm tròn hàng phần trăm."
+]
+},
+"5": {
+"d": [
+"c5-giatien"
+],
+"ct": [
+"$3x+2y=26$",
+"$2x+5y=43$ (đơn vị nghìn đồng)"
+],
+"b": [
+"Gọi $x$, $y$ là giá 1 bút, 1 vở.",
+"Nhân phương trình 1 với 2, phương trình 2 với 3 rồi trừ để khử $x$."
+]
+},
+"6a": {
+"d": [
+"c6-haitt"
+],
+"ct": [
+"$PA=PB$, $OA=OB$ ⇒ $OP$ là trung trực của $AB$"
+],
+"b": [
+"Tính chất hai tiếp tuyến cắt nhau.",
+"Kết luận $OP\\perp AB$."
+]
+},
+"6b": {
+"d": [
+"c6-dodai"
+],
+"ct": [
+"$PA=\\sqrt{PO^2-OA^2}$"
+],
+"b": [
+"Tam giác $OAP$ vuông tại $A$: Pythagore.",
+"$PB=PA$."
+]
+}
+},
+"hcm14": {
+"1": {
+"d": [
+"c1-long",
+"c1-dua-ra"
+],
+"ct": [
+"$6\\sqrt{12}=12\\sqrt3$, $\\;31+12\\sqrt3=(2+3\\sqrt3)^2$",
+"$\\sqrt{27}=3\\sqrt3$"
+],
+"b": [
+"Viết $31+12\\sqrt3$ thành bình phương (đoán $(p+q\\sqrt3)^2$ với $pq=6$).",
+"Khai căn, đưa $\\sqrt{27}$ về $3\\sqrt3$.",
+"Nhân: dùng $(a+b)(a-b)=a^2-b^2$."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $-x+5=0$ hoặc $x-7=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2-2x=x(x-2)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne0$ và $x\\ne2$.",
+"Mẫu chung $x(x-2)$: $(3+x)(x-2)+5x=6x+1$.",
+"Đưa về phương trình tích.",
+"Đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $15$"
+],
+"b": [
+"Nhân hai vế với 15 (nhớ nhân cả số 2).",
+"Bỏ ngoặc, chuyển vế.",
+"Chia hệ số, chú ý chiều."
+]
+},
+"3": {
+"d": [
+"c3-tslg",
+"c3-nangha"
+],
+"ct": [
+"$\\widehat{ACB}=35^\\circ$ (so le trong với góc giữa tia sáng và phương ngang)",
+"$BC=\\dfrac{AB}{\\sin35^\\circ}$, $\\;CA=\\dfrac{AB}{\\tan35^\\circ}$"
+],
+"b": [
+"Tam giác $ABC$ vuông tại $A$, $AB=70$ m.",
+"$BC$ là cạnh huyền: dùng sin; $CA$ là cạnh kề: dùng tan.",
+"Làm tròn hàng phần trăm."
+]
+},
+"4a": {
+"d": [
+"c4-chuvi",
+"c4-ct"
+],
+"ct": [
+"$l=\\dfrac{\\pi Rn}{180}$ với $n=120$",
+"Hàng rào $=l+2R$"
+],
+"b": [
+"Tính độ dài cung $AB$.",
+"Cộng hai bán kính."
+]
+},
+"4b": {
+"d": [
+"c4-ct"
+],
+"ct": [
+"Phần lát gạch: quạt $360^\\circ-120^\\circ=240^\\circ$",
+"$S=\\dfrac{\\pi R^2\\cdot240}{360}$"
+],
+"b": [
+"Phần không tô màu cũng là một hình quạt.",
+"Áp dụng công thức diện tích quạt (hoặc lấy hình tròn trừ quạt $120^\\circ$)."
+]
+},
+"5": {
+"d": [
+"c5-phantram",
+"c5-giatien"
+],
+"ct": [
+"$x+(x-10\\,000)+0{,}9x+10\\cdot0{,}8x=1\\,298\\,000$"
+],
+"b": [
+"Gọi $x$ là giá niêm yết một sản phẩm (phương trình một ẩn).",
+"Sản phẩm 1: $x$; sản phẩm 2: $x-10\\,000$; sản phẩm 3: $0{,}9x$; sản phẩm 4 → 13 (10 sản phẩm): mỗi cái $0{,}8x$.",
+"Cộng lại bằng số tiền đã trả, giải $x$."
+]
+},
+"6a": {
+"d": [
+"c6-haidt"
+],
+"ct": [
+"$O$, $A$, $O'$ thẳng hàng",
+"$2\\widehat{OAB}=180^\\circ-\\widehat{AOB}$, $\\;2\\widehat{O'AC}=180^\\circ-\\widehat{AO'C}$",
+"$OB\\parallel O'C$ ⇒ $\\widehat{AOB}+\\widehat{AO'C}=180^\\circ$"
+],
+"b": [
+"Hai tam giác cân $OAB$, $O'AC$: viết góc ở đáy theo góc ở đỉnh.",
+"Cộng lại, dùng tổng hai góc trong cùng phía.",
+"Suy ra $\\widehat{OAB}+\\widehat{O'AC}=90^\\circ$ nên $\\widehat{BAC}=90^\\circ$."
+]
+},
+"6b": {
+"d": [
+"c6-haidt",
+"c6-songsong"
+],
+"ct": [
+"$OO'=R+R'$",
+"$O'C\\parallel OB$ ⇒ $\\dfrac{DO'}{DO}=\\dfrac{O'C}{OB}$",
+"$DO'=DO-OO'$"
+],
+"b": [
+"Áp dụng hệ quả Thalès trong tam giác $DOB$.",
+"Thay $DO'=DO-4$ vào tỉ số, giải phương trình tìm $DO$."
+]
+}
+},
+"hcm15": {
+"1": {
+"d": [
+"c1-nhantu",
+"c1-truc",
+"c1-tri"
+],
+"ct": [
+"$7\\sqrt3-7=7(\\sqrt3-1)$",
+"$\\dfrac{2}{\\sqrt2-1}=2(\\sqrt2+1)$",
+"$\\sqrt{(1-\\sqrt2)^2}=\\sqrt2-1$"
+],
+"b": [
+"Phân số thứ nhất: đặt 7 làm nhân tử chung, rút gọn.",
+"Phân số thứ hai: trục căn (mẫu bằng 1).",
+"Bỏ căn bình phương ($1<\\sqrt2$ nên đổi dấu), rồi cộng trừ."
+]
+},
+"2a": {
+"d": [
+"c2-tich"
+],
+"ct": [],
+"b": [
+"Cho $4-2x=0$ hoặc $x+3=0$.",
+"Kết luận hai nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2-9=(x-3)(x+3)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne\\pm3$.",
+"Mẫu chung $(x-3)(x+3)$: $x(x+3)=x(x-3)+36$.",
+"$x^2$ triệt tiêu, giải phương trình bậc nhất.",
+"Đối chiếu ĐKXĐ rồi kết luận."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $12$"
+],
+"b": [
+"Nhân hai vế với 12: $2(x+3)-4(x-2)\\le15$.",
+"Bỏ ngoặc (chú ý dấu trừ), chuyển vế.",
+"Hệ số âm thì đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-tslg",
+"c3-congthem"
+],
+"ct": [
+"$CD=BH=40$ m, $DH=BC=1{,}6$ m (hình chữ nhật $BCDH$)",
+"$AD=CD\\tan58^\\circ$, $\\;AH=AD+DH$"
+],
+"b": [
+"Chỉ ra $BCDH$ là hình chữ nhật.",
+"Tam giác $ACD$ vuông tại $D$: tính $AD$ bằng tan.",
+"Cộng chiều cao mắt, làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-ct"
+],
+"ct": [
+"$S=\\dfrac{\\pi R^2n}{360}$ với $R=20$, $n=162$"
+],
+"b": [
+"Áp dụng công thức diện tích hình quạt, làm tròn đến cm²."
+]
+},
+"4b": {
+"d": [
+"c4-ct"
+],
+"ct": [
+"$l=\\dfrac{\\pi Rn}{180}$",
+"Số khoảng $=l:3{,}14$; số nan = số khoảng + 1"
+],
+"b": [
+"Tính độ dài cung mép ngoài của quạt.",
+"Chia cho khoảng cách giữa hai nan liên tiếp để ra số khoảng.",
+"Hai nan ngoài cùng ở hai mép nên số nan nhiều hơn số khoảng 1 (như trồng cây hai đầu)."
+]
+},
+"5": {
+"d": [
+"c5-chuyendong"
+],
+"ct": [
+"$x=40y$",
+"$x=30\\left(y+\\dfrac34\\right)$",
+"Hoặc một ẩn: $\\dfrac x{30}-\\dfrac x{40}=\\dfrac34$"
+],
+"b": [
+"Gọi quãng đường $x$ (km), thời gian đi $y$ (giờ).",
+"Đổi 45 phút $=\\dfrac34$ giờ; thời gian về $=y+\\dfrac34$.",
+"Giải hệ (hoặc phương trình một ẩn)."
+]
+},
+"6a": {
+"d": [
+"c6-haitt",
+"c6-hethuc"
+],
+"ct": [
+"$BH\\perp OA$",
+"$OB^2=OH\\cdot OA\\Rightarrow OH=\\dfrac{OB^2}{OA}$"
+],
+"b": [
+"$OA$ là trung trực của $BC$ nên $BH\\perp OA$.",
+"Tam giác $OBA$ vuông tại $B$, đường cao $BH$: dùng hệ thức lượng."
+]
+},
+"6b": {
+"d": [
+"c6-chuvi",
+"c6-dodai"
+],
+"ct": [
+"$DM=DB$, $EM=EC$",
+"$P_{ADE}=AB+AC=2AB$, $\\;AB=\\sqrt{OA^2-OB^2}$"
+],
+"b": [
+"Tách $DE=DM+ME$, thay bằng $DB$, $EC$.",
+"Chu vi bằng $AB+AC$ (không phụ thuộc vị trí $M$).",
+"Tính $AB$ bằng Pythagore."
+]
+}
+},
+"dp1": {
+"1": {
+"d": [
+"c1-long",
+"c1-truc",
+"c1-nhantu"
+],
+"ct": [
+"$7-4\\sqrt3=(2-\\sqrt3)^2$",
+"$\\dfrac{6}{\\sqrt3+1}=\\dfrac{6(\\sqrt3-1)}{3-1}$",
+"$\\sqrt{12}-2=2(\\sqrt3-1)$"
+],
+"b": [
+"Khai căn lồng căn: $\\sqrt{(2-\\sqrt3)^2}=2-\\sqrt3$ (vì $2>\\sqrt3$).",
+"Trục căn phân số thứ hai.",
+"Phân số thứ ba: đặt 2 làm nhân tử chung ở tử rồi rút gọn.",
+"Cộng trừ ba kết quả."
+]
+},
+"2a": {
+"d": [
+"c2-ve-tich"
+],
+"ct": [
+"$(2x-5)(x+3)-(2x-5)=(2x-5)(x+3-1)$"
+],
+"b": [
+"Đặt nhân tử chung $2x-5$ (nhớ số 1 còn lại).",
+"Giải phương trình tích."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [],
+"b": [
+"ĐKXĐ: $x\\ne0$ và $x\\ne2$.",
+"Mẫu chung $x(x-2)$: $3x+(x-2)=5x-6$.",
+"Giải phương trình bậc nhất.",
+"Đối chiếu ĐKXĐ: nghiệm tìm được có thỏa mãn không?"
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $12$"
+],
+"b": [
+"Nhân hai vế với 12: $3(3x-2)-4(x+1)\\le2(5x-1)$.",
+"Bỏ ngoặc, chuyển vế: hệ số của $x$ âm.",
+"Chia và đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-nangha",
+"c3-haigoc"
+],
+"ct": [
+"Góc hạ = góc nâng: $\\widehat{CAH}=52^\\circ$, $\\widehat{CBH}=34^\\circ$",
+"$AH=\\dfrac{CH}{\\tan52^\\circ}$, $\\;BH=\\dfrac{CH}{\\tan34^\\circ}$",
+"$AB=BH-AH$"
+],
+"b": [
+"Chuyển góc hạ thành góc ở mặt đất (so le trong).",
+"Tính $AH$, $BH$ trong hai tam giác vuông chung cạnh $CH=45$ m.",
+"$A$ gần, $B$ xa nên $AB$ là hiệu; làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-conlai"
+],
+"ct": [
+"$S=2x\\cdot x-\\pi\\left(\\dfrac x2\\right)^2$"
+],
+"b": [
+"Diện tích tấm gỗ trừ mặt đồng hồ (đường kính bằng chiều rộng $x$).",
+"Thay $\\pi\\approx3{,}14$, thu gọn thành $k\\cdot x^2$."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$kx^2=486\\Rightarrow x=\\sqrt{\\dfrac{486}{k}}$"
+],
+"b": [
+"Giải phương trình, lấy $x>0$."
+]
+},
+"5": {
+"d": [
+"c5-giatien"
+],
+"ct": [
+"$x+y=18$",
+"$30\\,000x+35\\,000y-6\\cdot5\\,000=555\\,000$"
+],
+"b": [
+"Gọi $x$, $y$ là số ly trà sữa, trà trái cây ($y\\ge6$).",
+"Tiền phải trả = tiền theo giá − tiền được giảm của 6 ly; chia cả phương trình cho $5\\,000$ cho gọn.",
+"Giải hệ."
+]
+},
+"6a": {
+"d": [
+"c6-haitt",
+"c6-hethuc"
+],
+"ct": [
+"$OM$ là trung trực của $AB$",
+"$\\triangle OAM$ vuông tại $A$, đường cao $AH$: $OA^2=OH\\cdot OM$"
+],
+"b": [
+"$O$, $M$ cùng cách đều $A$, $B$ ⇒ $OM$ là trung trực ⇒ $OM\\perp AB$ tại $H$.",
+"Chứng minh $\\triangle OHA\\backsim\\triangle OAM$ (g.g), lập tỉ số, thay $OA=R$."
+]
+},
+"6b": {
+"d": [
+"c6-duongkinh",
+"c6-songsong"
+],
+"ct": [
+"$\\widehat{ABC}=90^\\circ$ (chắn đường kính $AC$)",
+"$BC\\perp AB$, $OM\\perp AB$ ⇒ $BC\\parallel OM$",
+"$OH$ là đường trung bình của $\\triangle ABC$ ⇒ $BC=2OH$"
+],
+"b": [
+"Dùng góc chắn đường kính và “cùng vuông góc với $AB$”.",
+"$O$ là trung điểm $AC$, $H$ là trung điểm $AB$ ⇒ đường trung bình."
+]
+},
+"6c": {
+"d": [
+"c6-dientich",
+"c6-dodai"
+],
+"ct": [
+"$OH=\\dfrac{R^2}{OM}$, $\\;BC=2OH$, $\\;AB=2AH=2\\sqrt{R^2-OH^2}$",
+"$BC\\parallel OM$ ⇒ $S_{MBC}=S_{OBC}=\\dfrac12S_{ABC}$"
+],
+"b": [
+"Từ $OM=2R$ tính $OH$, rồi $BC$; tính $AH$ bằng Pythagore, $AB=2AH$.",
+"$\\triangle ABC$ vuông tại $B$: $S_{ABC}=\\dfrac12AB\\cdot BC$.",
+"$BO$ là trung tuyến nên $S_{OBC}=\\dfrac12S_{ABC}$; $M$, $O$ cùng nằm trên đường song song với $BC$ nên $S_{MBC}=S_{OBC}$."
+]
+}
+},
+"dp2": {
+"1": {
+"d": [
+"c1-long",
+"c1-truc",
+"c1-nhantu"
+],
+"ct": [
+"$11-6\\sqrt2=(3-\\sqrt2)^2$",
+"$\\dfrac{14}{3+\\sqrt2}=\\dfrac{14(3-\\sqrt2)}{9-2}$",
+"$\\sqrt6-\\sqrt2=\\sqrt2(\\sqrt3-1)$"
+],
+"b": [
+"Khai căn lồng căn ($3>\\sqrt2$).",
+"Trục căn phân số thứ hai (mẫu bằng 7).",
+"Phân số thứ ba: đặt $\\sqrt2$ làm nhân tử chung ở tử, rút gọn.",
+"Gom các số hạng chứa $\\sqrt2$."
+]
+},
+"2a": {
+"d": [
+"c2-ve-tich"
+],
+"ct": [
+"$(x-2)^2-3^2=(x-2-3)(x-2+3)$"
+],
+"b": [
+"Viết $9=3^2$, dùng hiệu hai bình phương.",
+"Giải phương trình tích."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$(x+2)^2-(x-2)^2=8x$"
+],
+"b": [
+"ĐKXĐ: $x\\ne\\pm2$.",
+"Mẫu chung $x^2-4$: $(x+2)^2-(x-2)^2=24$.",
+"Dùng hằng đẳng thức (hoặc khai triển), giải $8x=24$.",
+"Đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $10$"
+],
+"b": [
+"Nhân hai vế với 10: $2(2x+3)-5(x-1)>3+x$.",
+"Bỏ ngoặc, chuyển vế: hệ số của $x$ âm.",
+"Chia và đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-tslg",
+"c3-congthem"
+],
+"ct": [
+"$CH=AC\\sin42^\\circ$",
+"Độ cao diều $=CH+1{,}2$"
+],
+"b": [
+"Tam giác $ACH$ vuông tại $H$: dây diều $AC$ là cạnh huyền, $CH$ là cạnh đối góc $42^\\circ$ → dùng sin.",
+"Cộng độ cao tay cầm, làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-chuvi"
+],
+"ct": [
+"Hai cạnh dài: $2\\cdot2x$",
+"Hai nửa đường tròn đường kính $x$: $\\pi x$"
+],
+"b": [
+"Đường chạy gồm hai cạnh dài của hình chữ nhật và một đường tròn (hai nửa ghép lại).",
+"Thay $\\pi\\approx3{,}14$, thu gọn."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$kx=142{,}8\\Rightarrow x=\\dfrac{142{,}8}{k}$"
+],
+"b": [
+"Giải phương trình bậc nhất, kiểm tra $x>0$."
+]
+},
+"6a": {
+"d": [
+"c6-haitt",
+"c6-4diem"
+],
+"ct": [
+"$OA$ là trung trực của $BC$",
+"$\\widehat{ABO}=\\widehat{ACO}=90^\\circ$ cùng nhìn $OA$"
+],
+"b": [
+"Chứng minh $OA\\perp BC$ tại $H$ bằng tính chất hai tiếp tuyến.",
+"$B$, $C$ cùng nhìn $OA$ dưới góc vuông ⇒ bốn điểm thuộc đường tròn đường kính $OA$."
+]
+},
+"6b": {
+"d": [
+"c6-cattuyen",
+"c6-duongkinh",
+"c6-hethuc"
+],
+"ct": [
+"$\\widehat{BED}=90^\\circ$ ⇒ $BE\\perp AD$",
+"$AB^2=AE\\cdot AD$ ($\\triangle ABD$ vuông tại $B$)",
+"$AB^2=AH\\cdot AO$ ($\\triangle ABO$ vuông tại $B$)"
+],
+"b": [
+"Đoán: cả hai tích cùng bằng $AB^2$.",
+"Chứng minh từng hệ thức bằng tam giác đồng dạng (g.g) trong hai tam giác vuông tại $B$.",
+"Suy ra $AE\\cdot AD=AH\\cdot AO$."
+]
+},
+"6c": {
+"d": [
+"c6-cattuyen",
+"c6-dongdang"
+],
+"ct": [
+"$\\dfrac{AE}{AO}=\\dfrac{AH}{AD}$, chung $\\widehat A$ ⇒ $\\triangle AEH\\backsim\\triangle AOD$ (c.g.c)"
+],
+"b": [
+"Từ ý b lập tỉ số.",
+"Hai tam giác $AHE$, $ADO$ chung góc $A$: đồng dạng c.g.c.",
+"Suy ra cặp góc tương ứng $\\widehat{AHE}=\\widehat{ADO}$."
+]
+}
+},
+"dp3": {
+"1": {
+"d": [
+"c1-long",
+"c1-tri",
+"c1-truc"
+],
+"ct": [
+"$13-4\\sqrt3=(2\\sqrt3-1)^2$",
+"$28-16\\sqrt3=(4-2\\sqrt3)^2$",
+"$\\dfrac{6}{2-\\sqrt3}=\\dfrac{6(2+\\sqrt3)}{4-3}$"
+],
+"b": [
+"Viết hai biểu thức dưới căn thành bình phương (đoán $(p\\pm q\\sqrt3)^2$).",
+"Khai căn, xét dấu: $2\\sqrt3>1$, $4>2\\sqrt3$.",
+"Trục căn phân số (mẫu bằng 1).",
+"Cộng trừ, gom các số hạng chứa $\\sqrt3$."
+]
+},
+"2a": {
+"d": [
+"c2-ve-tich"
+],
+"ct": [
+"$x^2-5x+6=(x-2)(x-3)$"
+],
+"b": [
+"Phân tích tam thức (hai số có tổng 5, tích 6).",
+"Đặt nhân tử chung $x-2$.",
+"Giải phương trình tích."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$(x+1)^2-(x-1)^2=4x$"
+],
+"b": [
+"ĐKXĐ: $x\\ne\\pm1$.",
+"Mẫu chung $x^2-1$: $(x+1)^2-(x-1)^2=12$.",
+"Giải $4x=12$, đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt-x2",
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $12$",
+"$(x-2)^2=x^2-4x+4$"
+],
+"b": [
+"Nhân hai vế với 12: $3[(x-2)^2-x(x-1)]\\ge2(3-2x)$.",
+"Khai triển: $x^2$ triệt tiêu.",
+"Giải bất phương trình bậc nhất, chú ý chiều khi chia."
+]
+},
+"3": {
+"d": [
+"c3-tslg",
+"c3-congthem"
+],
+"ct": [
+"$BH=AB\\sin38^\\circ$",
+"Độ cao $C$ $=15+BH-12$"
+],
+"b": [
+"Tam giác $ABH$ vuông tại $H$: tay cần $AB$ là cạnh huyền, dùng sin.",
+"Độ cao đầu cần $B$ = độ cao khớp $A$ + $BH$.",
+"Khối bê tông treo thấp hơn $B$ 12 m; làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-conlai",
+"c4-ct"
+],
+"ct": [
+"Quạt $90^\\circ$ bán kính $x$ = $\\dfrac14$ hình tròn: $\\dfrac{\\pi x^2}{4}$",
+"$S=2x\\cdot x-\\dfrac{\\pi x^2}{4}$"
+],
+"b": [
+"Diện tích tấm biển trừ hình quạt.",
+"Thay $\\pi\\approx3{,}14$, thu gọn."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$kx^2=19{,}44$"
+],
+"b": [
+"Giải phương trình, lấy $x>0$."
+]
+},
+"6a": {
+"d": [
+"c6-4diem",
+"c6-dongdang"
+],
+"ct": [
+"$\\widehat{BEC}=\\widehat{BFC}=90^\\circ$ cùng nhìn $BC$",
+"$\\triangle AEB\\backsim\\triangle AFC$ (g.g) ⇒ $\\dfrac{AE}{AF}=\\dfrac{AB}{AC}$"
+],
+"b": [
+"$E$, $F$ là chân đường cao: hai góc vuông cùng nhìn $BC$ ⇒ bốn điểm thuộc đường tròn đường kính $BC$.",
+"Hai tam giác vuông $AEB$, $AFC$ chung góc $A$ ⇒ đồng dạng; nhân chéo tỉ số."
+]
+},
+"6b": {
+"d": [
+"c6-tructam",
+"c6-duongkinh",
+"c6-songsong"
+],
+"ct": [
+"$\\widehat{ABK}=\\widehat{ACK}=90^\\circ$ (chắn đường kính $AK$)",
+"$BHCK$ là hình bình hành",
+"$OI$ là đường trung bình của $\\triangle AHK$"
+],
+"b": [
+"$KB\\perp AB$, $CH\\perp AB$ ⇒ $KB\\parallel CH$; tương tự $KC\\parallel BH$.",
+"Hình bình hành có hai đường chéo cắt nhau tại trung điểm: $I$ là trung điểm $HK$ ⇒ $H$, $I$, $K$ thẳng hàng.",
+"Đường trung bình $OI$ ⇒ $AH=2OI$."
+]
+},
+"6c": {
+"d": [
+"c6-tructam",
+"c6-dongdang",
+"c6-tieptuyen"
+],
+"ct": [
+"Tiếp tuyến $Ax\\perp OA$; $\\widehat{xAB}=\\widehat{ACB}$",
+"$\\triangle AEF\\backsim\\triangle ABC$ (c.g.c, từ ý a) ⇒ $\\widehat{AFE}=\\widehat{ACB}$",
+"$EF=BC\\cdot\\cos A$; $\\widehat{BOC}=2\\widehat{BAC}=120^\\circ$ ⇒ $BC=R\\sqrt3$"
+],
+"b": [
+"Vẽ tiếp tuyến $Ax$; chứng minh $EF\\parallel Ax$ bằng cặp góc so le trong ⇒ $OA\\perp EF$.",
+"Tính $BC$ từ góc ở tâm $120^\\circ$ (tam giác $OBC$ cân, kẻ đường cao).",
+"$\\triangle AEF\\backsim\\triangle ABC$ với tỉ số $\\dfrac{AE}{AB}=\\cos60^\\circ$ ⇒ $EF=\\dfrac{BC}{2}$."
+]
+}
+},
+"dp4": {
+"1": {
+"d": [
+"c1-nhantu",
+"c1-long",
+"c1-truc"
+],
+"ct": [
+"$10-2\\sqrt{15}=2\\sqrt5(\\sqrt5-\\sqrt3)$",
+"$28-10\\sqrt3=(5-\\sqrt3)^2$",
+"$\\dfrac{6}{3+\\sqrt3}=3-\\sqrt3$"
+],
+"b": [
+"Phân số thứ nhất: viết $10=2\\sqrt5\\cdot\\sqrt5$, $2\\sqrt{15}=2\\sqrt5\\cdot\\sqrt3$, đặt nhân tử chung $2\\sqrt5$.",
+"Khai căn lồng căn ($5>\\sqrt3$).",
+"Trục căn phân số cuối.",
+"Cộng trừ: $\\sqrt3$ triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-ve-tich"
+],
+"ct": [
+"$A^2-B^2=(A-B)(A+B)$ với $A=3x-2$, $B=x+4$"
+],
+"b": [
+"Dùng hiệu hai bình phương (nhớ ngoặc khi trừ $x+4$).",
+"Giải phương trình tích."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$x^2-4x+3=(x-1)(x-3)$"
+],
+"b": [
+"ĐKXĐ: $x\\ne1$ và $x\\ne3$.",
+"Mẫu chung $(x-1)(x-3)$: $2x-(x-3)=2(x-1)$.",
+"Giải phương trình bậc nhất, rồi đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt-x2",
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $12$"
+],
+"b": [
+"Nhân hai vế với 12: $3(3x-1)-2(x-2)^2>2[5-x(x-1)]$.",
+"Khai triển, $x^2$ hai vế triệt tiêu.",
+"Giải bất phương trình bậc nhất."
+]
+},
+"3": {
+"d": [
+"c3-tslg"
+],
+"ct": [
+"$AH=AB\\sin22^\\circ$",
+"$BH=AB\\cos22^\\circ$"
+],
+"b": [
+"Tam giác $AHB$ vuông tại $H$, quãng đường $AB$ là cạnh huyền.",
+"Độ sâu $AH$ (đối) dùng sin; khoảng cách ngang $BH$ (kề) dùng cos.",
+"Làm tròn hàng đơn vị."
+]
+},
+"4a": {
+"d": [
+"c4-chuvi"
+],
+"ct": [
+"Hai nửa mặt bàn tròn: $2\\pi x$",
+"Hai cạnh rộng $x$ của tấm gỗ: $2x$"
+],
+"b": [
+"Cạnh dài $2x$ của tấm gỗ áp vào đường kính nửa bàn nên nằm bên trong, không tính.",
+"Cộng hai nửa đường tròn và hai cạnh $x$, thay $\\pi\\approx3{,}14$."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$kx=4{,}14$"
+],
+"b": [
+"Giải phương trình bậc nhất, kiểm tra $x>0$."
+]
+},
+"5": {
+"d": [
+"c5-giatien"
+],
+"ct": [
+"$x+y=10$",
+"$160\\,000x+220\\,000y=1\\,840\\,000$"
+],
+"b": [
+"Gọi $x$, $y$ là số hộp Thường, Đặc biệt.",
+"Giá thực trả mỗi hộp = giá − phiếu giảm.",
+"Chia phương trình 2 cho $20\\,000$, giải hệ."
+]
+},
+"6a": {
+"d": [
+"c6-haitt",
+"c6-4diem"
+],
+"ct": [
+"$OM$ là trung trực của $AB$",
+"$\\widehat{MAO}=\\widehat{MBO}=90^\\circ$ cùng nhìn $OM$"
+],
+"b": [
+"Chứng minh $OM\\perp AB$.",
+"$A$, $B$ cùng nhìn $OM$ dưới góc vuông ⇒ bốn điểm thuộc đường tròn đường kính $OM$."
+]
+},
+"6b": {
+"d": [
+"c6-hethuc",
+"c6-duongkinh",
+"c6-cattuyen"
+],
+"ct": [
+"$MA^2=MH\\cdot MO$ ($\\triangle MAO$, đường cao $AH$)",
+"$\\widehat{AEC}=90^\\circ$ ⇒ $MA^2=ME\\cdot MC$ ($\\triangle MAC$, đường cao $AE$)",
+"$\\dfrac{MH}{MC}=\\dfrac{ME}{MO}$ ⇒ $\\triangle MHE\\backsim\\triangle MCO$ (c.g.c)"
+],
+"b": [
+"Hai tam giác vuông tại $A$ có chung cạnh góc vuông $MA$: áp dụng hệ thức lượng hai lần.",
+"Từ đẳng thức tích lập tỉ số, hai tam giác chung góc $M$ ⇒ đồng dạng c.g.c.",
+"Suy ra $\\widehat{MHE}=\\widehat{MCO}$."
+]
+},
+"6c": {
+"d": [
+"c6-quat",
+"c6-dodai",
+"c6-haitt"
+],
+"ct": [
+"$\\tan\\widehat{AOM}=\\dfrac{MA}{OA}=\\sqrt3$ ⇒ $\\widehat{AOB}=120^\\circ$, $\\widehat{BOC}=60^\\circ$",
+"$IC=OC\\tan30^\\circ$, $\\;S_{OBIC}=2S_{OCI}$",
+"$S=S_{\\text{quạt }OAB}+S_{OBIC}$"
+],
+"b": [
+"Tìm $\\widehat{AOM}$, suy ra góc ở tâm $\\widehat{AOB}$ và $\\widehat{BOC}$ (kề bù).",
+"$IB$, $IC$ là hai tiếp tuyến ⇒ $OI$ là phân giác $\\widehat{BOC}$; tính $IC$ trong tam giác vuông $OCI$.",
+"Miền cần tính = quạt $OAB$ + tứ giác $OBIC$; để kết quả theo $R$."
+]
+}
+},
+"dp5": {
+"1": {
+"d": [
+"c1-long",
+"c1-nhantu",
+"c1-truc",
+"c1-dua-ra"
+],
+"ct": [
+"$15-6\\sqrt6=(3-\\sqrt6)^2$",
+"$\\dfrac{6\\sqrt3-6\\sqrt2}{\\sqrt3-\\sqrt2}=6$",
+"$\\dfrac{4}{\\sqrt6-2}=2(\\sqrt6+2)$, $\\;\\sqrt{24}=2\\sqrt6$"
+],
+"b": [
+"Khai căn lồng căn ($3>\\sqrt6$).",
+"Phân số thứ hai: đặt 6 làm nhân tử chung.",
+"Trục căn phân số thứ ba; đưa $\\sqrt{24}$ ra ngoài dấu căn.",
+"Gom các số hạng chứa $\\sqrt6$."
+]
+},
+"2a": {
+"d": [
+"c2-ve-tich"
+],
+"ct": [
+"$x^3-3x^2-4x+12=x^2(x-3)-4(x-3)$",
+"$x^2-4=(x-2)(x+2)$"
+],
+"b": [
+"Nhóm hai hạng tử đầu và hai hạng tử cuối.",
+"Đặt nhân tử chung $x-3$, rồi phân tích tiếp $x^2-4$.",
+"Phương trình tích ba nhân tử: ba nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [],
+"b": [
+"ĐKXĐ: $x\\ne0$ và $x\\ne2$.",
+"Mẫu chung $x(x-2)$: $x(x+2)-(x-2)=2$.",
+"Đưa về phương trình tích.",
+"Đối chiếu ĐKXĐ: **có nghiệm bị loại**."
+]
+},
+"2c": {
+"d": [
+"c2-bpt-x2",
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $12$",
+"$(2x-1)^2=4x^2-4x+1$"
+],
+"b": [
+"Nhân hai vế với 12: $2[(2x-1)^2-x(4x-3)]\\le3(5-2x)$.",
+"Khai triển: $4x^2$ triệt tiêu.",
+"Giải bất phương trình bậc nhất."
+]
+},
+"3": {
+"d": [
+"c3-haigoc"
+],
+"ct": [
+"$AD=\\dfrac{h}{\\tan35^\\circ}$, $\\;BD=\\dfrac{h}{\\tan55^\\circ}$",
+"$AD-BD=AB$ ⇒ $h\\left(\\dfrac1{\\tan35^\\circ}-\\dfrac1{\\tan55^\\circ}\\right)=25$"
+],
+"b": [
+"Đặt $CD=h$; $A$, $B$ cùng phía, $B$ gần tháp hơn (góc lớn hơn).",
+"Biểu diễn $AD$, $BD$ theo $h$.",
+"Lấy hiệu bằng 25 m, giải $h$, làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-conlai",
+"c4-ct"
+],
+"ct": [
+"$S_{\\text{công viên}}=(2x+4)^2=4(x+2)^2$",
+"Đài phun nước + lối đi = hình tròn bán kính $x+2$",
+"$S=4(x+2)^2-\\pi(x+2)^2$"
+],
+"b": [
+"Nhận ra đài phun nước và lối đi vành khuyên ghép thành một hình tròn bán kính $x+2$.",
+"Lấy hình vuông trừ hình tròn đó, thay $\\pi\\approx3{,}14$.",
+"Khai triển ra dạng $ax^2+bx+c$."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$k(x+2)^2=42{,}14\\Rightarrow x+2=\\sqrt{\\dfrac{42{,}14}{k}}$"
+],
+"b": [
+"Dùng dạng chưa khai triển $0{,}86(x+2)^2$ cho dễ giải.",
+"Lấy căn dương vì $x+2>0$, suy ra $x$."
+]
+},
+"5": {
+"d": [
+"c5-phantram",
+"c5-giatien"
+],
+"ct": [
+"$4x+5y=3\\,000\\,000$",
+"Sau giờ vàng: $4\\cdot0{,}9x+3\\cdot0{,}9y+2\\cdot0{,}85y$",
+"Giảm thêm 5%: $0{,}95\\cdot(\\dots)=2\\,527\\,000$"
+],
+"b": [
+"Gọi $x$, $y$ là giá niêm yết một combo mỗi loại.",
+"Combo Tây Nguyên: 3 combo đầu giảm 10%, combo thứ 4, 5 giảm 15%.",
+"Chia $2\\,527\\,000$ cho $0{,}95$ để bỏ mã giảm 5%, rồi giải hệ."
+]
+},
+"6a": {
+"d": [
+"c6-haitt",
+"c6-4diem"
+],
+"ct": [
+"$OE$ là trung trực của $AB$",
+"$\\widehat{EAO}=\\widehat{EBO}=90^\\circ$ cùng nhìn $OE$"
+],
+"b": [
+"Chứng minh $OE\\perp AB$.",
+"Hai góc vuông cùng nhìn $OE$ ⇒ bốn điểm thuộc đường tròn đường kính $OE$."
+]
+},
+"6b": {
+"d": [
+"c6-hethuc",
+"c6-dongdang"
+],
+"ct": [
+"$\\triangle OKF$ vuông tại $K$, đường cao $KD$: $OK^2=OD\\cdot OF$",
+"$OA^2=OH\\cdot OE$ ⇒ $OH\\cdot OE=OD\\cdot OF$",
+"$\\triangle OHF\\backsim\\triangle ODE$ (c.g.c) ⇒ $\\widehat{OHF}=90^\\circ$"
+],
+"b": [
+"Áp dụng hệ thức lượng trong tam giác $OKF$ (tiếp tuyến tại $K$).",
+"Kết hợp $OA^2=OH\\cdot OE$, $OA=OK$: lập tỉ số $\\dfrac{OH}{OD}=\\dfrac{OF}{OE}$.",
+"Hai tam giác chung góc $O$ ⇒ đồng dạng c.g.c ⇒ $FH\\perp OE$. Mà $AB\\perp OE$ tại $H$ ⇒ $F$ nằm trên $AB$."
+]
+},
+"6c": {
+"d": [
+"c6-tieptuyen",
+"c6-dientich",
+"c6-dodai"
+],
+"ct": [
+"$\\triangle OKF=\\triangle OCF$ (c.c.c) ⇒ $\\widehat{OCF}=90^\\circ$",
+"$S_{AEFK}=S_{\\triangle AEF}+S_{\\triangle AKF}=\\dfrac12AF\\cdot(EH+KB)$",
+"$AB=R\\sqrt3$ ⇒ $OH=\\dfrac R2$, $OE=2R$, $KB=R$"
+],
+"b": [
+"Tiếp tuyến: $OD$ là trung trực của $KC$ nên $FK=FC$; hai tam giác bằng nhau cho góc vuông tại $C$.",
+"Tính $OH$, $OE$, $EH$, $KB$ theo $R$; $\\widehat{KAB}=30^\\circ$ để tính $AF$.",
+"Đường chéo $AF$ chia tứ giác thành hai tam giác có chiều cao $EH$, $KB$ (cùng vuông góc với $AB$)."
+]
+}
+},
+"dp6": {
+"1": {
+"d": [
+"c1-nhantu",
+"c1-long"
+],
+"ct": [
+"$5\\sqrt5-2\\sqrt2=(\\sqrt5)^3-(\\sqrt2)^3=(\\sqrt5-\\sqrt2)(5+\\sqrt{10}+2)$",
+"$27-10\\sqrt2=(5-\\sqrt2)^2$"
+],
+"b": [
+"Phân số thứ nhất: hiệu hai lập phương, rút gọn với mẫu $\\sqrt5-\\sqrt2$.",
+"Khai căn lồng căn ($5>\\sqrt2$).",
+"Cộng trừ: $\\sqrt{10}$ triệt tiêu."
+]
+},
+"2a": {
+"d": [
+"c2-ve-tich"
+],
+"ct": [
+"$(x^2-4x-1)^2-4^2=(x^2-4x-5)(x^2-4x+3)$",
+"$x^2-4x-5=(x-5)(x+1)$, $\\;x^2-4x+3=(x-1)(x-3)$"
+],
+"b": [
+"Hiệu hai bình phương với $A=x^2-4x-1$, $B=4$.",
+"Tách tiếp mỗi tam thức thành tích hai nhân tử bậc nhất.",
+"Phương trình tích bốn nhân tử: bốn nghiệm."
+]
+},
+"2b": {
+"d": [
+"c2-mau"
+],
+"ct": [
+"$(x+3)^2-(x-3)^2=12x$"
+],
+"b": [
+"ĐKXĐ: $x\\ne\\pm3$.",
+"Mẫu chung $x^2-9$: $(x+3)^2-(x-3)^2=24$.",
+"Giải $12x=24$, đối chiếu ĐKXĐ."
+]
+},
+"2c": {
+"d": [
+"c2-bpt-x2",
+"c2-bpt"
+],
+"ct": [
+"Mẫu chung $6$"
+],
+"b": [
+"Nhân hai vế với 6: $2[(x+2)^2-x(x+1)]>3(3x-1)-(x-5)$.",
+"Khai triển: $x^2$ triệt tiêu.",
+"Giải bất phương trình bậc nhất, hệ số âm thì đổi chiều."
+]
+},
+"3": {
+"d": [
+"c3-kecao"
+],
+"ct": [
+"Kẻ $CH\\perp AB$: $CH=12\\sin32^\\circ$, $AH=12\\cos32^\\circ$",
+"$BH=\\dfrac{CH}{\\tan48^\\circ}$",
+"$AB=AH+BH$"
+],
+"b": [
+"Tam giác $ABC$ không vuông: kẻ đường cao $CH$ ($H$ nằm giữa $A$, $B$ vì hai góc nhọn).",
+"Giải tam giác vuông $ACH$ rồi tam giác vuông $BCH$.",
+"Cộng hai đoạn, làm tròn hàng phần mười."
+]
+},
+"4a": {
+"d": [
+"c4-conlai",
+"c4-ct"
+],
+"ct": [
+"$S_{\\text{huy chương}}=\\pi(2x)^2$",
+"Hình vuông nội tiếp đường tròn bán kính $x$: cạnh $x\\sqrt2$, $S=2x^2$"
+],
+"b": [
+"Đường chéo hình vuông bằng đường kính $2x$ ⇒ cạnh $x\\sqrt2$.",
+"Phần mạ vàng = hình tròn bán kính $2x$ − hình vuông; thay $\\pi\\approx3{,}14$."
+]
+},
+"4b": {
+"d": [
+"c4-giaix"
+],
+"ct": [
+"$kx^2=42{,}24$"
+],
+"b": [
+"Giải phương trình, lấy $x>0$."
+]
+},
+"5": {
+"d": [
+"c5-congviec"
+],
+"ct": [
+"$\\dfrac1x+\\dfrac1y=\\dfrac16$",
+"Alpha chạy $2+3=5$ giờ: $\\dfrac5x$; Beta: $\\dfrac3y+3\\cdot\\dfrac{1{,}5}{y}$",
+"$\\dfrac5x+\\dfrac{7{,}5}y=1$"
+],
+"b": [
+"Gọi $x$, $y$ (giờ) là thời gian mỗi dây chuyền chạy một mình xong ($x,y>6$).",
+"Tính phần việc từng giai đoạn; Beta tăng 50% năng suất thì mỗi giờ làm $\\dfrac{1{,}5}y$.",
+"Đặt $u=\\dfrac1x$, $v=\\dfrac1y$, giải hệ."
+]
+},
+"6a": {
+"d": [
+"c6-haitt",
+"c6-hethuc"
+],
+"ct": [
+"$OA$ là trung trực của $BC$",
+"$\\triangle ABO$ vuông tại $B$, đường cao $BH$: $AB^2=AH\\cdot AO$"
+],
+"b": [
+"Chứng minh $OA\\perp BC$ tại $H$.",
+"Chứng minh $\\triangle AHB\\backsim\\triangle ABO$ (g.g), nhân chéo."
+]
+},
+"6b": {
+"d": [
+"c6-hethuc",
+"c6-cattuyen",
+"c6-dongdang"
+],
+"ct": [
+"$\\triangle ABF$ vuông tại $B$, đường cao $BE$: $AB^2=AE\\cdot AF$",
+"$AH\\cdot AO=AE\\cdot AF$ ⇒ $\\triangle AHE\\backsim\\triangle AFO$ (c.g.c)"
+],
+"b": [
+"Dùng hệ thức lượng trong tam giác $ABF$ (vì $AB\\perp BF$).",
+"Kết hợp ý a, lập tỉ số $\\dfrac{AH}{AF}=\\dfrac{AE}{AO}$, hai tam giác chung góc $A$.",
+"Suy ra $\\widehat{AHE}=\\widehat{AFO}=\\widehat{CFO}$."
+]
+},
+"6c": {
+"d": [
+"c6-dientich",
+"c6-dodai"
+],
+"ct": [
+"Tính chất phân giác: $\\dfrac{EK}{BK}=\\dfrac{AE}{AB}=\\cos\\widehat{BAE}$",
+"$\\sin^2\\alpha+\\cos^2\\alpha=1$",
+"$S_{ABC}=\\dfrac12AC\\cdot BE$"
+],
+"b": [
+"$AO$ là phân giác $\\widehat{BAC}$ nên $AK$ là phân giác trong $\\triangle ABE$: suy ra $\\cos\\widehat{BAE}=a$, rồi $\\sin$.",
+"Tính $\\tan\\widehat{BAO}$ qua tam giác $AEK$, từ đó $AB$ theo $R$ (tam giác $ABO$ vuông tại $B$).",
+"Tính $BE=AB\\sin\\widehat{BAE}$, $AC=AB$, rồi diện tích."
+]
+}
+}
+}
