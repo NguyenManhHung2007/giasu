@@ -38,7 +38,7 @@
        "label": "b",
        "text": "$\\dfrac{x}{x - 2} - \\dfrac{1}{x} = \\dfrac{2}{x^2 - 2x}$.",
        "answer": "x = 1",
-       "solution": "ĐKXĐ: $x \\neq 0, x \\neq 2$. \\\\ $\\dfrac{x^2 - (x - 2)}{x(x - 2)} = \\dfrac{2}{x(x - 2)} \\Rightarrow x^2 - x + 2 = 2 \\Leftrightarrow x^2 - x = 0 \\Leftrightarrow x(x - 1) = 0 \\Leftrightarrow \\left[ \\begin{array}{l} x = 0 \\text{ (loại)} \\\\ x = 1 \\text{ (nhận)} \\end{array} \\right.$.",
+       "solution": "ĐKXĐ: $x \\neq 0, x \\neq 2$. \n$\\dfrac{x^2 - (x - 2)}{x(x - 2)} = \\dfrac{2}{x(x - 2)} \\Rightarrow x^2 - x + 2 = 2 \\Leftrightarrow x^2 - x = 0 \\Leftrightarrow x(x - 1) = 0 \\Leftrightarrow \\left[ \\begin{array}{l} x = 0 \\text{ (loại)} \\\\ x = 1 \\text{ (nhận)} \\end{array} \\right.$.",
        "points": 1.0
       },
       {
