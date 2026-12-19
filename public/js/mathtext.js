@@ -182,7 +182,57 @@
     return autoWrap(s);
   }
 
-  const api = { fixTex, autoWrap, VN };
+  // Lớp chặn cuối: công thức KaTeX không vẽ được (AI viết sai cú pháp) thì đổi sang chữ thường dễ đọc
+  // (a/b, √x, ∠ACB, x², ≤...) thay vì hiện mã LaTeX đỏ.
+  const SYM = {
+    cdot: "·", cdotp: "·", times: "×", div: ":", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", approx: "≈", pm: "±", mp: "∓",
+    infty: "∞", pi: "π", alpha: "α", beta: "β", gamma: "γ", Delta: "Δ", delta: "δ", varphi: "φ", phi: "φ", Omega: "Ω", omega: "ω", lambda: "λ", mu: "μ",
+    angle: "∠", triangle: "△", perp: "⊥", parallel: "∥", in: "∈", notin: "∉", subset: "⊂", cup: "∪", cap: "∩", emptyset: "∅", varnothing: "∅",
+    Rightarrow: "⇒", implies: "⇒", Leftarrow: "⇐", Leftrightarrow: "⇔", iff: "⇔", rightarrow: "→", to: "→", sim: "∼", equiv: "≡", circ: "°", degree: "°",
+    ldots: "…", cdots: "…", dots: "…", quad: "  ", qquad: "    ", lt: "<", gt: ">", sin: "sin ", cos: "cos ", tan: "tan ", cot: "cot ", log: "log ", backslash: "\\",
+  };
+  const BB = { R: "ℝ", N: "ℕ", Z: "ℤ", Q: "ℚ" };
+  const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "+": "⁺", "-": "⁻", "=": "⁼", "(": "⁽", ")": "⁾", n: "ⁿ", "°": "°" };
+  const SUB = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉", "+": "₊", "-": "₋", "=": "₌", "(": "₍", ")": "₎" };
+  const ARG = "\\{((?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*)\\}"; // {…} lồng tối đa 3 tầng
+  const wrapIf = (x) => (/^[\w.,′]+$|^\(.*\)$/.test(x.trim()) ? x.trim() : "(" + x.trim() + ")");
+  function script(x, map, mark) {
+    if (x === "°") return "°";
+    return [...x].every((c) => map[c]) ? [...x].map((c) => map[c]).join("") : mark + wrapIf(x);
+  }
+  function toPlain(tex) {
+    let s = String(tex ?? "");
+    const miss = (s.match(/(^|[^\\]){/g) || []).length - (s.match(/(^|[^\\])}/g) || []).length;
+    if (miss > 0) s += "}".repeat(miss); // thiếu ngoặc đóng: đóng ở cuối
+    for (let k = 0; k < 6; k++) {
+      const before = s;
+      s = s
+        .replace(new RegExp("\\\\(?:text|textbf|textit|mathrm|mbox|operatorname|boldsymbol|mathbf)\\s*" + ARG, "g"), "$1")
+        .replace(new RegExp("\\\\mathbb\\s*" + ARG, "g"), (_, a) => BB[a.trim()] || a)
+        .replace(new RegExp("\\\\[dt]?frac\\s*" + ARG + "\\s*" + ARG, "g"), (_, a, b) => wrapIf(a) + "/" + wrapIf(b))
+        .replace(new RegExp("\\\\sqrt\\s*\\[([^\\]]*)\\]\\s*" + ARG, "g"), (_, n, a) => script(n, SUP, "") + "√" + wrapIf(a))
+        .replace(new RegExp("\\\\sqrt\\s*" + ARG, "g"), (_, a) => "√" + wrapIf(a))
+        .replace(new RegExp("\\\\(?:widehat|hat)\\s*" + ARG, "g"), "∠$1")
+        .replace(new RegExp("\\\\(?:overline|bar|vec|overrightarrow)\\s*" + ARG, "g"), "$1")
+        .replace(/\^\s*\\circ/g, "°")
+        .replace(new RegExp("\\^\\s*" + ARG, "g"), (_, a) => script(a, SUP, "^"))
+        .replace(/\^\s*([0-9a-zA-Z])/g, (_, a) => script(a, SUP, "^"))
+        .replace(new RegExp("_\\s*" + ARG, "g"), (_, a) => script(a, SUB, "_"))
+        .replace(/_\s*([0-9])/g, (_, a) => SUB[a]);
+      if (s === before) break;
+    }
+    return s
+      .replace(/\\begin\{[a-zA-Z*]+\}(\{[^}]*\})?/g, "\u0001").replace(/\\end\{[a-zA-Z*]+\}/g, "\u0002")
+      .replace(/\\\\/g, "; ").replace(/&/g, "")
+      .replace(/\\(left|right|big|Big|bigg|Bigg)\b\s*\.?/g, "")
+      .replace(/\\([{}%$#&_])/g, "$1").replace(/\\[,;:! ]/g, " ")
+      .replace(/\\([a-zA-Z]+)/g, (_, c) => SYM[c] ?? c)
+      .replace(/[{}]/g, "").replace(/\u0001/g, "{ ").replace(/\u0002/g, " }")
+      .replace(/[ \t]{2,}/g, " ")
+      .trim();
+  }
+
+  const api = { fixTex, autoWrap, toPlain, VN };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MathText = api;
 })(this);
