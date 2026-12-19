@@ -161,8 +161,8 @@
         <label class="btn auto" style="margin:0">Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
         <div class="pages" id="wp"></div>
       </div>
-      ${hasHint ? `<label class="hint-sw no-print small"><input type="checkbox" id="hsw"${localStorage.getItem("exnohint") ? "" : " checked"}> Hiện nút <b>Công thức làm bài</b> dưới mỗi câu <span class="muted">(bỏ tích nếu muốn làm như thi thật)</span></label>` : ""}
-      <div id="takepaper"${localStorage.getItem("exnohint") ? ' class="nohint"' : ""}>${paper(e, "take", { ...P, answers })}</div>
+      ${hasHint ? `<label class="hint-sw no-print small"><input type="checkbox" id="hsw"${localStorage.getItem("exhint") ? " checked" : ""}> Hiện nút <b>Công thức làm bài</b> dưới mỗi câu <span class="muted">(gợi ý dạng bài và cách làm, không có đáp số; để trống nếu muốn làm như thi thật)</span></label>` : ""}
+      <div id="takepaper"${localStorage.getItem("exhint") ? "" : ' class="nohint"'}>${paper(e, "take", { ...P, answers })}</div>
       <div class="card">
         <h3>Nộp bài và chấm điểm</h3>
         <p class="small muted" style="margin:0 0 6px">Tích một hoặc cả hai. Tích cả hai thì em có điểm AI ngay, sau đó thầy cô chấm lại; hai điểm được lưu riêng, <b>điểm thầy cô là điểm chính thức</b>.</p>
@@ -190,7 +190,7 @@
       }
       ev.target.value = ""; drawPages(); count();
     };
-    $("#hsw") && ($("#hsw").onchange = (ev) => { ev.target.checked ? localStorage.removeItem("exnohint") : localStorage.setItem("exnohint", "1"); $("#takepaper").classList.toggle("nohint", !ev.target.checked); });
+    $("#hsw") && ($("#hsw").onchange = (ev) => { ev.target.checked ? localStorage.setItem("exhint", "1") : localStorage.removeItem("exhint"); $("#takepaper").classList.toggle("nohint", !ev.target.checked); });
     const save = () => localStorage.setItem(draftKey, JSON.stringify({ answers, startedAt }));
     save();
     const count = () => { const t = pages.length ? `${pages.length} trang ảnh` : `${S.filter((s) => String(answers[s.key] || "").trim()).length}/${S.length} ý đã gõ/chọn`; $("#done").textContent = t; $("#done2") && ($("#done2").textContent = t); };
