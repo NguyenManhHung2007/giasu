@@ -161,30 +161,55 @@ const NAV = {
   teacher: [["home", "🏠", "Tổng quan"], ["lop", "🏫", "Các khối lớp"], ["students", "👩‍🎓", "Học sinh"], ["assignments", "📋", "Bài đã giao"], ["assign", "➕", "Giao bài mới"], ["bank", "📚", "Kho bài tập"], ["generate", "✨", "Tạo bài bằng AI"], ["exams", "📝", "Luyện đề"], ["practice", "🎯", "Luyện tập"], ["sims", "🧪", "Mô phỏng"], ["formulas", "📐", "Sổ tay công thức"], ["chat", "🤖", "Trợ lý AI"]],
   student: [["home", "🏠", "Trang của em"], ["lop", "📂", "Tài liệu, đề thi"], ["exams", "📝", "Luyện đề"], ["practice", "🎯", "Luyện tập"], ["sims", "🧪", "Mô phỏng"], ["formulas", "📐", "Sổ tay công thức"], ["chat", "🤖", "Gia sư AI"], ["rank", "🏆", "Bảng xếp hạng"]],
 };
+const NAV_SEC = {
+  teacher: { home: "Quản lý lớp", bank: "Kho học liệu & AI", exams: "Luyện tập & Công cụ" },
+  student: { home: "Học tập", sims: "Công cụ & Thi đua" },
+};
 
 function shell(content) {
   const me = state.me;
   let cur = location.hash.slice(2).split("/")[0] || "home";
   if (cur === "exam") cur = "exams";
+  const secs = NAV_SEC[me.role] || {};
+  const logoSvg = `<span class="logo-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L12 4l8 16H4z"/><circle cx="12" cy="14" r="2" fill="currentColor" stroke="none"/></svg></span>`;
   $("#app").innerHTML = `<div class="layout">
+    <div class="mbar no-print">
+      <a class="logo" href="#/home" style="padding:0">${logoSvg}<div>Dạy Tốt Học Tốt</div></a>
+      <button class="btn white sm hamb" id="hamb">☰ Menu</button>
+    </div>
+    <div class="side-ov" id="side-ov"></div>
     <aside class="side" id="side">
-      <a class="logo" href="#/home">📐 <div>Dạy Tốt Học Tốt<small>Toán THCS lớp 6–9</small></div></a>
-      ${me.role === "teacher" ? `<div class="gsw"><span>Khối đang dạy</span><div>${GRADE_LIST.map((g) => `<button data-sg="${g}" class="${curGrade() === g ? "on" : ""}">${g}</button>`).join("")}</div></div>` : `<a class="gsw stu" href="#/lop/${curGrade()}">${gInfo(curGrade()).icon} Em học <b>lớp ${curGrade()}</b></a>`}
-      <nav class="nav">${NAV[me.role].map(([k, i, t]) => `<a href="#/${k}" class="${cur === k ? "on" : ""}"><span class="ico">${i}</span>${t}</a>`).join("")}</nav>
-      <div class="me">${me.role === "teacher" ? "👩‍🏫" : "🧑‍🎓"} ${esc(me.name || "")}<br><a href="#" id="logout" style="color:#c7d2fe">Đăng xuất</a></div>
+      <a class="logo" href="#/home">${logoSvg}<div>Dạy Tốt Học Tốt<small>Toán THCS lớp 6–9</small></div></a>
+      ${me.role === "teacher" ? `<div class="gsw"><span>Khối đang dạy</span><div>${GRADE_LIST.map((g) => `<button data-sg="${g}" class="${curGrade() === g ? "on" : ""}">${g}</button>`).join("")}</div></div>` : `<a class="gsw stu" href="#/lop/${curGrade()}"><span>${gInfo(curGrade()).icon}</span><span>Đang học <b>Lớp ${curGrade()}</b></span></a>`}
+      <nav class="nav">${NAV[me.role].map(([k, i, t]) => `${secs[k] ? `<div class="nav-sec">${secs[k]}</div>` : ""}<a href="#/${k}" class="${cur === k ? "on" : ""}"><span class="ico">${i}</span>${t}</a>`).join("")}</nav>
+      <div class="me">
+        <div class="me-info">
+          <span class="me-av">${me.role === "teacher" ? "👩‍🏫" : "🧑‍🎓"}</span>
+          <div style="min-width:0"><span class="me-name">${esc(me.name || (me.role === "teacher" ? "Giáo viên" : "Học sinh"))}</span><span class="me-role">${me.role === "teacher" ? `Giáo viên · Khối ${curGrade()}` : `Học sinh · Lớp ${curGrade()}`}</span></div>
+        </div>
+        <a href="#" id="logout" title="Đăng xuất">Thoát</a>
+      </div>
     </aside>
-    <main class="main"><button class="btn white hamb" id="hamb" style="margin-bottom:10px">☰ Menu</button><div id="view">${content}</div></main>
+    <main class="main"><div id="view">${content}</div></main>
   </div>`;
+  const closeMenu = () => { $("#side").classList.remove("open"); $("#side-ov").classList.remove("open"); };
   $("#logout").onclick = async (e) => { e.preventDefault(); await api("auth", { method: "DELETE" }); state.me = null; state.bank = state.students = null; location.hash = "#/"; boot(); };
   $$("[data-sg]").forEach((b) => (b.onclick = () => { setGrade(+b.dataset.sg); route(); toast(`Đang xem khối ${b.dataset.sg}`); }));
-  $("#hamb").onclick = () => $("#side").classList.toggle("open");
-  $$(".nav a").forEach((a) => (a.onclick = () => $("#side").classList.remove("open")));
+  $("#hamb").onclick = () => { $("#side").classList.toggle("open"); $("#side-ov").classList.toggle("open"); };
+  $("#side-ov").onclick = closeMenu;
+  $$(".nav a").forEach((a) => (a.onclick = closeMenu));
 }
 const view = () => $("#view");
 
 // ---------- Đăng nhập ----------
 function loginBoxHTML() {
-  return `<div style="text-align:center;margin-bottom:16px"><div style="font-size:54px">📐</div><h1>Dạy Tốt Học Tốt</h1><p class="muted">Đăng nhập để luyện tập, làm bài thầy cô giao và hỏi gia sư AI</p></div>
+  return `<div style="text-align:center;margin-bottom:20px">
+      <div style="display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(29,78,216,.25);margin-bottom:12px">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L12 4l8 16H4z"/><circle cx="12" cy="14" r="2" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <h1>Đăng nhập hệ thống</h1>
+      <p class="muted small" style="margin:6px 0 0">Chọn vai trò để vào luyện tập, làm bài giao và trao đổi với gia sư AI</p>
+    </div>
     <div class="card">
       <div class="tabs" id="lt"><button data-r="student" class="on">🧑‍🎓 Học sinh</button><button data-r="teacher">👩‍🏫 Giáo viên</button></div>
       <form id="f"></form>
@@ -219,7 +244,7 @@ async function teacherHome() {
   const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
   const activeToday = students.filter((s) => s.stats?.lastDay === today).length;
   const recent = assigns.slice(0, 6);
-  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)} 👋</h1><a class="btn" href="#/assign">➕ Giao bài mới</a></div>
+  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)} 👋</h1><a class="btn" href="#/assign">＋ Giao bài mới</a></div>
   <div class="grid g4" style="margin-bottom:16px">
     <div class="stat s1"><b>${students.length}</b>Học sinh</div>
     <div class="stat s2"><b>${subCount}/${expected}</b>Bài đã nộp</div>
@@ -395,9 +420,9 @@ async function assignPage() {
   </div>
   <div>
     <div class="card"><h3>📝 Giao đề từ Luyện đề</h3><p class="small muted" style="margin-top:0">Chọn một đề có sẵn: cả đề (kèm hình vẽ, đáp án, lời giải và điểm từng câu) được thêm vào bài ở cột bên trái. Học sinh làm như bài giao thường, nộp ảnh cả bài được.</p>
-      <div class="row"><select id="exsel"><option value="">Đang tải danh sách đề…</option></select><button class="btn sm auto" id="exadd" disabled>➕ Thêm cả đề</button></div></div>
+      <div class="row"><select id="exsel"><option value="">Đang tải danh sách đề…</option></select><button class="btn sm auto" id="exadd" disabled>＋ Thêm cả đề</button></div></div>
     <div class="card"><h3>📄 Lấy câu hỏi từ file đề</h3><p class="small muted" style="margin-top:0">Tải lên PDF hoặc ảnh chụp đề (tối đa 10 trang). AI đọc đề, tách từng câu, tự giải đáp án và lời giải; câu có hình được cắt hình từ ảnh chụp. Các câu được thêm vào bài ở cột bên trái để thầy cô <b>xem lại và sửa</b> trước khi giao.</p>
-      <div class="row"><label class="btn sm white auto" style="margin:0">➕ Chọn file đề<input type="file" accept="image/*,application/pdf" multiple hidden id="xf"></label><button class="btn sm auto" id="xgo" disabled>🤖 AI đọc đề và thêm câu</button></div>
+      <div class="row"><label class="btn sm white auto" style="margin:0">＋ Chọn file đề<input type="file" accept="image/*,application/pdf" multiple hidden id="xf"></label><button class="btn sm auto" id="xgo" disabled>🤖 AI đọc đề và thêm câu</button></div>
       <div class="pages" id="xp"></div></div>
     <div class="card"><h3>Lấy từ kho (${bank.length} câu)</h3>${bankFilterHTML()}<div class="row" style="margin-top:8px"><button class="btn sm ghost auto" id="rand">🎲 Chọn ngẫu nhiên 5 câu theo bộ lọc</button></div></div>
     <div class="card"><h3>Hoặc để AI tạo</h3>${genFormHTML(10)}<p></p><button class="btn sm" id="gen">✨ Tạo và thêm vào bài</button></div>
@@ -599,7 +624,7 @@ async function assignmentsPage(id) {
   const [list, students] = await Promise.all([api("assignments"), getStudents()]);
   const name = (sid) => students.find((s) => s.id === sid)?.name || "(đã xoá)";
   const items = id ? list.filter((a) => a.id === id) : list;
-  view().innerHTML = `<div class="top"><h1>${id ? "Chi tiết bài giao" : "Bài đã giao"}</h1><a class="btn" href="#/assign">➕ Giao bài mới</a></div>
+  view().innerHTML = `<div class="top"><h1>${id ? "Chi tiết bài giao" : "Bài đã giao"}</h1><a class="btn" href="#/assign">＋ Giao bài mới</a></div>
   ${!items.length ? '<div class="card empty">Chưa có bài nào</div>' : items.map((a) => {
     const done = a.studentIds.filter((s) => a.status[s]).length;
     return `<div class="card"><div class="row"><div><h2 style="margin:0">${esc(a.title)}</h2><div class="small muted">${GRADING_TAG[gradingOf(a)]} ${a.questionCount} câu · giao ${fmtDate(a.createdAt)}${a.dueAt ? " · hạn " + fmtDate(a.dueAt) : ""}</div></div><div class="auto"><span class="tag ${done === a.studentIds.length ? "ok" : "warn"}">${done}/${a.studentIds.length} đã nộp</span> <button class="btn sm red" data-del="${a.id}">Xoá bài</button></div></div>
@@ -676,7 +701,7 @@ async function studentHome() {
   const weak = Object.entries(st.topics || {}).filter(([, v]) => v.n >= 3).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).slice(0, 3);
   view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)} 👋</h1><div class="row" style="flex:0 0 auto"><a class="btn ghost auto" href="#/exams">📝 Luyện đề</a><a class="btn auto" href="#/practice">🎯 Luyện tập ngay</a></div></div>
   <div class="grid g4" style="margin-bottom:16px">
-    <div class="stat s1"><b>Lv ${L.lv}</b>${st.xp} XP<div class="progress" style="margin-top:6px;background:rgba(255,255,255,.3)"><div style="width:${(L.cur / L.need) * 100}%;background:#fff"></div></div><span class="small">còn ${L.need - L.cur} XP lên cấp</span></div>
+    <div class="stat s1"><b>Lv ${L.lv}</b>${st.xp} XP<div class="progress" style="margin:8px 0 4px"><div style="width:${(L.cur / L.need) * 100}%"></div></div><span class="small muted">còn ${L.need - L.cur} XP lên cấp</span></div>
     <div class="stat s3"><b>🔥 ${st.streak}</b>ngày học liên tiếp</div>
     <div class="stat s2"><b>${st.correct || 0}/${st.practiced || 0}</b>câu luyện tập đúng</div>
     <div class="stat s4"><b>${todo.length}</b>bài cần làm</div>
@@ -687,7 +712,7 @@ async function studentHome() {
       ${done.map((a) => `<div class="q"><div class="qh"><b>${esc(a.title)}</b>${a.submitted.score == null ? '<span class="tag warn">⏳ Chờ thầy cô chấm</span>' : `<span>${a.submitted.teacherScore != null ? `<span class="tag ok">👩‍🏫 ${a.submitted.teacherScore} điểm</span>${a.submitted.aiScore != null ? ` <span class="tag gray">🤖 AI ${a.submitted.aiScore}</span>` : ""}` : `<span class="tag ok">🤖 ${a.submitted.score} điểm</span>${a.submitted.waiting ? ' <span class="tag warn">chờ thầy cô chấm lại</span>' : ""}`}</span>`}</div><a class="btn sm ghost" href="#/do/${a.id}">Xem kết quả</a></div>`).join("")}
     </div>
     <div>
-      <div class="card"><h2>🏅 Huy hiệu</h2><div class="grid g3">${Object.entries(BADGES).map(([k, [i, n]]) => `<div style="text-align:center;opacity:${st.badges?.includes(k) ? 1 : 0.25}"><div style="font-size:34px">${i}</div><div class="small">${n}</div></div>`).join("")}</div></div>
+      <div class="card"><h2>🏅 Huy hiệu</h2><div class="badge-grid">${Object.entries(BADGES).map(([k, [i, n]]) => `<div class="badge-tile ${st.badges?.includes(k) ? "earned" : "locked"}"><div class="bi">${i}</div><div class="small">${n}</div></div>`).join("")}</div></div>
       ${weak.length ? `<div class="card"><h2>📌 Nên ôn thêm</h2>${weak.map(([t, v]) => `<div style="margin:8px 0"><div class="row"><span>${esc(t)}</span><span class="auto small">${v.c}/${v.n} đúng</span></div><div class="progress"><div style="width:${(v.c / v.n) * 100}%"></div></div></div>`).join("")}<a class="btn sm ghost" href="#/practice/${encodeURIComponent(weak[0][0])}">Luyện chủ đề yếu nhất</a></div>` : ""}
       <div class="card"><h2>🏆 Top lớp</h2>${leaderTable(me.leaderboard.slice(0, 5))}</div>
     </div>
@@ -710,7 +735,7 @@ async function doPage(aid) {
   ${a.description ? `<div class="fb info">${esc(a.description)}</div><p></p>` : ""}
   <div class="card whole">
     <div class="row"><div><h3 style="margin:0">📸 Nộp cả bài</h3><div class="small muted">Làm hết ra giấy rồi chụp tất cả các trang một lần (tối đa 12 trang, ảnh hoặc PDF). ${gradingOf(a) === "teacher" ? "Hệ thống tự tách bài theo từng câu để thầy cô chấm." : gradingOf(a) === "both" ? "AI tự tách bài theo từng câu và chấm luôn, sau đó thầy cô chấm lại." : "AI tự tách bài theo từng câu và chấm luôn."} Nhớ ghi rõ “Câu 1, Câu 2…” trên giấy nhé.</div></div>
-    <label class="btn auto" style="margin:0">➕ Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
+    <label class="btn auto" style="margin:0">＋ Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
     <div class="pages" id="wp"></div>
   </div>
   <p class="small muted">Hoặc làm từng câu ngay bên dưới: gõ lời giải (công thức kiểu $x^2$) hoặc chụp ảnh riêng từng câu. Câu trắc nghiệm thì bấm chọn đáp án. Bài được tự lưu nháp. ${gradingOf(a) === "teacher" ? "<b>Bài này thầy cô chấm</b>, em sẽ thấy điểm khi thầy cô chấm xong." : gradingOf(a) === "both" ? "<b>Bài này AI chấm ngay, sau đó thầy cô chấm lại</b>; điểm thầy cô là điểm chính thức." : ""}</p>

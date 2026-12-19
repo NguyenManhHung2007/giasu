@@ -4,7 +4,7 @@ window.FORMULAS = [
   { icon: "⚖️", title: "Phương trình & hệ PT bậc nhất hai ẩn", topic: "Phương trình và hệ phương trình bậc nhất hai ẩn", sim: "linsys", items: [
     ["Phương trình bậc nhất hai ẩn", R`$ax + by = c$ với $a, b$ không đồng thời bằng $0$. Mỗi nghiệm $(x_0; y_0)$ là một điểm trên đường thẳng $ax+by=c$.`],
     ["Hệ hai phương trình", R`$$\begin{cases} ax + by = c \\ a'x + b'y = c' \end{cases}$$`],
-    ["Số nghiệm (khi $a',b',c' \ne 0$)", R`- $\dfrac{a}{a'} \ne \dfrac{b}{b'}$: **một nghiệm duy nhất** (hai đường cắt nhau)
+    [R`Số nghiệm (khi $a',b',c' \ne 0$)`, R`- $\dfrac{a}{a'} \ne \dfrac{b}{b'}$: **một nghiệm duy nhất** (hai đường cắt nhau)
 - $\dfrac{a}{a'} = \dfrac{b}{b'} \ne \dfrac{c}{c'}$: **vô nghiệm** (song song)
 - $\dfrac{a}{a'} = \dfrac{b}{b'} = \dfrac{c}{c'}$: **vô số nghiệm** (trùng nhau)`],
     ["Phương pháp thế", R`Từ một phương trình rút $x$ (hoặc $y$) rồi thế vào phương trình kia.`],
@@ -30,9 +30,9 @@ window.FORMULAS = [
     ["Căn bậc ba", R`$\sqrt[3]{a} = x \iff x^3 = a$ (mọi số thực $a$);  $\sqrt[3]{ab} = \sqrt[3]{a}\cdot\sqrt[3]{b}$`],
   ] },
   { icon: "📐", title: "Hệ thức lượng trong tam giác vuông", topic: "Hệ thức lượng trong tam giác vuông", sim: "trig", items: [
-    ["Tỉ số lượng giác góc nhọn $\alpha$", R`$\sin\alpha = \dfrac{\text{đối}}{\text{huyền}},\ \cos\alpha = \dfrac{\text{kề}}{\text{huyền}},\ \tan\alpha = \dfrac{\text{đối}}{\text{kề}},\ \cot\alpha = \dfrac{\text{kề}}{\text{đối}}$
+    [R`Tỉ số lượng giác góc nhọn $\alpha$`, R`$\sin\alpha = \dfrac{\text{đối}}{\text{huyền}},\ \cos\alpha = \dfrac{\text{kề}}{\text{huyền}},\ \tan\alpha = \dfrac{\text{đối}}{\text{kề}},\ \cot\alpha = \dfrac{\text{kề}}{\text{đối}}$
 *Mẹo nhớ:* "**Sin đi học, Cos không hư, Tan đoàn kết, Cot kết đoàn**".`],
-    ["Góc phụ nhau ($\alpha + \beta = 90^\circ$)", R`$\sin\alpha = \cos\beta,\ \cos\alpha = \sin\beta,\ \tan\alpha = \cot\beta,\ \cot\alpha = \tan\beta$`],
+    [R`Góc phụ nhau ($\alpha + \beta = 90^\circ$)`, R`$\sin\alpha = \cos\beta,\ \cos\alpha = \sin\beta,\ \tan\alpha = \cot\beta,\ \cot\alpha = \tan\beta$`],
     ["Hệ thức cơ bản", R`$\sin^2\alpha + \cos^2\alpha = 1$;  $\tan\alpha\cdot\cot\alpha = 1$;  $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$`],
     ["Góc đặc biệt", R`| | $30^\circ$ | $45^\circ$ | $60^\circ$ |
 |---|---|---|---|
@@ -43,15 +43,15 @@ window.FORMULAS = [
   ] },
   { icon: "⭕", title: "Đường tròn", topic: "Đường tròn", sim: "circle", items: [
     ["Chu vi, diện tích", R`$C = 2\pi R$;  $S = \pi R^2$`],
-    ["Độ dài cung $n^\circ$", R`$l = \dfrac{\pi R n}{180}$`],
-    ["Diện tích hình quạt $n^\circ$", R`$S_q = \dfrac{\pi R^2 n}{360} = \dfrac{l R}{2}$`],
+    [R`Độ dài cung $n^\circ$`, R`$l = \dfrac{\pi R n}{180}$`],
+    [R`Diện tích hình quạt $n^\circ$`, R`$S_q = \dfrac{\pi R^2 n}{360} = \dfrac{l R}{2}$`],
     ["Hình vành khuyên", R`$S = \pi(R^2 - r^2)$`],
     ["Vị trí đường thẳng – đường tròn ($d$ = khoảng cách từ tâm)", R`$d < R$: cắt nhau (2 điểm chung) · $d = R$: tiếp xúc · $d > R$: không giao`],
     ["Tiếp tuyến", R`Tiếp tuyến **vuông góc** với bán kính tại tiếp điểm. Hai tiếp tuyến cắt nhau tại $M$: $MA = MB$, $MO$ là phân giác $\widehat{AMB}$.`],
     ["Dây và đường kính", R`Đường kính vuông góc với dây thì đi qua trung điểm dây. Dây lớn nhất là đường kính.`],
   ] },
   { icon: "📈", title: "Hàm số $y = ax^2$ & phương trình bậc hai", topic: "Hàm số y = ax² và phương trình bậc hai", sim: "parabola", items: [
-    ["Đồ thị $y = ax^2\ (a \ne 0)$", R`Parabol đỉnh $O$, nhận $Oy$ làm trục đối xứng. $a > 0$: bề lõm hướng lên, $a<0$: hướng xuống.`],
+    [R`Đồ thị $y = ax^2\ (a \ne 0)$`, R`Parabol đỉnh $O$, nhận $Oy$ làm trục đối xứng. $a > 0$: bề lõm hướng lên, $a<0$: hướng xuống.`],
     ["Biệt thức", R`$ax^2 + bx + c = 0\ (a\ne0)$, $\Delta = b^2 - 4ac$`],
     ["Công thức nghiệm", R`- $\Delta > 0$: $x_{1,2} = \dfrac{-b \pm \sqrt{\Delta}}{2a}$
 - $\Delta = 0$: nghiệm kép $x = -\dfrac{b}{2a}$
@@ -123,7 +123,7 @@ window.FORMULAS.push(
   ] },
   { grade: 6, icon: "💯", title: "Số thập phân và tỉ số phần trăm", topic: "Số thập phân", items: [
     ["Tỉ số phần trăm của $a$ và $b$", R`$\dfrac{a}{b} \cdot 100\%$`],
-    ["$m\%$ của một số", R`$m\%$ của $b$ là $b \cdot \dfrac{m}{100}$. Tìm số biết $m\%$ của nó là $a$: $a : \dfrac{m}{100}$.`],
+    [R`$m\%$ của một số`, R`$m\%$ của $b$ là $b \cdot \dfrac{m}{100}$. Tìm số biết $m\%$ của nó là $a$: $a : \dfrac{m}{100}$.`],
     ["Làm tròn", R`Chữ số bỏ đi đầu tiên $\ge 5$: tăng chữ số giữ lại cuối cùng thêm $1$; $< 5$: giữ nguyên.`],
   ] },
   { grade: 6, icon: "🔷", title: "Hình phẳng trong thực tiễn", topic: "Một số hình phẳng trong thực tiễn", items: [
