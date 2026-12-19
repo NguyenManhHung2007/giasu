@@ -546,6 +546,11 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
   .file .fa .btn { flex: 1; }
   .msg { max-width: 92%; }
 }
+/* Chặn bôi đen, chép nội dung với khách và học sinh (lớp .guard do js/guard.js gắn); ô nhập vẫn bôi đen được */
+html.guard body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.guard :is(input, textarea, select, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+html.guard img, html.guard svg { -webkit-user-drag: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

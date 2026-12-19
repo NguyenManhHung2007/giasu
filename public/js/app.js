@@ -950,6 +950,7 @@ new MutationObserver(() => document.querySelectorAll("textarea.ans, textarea.ex-
 // ---------- Router ----------
 const EXCTX = { curGrade, docsHTML, bindDocs, api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages };
 async function route() {
+  window.syncGuard && syncGuard();
   if (!state.me) return publicPage();
   TOPICS = gInfo(curGrade()).topics;
   const [page, a, b] = location.hash.slice(2).split("/");
@@ -965,7 +966,7 @@ async function route() {
 async function boot() {
   const st = await api("auth").catch(() => ({}));
   await loadGrades();
-  if (!st.role) { state.me = null; return publicPage(); }
+  if (!st.role) { state.me = null; window.syncGuard && syncGuard(); return publicPage(); }
   state.me = st;
   route();
 }
