@@ -59,11 +59,13 @@ async function bindDocs(g) {
   const more = {}; // số file đang hiện ở từng loại
   const STEP = 6;
   const mobile = matchMedia("(max-width: 700px)").matches;
+  // Giáo viên đã đăng nhập: thêm nút "Giao đề" (không áp dụng cho sách giáo khoa)
+  const canAssign = state.me?.role === "teacher" && typeof window.giaoDe === "function";
   $("#dsum").textContent = `${all.length.toLocaleString("vi-VN")} file PDF. Bấm Xem để mở ngay trên web, hoặc Tải về để in.`;
   $$("#rg button").forEach((b) => { const n = all.filter((x) => inReg(x, b.dataset.r)).length; b.querySelector(".cnt").textContent = n ? " " + n : ""; });
   const fileRow = (x) => `
       <div class="file"><span class="fi">PDF</span><div class="fm"><b>${esc(x.t)}</b><small>${reg === "tinh" && x.p ? esc(x.p) + ", " : ""}${x.n} trang, ${String(x.s).replace(".", ",")} MB</small></div>
-      <div class="fa">${mobile ? `<a class="btn sm ghost" href="${x.f}" target="_blank" rel="noopener">Xem</a>` : `<button class="btn sm ghost" data-v="${x.f}" data-t="${esc(x.t)}">Xem</button>`}<a class="btn sm white" href="${x.f}" download>Tải về</a></div></div>`;
+      <div class="fa">${canAssign && x.k !== "sgk" ? `<button class="btn sm ghost" data-gd="${x.f}" title="AI đọc đề, tách từng câu rồi mở trang Giao bài mới">Giao đề</button>` : ""}${mobile ? `<a class="btn sm ${canAssign ? "white" : "ghost"}" href="${x.f}" target="_blank" rel="noopener">Xem</a>` : `<button class="btn sm ${canAssign ? "white" : "ghost"}" data-v="${x.f}" data-t="${esc(x.t)}">Xem</button>`}<a class="btn sm white" href="${x.f}" download>Tải về</a></div></div>`;
   const fillSelects = () => {
     const pool = all.filter((x) => inReg(x, reg));
     const ys = [...new Set(pool.map((x) => x.y).filter(Boolean))].sort((a, b) => b - a);
@@ -93,6 +95,7 @@ async function bindDocs(g) {
       return `<h3 class="dk">${KINDS[k]} <small class="muted">${list.length}</small></h3><div class="files">${list.slice(0, n).map(fileRow).join("")}</div>${rest > 0 ? `<button class="btn sm ghost dmore" data-m="${k}">Xem thêm ${Math.min(rest, 20)} file (còn ${rest})</button>` : ""}`;
     }).join("");
     $$("#dl [data-v]").forEach((b) => (b.onclick = () => pdfViewer(b.dataset.v, b.dataset.t)));
+    $$("#dl [data-gd]").forEach((b) => (b.onclick = () => { const x = all.find((y) => y.f === b.dataset.gd); x && window.giaoDe({ f: x.f, t: x.t, n: x.n, g }); }));
     $$("#dl [data-m]").forEach((b) => (b.onclick = () => { const k = b.dataset.m; more[k] = lim(k) + 20; draw(); }));
   };
   const reset = () => { for (const k in more) delete more[k]; };
