@@ -96,7 +96,11 @@ export const cleanToken = (t) => String(t || "").trim().replace(/^Bearer\s+/i, "
 
 const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash"];
 
-export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096, prefer }) {
+// Thứ tự model từ mạnh đến nhẹ (gói miễn phí không có Pro): dùng cho việc cần chính xác như đọc đề, tự giải.
+// Model nào hết lượt (429), quá tải (503) hay không có (404) thì tự chuyển sang model kế tiếp.
+export const BEST_MODELS = ["gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+
+export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096, prefer, withModel }) {
   // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
   const key = cleanToken(env.GEMINI_API_KEY);
   if (!key) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
@@ -109,7 +113,9 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   if (gwToken) headers["cf-aig-authorization"] = "Bearer " + gwToken;
   let models = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_MODELS;
   // Việc hiếm nhưng cần chính xác (vd đọc đề) có thể ưu tiên model mạnh hơn; hết lượt thì tự lùi về model mặc định
-  if (prefer) models = [prefer, ...models.filter((m) => m !== prefer)];
+  // prefer: một model hoặc danh sách model (thử lần lượt trước các model mặc định)
+  const pref = [].concat(prefer || []);
+  if (pref.length) models = [...pref, ...models.filter((m) => !pref.includes(m))];
   const body = {
     contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { temperature, maxOutputTokens: maxTokens },
@@ -121,6 +127,7 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   }
   let lastErr;
   for (let round = 0; round < 2; round++) {
+    let busy = false; // có model hết lượt/quá tải: chờ rồi thử lại vòng 2
     for (const model of models) {
       const r = await fetch(`${base}/v1beta/models/${model}:generateContent`, {
         method: "POST",
@@ -129,12 +136,21 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
       });
       if (r.ok) {
         const d = await r.json();
-        const text = (d.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
+        const cand = d.candidates?.[0];
+        const text = (cand?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
         if (!text) {
           lastErr = new Error("Gemini không trả lời (có thể bị chặn nội dung).");
           continue;
         }
-        return schema ? JSON.parse(text) : text;
+        let data = text;
+        if (schema) {
+          // JSON bị cắt giữa chừng (hết số token) thì thử model kế tiếp thay vì báo lỗi ngay
+          try { data = JSON.parse(text); } catch {
+            lastErr = new Error(cand?.finishReason === "MAX_TOKENS" ? "Câu trả lời của AI quá dài nên bị cắt. Thầy cô bớt số trang rồi thử lại nhé." : "AI trả về dữ liệu lỗi, thầy cô thử lại nhé.");
+            continue;
+          }
+        }
+        return withModel ? { data, model } : data;
       }
       const detail = (await r.text()).slice(0, 300);
       lastErr = new Error(
@@ -144,7 +160,9 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
         : r.status === 403 ? "Key Gemini bị từ chối (403): " + detail.slice(0, 150)
         : `Gemini lỗi ${r.status}: ${detail.slice(0, 200)}`);
       if (![429, 500, 503, 404].includes(r.status)) throw lastErr;
+      if (r.status !== 404) busy = true;
     }
+    if (!busy) break;
     await new Promise((res) => setTimeout(res, 4000)); // hạn mức 15 lượt/phút của gói miễn phí: chờ rồi thử lại
   }
   throw lastErr;
