@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
       a.studentIds.forEach((sid, i) => {
         const s = subs[i];
         const m = modeOf(a);
-        status[sid] = s ? { submittedAt: s.submittedAt, score: s.finalScore ?? s.score, reviewed: !!s.reviewed, pages: s.pageCount || 0,
+        status[sid] = s ? { submittedAt: s.submittedAt, score: s.finalScore ?? s.score, reviewed: !!s.reviewed, pages: s.pageCount || 0, leaves: s.leaves || 0,
           aiScore: s.ai?.score ?? (m !== "teacher" && !s.reviewed ? s.score : null), teacherScore: s.reviewed ? s.finalScore ?? s.score : null,
           pending: (s.grading?.some((g) => g.pending) || m !== "ai") && !s.reviewed } : null;
       });
