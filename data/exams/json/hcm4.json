@@ -74,7 +74,7 @@
      "type": "tu_luan",
      "stem": "Một xưởng in có tấm bìa carton hình chữ nhật chiều rộng $x$ (m), chiều dài $y$ (m). Người ta cắt bỏ ở mỗi đầu tấm bìa một nửa hình tròn có đường kính bằng chiều rộng tấm bìa để được tấm bìa trang trí (hình vẽ).",
      "choices": [],
-     "answer": "a) A = xy - (pi*x^2)/4; b) Rộng 4m, dài 8m",
+     "answer": "a) $A = xy - \\dfrac{\\pi x^2}{4}$; b) Rộng $4$ m, dài $8$ m",
      "solution": "",
      "parts": [
       {
@@ -117,7 +117,7 @@
      "type": "tu_luan",
      "stem": "Từ một điểm $A$ nằm ngoài đường tròn $(O; R)$, kẻ hai tiếp tuyến $AB, AC$ với $(O; R)$ ($B$ và $C$ là hai tiếp điểm).",
      "choices": [],
-     "answer": "c) 9*sqrt(3) - 3*pi approx 6,2 cm^2",
+     "answer": "c) $9\\sqrt{3} - 3\\pi \\approx 6{,}2\\text{ cm}^2$",
      "solution": "",
      "parts": [
       {

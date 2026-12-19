@@ -58,21 +58,11 @@ function confetti() {
 }
 
 // ---------- Markdown + công thức ----------
-// Sửa các lỗi LaTeX hay gặp trong chữ do AI sinh ra:
-// - JSON "\b", "\f", "\t", "\r" bị hiểu thành ký tự điều khiển (\begin → backspace + "egin")
-// - Dấu \ bị nhân đôi (\\begin, \\frac) làm KaTeX hiện "begincases"
-// - Công thức thiếu dấu $ (hay gặp ở phương án trắc nghiệm)
-const TEXCMD = "begin|end|frac|dfrac|tfrac|sqrt|cdot|times|div|le|ge|leq|geq|neq|ne|pi|alpha|beta|gamma|Delta|delta|text|textbf|left|right|Rightarrow|Leftrightarrow|Leftarrow|iff|implies|pm|mp|infty|circ|angle|triangle|widehat|overline|sin|cos|tan|cot|in|notin|mathbb|quad|qquad|approx|perp|parallel|cup|cap|emptyset|varnothing|cdots|ldots|dots|hat|vec|log|max|min|sim|equiv|over|limits|sum|prod|int|lt|gt|%";
+// fixTex (public/js/mathtext.js): sửa lỗi LaTeX hay gặp trong chữ do AI sinh ra, kể cả công thức
+// lẫn trong câu tiếng Việt mà thiếu dấu $ (bài làm AI chép lại từ ảnh, nhận xét, lời giải).
 // Lệnh "bịa" mà model nhẹ đôi khi viết (câu cũ đã lưu trong kho) → đổi sang lệnh chuẩn
 const KMACROS = { "\\raiz": "\\sqrt", "\\rox": "\\approx", "\\aprox": "\\approx", "\\can": "\\sqrt" };
-const VN = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-function fixTex(s) {
-  s = String(s ?? "")
-    .replace(/\x08/g, "\\b").replace(/\x0c/g, "\\f").replace(/\r(?=[a-zA-Z])/g, "\\r").replace(/\t(?=[a-zA-Z])/g, "\\t")
-    .replace(new RegExp("\\\\\\\\(?=(" + TEXCMD + ")(?![a-zA-Z]))", "g"), "\\");
-  if (!s.includes("$") && !/\\\(|\\\[/.test(s) && /\\[a-zA-Z]+|\^\{|_\{/.test(s) && !VN.test(s)) s = "$" + s + "$";
-  return s;
-}
+const fixTex = (s) => (window.MathText ? MathText.fixTex(s) : String(s ?? ""));
 function md(text) {
   const maths = [];
   let s = fixTex(text);
