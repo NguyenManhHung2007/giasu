@@ -1,0 +1,48 @@
+// Kiểm tra kho câu hỏi, đề Luyện đề và sổ công thức: chỗ nào hiển thị ra mã LaTeX thô hoặc KaTeX báo lỗi.
+// Dùng đúng bộ sửa công thức của web (public/js/mathtext.js) và cách md() trong app.js vẽ chữ.
+// Chạy: node scripts/check_math.mjs   (thoát mã 1 nếu còn lỗi)
+import { createRequire } from "module";
+import { readFileSync } from "fs";
+const require = createRequire(import.meta.url);
+const ROOT = new URL("..", import.meta.url).pathname;
+const katex = require(ROOT + "public/vendor/katex/katex.min.js");
+const { marked } = require(ROOT + "public/vendor/marked.min.js");
+const { fixTex } = require(ROOT + "public/js/mathtext.js");
+const bank = (await import(ROOT + "functions/_data/bank.js")).default;
+const exams = (await import(ROOT + "functions/_data/exams.js")).default;
+globalThis.window = {};
+new Function(readFileSync(ROOT + "public/js/formulas.js", "utf8"))();
+const KMACROS = { "\\raiz": "\\sqrt", "\\rox": "\\approx", "\\aprox": "\\approx", "\\can": "\\sqrt" };
+const warn = console.warn; console.warn = () => {}; // KaTeX cảnh báo chữ tiếng Việt trong \text{}: bỏ qua
+
+function check(src) {
+  const maths = [];
+  let s = fixTex(src);
+  s = s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_, a, b) => { maths.push([a ?? b, true]); return `@@M${maths.length - 1}@@`; });
+  s = s.replace(/\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
+  const html = marked.parse(s, { breaks: true });
+  const raw = html.replace(/<[^>]+>/g, "").replace(/@@M\d+@@/g, " ").match(/\\[a-zA-Z]{2,}|\\\\|\^\{|\^\d|[A-Za-z0-9]_\{?[A-Za-z0-9]/g) || [];
+  const errs = maths.filter(([tex, d]) => katex.renderToString(tex, { displayMode: d, throwOnError: false, strict: false, macros: KMACROS }).includes("katex-error"));
+  return { raw, errs };
+}
+
+const items = [];
+const add = (where, s) => { if (typeof s === "string" && s.trim()) items.push([where, s]); };
+for (const q of bank) { add(`bank ${q.id} question`, q.question); (q.choices || []).forEach((c, k) => add(`bank ${q.id} choice${k}`, c)); add(`bank ${q.id} answer`, q.answer); add(`bank ${q.id} solution`, q.solution); }
+for (const e of exams) e.sections.forEach((s, si) => s.questions.forEach((q, qi) => {
+  const w = `exam ${e.id} ${si}.${qi}`;
+  add(w + " stem", q.stem); (q.choices || []).forEach((c, k) => add(w + " choice" + k, c)); add(w + " answer", q.answer); add(w + " solution", q.solution);
+  (q.parts || []).forEach((p, pi) => { add(`${w}.${p.label || pi} text`, p.text); add(`${w}.${p.label || pi} answer`, p.answer); add(`${w}.${p.label || pi} solution`, p.solution); });
+}));
+(window.FORMULAS || []).forEach((c, ci) => c.items.forEach(([n, f], k) => { add(`formulas ${ci}.${k} name`, n); add(`formulas ${ci}.${k}`, f); }));
+
+let bad = 0;
+for (const [w, s] of items) {
+  const { raw, errs } = check(s);
+  if (!raw.length && !errs.length) continue;
+  bad++;
+  console.log(`- ${w}: ${raw.length ? "mã thô " + raw.slice(0, 5).join(" ") : ""}${errs.length ? " lỗi KaTeX: " + errs.map(([t]) => t.slice(0, 60)).join(" | ") : ""}`);
+}
+console.warn = warn;
+console.log(`${items.length} đoạn chữ, ${bad} đoạn còn lỗi hiển thị công thức.`);
+process.exit(bad ? 1 : 0);

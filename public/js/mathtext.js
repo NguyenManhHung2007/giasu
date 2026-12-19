@@ -1,0 +1,188 @@
+// Chuẩn hoá công thức trong chữ trước khi hiển thị (dùng chung cho mọi chỗ gọi md()).
+// AI hay trả LaTeX "trần" lẫn trong câu tiếng Việt, không có dấu $, ví dụ khi chép lại bài làm từ ảnh:
+//   "Ta có \tan \widehat{ACB} = \frac{AB}{AC}, suy ra BC^2 = 169"
+// fixTex() tìm các đoạn công thức đó và bọc $...$ để KaTeX vẽ, phần chữ thường giữ nguyên.
+// Chạy được cả trên trình duyệt (window.MathText) lẫn Node (require) để kiểm tra kho câu hỏi.
+(function (root) {
+  const VN = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+  const TEXCMD = "begin|end|frac|dfrac|tfrac|sqrt|cdot|times|div|le|ge|leq|geq|neq|ne|pi|alpha|beta|gamma|Delta|delta|text|textbf|left|right|Rightarrow|Leftrightarrow|Leftarrow|iff|implies|pm|mp|infty|circ|angle|triangle|widehat|overline|sin|cos|tan|cot|in|notin|mathbb|quad|qquad|approx|perp|parallel|cup|cap|emptyset|varnothing|cdots|ldots|dots|hat|vec|log|max|min|sim|equiv|over|limits|sum|prod|int|lt|gt|%";
+  const FN = /^(sin|cos|tan|cot|tg|cotg|log|ln|max|min|lim)$/;
+  // Đoạn đã là công thức: $$..$$, $..$, \(..\), \[..\]
+  const MATH = /\$\$[\s\S]+?\$\$|\$[^$]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g;
+  const ENV = /\\begin\{([a-zA-Z*]+)\}[\s\S]*?\\end\{\1\}/g;
+  const noText = (t) => t.replace(/\\(text|mathrm|mbox|textbf|textit)\{[^{}]*\}/g, "");
+
+  // Tách thành từ, giữ nguyên khoảng trắng. Ngoặc {...} và \begin{..}..\end{..} được gộp thành một từ dù có dấu cách bên trong.
+  function tokens(s) {
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+      if (/\s/.test(s[i])) {
+        let j = i;
+        while (j < s.length && /\s/.test(s[j])) j++;
+        out.push({ ws: true, s: s.slice(i, j) });
+        i = j;
+        continue;
+      }
+      let j = i, depth = 0;
+      while (j < s.length) {
+        const c = s[j];
+        if (c === "\\") {
+          const m = /^\\begin\{([a-zA-Z*]+)\}/.exec(s.slice(j, j + 40));
+          if (m) {
+            const endTag = "\\end{" + m[1] + "}", e = s.indexOf(endTag, j);
+            if (e > 0) { j = e + endTag.length; continue; }
+          }
+          j += 2; // \{ \, \\ và chữ cái đầu của lệnh
+          continue;
+        }
+        if (c === "{") depth++;
+        else if (c === "}") depth = Math.max(0, depth - 1);
+        else if (depth === 0 && /\s/.test(c)) break;
+        j++;
+      }
+      if (depth > 0) { // ngoặc không đóng: cắt ở khoảng trắng đầu tiên
+        j = i;
+        while (j < s.length && !/\s/.test(s[j])) j++;
+      }
+      out.push({ s: s.slice(i, j) });
+      i = j;
+    }
+    return out;
+  }
+
+  // "strong": chắc chắn là công thức (có lệnh \..., ^, _, {}); "neutral": số, phép toán, tên điểm AB, biến x;
+  // "text": chữ thường (tiếng Việt, đơn vị cm, nhãn a) (1), gạch đầu dòng...).
+  function kind(t, lineStart, open) {
+    if (!t || /^[.,;:!?…]+$/.test(t)) return "text";
+    if (lineStart && /^([-*+•]|#+|\d+\.)$/.test(t)) return "text"; // - * ## 1.
+    if (open <= 0 && /^([a-zA-Z]|\d{1,2}[a-z]?)\)$/.test(t)) return "text"; // nhãn a) 1c) (không phải dấu đóng ngoặc)
+    if (/\*\*|__|`|https?:|www\.|\]\(|@@M|<|>{2}/.test(t)) return "text";
+    const bare = noText(t);
+    if (VN.test(bare)) return "text";
+    if (/\\[a-zA-Z]|[\^_{}]/.test(t)) {
+      let out = bare.replace(/\\[a-zA-Z]+/g, " ");
+      for (let k = 0; k < 4; k++) out = out.replace(/\{[^{}]*\}/g, " ");
+      const words = out.match(/[a-z]{3,}/g) || [];
+      return words.some((w) => !FN.test(w)) ? "text" : "strong";
+    }
+    if (/^\(\d+\)$/.test(t)) return "text"; // nhãn (1), (2)
+    if (!/^[A-Za-z0-9()[\]|+\-−–=<>≤≥≠≈×·÷*/'.,:;%°√π∞!]+$/.test(t)) return "text";
+    const letters = t.match(/[A-Za-z]+/g) || [];
+    for (const w of letters) {
+      if (w.length < 2 || FN.test(w) || /^[A-Z]+$/.test(w)) continue; // x, sin, AB, ABC
+      if (/^[a-zA-Z]+$/.test(t)) return "text"; // từ thuần chữ: ra, cm, Ta, Do
+      if (/[a-z]{3,}/.test(w)) return "text";
+    }
+    return "neutral";
+  }
+
+  // Làm đẹp đoạn công thức vừa tự bọc: đơn vị, dấu nhân, dấu trừ, chỉ số nhiều chữ, số có dấu phẩy thập phân.
+  function tidy(m) {
+    return m
+      .replace(/(\d)\s*(cm|mm|dm|km|m)(?=\^[23])/g, "$1\\,\\mathrm{$2}")
+      .replace(/\((cm|mm|dm|km|m)(?=\^[23])/g, "(\\mathrm{$1}")
+      .replace(/(^|[^\\a-zA-Z])(sin|cos|tan|cot)(?![a-zA-Z])/g, "$1\\$2 ")
+      .replace(/_([A-Za-z]{2,}|\d{2,})(?![A-Za-z0-9])/g, "_{$1}")
+      .replace(/–|−/g, "-").replace(/·/g, "\\cdot ").replace(/×/g, "\\times ").replace(/÷/g, "\\div ")
+      .replace(/(\d),(?=\d)/g, "$1{,}")
+      .replace(/(\d) (?=\d{3}(?!\d))/g, "$1\\,");
+  }
+
+  function wrapPlain(s) {
+    // "\\" (xuống dòng của LaTeX) nằm ngoài công thức → xuống dòng thật
+    if (s.includes("\\\\")) {
+      let out = "", last = 0, m;
+      ENV.lastIndex = 0;
+      while ((m = ENV.exec(s))) { out += s.slice(last, m.index).replace(/\\\\ ?/g, "\n") + m[0]; last = m.index + m[0].length; }
+      s = out + s.slice(last).replace(/\\\\ ?/g, "\n");
+    }
+    if (s.includes("$") || !/\\[a-zA-Z]|\^|_/.test(s)) return s;
+    const tk = tokens(s);
+    let out = "", run = [], lineStart = true, open = 0;
+    const flush = () => {
+      if (run.length) {
+        const m = run.map((x) => x.s).join("");
+        out += run.some((x) => x.k === "strong") ? "$" + tidy(m).replace(/(^|[^\\])%/g, "$1\\%") + "$" : m;
+      }
+      run = []; open = 0;
+    };
+    const closeRun = () => { // trả lại khoảng trắng ở cuối run ra ngoài công thức
+      let tail = "";
+      while (run.length && run[run.length - 1].ws) tail = run.pop().s + tail;
+      flush();
+      out += tail;
+    };
+    for (const x of tk) {
+      if (x.ws) {
+        if (x.s.includes("\n")) { closeRun(); out += x.s; lineStart = true; }
+        else if (run.length) run.push(x);
+        else out += x.s;
+        continue;
+      }
+      let core = x.s, trail = "";
+      const p = /[.,;:!?…]+$/.exec(core);
+      if (p && p.index > 0 && core[p.index - 1] !== "\\") { core = core.slice(0, p.index); trail = p[0]; }
+      const k = kind(core, lineStart, open);
+      lineStart = false;
+      if (k === "text") { closeRun(); out += x.s; continue; }
+      open += (core.match(/[([]/g) || []).length - (core.match(/[)\]]/g) || []).length;
+      if (trail && open > 0 && /^[,;]$/.test(trail)) { core += trail; trail = ""; } // dấu phẩy trong ngoặc: (6, 8)
+      run.push({ s: core, k });
+      if (trail) { closeRun(); out += trail; }
+    }
+    closeRun();
+    return out;
+  }
+
+  // Số dấu $ lẻ (thiếu một dấu mở/đóng): thêm $ ở cuối nếu phần đuôi là công thức, không thì bỏ dấu $ thừa
+  // (chọn dấu bỏ đi sao cho không có chữ tiếng Việt bị kẹp trong công thức).
+  function balance(s) {
+    if (s.includes("$$")) return s;
+    const pos = [];
+    for (let i = 0; i < s.length; i++) if (s[i] === "$" && !/(^|[^\\])(\\\\)*\\$/.test(s.slice(Math.max(0, i - 8), i))) pos.push(i); // "\$" là dấu $ thường, "\\$" thì không
+    if (pos.length % 2 === 0) return s;
+    const last = pos[pos.length - 1], tail = s.slice(last + 1);
+    if (!VN.test(noText(tail)) && /\\[a-zA-Z]|[\^_=]/.test(tail)) return s.replace(/(\s*)$/, "$$$1");
+    const vnIn = (seg) => (noText(seg).match(new RegExp(VN.source, "gi")) || []).length;
+    const score = (t) => (t.match(/\$[^$]*\$/g) || []).reduce((a, seg) => a + vnIn(seg) * 10 + (/[A-Za-z0-9\\]/.test(seg) ? 0 : 5), 0);
+    let best = s, bestScore = Infinity;
+    for (let k = pos.length - 1; k >= 0; k--) {
+      const t = s.slice(0, pos[k]) + s.slice(pos[k] + 1), sc = score(t);
+      if (sc < bestScore) { best = t; bestScore = sc; }
+    }
+    return best;
+  }
+
+  function autoWrap(s) {
+    s = balance(s);
+    const parts = [];
+    let last = 0, m;
+    MATH.lastIndex = 0;
+    while ((m = MATH.exec(s))) {
+      parts.push(wrapPlain(s.slice(last, m.index)), m[0].replace(/(^|[^\\])%/g, "$1\\%")); // "60%" trong công thức: % là chú thích của LaTeX
+      last = m.index + m[0].length;
+    }
+    parts.push(wrapPlain(s.slice(last)));
+    // Không để hai công thức dính nhau thành "$$" (sẽ bị hiểu nhầm là công thức riêng dòng)
+    return parts.reduce((a, p) => a + (a.endsWith("$") && p.startsWith("$") ? " " : "") + p, "");
+  }
+
+  // Sửa các lỗi LaTeX hay gặp trong chữ do AI sinh ra:
+  // - JSON "\b", "\f", "\t", "\r" bị hiểu thành ký tự điều khiển (\begin → backspace + "egin")
+  // - Dấu \ bị nhân đôi (\\begin, \\frac) làm KaTeX hiện "begincases"
+  // - "\n" bị ghi thành chữ, "\\" dùng để xuống dòng ngoài công thức
+  // - Công thức thiếu dấu $ (cả chuỗi là công thức, hoặc công thức lẫn trong câu tiếng Việt), số dấu $ bị lẻ
+  function fixTex(s) {
+    s = String(s ?? "")
+      .replace(/\x08/g, "\\b").replace(/\x0c/g, "\\f").replace(/\r(?=[a-zA-Z])/g, "\\r").replace(/\t(?=[a-zA-Z])/g, "\\t")
+      .replace(new RegExp("\\\\\\\\(?=(" + TEXCMD + ")(?![a-zA-Z]))", "g"), "\\")
+      .replace(/\\n(?!(Rightarrow|Leftarrow|Leftrightarrow))(?=\*\*|\s|$|\$|[A-ZĐ0-9(\-]|[a-h]\))/g, "\n");
+    if (!s.includes("$") && !/\\\(|\\\[/.test(s) && /\\[a-zA-Z]+|\^\{|_\{/.test(s) && !VN.test(s) && !/\n/.test(s.trim())) return "$" + s + "$";
+    return autoWrap(s);
+  }
+
+  const api = { fixTex, autoWrap, VN };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.MathText = api;
+})(this);

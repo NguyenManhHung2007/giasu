@@ -139,7 +139,9 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
     `Dưới đây là ${pages.length} trang ảnh/PDF bài làm viết tay của một học sinh THCS cho cả bài kiểm tra (đánh số trang theo thứ tự gửi, bắt đầu từ 1). ` +
     "Nhiệm vụ: tách bài làm ra theo từng câu của đề. Học sinh có thể ghi 'Câu 1', 'Bài 1', '1)', 'a)'... hoặc làm không theo thứ tự; hãy đối chiếu nội dung với đề để biết đoạn nào thuộc câu nào. " +
     "Với mỗi câu (theo index): found = có tìm thấy bài làm không; pages = các số trang chứa bài làm câu đó; " +
-    "work = chép lại trung thực bài làm của học sinh cho câu đó (giữ nguyên cả chỗ sai, công thức viết LaTeX trong $...$, xuống dòng giữa các bước; không tự sửa, không thêm bước học sinh không viết; chữ không đọc được ghi [không đọc được]); " +
+    "work = chép lại trung thực bài làm của học sinh cho câu đó (giữ nguyên cả chỗ sai, xuống dòng giữa các bước; không tự sửa, không thêm bước học sinh không viết; chữ không đọc được ghi [không đọc được]). " +
+    "Trong work, MỌI công thức, ký hiệu toán (kể cả BC^2, \\frac, \\widehat, \\cdot, ^\\circ, \\sin) phải nằm trong cặp dấu $...$, chữ tiếng Việt để ngoài; " +
+    "ví dụ đúng: 'Ta có $BC^2 = AB^2 + AC^2 = 169$, suy ra $BC = 13$ (cm). Vì $\\tan \\widehat{ACB} = \\frac{AB}{AC}$ nên…'; ví dụ SAI (không được viết): 'BC^2 = 169, \\tan \\widehat{ACB} = \\frac{AB}{AC}'. " +
     "choice = chữ cái A/B/C/D học sinh chọn nếu là câu trắc nghiệm (để trống nếu không có). " +
     (score
       ? "Sau đó chấm từng câu tự luận dựa trên đúng phần bài làm đã chép (work).\n" + RULES + "\n"
