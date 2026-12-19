@@ -1,0 +1,131 @@
+{
+ "title": "Đề 04",
+ "level": "Khá – Giỏi",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức: $D=\\dfrac{10-2\\sqrt{15}}{\\sqrt5-\\sqrt3}-\\sqrt{28-10\\sqrt3}+\\dfrac{6}{3+\\sqrt3}$.",
+     "choices": [],
+     "answer": "$D=2\\sqrt5-2$",
+     "solution": "**Bước 1.** $10-2\\sqrt{15}=2\\sqrt5\\cdot\\sqrt5-2\\sqrt5\\cdot\\sqrt3=2\\sqrt5(\\sqrt5-\\sqrt3)$, nên $\\dfrac{10-2\\sqrt{15}}{\\sqrt5-\\sqrt3}=2\\sqrt5$.\n\n**Bước 2.** $28-10\\sqrt3=25-2\\cdot5\\cdot\\sqrt3+3=(5-\\sqrt3)^2$, nên $\\sqrt{28-10\\sqrt3}=5-\\sqrt3$.\n\n**Bước 3.** $\\dfrac{6}{3+\\sqrt3}=\\dfrac{6(3-\\sqrt3)}{9-3}=3-\\sqrt3$.\n\n**Bước 4.** $D=2\\sqrt5-(5-\\sqrt3)+(3-\\sqrt3)=2\\sqrt5-2$.",
+     "parts": []
+    },
+    {
+     "num": 2,
+     "points": 3,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(3x-2)^2-(x+4)^2=0$",
+       "points": 1,
+       "answer": "$x=3$ hoặc $x=-\\dfrac12$",
+       "solution": "**Bước 1.** $\\big[(3x-2)-(x+4)\\big]\\big[(3x-2)+(x+4)\\big]=0\\Leftrightarrow(2x-6)(4x+2)=0$.\n\n**Bước 2.** $2x-6=0\\Leftrightarrow x=3$; $4x+2=0\\Leftrightarrow x=-\\dfrac12$.\n\n**Kết luận:** $S=\\left\\{3;-\\dfrac12\\right\\}$."
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{2x}{x^2-4x+3}-\\dfrac{1}{x-1}=\\dfrac{2}{x-3}$",
+       "points": 1,
+       "answer": "$x=5$",
+       "solution": "**Bước 1.** $x^2-4x+3=(x-1)(x-3)$. **ĐKXĐ:** $x\\ne1$, $x\\ne3$.\n\n**Bước 2.** Khử mẫu $(x-1)(x-3)$: $2x-(x-3)=2(x-1)$.\n\n**Bước 3.** $x+3=2x-2\\Leftrightarrow x=5$ (thỏa mãn ĐKXĐ).\n\n**Kết luận:** $S=\\{5\\}$."
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{3x-1}{4}-\\dfrac{(x-2)^2}{6}>\\dfrac{5-x(x-1)}{6}$",
+       "points": 1,
+       "answer": "$x>\\dfrac75$",
+       "solution": "**Bước 1.** Nhân hai vế với $12$: $3(3x-1)-2(x-2)^2>2\\big(5-x(x-1)\\big)$.\n\n**Bước 2.** $9x-3-2x^2+8x-8>10-2x^2+2x\\Leftrightarrow17x-11>10+2x$.\n\n**Bước 3.** $15x>21\\Leftrightarrow x>\\dfrac75$.\n\n**Kết luận:** nghiệm là $x>\\dfrac75$."
+      }
+     ]
+    },
+    {
+     "num": 3,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Một chiếc tàu ngầm đang thám hiểm ở vị trí $A$ dưới mặt nước biển. Khi bắt đầu nổi lên theo một đường thẳng tạo với mặt biển phẳng một góc $22^\\circ$, tàu đi được quãng đường $AB=400$ m thì chạm mặt nước tại điểm $B$. Tính độ sâu ban đầu $AH$ của tàu ngầm so với mặt biển và khoảng cách theo phương ngang $BH$ mà tàu đã di chuyển được (kết quả làm tròn đến hàng đơn vị).",
+     "choices": [],
+     "answer": "$AH\\approx150$ m, $BH\\approx371$ m",
+     "solution": "**Bước 1.** $H$ là hình chiếu của $A$ lên mặt biển nên $\\triangle AHB$ vuông tại $H$, $\\widehat{ABH}=22^\\circ$, $AB=400$ m.\n\n**Bước 2.** Độ sâu: $AH=AB\\sin22^\\circ=400\\sin22^\\circ\\approx149{,}8\\approx150$ (m).\n\n**Bước 3.** Khoảng cách ngang: $BH=AB\\cos22^\\circ=400\\cos22^\\circ\\approx370{,}9\\approx371$ (m).",
+     "parts": []
+    },
+    {
+     "num": 4,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Một chiếc bàn ăn thông minh ban đầu có mặt bàn hình tròn bán kính $x$ (m) ($x>0$). Khi nhà có khách, người ta kéo tách hai nửa mặt bàn ra và lắp thêm vào giữa một tấm gỗ hình chữ nhật có chiều rộng $x$ (m) và chiều dài $2x$ (m) (tạo thành mặt bàn hình bầu dục như hình vẽ; lấy $\\pi\\approx3{,}14$).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức đại số thu gọn $P$ biểu thị chu vi của mặt bàn sau khi đã mở rộng theo $x$.",
+       "points": 0.75,
+       "answer": "$P=8{,}28x$ (m)",
+       "solution": "**Bước 1.** Hai nửa mặt bàn tròn ghép lại có chu vi bằng chu vi đường tròn bán kính $x$: $2\\pi x=6{,}28x$.\n\n**Bước 2.** Tấm gỗ chèn vào có cạnh dài $2x$ áp vào hai đường kính của nửa bàn, nên chỉ hai cạnh $x$ nằm trên viền: $2\\cdot x=2x$.\n\n**Bước 3.** $P=6{,}28x+2x=8{,}28x$ (m)."
+      },
+      {
+       "label": "b",
+       "text": "Biết chu vi của mặt bàn sau khi mở rộng là $4{,}14$ m, tìm bán kính $x$.",
+       "points": 0.75,
+       "answer": "$x=0{,}5$ m",
+       "solution": "$8{,}28x=4{,}14\\Leftrightarrow x=0{,}5$ (thỏa mãn $x>0$).\n\n**Kết luận:** bán kính mặt bàn là $0{,}5$ m."
+      }
+     ]
+    },
+    {
+     "num": 5,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Một cửa hàng đồ chơi nghệ thuật bán hai dòng hộp mù (Blind Box): dòng Thường giá $180\\,000$ đồng/hộp và dòng Đặc biệt giá $250\\,000$ đồng/hộp. Trong ngày hội sưu tầm, cứ mua 1 hộp dòng Thường khách được tặng phiếu giảm giá $20\\,000$ đồng, cứ mua 1 hộp dòng Đặc biệt được tặng phiếu giảm giá $30\\,000$ đồng (trừ trực tiếp vào hóa đơn). Bạn Lan mua tổng cộng 10 hộp và sau khi áp dụng toàn bộ phiếu giảm giá, bạn trả đúng $1\\,840\\,000$ đồng. Hỏi bạn Lan đã mua mỗi dòng bao nhiêu hộp?",
+     "choices": [],
+     "answer": "6 hộp dòng Thường và 4 hộp dòng Đặc biệt",
+     "solution": "**Bước 1. Đặt ẩn:** gọi $x$, $y$ là số hộp dòng Thường và dòng Đặc biệt ($x,y\\in\\mathbb N$).\n\n**Bước 2.** Sau khi trừ phiếu, mỗi hộp Thường còn $180\\,000-20\\,000=160\\,000$ đồng, mỗi hộp Đặc biệt còn $250\\,000-30\\,000=220\\,000$ đồng.\n\n**Bước 3. Lập hệ:** $\\begin{cases}x+y=10\\\\160\\,000x+220\\,000y=1\\,840\\,000\\end{cases}\\Leftrightarrow\\begin{cases}x+y=10\\\\8x+11y=92\\end{cases}$\n\n**Bước 4. Giải:** $x=10-y\\Rightarrow80-8y+11y=92\\Rightarrow3y=12\\Rightarrow y=4$, $x=6$ (thỏa mãn).\n\n**Kết luận:** Lan mua 6 hộp dòng Thường và 4 hộp dòng Đặc biệt.\n\n*Thử lại:* $6\\cdot160\\,000+4\\cdot220\\,000=960\\,000+880\\,000=1\\,840\\,000$ ✓.",
+     "parts": []
+    },
+    {
+     "num": 6,
+     "points": 2.5,
+     "type": "tu_luan",
+     "stem": "Cho điểm $M$ nằm ngoài đường tròn $(O;R)$. Từ $M$ vẽ hai tiếp tuyến $MA$, $MB$ đến đường tròn $(O)$ ($A$, $B$ là các tiếp điểm). Gọi $H$ là giao điểm của $OM$ và $AB$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $OM\\perp AB$ và bốn điểm $M, A, O, B$ cùng thuộc một đường tròn.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** Muốn có vuông góc: $OM$ là **trung trực** của $AB$ vì $O$, $M$ cùng cách đều $A$, $B$. Để chứng minh bốn điểm cùng thuộc một đường tròn, tìm **hai góc vuông cùng nhìn một đoạn**: $A$ và $B$ cùng nhìn $OM$ dưới góc $90^\\circ$.\n\n**Bước 1.** $MA=MB$ và $OA=OB=R$.\n*→ Vì* tính chất hai tiếp tuyến cắt nhau tại một điểm; $OA$, $OB$ là bán kính.\n\n**Bước 2.** $OM$ là đường trung trực của $AB$, nên $OM\\perp AB$ tại $H$ (và $H$ là trung điểm $AB$).\n*→ Vì* $O$ và $M$ cùng cách đều $A$, $B$.\n\n**Bước 3.** $\\widehat{MAO}=\\widehat{MBO}=90^\\circ$.\n*→ Vì* tiếp tuyến vuông góc với bán kính tại tiếp điểm.\n\n**Bước 4.** $A$, $B$ cùng nhìn đoạn $OM$ dưới góc vuông, nên $A$, $B$ thuộc đường tròn đường kính $OM$. Vậy $M, A, O, B$ cùng thuộc đường tròn đường kính $OM$.\n*→ Vì* điểm nhìn một đoạn thẳng dưới góc vuông thì nằm trên đường tròn có đường kính là đoạn đó.\n\n📌 **Ghi nhớ:** Bốn điểm cùng thuộc một đường tròn ⇒ tìm hai góc vuông cùng nhìn một đoạn thẳng."
+      },
+      {
+       "label": "b",
+       "text": "Vẽ đường kính $AC$ của $(O)$, đoạn thẳng $MC$ cắt $(O)$ tại $E$ ($E\\ne C$). Chứng minh $MA^2=MH\\cdot MO=ME\\cdot MC$ và $\\widehat{MHE}=\\widehat{MCO}$.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** $MA^2$ là bình phương cạnh góc vuông, nên tìm **hai tam giác vuông tại $A$** có cạnh $MA$: $\\triangle MAO$ (đường cao $AH$) và $\\triangle MAC$ (cần đường cao $AE$, có được nhờ $AC$ là đường kính). Phần góc: từ đẳng thức tích lập tỉ số, cùng với góc $M$ chung ⇒ hai tam giác đồng dạng c.g.c.\n\n**Bước 1.** $\\triangle MAO$ vuông tại $A$, đường cao $AH$: $MA^2=MH\\cdot MO$.\n*→ Vì* tiếp tuyến vuông góc với bán kính tại tiếp điểm; $AH\\perp MO$ (câu a); hệ thức lượng trong tam giác vuông: (cạnh góc vuông)$^2$ = (hình chiếu của nó trên cạnh huyền) × (cạnh huyền).\n\n**Bước 2.** $\\widehat{AEC}=90^\\circ$, tức $AE\\perp MC$.\n*→ Vì* góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$ ($AC$ là đường kính).\n\n**Bước 3.** $\\triangle MAC$ vuông tại $A$, đường cao $AE$: $MA^2=ME\\cdot MC$.\n*→ Vì* $MA\\perp OA$ và $C$ nằm trên đường thẳng $OA$; hệ thức lượng như bước 1.\n\n**Bước 4.** Vậy $MA^2=MH\\cdot MO=ME\\cdot MC$.\n\n**Bước 5.** Từ $MH\\cdot MO=ME\\cdot MC$ suy ra $\\dfrac{MH}{MC}=\\dfrac{ME}{MO}$. Xét $\\triangle MHE$ và $\\triangle MCO$: $\\widehat{HME}=\\widehat{CMO}$ (góc chung) nên $\\triangle MHE\\backsim\\triangle MCO$ (c.g.c), với $H\\leftrightarrow C$, $E\\leftrightarrow O$.\n*→ Vì* $H$ nằm trên $MO$, $E$ nằm trên $MC$ nên hai góc tại $M$ là một.\n\n**Bước 6.** Suy ra $\\widehat{MHE}=\\widehat{MCO}$ (góc tại $H$ tương ứng với góc tại $C$).\n*→ Vì* góc tương ứng của hai tam giác đồng dạng.\n\n📌 **Ghi nhớ:** Tiếp tuyến $MA$ + đường kính $AC$ ⇒ $MA^2=ME\\cdot MC$ (rất hay gặp)."
+      },
+      {
+       "label": "c",
+       "text": "Qua $C$ vẽ tiếp tuyến với $(O)$ cắt đường thẳng $MB$ tại $I$. Giả sử $MA=R\\sqrt3$, tính diện tích phần hình phẳng giới hạn bởi đường kính $AC$, đoạn thẳng $CI$, đoạn thẳng $IB$ và cung nhỏ $BA$ theo $R$.",
+       "points": 0.5,
+       "answer": "$S=\\dfrac{(\\pi+\\sqrt3)R^2}{3}$",
+       "solution": "💡 **Hướng suy nghĩ.** Vẽ hình ra sẽ thấy miền cần tính (tô xanh lá) gồm **hình quạt $OAB$** (giới hạn bởi $OA$, $OB$ và cung nhỏ $AB$) ghép với **tứ giác $OBIC$**. Cần biết góc $\\widehat{AOB}$ (tính từ $MA=R\\sqrt3$) và độ dài $IC$.\n\n**Bước 1.** $\\tan\\widehat{AOM}=\\dfrac{MA}{OA}=\\dfrac{R\\sqrt3}{R}=\\sqrt3$ nên $\\widehat{AOM}=60^\\circ$.\n*→ Vì* tỉ số lượng giác trong $\\triangle MAO$ vuông tại $A$.\n\n**Bước 2.** $\\widehat{AOB}=2\\widehat{AOM}=120^\\circ$, suy ra $\\widehat{BOC}=180^\\circ-120^\\circ=60^\\circ$.\n*→ Vì* $OM$ là tia phân giác của $\\widehat{AOB}$ (tính chất hai tiếp tuyến cắt nhau tại một điểm); $\\widehat{AOB}$ và $\\widehat{BOC}$ kề bù ($A, O, C$ thẳng hàng).\n\n**Bước 3.** $S_{\\text{quạt }OAB}=\\dfrac{\\pi R^2\\cdot120}{360}=\\dfrac{\\pi R^2}{3}$.\n*→ Vì* công thức diện tích hình quạt $S=\\dfrac{\\pi R^2n}{360}$.\n\n**Bước 4.** $IB$, $IC$ là hai tiếp tuyến của $(O)$ cắt nhau tại $I$, nên $OI$ là phân giác của $\\widehat{BOC}$: $\\widehat{COI}=30^\\circ$.\n*→ Vì* tính chất hai tiếp tuyến cắt nhau tại một điểm ($I$ nằm trên tiếp tuyến $MB$ và tiếp tuyến tại $C$).\n\n**Bước 5.** $\\triangle OCI$ vuông tại $C$: $IC=OC\\cdot\\tan30^\\circ=\\dfrac{R\\sqrt3}{3}$, nên $S_{OCI}=\\dfrac12\\cdot R\\cdot\\dfrac{R\\sqrt3}{3}=\\dfrac{R^2\\sqrt3}{6}$.\n\n**Bước 6.** $\\triangle OBI=\\triangle OCI$ nên $S_{OBIC}=2S_{OCI}=\\dfrac{R^2\\sqrt3}{3}$.\n*→ Vì* hai tam giác vuông có cạnh huyền $OI$ chung và $OB=OC$.\n\n**Bước 7.** $S=\\dfrac{\\pi R^2}{3}+\\dfrac{R^2\\sqrt3}{3}=\\dfrac{(\\pi+\\sqrt3)R^2}{3}$.\n*→ Vì* cộng hai phần ở bước 3 và bước 6.\n\n📌 **Ghi nhớ:** Miền có cung tròn ⇒ tách thành hình quạt (có công thức) và các đa giác (tính bằng tam giác)."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

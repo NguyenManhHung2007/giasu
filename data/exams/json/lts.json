@@ -1,0 +1,172 @@
+{
+ "title": "KIỂM TRA GIỮA HỌC KÌ I – MÔN TOÁN LỚP 9",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 2.25,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và hệ phương trình:",
+     "choices": [],
+     "answer": "a) x \\in \\{1/2; 1\\}; b) x = 3; c) (x; y) = (1; 2)",
+     "solution": "a) $x^2 - (2-3x)^2 = 0 \\Leftrightarrow (x - (2-3x))(x + (2-3x)) = 0 \\Leftrightarrow (4x-2)(-2x+2) = 0 \\Leftrightarrow \\begin{cases} 4x - 2 = 0 \\\\ -2x + 2 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = \\dfrac{1}{2} \\\\ x = 1 \\end{cases}$. Vậy tập nghiệm của phương trình là $S = \\{1/2; 1\\}$.\n\nb) $\\dfrac{3}{x+2} + \\dfrac{x}{x^2-2x+4} = \\dfrac{4x^2}{x^3+8}$. ĐKXĐ: $x \\neq -2$.\nPhương trình tương đương: $\\dfrac{3(x^2-2x+4) + x(x+2)}{x^3+8} = \\dfrac{4x^2}{x^3+8} \\Rightarrow 3x^2 - 6x + 12 + x^2 + 2x = 4x^2 \\Leftrightarrow 4x^2 - 4x + 12 = 4x^2 \\Leftrightarrow -4x = -12 \\Leftrightarrow x = 3$ (thỏa mãn ĐKXĐ). Vậy nghiệm của phương trình là $x = 3$.\n\nc) $\\begin{cases} x + 2y = 5 \\\\ 2x + y = 4 \\end{cases} \\Leftrightarrow \\begin{cases} 2x + 4y = 10 \\\\ 2x + y = 4 \\end{cases} \\Leftrightarrow \\begin{cases} 3y = 6 \\\\ x = 5 - 2y \\end{cases} \\Leftrightarrow \\begin{cases} y = 2 \\\\ x = 1 \\end{cases}$. Vậy hệ phương trình có nghiệm duy nhất $(1; 2)$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$x^2 - (2-3x)^2 = 0$",
+       "answer": "x \\in \\{1/2; 1\\}",
+       "solution": "$x^2 - (2-3x)^2 = 0 \\Leftrightarrow (x - 2 + 3x)(x + 2 - 3x) = 0 \\Leftrightarrow (4x - 2)(2 - 2x) = 0 \\Leftrightarrow \\begin{cases} 4x - 2 = 0 \\\\ 2 - 2x = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x = 1/2 \\\\ x = 1 \\end{cases}$"
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{3}{x+2} + \\dfrac{x}{x^2-2x+4} = \\dfrac{4x^2}{x^3+8}$",
+       "answer": "x = 3",
+       "solution": "ĐKXĐ: $x \\neq -2$. MTC: $(x+2)(x^2-2x+4) = x^3+8$. \nQuy đồng và khử mẫu: $3(x^2-2x+4) + x(x+2) = 4x^2 \\Leftrightarrow 3x^2 - 6x + 12 + x^2 + 2x = 4x^2 \\Leftrightarrow 4x^2 - 4x + 12 = 4x^2 \\Leftrightarrow -4x = -12 \\Leftrightarrow x = 3$ (TMĐK)."
+      },
+      {
+       "label": "c",
+       "text": "$\\begin{cases} x + 2y = 5 \\\\ 2x + y = 4 \\end{cases}$",
+       "answer": "(1; 2)",
+       "solution": "$\\begin{cases} x + 2y = 5 \\\\ 2x + y = 4 \\end{cases} \\Leftrightarrow \\begin{cases} 2x + 4y = 10 \\\\ 2x + y = 4 \\end{cases} \\Leftrightarrow \\begin{cases} 3y = 6 \\\\ x = 5 - 2y \\end{cases} \\Leftrightarrow \\begin{cases} y = 2 \\\\ x = 1 \\end{cases}$"
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 1.25,
+     "type": "tu_luan",
+     "stem": "",
+     "choices": [],
+     "answer": "a) x < -2/7; b) Chứng minh đúng",
+     "solution": "a) $-5x + 3 > 2x + 5 \\Leftrightarrow -5x - 2x > 5 - 3 \\Leftrightarrow -7x > 2 \\Leftrightarrow x < -\\dfrac{2}{7}$. Vậy tập nghiệm của bất phương trình là $x < -2/7$.\n\nb) Ta có $a < b < 0$. \nNhân cả hai vế của $a < b$ với $a$ (vì $a < 0$) ta được: $a^2 > ab$ (1). \nNhân cả hai vế của $a < b$ với $b$ (vì $b < 0$) ta được: $ab > b^2$ (2). \nTừ (1) và (2) suy ra $a^2 > b^2$ (đpcm).",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Giải bất phương trình: $-5x + 3 > 2x + 5$.",
+       "answer": "x < -2/7",
+       "solution": "$-5x + 3 > 2x + 5 \\Leftrightarrow -7x > 2 \\Leftrightarrow x < -2/7$."
+      },
+      {
+       "label": "b",
+       "text": "Cho biết $a < b < 0$. Chứng minh rằng: $a^2 > b^2$.",
+       "answer": "Đpcm",
+       "solution": "Vì $a < b < 0$ nên $a, b$ là các số âm. \n$a < b \\Rightarrow a \\cdot a > b \\cdot a$ (nhân số âm đảo chiều) $\\Rightarrow a^2 > ab$. \n$a < b \\Rightarrow a \\cdot b > b \\cdot b$ (nhân số âm đảo chiều) $\\Rightarrow ab > b^2$. \nSuy ra $a^2 > b^2$."
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Chị Hương có thói quen tập thể dục trong vòng 40 phút vào mỗi buổi sáng để rèn luyện sức khỏe. Chị kết hợp giữa tập thể dục nhịp điệu (tiêu hao 11 calo mỗi phút) và tập giãn cơ (tiêu hao 4 calo mỗi phút). Mục tiêu của chị là cần đốt cháy 335 calo cho một buổi sáng tập luyện. Hỏi chị Hương cần tập thể dục nhịp điệu bao nhiêu phút trong một buổi sáng?",
+     "choices": [],
+     "answer": "25 phút",
+     "solution": "Gọi $x$ (phút) là thời gian chị Hương tập thể dục nhịp điệu ($0 < x < 40$).\nThời gian chị Hương tập giãn cơ là: $40 - x$ (phút).\nLượng calo tiêu hao khi tập nhịp điệu là: $11x$ (calo).\nLượng calo tiêu hao khi tập giãn cơ là: $4(40 - x)$ (calo).\nTheo đề bài ta có phương trình: $11x + 4(40 - x) = 335 \\Leftrightarrow 11x + 160 - 4x = 335 \\Leftrightarrow 7x = 175 \\Leftrightarrow x = 25$ (thỏa mãn).\nVậy chị Hương cần tập thể dục nhịp điệu trong 25 phút.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một miếng đất hình chữ nhật (như hình vẽ) có chiều rộng là $2x (m)$, chiều dài là $3x+2 (m)$, ở giữa người ta đào cái ao nuôi cá hình vuông có cạnh là $x (m)$ ($x > 0$).",
+     "choices": [],
+     "answer": "a) 5x^2 + 4x; b) 912 m^2",
+     "solution": "a) Diện tích miếng đất hình chữ nhật ban đầu là: $2x(3x + 2) = 6x^2 + 4x$ ($m^2$).\nDiện tích cái ao hình vuông là: $x^2$ ($m^2$).\nDiện tích phần đất còn lại là: $(6x^2 + 4x) - x^2 = 5x^2 + 4x$ ($m^2$).\n\nb) Theo đề bài, diện tích miếng đất lớn hơn ao cá $768 m^2$, tức là diện tích phần đất còn lại là $768 m^2$.\nTa có phương trình: $5x^2 + 4x = 768 \\Leftrightarrow 5x^2 + 4x - 768 = 0$.\nGiải phương trình bậc hai (hoặc tách hạng tử): $5x^2 - 60x + 64x - 768 = 0 \\Leftrightarrow 5x(x - 12) + 64(x - 12) = 0 \\Leftrightarrow (x - 12)(5x + 64) = 0$.\nVì $x > 0$ nên $x = 12$.\nDiện tích miếng đất hình chữ nhật là: $6(12)^2 + 4(12) = 864 + 48 = 912$ ($m^2$).",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức thu gọn biểu diễn diện tích phần đất còn lại sau khi đào ao theo $x$.",
+       "answer": "5x^2 + 4x",
+       "solution": "$S_{conlai} = S_{hcn} - S_{ao} = 2x(3x+2) - x^2 = 6x^2 + 4x - x^2 = 5x^2 + 4x$."
+      },
+      {
+       "label": "b",
+       "text": "Tính diện tích miếng đất hình chữ nhật, biết diện tích miếng đất lớn hơn ao cá $768 m^2$.",
+       "answer": "912 m^2",
+       "solution": "Ta có $S_{hcn} - S_{ao} = 768 \\Rightarrow 5x^2 + 4x = 768 \\Rightarrow 5x^2 + 4x - 768 = 0$. Giải ra $x = 12$ (vì $x > 0$). \nDiện tích miếng đất là $S_{hcn} = 2 \\cdot 12 \\cdot (3 \\cdot 12 + 2) = 24 \\cdot 38 = 912$ ($m^2$)."
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Một hình chữ nhật lớn đại diện cho miếng đất với chiều rộng ghi là 2x (m) và chiều dài ghi là 3x+2 (m). Bên trong hình chữ nhật có một hình vuông nhỏ ghi là 'AO CÁ' với cạnh ghi là x (m).",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một chiếc đu quay có bán kính $75 m$, tâm của vòng quay ở độ cao $90 m$ so với mặt đất. Đu quay có tổng cộng 12 cabin được bố trí đều xung quanh vòng quay. (Xem mỗi cabin như một điểm trên đường tròn vòng quay).",
+     "choices": [],
+     "answer": "a) 30^\\circ; b) 154,95 m",
+     "solution": "a) Số đo cung giữa hai cabin gần nhau nhất là: $360^\\circ : 12 = 30^\\circ$.\n\nb) Gọi $O$ là tâm đu quay, $A$ là vị trí cabin của Hải khi ở cao nhất, $B$ là vị trí cabin của Nam.\nVì hai cabin kề nhau nên $\\widehat{AOB} = 30^\\circ$.\nĐộ cao của Hải là $90 + 75 = 165 m$.\nĐộ cao của Nam là hình chiếu của $B$ lên trục thẳng đứng đi qua tâm $O$ cộng với độ cao của tâm $O$.\nĐộ cao của Nam là: $90 + 75 \\cdot \\cos 30^\\circ = 90 + 75 \\cdot \\dfrac{\\sqrt{3}}{2} \\approx 154,9519... \\approx 154,95 m$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính số đo cung giữa hai cabin gần nhau nhất.",
+       "answer": "30^\\circ",
+       "solution": "Vì có 12 cabin chia đều vòng tròn nên số đo cung là $360^\\circ / 12 = 30^\\circ$."
+      },
+      {
+       "label": "b",
+       "text": "Bạn Hải và bạn Nam cùng tham gia trò chơi đu quay. Hai bạn ngồi vào hai cabin kề nhau. Hỏi khi bạn Hải lên độ cao cao nhất thì bạn Nam đang ở độ cao là bao nhiêu mét? (kết quả làm tròn đến hàng phần trăm).",
+       "answer": "154,95 m",
+       "solution": "Khi Hải ở cao nhất, góc lệch của Nam so với phương thẳng đứng là $30^\\circ$. \nĐộ cao của Nam là: $h = 90 + 75 \\cdot \\cos 30^\\circ = 90 + 75 \\cdot \\dfrac{\\sqrt{3}}{2} \\approx 154,95$ (m)."
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ một chiếc đu quay khổng lồ với các cabin. Có các đường kích thước chỉ ra bán kính vòng quay là 75m và khoảng cách từ tâm vòng quay đến mặt đất là 90m.",
+      "page": 2
+     }
+    },
+    {
+     "num": 6,
+     "points": 3.5,
+     "type": "tu_luan",
+     "stem": "Cho tam giác nhọn $ABC$ ($AB < AC$), có hai đường cao $BE, CF$ cắt nhau tại $H$. $AH$ cắt $EF$ tại $I$, cắt $BC$ tại $J$. Qua $A$ kẻ đường thẳng $AD$ vuông góc với $EF$ ($D$ thuộc $BC$).",
+     "choices": [],
+     "answer": "a) Đpcm; b) Đpcm; c) EF = 5, tỉ số = 4",
+     "solution": "a) Xét tứ giác $AEHF$ có $\\widehat{AFH} = 90^\\circ$ (do $CF \\perp AB$) và $\\widehat{AEH} = 90^\\circ$ (do $BE \\perp AC$). Suy ra $F, E$ cùng thuộc đường tròn đường kính $AH$. Vậy $A, E, H, F$ cùng thuộc một đường tròn. \nTrong đường tròn đường kính $AH$, $EF$ là dây cung, $AH$ là đường kính. Vì $\\triangle ABC$ nhọn nên $EF$ không đi qua tâm, do đó $EF < AH$.\n\nb) Xét $\\triangle ABE$ và $\\triangle ACF$ có $\\widehat{A}$ chung và $\\widehat{AEB} = \\widehat{AFC} = 90^\\circ$. Suy ra $\\triangle ABE \\sim \\triangle ACF$ (g.g) $\\Rightarrow \\dfrac{AE}{AF} = \\dfrac{AB}{AC} \\Rightarrow AE \\cdot AC = AF \\cdot AB$. \nTa có $\\triangle AFE \\sim \\triangle ABC$ (do $\\dfrac{AE}{AB} = \\dfrac{AF}{AC}$ và $\\widehat{A}$ chung) $\\Rightarrow \\widehat{AEF} = \\widehat{ABC}$. \nTrong $\\triangle ADE$ vuông tại giao điểm của $AD$ và $EF$, ta có $\\widehat{DAE} = 90^\\circ - \\widehat{AEF} = 90^\\circ - \\widehat{ABC}$. \nTrong $\\triangle ABJ$ vuông tại $J$, ta có $\\widehat{BAJ} = 90^\\circ - \\widehat{ABC}$. \nSuy ra $\\widehat{DAE} = \\widehat{BAJ}$. Mà $H$ nằm trên $AJ$ nên $\\widehat{BAJ} = \\widehat{FAH}$. Vậy $\\widehat{FAH} = \\widehat{DAE}$.\n\nc) $\\triangle AFE \\sim \\triangle ABC$ với tỉ số đồng dạng $k = \\dfrac{AE}{AB} = \\cos A = \\cos 60^\\circ = \\dfrac{1}{2}$. \nSuy ra $EF = BC \\cdot k = 10 \\cdot \\dfrac{1}{2} = 5$. \nChứng minh được $\\triangle AIF \\sim \\triangle ADC$ (g.g) với tỉ số đồng dạng $k' = \\dfrac{AF}{AC} = \\cos A = \\dfrac{1}{2}$. \nKhi đó $\\dfrac{S_{ADC}}{S_{AIF}} = \\left(\\dfrac{1}{k'}\\right)^2 = 2^2 = 4$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh: $A, E, H, F$ cùng thuộc một đường tròn và $EF < AH$.",
+       "answer": "Đpcm",
+       "solution": "Tứ giác $AEHF$ có $\\widehat{AFH} = \\widehat{AEH} = 90^\\circ$ nên nội tiếp đường tròn đường kính $AH$. $EF$ là dây cung nên $EF \\le AH$. Dấu bằng không xảy ra do tam giác nhọn."
+      },
+      {
+       "label": "b",
+       "text": "Chứng minh: $AE \\cdot AC = AF \\cdot AB$ và $\\widehat{FAH} = \\widehat{DAE}$.",
+       "answer": "Đpcm",
+       "solution": "$\\triangle ABE \\sim \\triangle ACF$ (g.g) $\\Rightarrow AE/AF = AB/AC \\Rightarrow AE \\cdot AC = AF \\cdot AB$. \n$\\widehat{DAE} = 90^\\circ - \\widehat{AEF} = 90^\\circ - \\widehat{B} = \\widehat{BAJ} = \\widehat{FAH}$."
+      },
+      {
+       "label": "c",
+       "text": "Cho biết $\\widehat{BAC} = 60^\\circ$ và $BC = 10$. Hãy tính $EF$ và tính tỉ số $\\dfrac{S_{ADC}}{S_{AIF}}$?",
+       "answer": "EF = 5; tỉ số = 4",
+       "solution": "$EF = BC \\cdot \\cos A = 10 \\cdot \\cos 60^\\circ = 5$. \n$\\triangle AIF \\sim \\triangle ADC$ (g.g) với tỉ số $k = AF/AC = \\cos 60^\\circ = 1/2$. \nTỉ số diện tích $S_{ADC}/S_{AIF} = (1/k)^2 = 4$."
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Vẽ tam giác nhọn ABC, hai đường cao BE, CF cắt nhau tại H. AH cắt EF tại I, cắt BC tại J. Đường thẳng qua A vuông góc EF cắt BC tại D."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

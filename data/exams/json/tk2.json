@@ -1,0 +1,277 @@
+{
+ "title": "ĐỀ KIỂM TRA GIỮA HỌC KÌ I - MÔN: TOÁN LỚP 9 - ĐỀ 02",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "I. TRẮC NGHIỆM",
+   "questions": [
+    {
+     "num": 1,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Hệ phương trình nào dưới đây là hệ hai phương trình bậc nhất hai ẩn.",
+     "choices": [
+      "$\\begin{cases} x + y = 1 \\\\ y + z = -3. \\end{cases}$",
+      "$\\begin{cases} -x + y = 1 \\\\ x + 2y = 1. \\end{cases}$",
+      "$\\begin{cases} x + 2y = 3 \\\\ x - y^2 = -1. \\end{cases}$",
+      "$\\begin{cases} x - y = 2 \\\\ 0x + 0y = 0. \\end{cases}$"
+     ],
+     "answer": "B",
+     "solution": "Hệ hai phương trình bậc nhất hai ẩn có dạng $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$ trong đó các ẩn $x, y$ có số mũ bằng $1$ và các hệ số $a, b, a', b'$ không đồng thời bằng $0$. Do đó, hệ ở phương án B là hệ hai phương trình bậc nhất hai ẩn.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Trong các phương trình sau, phương trình nào không phải là phương trình bậc nhất hai ẩn.",
+     "choices": [
+      "$2x - 3y = 5$.",
+      "$0x + 2y = 4$.",
+      "$2x - 0y = 3$.",
+      "$0x - 0y = 6$."
+     ],
+     "answer": "D",
+     "solution": "Phương trình bậc nhất hai ẩn $x, y$ là hệ thức dạng $ax + by = c$, trong đó $a, b$ không đồng thời bằng $0$. Ở phương án D, cả hai hệ số của $x$ và $y$ đều bằng $0$ nên đây không phải là phương trình bậc nhất hai ẩn.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Phương trình $(2x - 1)(3x + 1) = 0$ có nghiệm là.",
+     "choices": [
+      "$x = \\dfrac{1}{2}; x = \\dfrac{1}{3}$.",
+      "$x = -\\dfrac{1}{2}; x = -\\dfrac{1}{3}$.",
+      "$x = -\\dfrac{1}{2}; x = \\dfrac{1}{3}$.",
+      "$x = \\dfrac{1}{2}; x = -\\dfrac{1}{3}$."
+     ],
+     "answer": "D",
+     "solution": "Ta có $(2x - 1)(3x + 1) = 0 \\Leftrightarrow \\left[\\begin{array}{l} 2x - 1 = 0 \\\\ 3x + 1 = 0 \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = \\dfrac{1}{2} \\\\ x = -\\dfrac{1}{3} \\end{array}\\right.$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $x < y$. Khẳng định nào sau đây là đúng.",
+     "choices": [
+      "$2x > 3y$.",
+      "$x + y > 2y$.",
+      "$4x < 4y$.",
+      "$x - 5 \\ge y - 5$."
+     ],
+     "answer": "C",
+     "solution": "Nhân cả hai vế của bất phương trình $x < y$ với số dương $4$ ta được $4x < 4y$. Do đó phương án C đúng.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 5,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $-2019a < -2019b$, so sánh $a$ và $b$ ta được.",
+     "choices": [
+      "$a > b$.",
+      "$a \\ge b$.",
+      "$a \\le b$.",
+      "$a < b$."
+     ],
+     "answer": "A",
+     "solution": "Chia cả hai vế của bất phương trình $-2019a < -2019b$ cho số âm $-2019$ và đổi chiều bất phương trình ta được $a > b$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $\\Delta MNP$ vuông tại $M$. Hệ thức nào sau đây là đúng",
+     "choices": [
+      "$MP = MN \\cdot \\tan N$.",
+      "$MP = NP \\cdot \\cot N$.",
+      "$MN = NP \\cdot \\sin N$.",
+      "$MN = NP \\cdot \\cos P$."
+     ],
+     "answer": "A",
+     "solution": "Trong tam giác $MNP$ vuông tại $M$, ta có $MP = MN \\cdot \\tan N$ (cạnh góc vuông bằng cạnh góc vuông kia nhân với tang góc đối hoặc côtang góc kề).",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 7,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Trong $\\Delta DEF$ vuông tại $D$ có $\\widehat{E} = 30^\\circ$ khi đó $\\cos E$ bằng.",
+     "choices": [
+      "$0$.",
+      "$\\dfrac{\\sqrt{2}}{2}$.",
+      "$\\dfrac{\\sqrt{3}}{2}$.",
+      "$\\dfrac{1}{2}$."
+     ],
+     "answer": "C",
+     "solution": "Ta có $\\cos E = \\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 8,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Một chiếc máy bay bay lên với vận tốc $600\\text{ km/h}$. Đường bay lên tạo với phương nằm ngang một góc $40^\\circ$ (hình bên dưới). Hỏi sau $1$ phút máy bay lên cao được bao nhiêu km theo phương thẳng đứng? (làm tròn kết quả đến số thập phân thứ hai)",
+     "choices": [
+      "$444,15$.",
+      "$6,43$.",
+      "$6,42$.",
+      "$624,49$."
+     ],
+     "answer": "B",
+     "solution": "Quãng đường máy bay bay được trong $1$ phút $\\left(\\dfrac{1}{60}\\text{ giờ}\\right)$ là: $S = 600 \\cdot \\dfrac{1}{60} = 10\\text{ km}$. Quãng đường bay này ứng với cạnh huyền của tam giác vuông trong hình. Độ cao máy bay đạt được theo phương thẳng đứng là cạnh góc vuông đối diện với góc $40^\\circ$: $h = 10 \\cdot \\sin 40^\\circ \\approx 6,43\\text{ km}$.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ tam giác vuông minh họa đường bay của máy bay: cạnh huyền là quãng đường bay 650km/h (tính trong 1 phút), góc tạo bởi đường bay và phương nằm ngang là 40 độ.",
+      "page": 1
+     }
+    }
+   ]
+  },
+  {
+   "title": "II. TỰ LUẬN",
+   "questions": [
+    {
+     "num": 9,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Giải hệ phương trình và phương trình sau:",
+     "choices": [],
+     "answer": "a) $(1; -7); b) x = -\\frac{5}{6}; x = \\frac{1}{2}$",
+     "solution": "Giải hệ phương trình và phương trình",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$\\begin{cases} 10x + y = 3 \\\\ 2x - y = 9 \\end{cases}$",
+       "answer": "$(1; -7)$",
+       "solution": "Cộng từng vế hai phương trình của hệ ta được $\\begin{cases} 12x = 12 \\\\ 2x - y = 9 \\end{cases} \\Leftrightarrow \\begin{cases} x = 1 \\\\ 2(1) - y = 9 \\end{cases} \\Leftrightarrow \\begin{cases} x = 1 \\\\ y = -7 \\end{cases}$. Vậy hệ phương trình có nghiệm duy nhất $(x; y) = (1; -7)$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$(2x - 1)(6x + 5) = 0$",
+       "answer": "$x = -\\dfrac{5}{6}; x = \\dfrac{1}{2}$",
+       "solution": "Phương trình tương đương với $6x + 5 = 0$ hoặc $2x - 1 = 0$. +) $6x = -5 \\Leftrightarrow x = -\\dfrac{5}{6}$. +) $2x = 1 \\Leftrightarrow x = \\dfrac{1}{2}$. Vậy phương trình có hai nghiệm là $x = -\\dfrac{5}{6}; x = \\dfrac{1}{2}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 10,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Giải phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) $x = 1; b) x < \\frac{1}{4}$",
+     "solution": "Giải phương trình và bất phương trình",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$\\dfrac{x+1}{x+3} - \\dfrac{x}{x-3} = \\dfrac{5x-8}{x^2-9}$",
+       "answer": "$x = 1$",
+       "solution": "ĐKXĐ: $x \\neq 3; x \\neq -3$. Quy đồng mẫu thức ta được: $(x+1)(x-3) - x(x+3) = 5x - 8 \\Leftrightarrow x^2 - 3x + x - 3 - x^2 - 3x = 5x - 8 \\Leftrightarrow -5x = -5 \\Leftrightarrow x = 1$ (thỏa mãn ĐKXĐ). Vậy phương trình có nghiệm $x = 1$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{3x+1}{7} - x > 0$",
+       "answer": "$x < \\dfrac{1}{4}$",
+       "solution": "Bất phương trình tương đương: $\\dfrac{3x + 1 - 7x}{7} > 0 \\Leftrightarrow 3x + 1 - 7x > 0 \\Leftrightarrow 1 - 4x > 0 \\Leftrightarrow -4x > -1 \\Leftrightarrow x < \\dfrac{1}{4}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 11,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một học sinh vào cửa hàng mua tổng cả sách và vở là 20 quyển. Giá mỗi quyển sách là 20 000 đồng, giá mỗi quyển vở là 15 000 đồng. Tổng số tiền học sinh đó thanh toán cho cửa hàng là 360 000 đồng. Hỏi học sinh đó đã mua bao nhiêu sách và bao nhiêu vở?",
+     "choices": [],
+     "answer": "12 quyển sách và 8 quyển vở",
+     "solution": "Gọi $x, y$ (quyển) lần lượt là số sách và vở mà học sinh đó đã mua ($x, y \\in \\mathbb{N}^*, x < 20, y < 20$). Vì học sinh đó mua tổng cộng 20 quyển sách và vở nên ta có phương trình: $x + y = 20$. Tổng số tiền thanh toán là 360 000 đồng nên ta có phương trình: $20000x + 15000y = 360000 \\Leftrightarrow 20x + 15y = 360$. Ta có hệ phương trình $\\begin{cases} x + y = 20 \\\\ 20x + 15y = 360 \\end{cases}$. Giải hệ phương trình ta được $x = 12, y = 8$ (thỏa mãn điều kiện). Vậy học sinh đó đã mua 12 quyển sách và 8 quyển vở.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 12,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Cho $\\Delta MNP$ nhọn, $MH$ là đường cao. Biết $MN = 2,3\\text{ cm}, MP = 3,5\\text{ cm}, \\widehat{N} = 60^\\circ$. Tính $MH, \\widehat{P}$ (độ dài làm tròn đến hàng phần trăm, số đo góc làm tròn đến phút).",
+     "choices": [],
+     "answer": "MH = 1,99 cm; P ≈ 34°",
+     "solution": "Xét $\\Delta MNH$ vuông tại $H$, ta có: $MH = MN \\cdot \\sin N = 2,3 \\cdot \\sin 60^\\circ = 1,99\\text{ cm}$. Xét $\\Delta MPH$ vuông tại $H$, ta có: $\\sin P = \\dfrac{MH}{MP} = \\dfrac{1,99}{3,5} \\Rightarrow \\widehat{P} \\approx 34^\\circ$.",
+     "parts": [],
+     "figure": {
+      "has": false,
+      "page": 0
+     },
+     "solutionFigure": "Vẽ tam giác nhọn MNP có đường cao MH hạ từ M xuống NP. Điền các kích thước: MN = 2,3 cm, MP = 3,5 cm, góc N = 60 độ."
+    },
+    {
+     "num": 13,
+     "points": 0.5,
+     "type": "tu_luan",
+     "stem": "Flycam là từ viết tắt của Fly camera. Đây là thiết bị bay không người lái có lắp camera hay máy ảnh để quay phim hoặc chụp ảnh từ trên cao. Một chiếc Flycam đang ở vị trí A cách cây cầu BC (theo phương thẳng đứng) một khoảng AH = 100 m. Biết góc tạo bởi phương AB, AC với các phương vuông góc với mặt cầu tại B, C lần lượt là $\\widehat{ABx} = 45^\\circ; \\widehat{ACy} = 60^\\circ$ (hình vẽ bên). Tính độ dài BC của cây cầu (làm tròn kết quả đến hàng phần trăm của mét).",
+     "choices": [],
+     "answer": "73,21 m",
+     "solution": "Chứng minh $AH \\parallel Bx \\parallel Cy$. Suy ra $\\widehat{BAH} = \\widehat{ABx} = 45^\\circ; \\widehat{CAH} = \\widehat{ACy} = 60^\\circ$. Xét $\\Delta ABH$ vuông tại $H$ có: $BH = AH \\cdot \\tan(\\widehat{BAH}) = 100 \\cdot \\tan 45^\\circ$. Xét $\\Delta ACH$ vuông tại $H$ có: $CH = AH \\cdot \\tan(\\widehat{CAH}) = 100 \\cdot \\tan 60^\\circ$. Độ dài cây cầu là: $BC = CH - BH = 100(\\tan 60^\\circ - \\tan 45^\\circ) = 73,21\\text{ (m)}$.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ minh họa vị trí Flycam ở đỉnh A, chiều cao AH = 100m vuông góc với mặt cầu BC. Các đường vuông góc tại B và C tạo với AB, AC các góc 45 độ và 60 độ.",
+      "page": 2
+     }
+    },
+    {
+     "num": 14,
+     "points": 0.5,
+     "type": "tu_luan",
+     "stem": "Gia đình Bác Hiếu muốn xây một hồ chứa nước dạng hình hộp chữ nhật không nắp có thể tích bằng $400\\text{ m}^3$ đáy bể là hình chữ nhật có chiều dài gấp bốn lần chiều rộng. Giá thuê nhân công xây bể là $450\\text{ 000 đồng/m}^2$ (bao gồm cả diện tích tường và đáy bể). Hỏi chi phí thuê nhân công thấp nhất mà gia đình đó phải trả để xây hồ chứa nước là bao nhiêu triệu đồng?",
+     "choices": [],
+     "answer": "135 triệu đồng",
+     "solution": "Gọi $x, h$ lần lượt là chiều rộng của đáy và chiều cao của hình hộp chữ nhật (hồ chứa) ($x > 0, h > 0$). Ta có thể tích: $V = 4x^2h = 400 \\Rightarrow x^2h = 100$. Diện tích tường và đáy bể là: $S = 4x^2 + 2x(h) + 2(4x)(h) = 4x^2 + 10xh = 4x^2 + 5xh + 5xh \\ge 3 \\cdot \\sqrt[3]{4x^2 \\cdot 5xh \\cdot 5xh}$ (áp dụng Cauchy cho 3 số hoặc biến đổi). Ta có $S = 4x^2 + 5xh + 5xh \\ge 3\\sqrt[3]{100x^4h^2} = 300$. Diện tích tối thiểu của tường và đáy bể là $300\\text{ m}^2$. Chi phí thuê nhân công thấp nhất là: $300 \\times 450\\text{ }000 = 135\\text{ }000\\text{ }000$ đồng ($135$ triệu đồng).",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ khối hộp chữ nhật không nắp minh họa cho hồ chứa nước, các cạnh đáy được kí hiệu là x và 4x, chiều cao là h.",
+      "page": 5
+     }
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3.5-flash-lite"
+}

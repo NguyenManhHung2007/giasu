@@ -1,0 +1,154 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 6 - NĂM HỌC 2026 – 2027",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị của biểu thức $A = \\sqrt{11 + 6\\sqrt{2}} - \\sqrt{41 - 24\\sqrt{2}}$.",
+     "choices": [],
+     "answer": "6 - 3\\sqrt{2}",
+     "solution": "Ta có:\n$A = \\sqrt{(3 + \\sqrt{2})^2} - \\sqrt{(4\\sqrt{2} - 3)^2}$\n$= |3 + \\sqrt{2}| - |4\\sqrt{2} - 3|$\n$= 3 + \\sqrt{2} - (4\\sqrt{2} - 3)$\n$= 3 + \\sqrt{2} - 4\\sqrt{2} + 3$\n$= 6 - 3\\sqrt{2}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) x \\in \\{-\\dfrac{3}{2}; \\dfrac{3}{5}\\}; b) x = 3; c) x \\ge -\\dfrac{29}{8}",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(2x + 3)(3 - 5x) = 0$.",
+       "answer": "x \\in \\{-\\dfrac{3}{2}; \\dfrac{3}{5}\\}",
+       "solution": "Ta có $2x + 3 = 0$ hoặc $3 - 5x = 0$.\n- Với $2x + 3 = 0$ thì $x = -\\dfrac{3}{2}$.\n- Với $3 - 5x = 0$ thì $x = \\dfrac{3}{5}$.\nVậy phương trình có hai nghiệm $x = -\\dfrac{3}{2}$ và $x = \\dfrac{3}{5}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{3}{x + 2} + \\dfrac{x}{x^2 - 2x + 4} = \\dfrac{4x^2}{x^3 + 8}$.",
+       "answer": "x = 3",
+       "solution": "Vì $x^2 - 2x + 4 = (x - 1)^2 + 3 > 0$ với mọi $x$ nên điều kiện xác định là $x \\ne -2$.\nTa có $x^3 + 8 = (x + 2)(x^2 - 2x + 4)$.\nQuy đồng mẫu hai vế và khử mẫu:\n$3(x^2 - 2x + 4) + x(x + 2) = 4x^2$\n$3x^2 - 6x + 12 + x^2 + 2x = 4x^2$\n$-4x + 12 = 0$\n$x = 3$ (thỏa mãn điều kiện xác định).\nVậy phương trình có nghiệm $x = 3$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$8x - 3(2x + 3) \\le 10(x + 2)$.",
+       "answer": "x \\ge -\\dfrac{29}{8}",
+       "solution": "$8x - 6x - 9 \\le 10x + 20$\n$2x - 9 \\le 10x + 20$\n$-8x \\le 29$\n$x \\ge -\\dfrac{29}{8}$.\nVậy nghiệm của bất phương trình là $x \\ge -\\dfrac{29}{8}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một người cao 1,5 mét đứng cách nơi thả khinh khí cầu 250 mét nhìn thấy nó với góc nâng $38^\\circ$ (như hình vẽ: $BD$ là người, $C$ là khinh khí cầu, $E$ là nơi thả). Tính độ cao của khinh khí cầu so với mặt đất (kết quả làm tròn đến mét).",
+     "choices": [],
+     "answer": "197 \\text{ m}",
+     "solution": "Tứ giác $ABDE$ là hình chữ nhật nên $AB = DE = 250$ m, $AE = BD = 1,5$ m.\nTam giác $ABC$ vuông tại $A$ có $\\widehat{ABC} = 38^\\circ$ nên $AC = AB \\cdot \\tan 38^\\circ = 250 \\cdot \\tan 38^\\circ \\approx 195,32$ (m).\nĐộ cao của khinh khí cầu so với mặt đất là $CE = AC + AE \\approx 195,32 + 1,5 \\approx 197$ (m).",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ minh họa bài toán thực tế: Một người cao 1,5m được biểu diễn bởi đoạn thẳng $BD$ vuông góc với mặt đất $DE$. Khinh khí cầu tại điểm $C$, hình chiếu của nó trên mặt đất là $E$. Đoạn $DE = 250$ m. Từ mắt người tại $B$, kẻ đường nằm ngang $BA$ cắt $CE$ tại $A$. Góc nâng $\\widehat{ABC} = 38^\\circ$.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Bạn Nam thiết kế mô hình đồ chơi hình con vịt (hình vẽ) như sau. Phần thân: vẽ hình vuông $ABCD$ cạnh 30 cm, vẽ cung tròn $BD$ tâm $A$ và nửa hình tròn đường kính $AE$, với $E$ thuộc cạnh $AB$, $AE = 2x$ (cm) ($0 < x < 15$); phần thân là hình quạt tròn $ABD$ bỏ đi nửa hình tròn đường kính $AE$. Phần đầu là nửa hình tròn đường kính $EB$, phần đuôi là nửa hình tròn đường kính $AD$. Lấy $\\pi \\approx 3,14$.",
+     "choices": [],
+     "answer": "a) 225\\pi - \\dfrac{\\pi x^2}{2}; b) 942 \\text{ cm}^2",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức tính diện tích phần thân mô hình theo $x$.",
+       "answer": "225\\pi - \\dfrac{\\pi x^2}{2}",
+       "solution": "Hình quạt tròn $ABD$ là một phần tư hình tròn bán kính 30 cm, có diện tích $\\dfrac{\\pi \\cdot 30^2}{4} = 225\\pi$ (cm$^2$).\nNửa hình tròn đường kính $AE$ có bán kính $x$ (cm), diện tích $\\dfrac{\\pi x^2}{2}$ (cm$^2$).\nDiện tích phần thân là $S = 225\\pi - \\dfrac{\\pi x^2}{2} \\approx 706,5 - 1,57x^2$ (cm$^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính diện tích cả mô hình con vịt, biết diện tích phần thân là $549,5 \\text{ cm}^2$.",
+       "answer": "942 \\text{ cm}^2",
+       "solution": "Ta có $706,5 - 1,57x^2 = 549,5 \\Rightarrow 1,57x^2 = 157 \\Rightarrow x^2 = 100 \\Rightarrow x = 10$ (vì $x > 0$).\nKhi đó $AE = 20$ cm, $EB = 30 - 20 = 10$ (cm).\nDiện tích phần đầu (nửa hình tròn bán kính 5 cm) là $\\dfrac{3,14 \\cdot 5^2}{2} = 39,25$ (cm$^2$).\nDiện tích phần đuôi (nửa hình tròn bán kính 15 cm) là $\\dfrac{3,14 \\cdot 15^2}{2} = 353,25$ (cm$^2$).\nDiện tích cả mô hình là $549,5 + 39,25 + 353,25 = 942$ (cm$^2$).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Mô hình con vịt được ghép từ các hình: Hình vuông $ABCD$ cạnh 30 cm. Phần thân là hình quạt tròn $ABD$ tâm $A$ bán kính $AD$ trừ đi nửa hình tròn đường kính $AE$ ($E$ nằm trên $AB$, $AE = 2x$). Phần đầu là nửa hình tròn đường kính $EB$. Phần đuôi là nửa hình tròn đường kính $AD$.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Giải bài toán sau bằng cách lập hệ phương trình: Hai ngăn sách của một kệ sách có tổng cộng 500 cuốn. Nếu chuyển 20 cuốn sách từ ngăn thứ nhất sang ngăn thứ hai thì số sách ở hai ngăn bằng nhau. Tính số sách mỗi ngăn lúc đầu.",
+     "choices": [],
+     "answer": "Ngăn thứ nhất: 270 cuốn, ngăn thứ hai: 230 cuốn",
+     "solution": "Gọi số sách ở ngăn thứ nhất và ngăn thứ hai lúc đầu lần lượt là $x$ và $y$ (cuốn) ($x, y \\in \\mathbb{N}^*, x > 20$).\nHai ngăn có tổng cộng 500 cuốn nên $x + y = 500$ (1).\nSau khi chuyển 20 cuốn từ ngăn thứ nhất sang ngăn thứ hai thì số sách hai ngăn bằng nhau nên $x - 20 = y + 20$, tức $x - y = 40$ (2).\nCộng từng vế (1) và (2): $2x = 540$, suy ra $x = 270$ (thỏa mãn); $y = 500 - 270 = 230$ (thỏa mãn).\nVậy lúc đầu ngăn thứ nhất có 270 cuốn, ngăn thứ hai có 230 cuốn.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Từ một điểm $A$ nằm ngoài đường tròn $(O; R)$ với $OA = 2R$, kẻ tiếp tuyến $AB$ với $(O; R)$ ($B$ là tiếp điểm). Kẻ dây $BC$ vuông góc với $OA$ tại $H$, kẻ đường kính $CD$.",
+     "choices": [],
+     "answer": "c) 17,1 \\text{ cm}^2",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $DB \\parallel OA$ và $AB^2 = AH \\cdot AO$.",
+       "answer": "Đã chứng minh",
+       "solution": "Tam giác $BCD$ có $BO$ là đường trung tuyến và $BO = \\dfrac{CD}{2}$ nên tam giác $BCD$ vuông tại $B$, tức là $DB \\perp BC$.\nMà $OA \\perp BC$ nên $DB \\parallel OA$.\nXét $\\triangle ABH$ và $\\triangle AOB$ có: $\\widehat{BAO}$ chung; $\\widehat{AHB} = \\widehat{ABO} = 90^\\circ$.\nDo đó $\\triangle ABH \\sim \\triangle AOB$ (g.g), suy ra $\\dfrac{AB}{AO} = \\dfrac{AH}{AB}$.\nVậy $AB^2 = AH \\cdot AO$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Chứng minh $AC$ là tiếp tuyến của $(O)$.",
+       "answer": "Đã chứng minh",
+       "solution": "Tam giác $OBC$ cân tại $O$ ($OB = OC$) có $OH$ là đường cao nên $OH$ cũng là đường trung trực của $BC$.\nĐiểm $A$ thuộc đường thẳng $OH$ nên $AB = AC$.\nXét $\\triangle ABO$ và $\\triangle ACO$ có: $AB = AC$; $OB = OC$; $AO$ là cạnh chung.\nDo đó $\\triangle ABO = \\triangle ACO$ (c.c.c), suy ra $\\widehat{ACO} = \\widehat{ABO} = 90^\\circ$.\nVậy $AC \\perp OC$ tại $C$ nên $AC$ là tiếp tuyến của $(O)$.",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "Cho $R = 5 \\text{ cm}$. Tính phần diện tích mặt phẳng giới hạn bởi $AB, AC$ và cung nhỏ $BC$ của $(O; R)$ (làm tròn kết quả đến chữ số thập phân thứ nhất).",
+       "answer": "17,1 \\text{ cm}^2",
+       "solution": "Với $R = 5$ cm thì $OA = 10$ cm.\nTam giác $ABO$ vuông tại $B$ có $\\cos \\widehat{AOB} = \\dfrac{OB}{OA} = \\dfrac{1}{2}$ nên $\\widehat{AOB} = 60^\\circ$ và $AB = \\sqrt{OA^2 - OB^2} = \\sqrt{100 - 25} = 5\\sqrt{3}$ (cm).\nTừ câu b, $\\triangle ABO = \\triangle ACO$ nên $\\widehat{AOC} = \\widehat{AOB} = 60^\\circ$, suy ra $\\widehat{BOC} = 120^\\circ$.\nDiện tích tứ giác $ABOC$ là $2S_{ABO} = 2 \\cdot \\dfrac{1}{2} \\cdot OB \\cdot AB = 5 \\cdot 5\\sqrt{3} = 25\\sqrt{3}$ (cm$^2$).\nDiện tích hình quạt tròn $OBC$ ứng với cung nhỏ $BC$ là $\\dfrac{\\pi R^2 \\cdot 120}{360} = \\dfrac{25\\pi}{3}$ (cm$^2$).\nDiện tích phần cần tìm là $25\\sqrt{3} - \\dfrac{25\\pi}{3} \\approx 17,1$ (cm$^2$).",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Vẽ đường tròn tâm $O$, điểm $A$ nằm ngoài đường tròn sao cho $OA = 2R$. Kẻ tiếp tuyến $AB$ ($B$ là tiếp điểm). Kẻ dây $BC \\perp OA$ tại $H$. Kẻ đường kính $CD$ của đường tròn $(O)$."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

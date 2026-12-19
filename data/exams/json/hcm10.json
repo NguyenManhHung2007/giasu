@@ -1,0 +1,152 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 10",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị của biểu thức $A = \\dfrac{1}{\\sqrt{10} + 3} + \\dfrac{5\\sqrt{2} - 2\\sqrt{5}}{\\sqrt{2} - \\sqrt{5}}$.",
+     "choices": [],
+     "answer": "-3",
+     "solution": "Ta có:\n$A = \\dfrac{\\sqrt{10} - 3}{10 - 9} + \\dfrac{\\sqrt{10}(\\sqrt{5} - \\sqrt{2})}{\\sqrt{2} - \\sqrt{5}}$\n$A = \\sqrt{10} - 3 - \\sqrt{10}$\n$A = -3$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) x = -10; x = \\dfrac{7}{2}; b) x = 0; c) x \\ge 3",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(x + 10)(2x - 7) = 0$.",
+       "answer": "x = -10; x = \\dfrac{7}{2}",
+       "solution": "$(x + 10)(2x - 7) = 0$\n$\\Leftrightarrow x + 10 = 0$ hoặc $2x - 7 = 0$\n$\\Leftrightarrow x = -10$ hoặc $x = \\dfrac{7}{2}$.\nVậy phương trình có hai nghiệm $x = -10; x = \\dfrac{7}{2}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x + 2}{2x + 3} + \\dfrac{5 - 3x}{2 - x} = \\dfrac{3x^2 - 7x - 19}{2x(x - 2) + 3x - 6}$.",
+       "answer": "x = 0",
+       "solution": "Ta có $2x(x - 2) + 3x - 6 = 2x(x - 2) + 3(x - 2) = (x - 2)(2x + 3)$.\nĐiều kiện xác định: $x \\neq -\\dfrac{3}{2}$ và $x \\neq 2$.\nPhương trình trở thành: $\\dfrac{x + 2}{2x + 3} + \\dfrac{3x - 5}{x - 2} = \\dfrac{3x^2 - 7x - 19}{(x - 2)(2x + 3)}$.\nQuy đồng và khử mẫu: $(x + 2)(x - 2) + (3x - 5)(2x + 3) = 3x^2 - 7x - 19$\n$\\Leftrightarrow x^2 - 4 + 6x^2 - x - 15 = 3x^2 - 7x - 19$\n$\\Leftrightarrow 4x^2 + 6x = 0$\n$\\Leftrightarrow 2x(2x + 3) = 0$\n$\\Leftrightarrow x = 0$ (thỏa mãn) hoặc $x = -\\dfrac{3}{2}$ (loại).\nVậy phương trình có nghiệm $x = 0$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{5(x - 1) + 2}{6} - \\dfrac{7x - 1}{4} \\le \\dfrac{2(2x + 1)}{7} - 5$.",
+       "answer": "x \\ge 3",
+       "solution": "Nhân hai vế với 84:\n$14[5(x - 1) + 2] - 21(7x - 1) \\le 24(2x + 1) - 420$\n$\\Leftrightarrow 70x - 42 - 147x + 21 \\le 48x - 396$\n$\\Leftrightarrow -77x - 21 \\le 48x - 396$\n$\\Leftrightarrow -125x \\le -375$\n$\\Leftrightarrow x \\ge 3$.\nVậy nghiệm của bất phương trình là $x \\ge 3$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Nằm ở phía đông Hồ Tây, chùa Trấn Quốc với tuổi đời hơn 1500 năm là ngôi chùa cổ và linh thiêng bậc nhất Hà Nội. Bạn Tuấn quan sát Bảo tháp trong chùa Trấn Quốc – Hồ Tây và đo được bóng của tòa tháp trên mặt đất dài $8,5$ m, đồng thời góc tạo bởi tia sáng mặt trời lên mặt đất tại thời điểm quan sát là $64^\\circ$. Tính chiều cao của Bảo tháp (kết quả làm tròn đến hàng phần mười).",
+     "choices": [],
+     "answer": "17,4 m",
+     "solution": "Tháp, bóng của tháp trên mặt đất và tia sáng mặt trời qua đỉnh tháp tạo thành một tam giác vuông tại chân tháp; bóng tháp là cạnh góc vuông kề với góc $64^\\circ$, chiều cao tháp là cạnh góc vuông đối diện với góc đó.\nChiều cao của Bảo tháp là $8,5 \\cdot \\tan 64^\\circ \\approx 17,4$ (m).",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một tấm tôn có dạng hình vuông cạnh $x$ (cm). Người ta cắt tấm tôn đó để làm một cái nắp đậy hình tròn có đường kính đúng bằng cạnh của tấm tôn (hình vẽ).",
+     "choices": [],
+     "answer": "a) S = \\dfrac{(4 - \\pi)x^2}{4}; b) x \\approx 65 cm",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức tính diện tích phần bỏ đi của tấm tôn theo $x$.",
+       "answer": "S = \\dfrac{(4 - \\pi)x^2}{4}",
+       "solution": "Diện tích tấm tôn là $x^2$ (cm$^2$).\nHình tròn có bán kính $\\dfrac{x}{2}$ nên có diện tích $\\pi \\left(\\dfrac{x}{2}\\right)^2 = \\dfrac{\\pi x^2}{4}$ (cm$^2$).\nDiện tích phần bỏ đi là $S = x^2 - \\dfrac{\\pi x^2}{4} = \\dfrac{(4 - \\pi)x^2}{4}$ (cm$^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Biết diện tích phần tôn bỏ đi bằng $900$ cm$^2$. Tính độ dài cạnh hình vuông (làm tròn đến hàng đơn vị).",
+       "answer": "65 cm",
+       "solution": "Ta có phương trình $\\dfrac{(4 - \\pi)x^2}{4} = 900$\n$\\Leftrightarrow x^2 = \\dfrac{3600}{4 - \\pi} \\Rightarrow x = \\dfrac{60}{\\sqrt{4 - \\pi}} \\approx 65$ (vì $x > 0$).\nVậy cạnh hình vuông dài khoảng 65 cm.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Một hình vuông có cạnh x. Bên trong hình vuông là một hình tròn nội tiếp, tiếp xúc với cả bốn cạnh của hình vuông. Đường kính của hình tròn bằng cạnh x của hình vuông.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một trường A có tổng số giáo viên là 80. Hiện tại, tuổi trung bình của giáo viên là 35. Trong đó, tuổi trung bình của giáo viên nữ là 32 và tuổi trung bình của giáo viên nam là 38. Hỏi trường đó có bao nhiêu giáo viên nữ và bao nhiêu giáo viên nam?",
+     "choices": [],
+     "answer": "40 giáo viên nữ và 40 giáo viên nam",
+     "solution": "Gọi số giáo viên nữ là $x$, số giáo viên nam là $y$ ($x, y \\in \\mathbb{N}^*$).\nTrường có 80 giáo viên nên $x + y = 80$ (1).\nTổng số tuổi của các giáo viên nữ là $32x$, của các giáo viên nam là $38y$; tổng số tuổi của cả 80 giáo viên là $35 \\cdot 80 = 2800$.\nTa có $32x + 38y = 2800$ (2).\nTừ (1): $x = 80 - y$. Thay vào (2):\n$32(80 - y) + 38y = 2800 \\Leftrightarrow 2560 + 6y = 2800 \\Leftrightarrow 6y = 240 \\Leftrightarrow y = 40$; khi đó $x = 40$ (thỏa mãn).\nVậy trường có 40 giáo viên nữ và 40 giáo viên nam.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Từ điểm $P$ nằm ngoài đường tròn $(O)$, kẻ hai tiếp tuyến $PA$ và $PB$ đến đường tròn $(O)$ ($A$ và $B$ là hai tiếp điểm).",
+     "choices": [],
+     "answer": "a) PO \\perp AB; b) BC \\parallel PO; c) PA = PB = 4 cm, AB = 4,8 cm",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh rằng $PO \\perp AB$.",
+       "answer": "PO \\perp AB",
+       "solution": "Theo tính chất hai tiếp tuyến cắt nhau: $PA = PB$ và $PO$ là tia phân giác của góc $\\widehat{APB}$.\nTam giác $PAB$ cân tại $P$ có $PO$ là đường phân giác nên $PO$ cũng là đường cao, tức là $PO \\perp AB$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Gọi $C$ là điểm đối xứng với $A$ qua $O$. Chứng minh rằng $BC \\parallel PO$.",
+       "answer": "BC \\parallel PO",
+       "solution": "$C$ đối xứng với $A$ qua tâm $O$ nên $C \\in (O)$ và $AC$ là một đường kính.\nTam giác $ABC$ có đường trung tuyến $BO = \\dfrac{AC}{2}$ nên vuông tại $B$, tức là $BC \\perp AB$.\nMà $PO \\perp AB$ (câu a) nên $BC \\parallel PO$.",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "Tính độ dài các cạnh của tam giác $PAB$, biết $OA = 3$ cm và $OP = 5$ cm.",
+       "answer": "PA = PB = 4 cm, AB = 4,8 cm",
+       "solution": "$PA$ tiếp xúc với $(O)$ tại $A$ nên $PA \\perp OA$.\nÁp dụng định lí Pythagore cho tam giác $OAP$ vuông tại $A$: $PA^2 = OP^2 - OA^2 = 5^2 - 3^2 = 16$, nên $PA = PB = 4$ cm.\nGọi $H$ là giao điểm của $PO$ và $AB$, ta có $AH \\perp PO$.\nTính diện tích tam giác $AOP$ theo hai cách: $\\dfrac{1}{2} AH \\cdot OP = \\dfrac{1}{2} OA \\cdot PA$.\nSuy ra $AH = \\dfrac{OA \\cdot PA}{OP} = \\dfrac{3 \\cdot 4}{5} = 2,4$ (cm).\nTam giác $PAB$ cân tại $P$, đường cao $PH$ cũng là đường trung tuyến nên $AB = 2AH = 4,8$ cm.\nVậy $PA = PB = 4$ cm, $AB = 4,8$ cm.",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Vẽ đường tròn tâm O và điểm P nằm ngoài đường tròn. Từ P kẻ hai tiếp tuyến PA và PB tới đường tròn (A, B là tiếp điểm). Nối AB cắt PO tại H. Vẽ đường kính AC của đường tròn (O). Nối BC."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

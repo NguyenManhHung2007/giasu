@@ -1,0 +1,219 @@
+import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole, addXP, awardBadges } from "../../_lib.js";
+import { gradeWhole, gradeAnswers } from "../../_grade.js";
+import EXAMS from "../../_data/exams.js";
+
+const hide = (e) => ({ ...e, sections: e.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, solution, parts, solFigure, ...q }) => ({ ...q, parts: parts.map(({ answer, solution, ...p }) => p) })) })) });
+// Các ô chấm điểm: mỗi ý (hoặc cả câu nếu không có ý) là một ô, khoá "s.q" hoặc "s.q.p"
+export function slots(e) {
+  const out = [];
+  e.sections.forEach((s, si) => s.questions.forEach((q, qi) => {
+    if (q.parts?.length) {
+      const each = q.parts.every((p) => p.points) ? null : q.points / q.parts.length;
+      q.parts.forEach((p, pi) => out.push({ key: `${si}.${qi}.${pi}`, points: p.points || each, q, p }));
+    } else out.push({ key: `${si}.${qi}`, points: q.points, q });
+  }));
+  return out;
+}
+const MAX_PAGES = 12;
+const cleanPages = (pages) => (Array.isArray(pages) ? pages : [])
+  .filter((p) => typeof p === "string" && /^data:(image\/(jpeg|png|webp)|application\/pdf);base64,/.test(p) && p.length < 6_000_000)
+  .slice(0, MAX_PAGES);
+// Mỗi ô chấm thành một "câu" để Gemini tách/chấm
+const asQuestions = (S) => S.map((s) => ({
+  question: (s.p ? `${s.q.stem || ""}\nÝ ${s.p.label}) ${s.p.text}` : s.q.stem || "") + ` (tối đa ${s.points} điểm)`,
+  type: s.q.type === "trac_nghiem" && s.q.choices?.length ? "trac_nghiem" : "tu_luan", choices: s.q.choices || [],
+  answer: (s.p || s.q).answer || "", solution: (s.p || s.q).solution || "", points: s.points,
+}));
+const sum = (o) => Math.round(Object.values(o).reduce((a, x) => a + (+x || 0), 0) * 100) / 100;
+
+// AI đọc ảnh/chữ và chấm. Trả về {scores, feedback, transcripts, pagesOf}
+async function aiGrade(env, S, answers, pages, score = true) {
+  const qs = asQuestions(S);
+  const ans = S.map((s) => ({ text: s.q.type === "trac_nghiem" ? "" : answers[s.key] || "", choice: s.q.type === "trac_nghiem" ? answers[s.key] || "" : "" }));
+  let r;
+  if (pages.length) r = await gradeWhole(env, qs, ans, pages, { score });
+  else r = { answers: ans, grading: score ? await gradeAnswers(env, qs, ans) : qs.map(() => ({ pending: true, score: 0 })) };
+  const out = { scores: {}, feedback: {}, transcripts: {}, pagesOf: {}, choices: {}, pending: [] };
+  S.forEach((s, i) => {
+    const a = r.answers[i] || {}, g = r.grading[i] || {};
+    if (a.fromWhole) { out.transcripts[s.key] = a.text || ""; out.pagesOf[s.key] = a.pages || []; }
+    if (s.q.type === "trac_nghiem" && a.choice) out.choices[s.key] = a.choice;
+    if (g.pending) out.pending.push(s.key);
+    out.scores[s.key] = Math.round(Math.max(0, Math.min(1, +g.score || 0)) * s.points * 100) / 100;
+    if (g.feedback) out.feedback[s.key] = g.feedback;
+  });
+  return out;
+}
+async function finish(env, sid, e, att) {
+  const atts = await getJSON(env, `examatt:${sid}`, []);
+  await putJSON(env, `examatt:${sid}`, atts.some((a) => a.id === att.id) ? atts.map((a) => (a.id === att.id ? att : a)) : [att, ...atts].slice(0, 60));
+  if (att.status !== "done" || att.xpGiven) return { xp: 0, newBadges: [] };
+  att.xpGiven = true;
+  await putJSON(env, `examatt:${sid}`, (await getJSON(env, `examatt:${sid}`, [])).map((a) => (a.id === att.id ? att : a)));
+  const xp = Math.round(30 + (att.score / att.total) * 70);
+  const st = await addXP(env, sid, xp, `Luyện đề: ${e.title}`);
+  st.exams = (st.exams || 0) + 1;
+  if (att.score >= att.total) st.perfect = true;
+  const newBadges = awardBadges(st);
+  await putJSON(env, `stats:${sid}`, st);
+  return { xp, newBadges };
+}
+const L = (s) => String(s || "").trim().toUpperCase().replace(/[^A-D]/g, "").slice(0, 1);
+
+export async function onRequestGet({ request, env, params }) {
+  const sess = await getSession(request, env);
+  if (!sess) return bad("Cần đăng nhập.", 401);
+  const e = EXAMS.find((x) => x.id === params.id);
+  if (!e) return bad("Không tìm thấy đề.", 404);
+  const url = new URL(request.url);
+  const attId = url.searchParams.get("attempt");
+  if (sess.role === "teacher") {
+    const sid = url.searchParams.get("student");
+    if (sid && attId) {
+      const att = (await getJSON(env, `examatt:${sid}`, [])).find((a) => a.id === attId);
+      const st = (await getJSON(env, "students", [])).find((x) => x.id === sid);
+      return json({ exam: e, attempt: att || null, student: st ? { id: st.id, name: st.name } : null, pages: att?.pageCount ? await getJSON(env, `exampages:${sid}:${attId}`, []) : [] });
+    }
+    return json({ exam: url.searchParams.get("full") ? e : hide(e) });
+  }
+  const atts = await getJSON(env, `examatt:${sess.id}`, []);
+  const att = attId ? atts.find((a) => a.id === attId && a.examId === e.id) : null;
+  const pages = att?.pageCount ? await getJSON(env, `exampages:${sess.id}:${att.id}`, []) : [];
+  // Đã nộp thì được xem lời giải
+  return json({ exam: att ? e : hide(e), attempt: att || null, pages, history: atts.filter((a) => a.examId === e.id && a.status === "done").map(({ id, score, total, finishedAt }) => ({ id, score, total, finishedAt })) });
+}
+
+export async function onRequestPost({ request, env, params }) {
+  const sess = await getSession(request, env);
+  if (!sess) return bad("Cần đăng nhập.", 401);
+  const e = EXAMS.find((x) => x.id === params.id);
+  if (!e) return bad("Không tìm thấy đề.", 404);
+  const b = await readBody(request);
+  const S = slots(e);
+  if (b.action === "submit") {
+    const answers = {};
+    for (const s of S) answers[s.key] = String(b.answers?.[s.key] ?? "").slice(0, 3000);
+    const auto = {};
+    for (const s of S) if (s.q.type === "trac_nghiem") auto[s.key] = L(answers[s.key]) && L(answers[s.key]) === L(s.q.answer) ? s.points : 0;
+    const pages = cleanPages(b.pages);
+    if (pages.reduce((n, p) => n + p.length, 0) > 20_000_000) return bad("Ảnh quá nặng, em bớt số trang hoặc chụp lại nhỏ hơn nhé.");
+    // mode: "ai" | "teacher" | "both" (AI chấm ngay + gửi thầy cô chấm lại) | "self"
+    let mode = ["ai", "teacher", "both", "self"].includes(b.mode) ? b.mode : "ai";
+    if (sess.role !== "student" && (mode === "teacher" || mode === "both")) mode = "ai";
+    const useAI = mode === "ai" || mode === "both";
+    const att = { id: uid(8), examId: e.id, answers, auto, scores: { ...auto }, status: "selfcheck", mode, pageCount: pages.length,
+      startedAt: b.startedAt || null, submittedAt: Date.now(), timeUsed: Math.max(0, Math.min(36000, +b.timeUsed || 0)), ...proctorOf(b) };
+    const hasFree = S.some((s) => s.q.type !== "trac_nghiem");
+    const hasWork = pages.length || S.some((s) => s.q.type !== "trac_nghiem" && answers[s.key].trim());
+    if (mode !== "self" && hasFree && hasWork) {
+      try {
+        const r = await aiGrade(env, S, answers, pages, useAI);
+        att.transcripts = r.transcripts; att.pagesOf = r.pagesOf;
+        // trắc nghiệm HS khoanh trên giấy: AI đọc ra đáp án
+        for (const [k, c] of Object.entries(r.choices)) if (!answers[k]) { answers[k] = c; const s = S.find((x) => x.key === k); auto[k] = L(c) === L(s.q.answer) ? s.points : 0; }
+        if (useAI) {
+          att.feedback = r.feedback;
+          att.scores = { ...r.scores, ...auto };
+          att.pendingKeys = r.pending;
+          att.status = r.pending.length ? "selfcheck" : "done";
+          att.gradedBy = "ai";
+          att.ai = { scores: { ...att.scores }, feedback: { ...r.feedback }, score: sum(att.scores), pendingKeys: r.pending, at: Date.now() };
+        }
+      } catch (err) { att.aiError = err.message; }
+    } else if (useAI) { // không có bài tự luận (hoặc bỏ trống hết): chấm luôn
+      att.status = "done"; att.gradedBy = "ai";
+      for (const s of S) if (s.q.type !== "trac_nghiem") att.scores[s.key] = 0;
+      att.ai = { scores: { ...att.scores }, feedback: {}, score: sum(att.scores), pendingKeys: [], at: Date.now() };
+    }
+    if (mode === "teacher" || (mode === "both" && att.status !== "done")) att.status = "teacher";
+    if (mode === "both" && att.status === "done") att.teacherPending = true; // đã có điểm AI, chờ thầy cô chấm lại
+    if (att.status === "done") { att.score = sum(att.scores); att.total = e.totalPoints; att.finishedAt = Date.now(); }
+    let extra = { xp: 0, newBadges: [] };
+    if (sess.role === "student") {
+      if (pages.length) await putJSON(env, `exampages:${sess.id}:${att.id}`, pages);
+      const atts = await getJSON(env, `examatt:${sess.id}`, []);
+      await putJSON(env, `examatt:${sess.id}`, [att, ...atts.filter((a) => a.status !== "selfcheck" || a.examId !== e.id)].slice(0, 60));
+      extra = await finish(env, sess.id, e, att);
+    }
+    return json({ exam: e, attempt: att, pages, ...extra });
+  }
+  if (b.action === "toTeacher" && sess.role === "student") { // HS gửi bài đang dở (AI lỗi / chưa tự chấm) cho thầy cô
+    const atts = await getJSON(env, `examatt:${sess.id}`, []);
+    const att = atts.find((a) => a.id === b.attemptId);
+    if (!att || att.status !== "selfcheck") return bad("Không tìm thấy bài làm.", 404);
+    att.status = "teacher"; att.mode = att.ai ? "both" : "teacher";
+    await putJSON(env, `examatt:${sess.id}`, atts);
+    return json({ attempt: att });
+  }
+  if (b.action === "aiSuggest" || b.action === "tgrade") { // giáo viên chấm bài luyện đề của HS
+    if (!requireRole(sess, "teacher")) return bad("Chỉ giáo viên.", 403);
+    const atts = await getJSON(env, `examatt:${b.studentId}`, []);
+    const att = atts.find((a) => a.id === b.attemptId);
+    if (!att) return bad("Không tìm thấy bài làm.", 404);
+    if (b.action === "aiSuggest") {
+      const pages = att.pageCount ? await getJSON(env, `exampages:${b.studentId}:${att.id}`, []) : [];
+      const r = await aiGrade(env, S, att.answers, pages, true);
+      // lưu riêng điểm AI để hiện cạnh điểm thầy cô
+      const sc = { ...r.scores, ...att.auto };
+      att.ai = { scores: sc, feedback: r.feedback, score: sum(sc), pendingKeys: r.pending, at: Date.now() };
+      await putJSON(env, `examatt:${b.studentId}`, atts);
+      return json({ scores: { ...r.scores, ...att.auto }, feedback: r.feedback, transcripts: r.transcripts, pagesOf: r.pagesOf });
+    }
+    for (const s of S) {
+      if (s.q.type === "trac_nghiem") continue;
+      const v = +b.scores?.[s.key];
+      att.scores[s.key] = Math.max(0, Math.min(s.points, isFinite(v) ? v : 0));
+    }
+    att.scores = { ...att.scores, ...att.auto };
+    att.feedback = Object.fromEntries(Object.entries(b.feedback || {}).map(([k, v]) => [k, String(v).slice(0, 2000)]));
+    att.comment = String(b.comment || "").slice(0, 2000);
+    att.score = sum(att.scores); att.total = e.totalPoints; att.status = "done"; att.gradedBy = "teacher"; att.finishedAt = att.finishedAt || Date.now();
+    att.teacher = { scores: { ...att.scores }, score: att.score, at: Date.now() };
+    att.teacherPending = false;
+    const extra = await finish(env, b.studentId, e, att);
+    return json({ attempt: att, ...extra });
+  }
+  if (b.action === "grade") {
+    // HS tự chấm phần tự luận theo lời giải; trắc nghiệm đã chấm tự động
+    const scores = {};
+    for (const s of S) {
+      if (s.q.type === "trac_nghiem") continue;
+      const v = +b.scores?.[s.key];
+      scores[s.key] = Math.max(0, Math.min(s.points, isFinite(v) ? v : 0));
+    }
+    let att = b.attempt;
+    if (sess.role === "student") {
+      const atts = await getJSON(env, `examatt:${sess.id}`, []);
+      att = atts.find((a) => a.id === b.attemptId);
+      if (!att) return bad("Không tìm thấy bài làm.", 404);
+      if (att.status === "done") return bad("Bài này đã chấm xong.");
+    }
+    if (!att) return bad("Thiếu bài làm.");
+    att.scores = { ...scores, ...att.auto };
+    att.gradedBy = att.gradedBy || "self";
+    att.score = sum(att.scores);
+    att.total = e.totalPoints;
+    att.status = "done";
+    att.finishedAt = Date.now();
+    let newBadges = [], xp = 0;
+    if (sess.role === "student") {
+      const atts = await getJSON(env, `examatt:${sess.id}`, []);
+      await putJSON(env, `examatt:${sess.id}`, atts.map((a) => (a.id === att.id ? att : a)));
+      xp = Math.round(30 + (att.score / att.total) * 70);
+      const st = await addXP(env, sess.id, xp, `Luyện đề: ${e.title}`);
+      st.exams = (st.exams || 0) + 1;
+      if (att.score >= att.total) st.perfect = true;
+      newBadges = awardBadges(st);
+      await putJSON(env, `stats:${sess.id}`, st);
+    }
+    return json({ attempt: att, xp, newBadges });
+  }
+  return bad("Thiếu action.");
+}
+
+// Số lần rời trang khi làm bài (do trình duyệt của học sinh đếm, xem public/js/proctor.js)
+function proctorOf(b) {
+  const p = b && b.proctor;
+  if (!p || typeof p !== "object") return {};
+  return { leaves: Math.max(0, Math.min(999, Math.floor(+p.leaves || 0))), away: Math.max(0, Math.min(36000, Math.round((+p.awayMs || 0) / 1000))) };
+}

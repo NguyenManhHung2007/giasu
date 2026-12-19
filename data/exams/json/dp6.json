@@ -1,0 +1,131 @@
+{
+ "title": "Đề 06",
+ "level": "Khó – Vận dụng cao",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức: $F=\\dfrac{5\\sqrt5-2\\sqrt2}{\\sqrt5-\\sqrt2}-\\sqrt{27-10\\sqrt2}-\\sqrt{10}$.",
+     "choices": [],
+     "answer": "$F=2+\\sqrt2$",
+     "solution": "**Bước 1.** Trục căn: $\\dfrac{5\\sqrt5-2\\sqrt2}{\\sqrt5-\\sqrt2}=\\dfrac{(5\\sqrt5-2\\sqrt2)(\\sqrt5+\\sqrt2)}{5-2}=\\dfrac{25+5\\sqrt{10}-2\\sqrt{10}-4}{3}=\\dfrac{21+3\\sqrt{10}}{3}=7+\\sqrt{10}$.\n\n**Bước 2.** $27-10\\sqrt2=25-2\\cdot5\\cdot\\sqrt2+2=(5-\\sqrt2)^2$, nên $\\sqrt{27-10\\sqrt2}=5-\\sqrt2$.\n\n**Bước 3.** $F=(7+\\sqrt{10})-(5-\\sqrt2)-\\sqrt{10}=2+\\sqrt2$.",
+     "parts": []
+    },
+    {
+     "num": 2,
+     "points": 3,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(x^2-4x-1)^2-16=0$",
+       "points": 1,
+       "answer": "$x\\in\\{5;-1;1;3\\}$",
+       "solution": "**Bước 1.** $(x^2-4x-1-4)(x^2-4x-1+4)=0\\Leftrightarrow(x^2-4x-5)(x^2-4x+3)=0$.\n\n**Bước 2.** $x^2-4x-5=(x-5)(x+1)=0\\Leftrightarrow x=5$ hoặc $x=-1$.\n\n**Bước 3.** $x^2-4x+3=(x-1)(x-3)=0\\Leftrightarrow x=1$ hoặc $x=3$.\n\n**Kết luận:** $S=\\{5;-1;1;3\\}$."
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x+3}{x-3}-\\dfrac{x-3}{x+3}=\\dfrac{24}{x^2-9}$",
+       "points": 1,
+       "answer": "$x=2$",
+       "solution": "**Bước 1. ĐKXĐ:** $x\\ne\\pm3$.\n\n**Bước 2.** Khử mẫu $x^2-9$: $(x+3)^2-(x-3)^2=24\\Leftrightarrow12x=24\\Leftrightarrow x=2$.\n\n**Bước 3.** $x=2$ thỏa mãn ĐKXĐ. **Kết luận:** $S=\\{2\\}$."
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{(x+2)^2}{3}-\\dfrac{x(x+1)}{3}>\\dfrac{3x-1}{2}-\\dfrac{x-5}{6}$",
+       "points": 1,
+       "answer": "$x<3$",
+       "solution": "**Bước 1.** Nhân hai vế với $6$: $2(x+2)^2-2x(x+1)>3(3x-1)-(x-5)$.\n\n**Bước 2.** $2x^2+8x+8-2x^2-2x>9x-3-x+5\\Leftrightarrow6x+8>8x+2$.\n\n**Bước 3.** $-2x>-6\\Leftrightarrow x<3$.\n\n**Kết luận:** nghiệm là $x<3$."
+      }
+     ]
+    },
+    {
+     "num": 3,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Một chiếc thuyền đánh cá xuất phát từ bến $A$ đi theo hướng tạo với bờ biển thẳng $AB$ một góc $32^\\circ$ để đến hòn đảo $C$ cách bến $A$ một khoảng $12$ km. Sau khi cập đảo $C$, thuyền tiếp tục đi thẳng về cảng $B$ nằm trên cùng bờ biển đó, tạo với bờ biển một góc $48^\\circ$. Tính khoảng cách $AB$ dọc theo bờ biển giữa hai bến cảng (kết quả làm tròn đến hàng phần mười của ki-lô-mét).",
+     "choices": [],
+     "answer": "$AB\\approx15{,}9$ km",
+     "solution": "**Bước 1.** Kẻ $CH\\perp AB$ tại $H$ (vì $\\widehat A$, $\\widehat B$ đều nhọn nên $H$ nằm giữa $A$ và $B$).\n\n**Bước 2.** $\\triangle ACH$ vuông tại $H$: $CH=12\\sin32^\\circ\\approx6{,}359$ km; $AH=12\\cos32^\\circ\\approx10{,}177$ km.\n\n**Bước 3.** $\\triangle BCH$ vuông tại $H$: $BH=\\dfrac{CH}{\\tan48^\\circ}\\approx\\dfrac{6{,}359}{1{,}1106}\\approx5{,}726$ km.\n\n**Bước 4.** $AB=AH+BH\\approx10{,}177+5{,}726\\approx15{,}9$ (km).",
+     "parts": []
+    },
+    {
+     "num": 4,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Một chiếc huy chương thể thao hình tròn bằng đồng có bán kính $2x$ (cm) ($x>0$). Ở mặt trước, người ta khắc nổi một hình vuông nội tiếp trong đường tròn đồng tâm bán kính $x$ (cm) để in biểu tượng; phần diện tích còn lại của mặt huy chương được mạ vàng (lấy $\\pi\\approx3{,}14$).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức đại số thu gọn $S$ biểu thị diện tích phần mạ vàng theo $x$.",
+       "points": 0.75,
+       "answer": "$S=10{,}56x^2$ (cm²)",
+       "solution": "**Bước 1.** Diện tích mặt huy chương: $\\pi(2x)^2=4\\pi x^2=12{,}56x^2$.\n\n**Bước 2.** Hình vuông nội tiếp đường tròn bán kính $x$ có đường chéo bằng đường kính $2x$, nên cạnh là $x\\sqrt2$, diện tích $(x\\sqrt2)^2=2x^2$.\n\n**Bước 3.** $S=12{,}56x^2-2x^2=10{,}56x^2$ (cm²)."
+      },
+      {
+       "label": "b",
+       "text": "Biết diện tích phần mạ vàng là $42{,}24\\text{ cm}^2$, tìm $x$.",
+       "points": 0.75,
+       "answer": "$x=2$ cm",
+       "solution": "$10{,}56x^2=42{,}24\\Leftrightarrow x^2=4\\Leftrightarrow x=2$ (vì $x>0$).\n\n**Kết luận:** $x=2$ cm."
+      }
+     ]
+    },
+    {
+     "num": 5,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Tại một nhà máy sản xuất xe điện, hai dây chuyền robot tự động Alpha và Beta cùng vận hành thì hoàn thành việc lắp ráp một lô pin tiêu chuẩn trong 6 giờ. Trong một ca sản xuất thực tế, dây chuyền Alpha chạy một mình trước trong 2 giờ, sau đó dây chuyền Beta mới khởi động để cùng chạy với Alpha thêm 3 giờ nữa. Đúng lúc này, dây chuyền Alpha phải tạm dừng để bảo trì định kì, nên kĩ sư đã kích hoạt chế độ tăng tốc giúp dây chuyền Beta tăng năng suất thêm $50\\%$ và chạy một mình trong 3 giờ nữa thì vừa kịp hoàn thành toàn bộ lô pin. Hỏi nếu chạy một mình ở chế độ bình thường thì mỗi dây chuyền cần bao nhiêu giờ để hoàn thành lô pin đó?",
+     "choices": [],
+     "answer": "Alpha 10 giờ, Beta 15 giờ",
+     "solution": "**Bước 1. Đặt ẩn:** gọi $x$, $y$ (giờ) là thời gian Alpha, Beta chạy một mình xong lô pin ($x,y>6$). Mỗi giờ Alpha làm $\\dfrac1x$, Beta làm $\\dfrac1y$ lô.\n\n**Bước 2.** Hai dây chuyền cùng làm xong trong 6 giờ: $\\dfrac1x+\\dfrac1y=\\dfrac16$. (1)\n\n**Bước 3. Công việc thực tế:**\n- Alpha chạy tổng cộng $2+3=5$ giờ: $\\dfrac5x$.\n- Beta chạy thường 3 giờ: $\\dfrac3y$; chạy tăng tốc (năng suất $1{,}5\\cdot\\dfrac1y$) 3 giờ: $\\dfrac{4{,}5}{y}$.\n- Tổng: $\\dfrac5x+\\dfrac{7{,}5}{y}=1$. (2)\n\n**Bước 4. Giải hệ:** đặt $u=\\dfrac1x$, $v=\\dfrac1y$: $\\begin{cases}u+v=\\dfrac16\\\\5u+7{,}5v=1\\end{cases}$. Nhân (1) với 5: $5u+5v=\\dfrac56$; trừ: $2{,}5v=\\dfrac16\\Rightarrow v=\\dfrac1{15}$, $u=\\dfrac16-\\dfrac1{15}=\\dfrac1{10}$.\n\n**Bước 5.** $x=10$, $y=15$ (thỏa mãn). **Kết luận:** chạy một mình, Alpha cần 10 giờ, Beta cần 15 giờ.\n\n*Thử lại:* $\\dfrac5{10}+\\dfrac3{15}+\\dfrac{4{,}5}{15}=0{,}5+0{,}2+0{,}3=1$ ✓.",
+     "parts": []
+    },
+    {
+     "num": 6,
+     "points": 2.5,
+     "type": "tu_luan",
+     "stem": "Từ điểm $A$ nằm ngoài đường tròn $(O;R)$ ($OA>2R$), vẽ hai tiếp tuyến $AB$, $AC$ của đường tròn ($B$, $C$ là các tiếp điểm). Gọi $H$ là giao điểm của $OA$ và $BC$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $OA\\perp BC$ tại $H$ và $AH\\cdot AO=AB^2$.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** $OA\\perp BC$: $OA$ là **trung trực** của $BC$. $AH\\cdot AO=AB^2$: dạng \"cạnh góc vuông$^2$ = hình chiếu × cạnh huyền\" trong $\\triangle ABO$ vuông tại $B$, đường cao $BH$.\n\n**Bước 1.** $AB=AC$ và $OB=OC=R$, nên $OA$ là đường trung trực của $BC$: $OA\\perp BC$ tại $H$.\n*→ Vì* tính chất hai tiếp tuyến cắt nhau tại một điểm; $O$, $A$ cùng cách đều $B$, $C$.\n\n**Bước 2.** $\\triangle ABO$ vuông tại $B$.\n*→ Vì* tiếp tuyến vuông góc với bán kính tại tiếp điểm.\n\n**Bước 3.** Trong $\\triangle ABO$ vuông tại $B$, đường cao $BH$: $AB^2=AH\\cdot AO$.\n*→ Vì* hệ thức lượng trong tam giác vuông: (cạnh góc vuông)$^2$ = (hình chiếu của nó trên cạnh huyền) × (cạnh huyền).\n\n📌 **Ghi nhớ:** Từ điểm ngoài kẻ hai tiếp tuyến ⇒ luôn có $AB^2=AH\\cdot AO$ và $OB^2=OH\\cdot OA$."
+      },
+      {
+       "label": "b",
+       "text": "Tia $AC$ cắt đường thẳng $BO$ tại điểm $F$. Gọi $E$ là hình chiếu vuông góc của $B$ lên $AC$. Chứng minh $\\widehat{CFO}=\\widehat{AHE}$.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** $\\widehat{CFO}$ cũng chính là $\\widehat{AFO}$ (vì $C$ nằm giữa $A$ và $F$). Hai góc $\\widehat{AFO}$ và $\\widehat{AHE}$ nằm trong $\\triangle AFO$ và $\\triangle AHE$ (tô màu), có **chung góc $A$**. Tỉ số cạnh: $AB^2$ vừa bằng $AH\\cdot AO$ (câu a), vừa bằng $AE\\cdot AF$ (trong $\\triangle ABF$ vuông tại $B$, đường cao $BE$).\n\n**Bước 1.** $\\triangle ABF$ vuông tại $B$, có đường cao $BE$. Do đó $AB^2=AE\\cdot AF$.\n*→ Vì* $AB\\perp OB$ và $F$ nằm trên đường thẳng $BO$; $BE\\perp AC$ và $F$ nằm trên $AC$; hệ thức lượng trong tam giác vuông: (cạnh góc vuông)$^2$ = (hình chiếu của nó trên cạnh huyền) × (cạnh huyền).\n\n**Bước 2.** Kết hợp câu a: $AH\\cdot AO=AE\\cdot AF$, suy ra $\\dfrac{AH}{AF}=\\dfrac{AE}{AO}$.\n*→ Vì* cùng bằng $AB^2$.\n\n**Bước 3.** Xét $\\triangle AHE$ và $\\triangle AFO$: $\\widehat{HAE}=\\widehat{FAO}$ (góc chung) và $\\dfrac{AH}{AF}=\\dfrac{AE}{AO}$, nên $\\triangle AHE\\backsim\\triangle AFO$ (c.g.c), với $H\\leftrightarrow F$, $E\\leftrightarrow O$.\n*→ Vì* $H$ nằm trên $AO$, $E$ nằm trên $AF$.\n\n**Bước 4.** Suy ra $\\widehat{AHE}=\\widehat{AFO}$ (góc tại $H$ tương ứng góc tại $F$).\n\n**Bước 5.** $C$ nằm giữa $A$ và $F$ nên $\\widehat{AFO}=\\widehat{CFO}$. Vậy $\\widehat{CFO}=\\widehat{AHE}$.\n*→ Vì* tia $FA$ và tia $FC$ trùng nhau.\n\n📌 **Ghi nhớ:** Cùng một tiếp tuyến $AB$ ⇒ có thể viết $AB^2$ theo nhiều cách, rồi suy ra tam giác đồng dạng."
+      },
+      {
+       "label": "c",
+       "text": "Gọi $K$ là giao điểm của $BE$ và $AO$. Biết rằng $EK=a\\cdot BK$ ($a>0$). Tính $\\sin\\widehat{BAE}$ và diện tích tam giác $ABC$ theo $a$ và $R$.",
+       "points": 0.5,
+       "answer": "$\\sin\\widehat{BAE}=\\sqrt{1-a^2}$; $S_{ABC}=\\dfrac{R^2(1+a)}{2}\\sqrt{\\dfrac{1+a}{1-a}}$",
+       "solution": "💡 **Hướng suy nghĩ.** $AO$ là **tia phân giác** của $\\widehat{BAC}$, nên trong $\\triangle ABE$, $AK$ là phân giác: dùng **tính chất đường phân giác** $\\dfrac{EK}{BK}=\\dfrac{AE}{AB}$. Mà $\\triangle ABE$ vuông tại $E$ nên $\\dfrac{AE}{AB}=\\cos\\widehat{BAE}$. Diện tích $S_{ABC}=\\dfrac12AC\\cdot BE$; cần tính $AB$ theo $R$ nhờ $\\triangle ABO$ vuông tại $B$.\n\n**Bước 1.** $AK$ là phân giác của $\\widehat{BAE}$ trong $\\triangle ABE$, nên $\\dfrac{EK}{BK}=\\dfrac{AE}{AB}$. Mà $EK=a\\cdot BK$, nên $\\dfrac{AE}{AB}=a$.\n*→ Vì* $AO$ là tia phân giác của $\\widehat{BAC}$ (tính chất hai tiếp tuyến cắt nhau tại một điểm); tính chất đường phân giác của tam giác.\n\n**Bước 2.** $\\cos\\widehat{BAE}=\\dfrac{AE}{AB}=a$, suy ra $\\sin\\widehat{BAE}=\\sqrt{1-a^2}$.\n*→ Vì* $\\triangle ABE$ vuông tại $E$; $\\sin^2\\alpha+\\cos^2\\alpha=1$ và $\\sin>0$.\n\n**Bước 3.** Đặt $AB=x$. Khi đó $AE=ax$, $BE=x\\sqrt{1-a^2}$. Từ $EK=a\\cdot BK$ và $EK+BK=BE$: $EK=\\dfrac{a}{1+a}BE=\\dfrac{ax\\sqrt{1-a^2}}{1+a}$.\n*→ Vì* Pythagore trong $\\triangle ABE$; $K$ nằm giữa $B$ và $E$.\n\n**Bước 4.** Trong $\\triangle AEK$ vuông tại $E$: $\\tan\\widehat{EAK}=\\dfrac{EK}{AE}=\\dfrac{\\sqrt{1-a^2}}{1+a}=\\sqrt{\\dfrac{1-a}{1+a}}$.\n*→ Vì* $\\sqrt{1-a^2}=\\sqrt{1-a}\\cdot\\sqrt{1+a}$.\n\n**Bước 5.** $\\widehat{BAO}=\\widehat{EAK}$. Trong $\\triangle ABO$ vuông tại $B$: $\\tan\\widehat{BAO}=\\dfrac{OB}{AB}=\\dfrac Rx$, nên $x=AB=R\\sqrt{\\dfrac{1+a}{1-a}}$.\n*→ Vì* $AO$ là phân giác nên hai góc này bằng nhau.\n\n**Bước 6.** $S_{ABC}=\\dfrac12AC\\cdot BE=\\dfrac12x\\cdot x\\sqrt{1-a^2}=\\dfrac12R^2\\cdot\\dfrac{1+a}{1-a}\\cdot\\sqrt{1-a}\\sqrt{1+a}=\\dfrac{R^2(1+a)}{2}\\sqrt{\\dfrac{1+a}{1-a}}$.\n*→ Vì* $BE$ là đường cao ứng với cạnh $AC$ và $AC=AB=x$.\n\n📌 **Ghi nhớ:** Có tia phân giác ⇒ nhớ tính chất $\\dfrac{\\text{đoạn kề cạnh này}}{\\text{đoạn kề cạnh kia}}=\\dfrac{\\text{cạnh này}}{\\text{cạnh kia}}$."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

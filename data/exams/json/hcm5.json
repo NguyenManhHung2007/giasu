@@ -1,0 +1,152 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 5 - NĂM HỌC 2026 – 2027",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị của biểu thức $A = \\dfrac{6 - \\sqrt{6}}{\\sqrt{6} - 1} + \\dfrac{4}{\\sqrt{6} - 2}$.",
+     "choices": [],
+     "answer": "$A = 3\\sqrt{6} + 4$",
+     "solution": "Ta có:\n$A = \\dfrac{\\sqrt{6}(\\sqrt{6} - 1)}{\\sqrt{6} - 1} + \\dfrac{4(\\sqrt{6} + 2)}{(\\sqrt{6} - 2)(\\sqrt{6} + 2)}$\n$A = \\sqrt{6} + \\dfrac{4(\\sqrt{6} + 2)}{6 - 4}$\n$A = \\sqrt{6} + \\dfrac{4(\\sqrt{6} + 2)}{2}$\n$A = \\sqrt{6} + 2(\\sqrt{6} + 2)$\n$A = \\sqrt{6} + 2\\sqrt{6} + 4$\n$A = 3\\sqrt{6} + 4$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) $x \\in \\{5; \\dfrac{1}{5}\\}$, b) $x = \\dfrac{9}{4}$, c) $x \\leq -2$",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(x - 5)(5x - 1) = 0$.",
+       "answer": "$x \\in \\{5; \\dfrac{1}{5}\\}$",
+       "solution": "Ta có $(x - 5)(5x - 1) = 0$ nên $x - 5 = 0$ hoặc $5x - 1 = 0$.\nVới $x - 5 = 0$ thì $x = 5$.\nVới $5x - 1 = 0$ thì $x = \\dfrac{1}{5}$.\nVậy phương trình có hai nghiệm $x = 5$ và $x = \\dfrac{1}{5}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{6x + 1}{(x - 2)(x - 5)} + \\dfrac{5}{x - 2} = \\dfrac{3}{x - 5}$.",
+       "answer": "$x = \\dfrac{9}{4}$",
+       "solution": "Điều kiện xác định: $x \\neq 2$ và $x \\neq 5$.\nQuy đồng mẫu và khử mẫu: $6x + 1 + 5(x - 5) = 3(x - 2)$\n$6x + 1 + 5x - 25 = 3x - 6$\n$11x - 24 = 3x - 6$\n$8x = 18$\n$x = \\dfrac{9}{4}$ (thỏa mãn điều kiện xác định).\nVậy phương trình có nghiệm $x = \\dfrac{9}{4}$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$-15x + 4(2x - 1) \\geq 10(x + 3)$.",
+       "answer": "$x \\leq -2$",
+       "solution": "$-15x + 8x - 4 \\geq 10x + 30$\n$-7x - 4 \\geq 10x + 30$\n$-17x \\geq 34$\n$x \\leq -2$.\nVậy nghiệm của bất phương trình là $x \\leq -2$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một cột đèn có bóng trên mặt đất dài $7,5$ m. Các tia nắng mặt trời tạo với mặt đất một góc xấp xỉ bằng $42^\\circ$. Tính chiều cao của cột đèn theo đơn vị mét (làm tròn đến hàng phần mười).",
+     "choices": [],
+     "answer": "$6,8$ m",
+     "solution": "Cột đèn, bóng của nó và tia nắng tạo thành tam giác vuông tại chân cột; góc giữa tia nắng và mặt đất là $42^\\circ$.\nChiều cao cột đèn là $7,5 \\cdot \\tan 42^\\circ \\approx 6,753 \\approx 6,8$ (m).",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một cái sân hình chữ nhật có chiều dài $1,57x + 10$ (m). Ở một góc sân, người ta làm một bồn hoa hình tròn bán kính $x$ (m) ($x > 0$), tiếp xúc với hai cạnh của sân; khoảng cách từ bồn hoa đến cạnh chiều dài còn lại của sân là $2$ m (hình vẽ). Lấy $\\pi = 3,14$.",
+     "choices": [],
+     "answer": "a) $23,14x + 20$ ($m^2$), b) $1,49$ m",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức (thu gọn) biểu thị diện tích phần sân còn lại sau khi làm bồn hoa.",
+       "answer": "$23,14x + 20$ ($m^2$)",
+       "solution": "Chiều rộng của sân là $x + x + 2 = 2x + 2$ (m).\nDiện tích sân là $(2x + 2)(1,57x + 10) = 3,14x^2 + 20x + 3,14x + 20 = 3,14x^2 + 23,14x + 20$ ($m^2$).\nDiện tích bồn hoa là $\\pi x^2 = 3,14x^2$ ($m^2$).\nDiện tích phần sân còn lại là $S = (3,14x^2 + 23,14x + 20) - 3,14x^2 = 23,14x + 20$ ($m^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính bán kính bồn hoa (làm tròn đến hàng phần trăm), biết diện tích phần sân còn lại là $54,57$ $m^2$.",
+       "answer": "$1,49$ m",
+       "solution": "Ta có $23,14x + 20 = 54,57$\n$23,14x = 34,57$\n$x = \\dfrac{34,57}{23,14} \\approx 1,49$ (thỏa mãn).\nVậy bán kính bồn hoa khoảng $1,49$ m.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Một hình chữ nhật lớn đại diện cho cái sân. Ở góc trên bên trái, có một hình tròn bán kính x tiếp xúc với cạnh trên và cạnh trái của hình chữ nhật. Khoảng cách từ điểm thấp nhất của hình tròn đến cạnh dưới của hình chữ nhật được đánh dấu là 2 m. Chiều dài cạnh trên của hình chữ nhật được ghi là 1,57x + 10 (m).",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Giải bài toán bằng cách lập phương trình hoặc hệ phương trình: Hưởng ứng phong trào thi đua chào mừng 60 năm ngày thành lập trường, hai lớp 9A và 9B phát động chương trình quyên góp sách xây dựng “Tủ sách học tập” cho thư viện nhà trường. Theo kế hoạch, cả hai lớp đăng kí quyên góp 150 cuốn sách. Thực tế, nhờ sự tham gia nhiệt tình của các bạn học sinh, lớp 9A đã quyên góp vượt chỉ tiêu 20%, lớp 9B quyên góp vượt chỉ tiêu 10% so với dự định nên cả hai lớp đã quyên góp được tất cả 172 cuốn sách. Hỏi theo kế hoạch, mỗi lớp đã đăng kí quyên góp bao nhiêu cuốn sách?",
+     "choices": [],
+     "answer": "Lớp 9A: 70 cuốn, lớp 9B: 80 cuốn",
+     "solution": "Gọi số sách lớp 9A và lớp 9B đăng kí quyên góp lần lượt là $x, y$ (cuốn), $x, y$ là số nguyên dương nhỏ hơn 150.\nTheo kế hoạch: $x + y = 150$. (1)\nThực tế lớp 9A quyên góp $1,2x$ cuốn, lớp 9B quyên góp $1,1y$ cuốn, nên $1,2x + 1,1y = 172$. (2)\nTừ (1) suy ra $y = 150 - x$, thay vào (2): $1,2x + 1,1(150 - x) = 172$\n$1,2x + 165 - 1,1x = 172$\n$0,1x = 7 \\Rightarrow x = 70$; khi đó $y = 80$ (thỏa mãn).\nVậy theo kế hoạch lớp 9A đăng kí 70 cuốn, lớp 9B đăng kí 80 cuốn sách.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho tam giác $ABC$ vuông tại $A$ ($AB > AC$), đường cao $AH$; gọi $O$ là tâm đường tròn ngoại tiếp của tam giác. Các tiếp tuyến với đường tròn $(O)$ tại $A$ và tại $B$ cắt nhau tại $M$. Đoạn thẳng $CM$ cắt $AH$ tại $I$, đoạn thẳng $OM$ cắt $AB$ tại $J$.",
+     "choices": [],
+     "answer": "c) $AB = \\dfrac{2R\\sqrt{x^2 - R^2}}{x}$, $AH = \\dfrac{2R^2\\sqrt{x^2 - R^2}}{x^2}$",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh hai tam giác $MOB$ và $CAH$ đồng dạng.",
+       "answer": "$\\triangle MOB \\sim \\triangle CAH$ (g.g)",
+       "solution": "Tam giác $ABC$ vuông tại $A$ nên tâm $O$ của đường tròn ngoại tiếp là trung điểm của $BC$.\nTa có $MA = MB$ (tính chất hai tiếp tuyến cắt nhau), $OA = OB$ nên $OM$ là đường trung trực của $AB$, suy ra $OM \\perp AB$.\nMà $AC \\perp AB$ nên $OM \\parallel AC$, suy ra $\\widehat{MOB} = \\widehat{ACB}$ (hai góc đồng vị).\nMà $\\widehat{ACB} = \\widehat{BAH}$ (cùng phụ với $\\widehat{ABC}$), nên $\\widehat{MOB} = \\widehat{CAH}$.\nXét $\\triangle MOB$ và $\\triangle CAH$ có $\\widehat{MBO} = \\widehat{CHA} = 90^\\circ$, $\\widehat{MOB} = \\widehat{CAH}$ nên $\\triangle MOB \\sim \\triangle CAH$ (g.g).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Chứng minh $I$ là trung điểm của $AH$.",
+       "answer": "$I$ là trung điểm $AH$",
+       "solution": "Gọi $N$ là giao điểm của đường thẳng $CA$ và đường thẳng $BM$.\nTam giác $BCN$ có $O$ là trung điểm của $BC$ và $OM \\parallel CN$ nên $M$ là trung điểm của $BN$, tức $MB = MN$.\nVì $AH \\parallel BN$ (cùng vuông góc với $BC$), theo hệ quả định lí Thalès:\nTrong tam giác $CBM$ có $\\dfrac{IH}{MB} = \\dfrac{CI}{CM}$; trong tam giác $CNM$ có $\\dfrac{IA}{MN} = \\dfrac{CI}{CM}$.\nSuy ra $\\dfrac{IH}{MB} = \\dfrac{IA}{MN}$, mà $MB = MN$ nên $IH = IA$.\nVậy $I$ là trung điểm của $AH$.",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "Cho $BC = 2R$ và $OM = x$ ($x > R > 0$). Tính $AB, AH$ theo $R$ và $x$.",
+       "answer": "$AB = \\dfrac{2R\\sqrt{x^2 - R^2}}{x}$, $AH = \\dfrac{2R^2\\sqrt{x^2 - R^2}}{x^2}$",
+       "solution": "Tam giác $OBM$ vuông tại $B$: $BM = \\sqrt{OM^2 - OB^2} = \\sqrt{x^2 - R^2}$.\nVì $OM$ là trung trực của $AB$ nên $J$ là trung điểm của $AB$ và $BJ \\perp OM$.\nTa có $BJ \\cdot OM = OB \\cdot BM$ (cùng bằng hai lần diện tích tam giác $OBM$), suy ra $BJ = \\dfrac{R\\sqrt{x^2 - R^2}}{x}$ và $AB = 2BJ = \\dfrac{2R\\sqrt{x^2 - R^2}}{x}$.\nLại có $\\triangle OJB \\sim \\triangle OBM$ (g.g) nên $\\dfrac{OJ}{OB} = \\dfrac{OB}{OM}$, suy ra $OB^2 = OJ \\cdot OM$, do đó $OJ = \\dfrac{R^2}{x}$.\n$OJ$ là đường trung bình của tam giác $ABC$ nên $AC = 2OJ = \\dfrac{2R^2}{x}$.\nTam giác $ABC$ vuông tại $A$ có đường cao $AH$: $AH \\cdot BC = AB \\cdot AC$ (cùng bằng hai lần diện tích tam giác $ABC$), suy ra $AH = \\dfrac{AB \\cdot AC}{BC} = \\dfrac{1}{2R} \\cdot \\dfrac{2R\\sqrt{x^2 - R^2}}{x} \\cdot \\dfrac{2R^2}{x} = \\dfrac{2R^2\\sqrt{x^2 - R^2}}{x^2}$.",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Tam giác ABC vuông tại A (AB > AC), đường cao AH. O là trung điểm BC. Vẽ đường tròn (O) đường kính BC. Vẽ tiếp tuyến tại A và B của đường tròn (O), chúng cắt nhau tại M. Nối CM cắt AH tại I. Nối OM cắt AB tại J. Kéo dài BM và CA cắt nhau tại N."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

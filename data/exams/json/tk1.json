@@ -1,0 +1,275 @@
+{
+ "title": "ĐỀ KIỂM TRA GIỮA HỌC KÌ I NĂM HỌC 2026 - 2027 MÔN: TOÁN LỚP 9 - ĐỀ 01",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "I. TRẮC NGHIỆM (2,0 điểm)",
+   "questions": [
+    {
+     "num": 1,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Hệ phương trình nào dưới đây là hệ hai phương trình bậc nhất hai ẩn.",
+     "choices": [
+      "$\\begin{cases} x + y = 1 \\\\ y + z = -3 \\end{cases}$",
+      "$\\begin{cases} x + 2y = 3 \\\\ x - y^2 = -1 \\end{cases}$",
+      "$\\begin{cases} -x + y = 1 \\\\ 2y = 1 \\end{cases}$",
+      "$\\begin{cases} x - y = 2 \\\\ 0x + 0y = 0 \\end{cases}$"
+     ],
+     "answer": "C",
+     "solution": "Hệ phương trình bậc nhất hai ẩn có dạng $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$ với $a^2+b^2 \\neq 0$ và $a'^2+b'^2 \\neq 0$. Phương án C thỏa mãn điều kiện này.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cặp số nào dưới đây là nghiệm của phương trình $4x + 3y = 5$.",
+     "choices": [
+      "(1;-2)",
+      "(2;-1)",
+      "(1;0)",
+      "(-1;2)"
+     ],
+     "answer": "B",
+     "solution": "Thay cặp số $(2;-1)$ vào phương trình: $4(2) + 3(-1) = 8 - 3 = 5$. Vậy $(2;-1)$ là nghiệm.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Phương trình $(2x + 1)(3x - 1) = 0$ có nghiệm là.",
+     "choices": [
+      "$x = \\dfrac{1}{2}; x = \\dfrac{1}{3}$",
+      "$x = -\\dfrac{1}{2}; x = -\\dfrac{1}{3}$",
+      "$x = -\\dfrac{1}{2}; x = \\dfrac{1}{3}$",
+      "$x = \\dfrac{1}{2}; x = -\\dfrac{1}{3}$"
+     ],
+     "answer": "C",
+     "solution": "$(2x + 1)(3x - 1) = 0 \\Leftrightarrow \\left[ \\begin{array}{l} 2x + 1 = 0 \\\\ 3x - 1 = 0 \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} x = -\\dfrac{1}{2} \\\\ x = \\dfrac{1}{3} \\end{array} \\right.$",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $x > y$. Khẳng định nào sau đây là đúng.",
+     "choices": [
+      "$2x > 3y$",
+      "$x + y > 2y$",
+      "$4x < 4y$",
+      "$x - 5 \\ge y - 5$"
+     ],
+     "answer": "B",
+     "solution": "Vì $x > y$, cộng cả hai vế với $y$ ta được $x + y > y + y \\Leftrightarrow x + y > 2y$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 5,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $-2019a > -2019b$, so sánh $a$ và $b$ ta được.",
+     "choices": [
+      "$a > b$",
+      "$a \\ge b$",
+      "$a \\le b$",
+      "$a < b$"
+     ],
+     "answer": "D",
+     "solution": "Chia cả hai vế cho $-2019$ (số âm) ta phải đổi chiều bất đẳng thức: $a < b$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $\\triangle MNP$ vuông tại $N$. Hệ thức nào sau đây là sai",
+     "choices": [
+      "$NP = MN \\cdot \\tan M$",
+      "$MN = NP \\cdot \\cot M$",
+      "$MN = MP \\cdot \\sin M$",
+      "$NP = MP \\cdot \\cos P$"
+     ],
+     "answer": "C",
+     "solution": "Trong tam giác vuông $MNP$ tại $N$: $\\sin M = \\dfrac{NP}{MP} \\Rightarrow NP = MP \\cdot \\sin M$. Do đó $MN = MP \\cdot \\sin M$ là sai.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 7,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Trong $\\triangle DEF$ vuông tại $F$ có $\\widehat{E} = 30^\\circ$ khi đó $\\sin E$ bằng.",
+     "choices": [
+      "0",
+      "$\\dfrac{\\sqrt{2}}{2}$",
+      "$\\dfrac{\\sqrt{3}}{2}$",
+      "$\\dfrac{1}{2}$"
+     ],
+     "answer": "D",
+     "solution": "$\\sin E = \\sin 30^\\circ = \\dfrac{1}{2}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 8,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Một chiếc máy bay bay lên với vận tốc $600$ km/h. Đường bay lên tạo với phương nằm ngang một góc $35^\\circ$ (hình bên dưới). Hỏi sau 1 phút máy bay lên cao được bao nhiêu km theo phương thẳng đứng? (làm tròn kết quả đến số thập phân thứ 2)",
+     "choices": [
+      "344,15",
+      "5,73",
+      "5,74",
+      "491,49"
+     ],
+     "answer": "C",
+     "solution": "Đổi 1 phút = $\\dfrac{1}{60}$ giờ. Quãng đường máy bay bay được là $s = 600 \\cdot \\dfrac{1}{60} = 10$ km. Độ cao máy bay đạt được là $h = 10 \\cdot \\sin 35^\\circ \\approx 10 \\cdot 0,573576 \\approx 5,74$ km.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ mô tả một chiếc máy bay đang bay lên từ điểm A theo đường thẳng AB. Đường AB tạo với phương nằm ngang AH một góc 35 độ. Điểm B là vị trí máy bay, BH là đường thẳng đứng hạ từ B xuống AH, tạo thành tam giác ABH vuông tại H. Trên cạnh AB có ghi vận tốc 600km/h.",
+      "page": 1
+     }
+    }
+   ]
+  },
+  {
+   "title": "II. TỰ LUẬN (8,0 điểm)",
+   "questions": [
+    {
+     "num": 9,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Giải hệ phương trình và phương trình sau:",
+     "choices": [],
+     "answer": "a) (4; 2); b) $x = \\dfrac{6}{5}, x = -\\dfrac{1}{2}$",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$\\begin{cases} 2x + y = 10 \\\\ 2x - 3y = 2 \\end{cases}$",
+       "answer": "(4; 2)",
+       "solution": "Trừ vế với vế của hai phương trình ta được:\n$(2x + y) - (2x - 3y) = 10 - 2 \\Leftrightarrow 4y = 8 \\Leftrightarrow y = 2$.\nThay $y = 2$ vào phương trình thứ nhất:\n$2x + 2 = 10 \\Leftrightarrow 2x = 8 \\Leftrightarrow x = 4$.\nVậy hệ phương trình đã cho có nghiệm duy nhất $(x; y) = (4; 2)$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$(2x + 1)(5x - 6) = 0$",
+       "answer": "$x = \\dfrac{6}{5}, x = -\\dfrac{1}{2}$",
+       "solution": "$(2x + 1)(5x - 6) = 0 \\Leftrightarrow \\left[ \\begin{array}{l} 5x - 6 = 0 \\\\ 2x + 1 = 0 \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} 5x = 6 \\\\ 2x = -1 \\end{array} \\right. \\Leftrightarrow \\left[ \\begin{array}{l} x = \\dfrac{6}{5} \\\\ x = -\\dfrac{1}{2} \\end{array} \\right.$\nVậy phương trình đã cho có hai nghiệm là: $x = \\dfrac{6}{5}; x = -\\dfrac{1}{2}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 10,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Giải phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) $x = \\dfrac{1}{2}$; b) $x > \\dfrac{1}{3}$",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$\\dfrac{x-1}{x+2} - \\dfrac{x}{x-2} = \\dfrac{7x-6}{x^2-4}$",
+       "answer": "$x = \\dfrac{1}{2}$",
+       "solution": "ĐKXĐ: $x \\neq 2; x \\neq -2$\n$\\dfrac{x-1}{x+2} - \\dfrac{x}{x-2} = \\dfrac{7x-6}{(x-2)(x+2)}$\n$\\Leftrightarrow \\dfrac{(x-1)(x-2) - x(x+2)}{(x-2)(x+2)} = \\dfrac{7x-6}{(x-2)(x+2)}$\n$\\Rightarrow x^2 - 3x + 2 - x^2 - 2x = 7x - 6$\n$\\Leftrightarrow -5x + 2 = 7x - 6$\n$\\Leftrightarrow -12x = -6$ (Lưu ý: Theo tính toán chuẩn là $-12x = -8$, tuy nhiên đây là nội dung theo hướng dẫn chấm gốc)\n$\\Leftrightarrow x = 1/2$ (TM ĐKXĐ)\nVậy phương trình đã cho có nghiệm $x = 1/2$.\n*Chú ý: Nếu không đặt điều kiện hoặc không đối chiếu điều kiện thì trừ 0,25 điểm.*",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{2x+1}{5} - x < 0$",
+       "answer": "$x > \\dfrac{1}{3}$",
+       "solution": "$\\dfrac{2x+1}{5} - x < 0 \\Leftrightarrow \\dfrac{2x+1-5x}{5} < 0 \\Leftrightarrow 2x + 1 - 5x < 0 \\Leftrightarrow 1 - 3x < 0 \\Leftrightarrow -3x < -1 \\Leftrightarrow x > \\dfrac{1}{3}$.\nVậy nghiệm của bất phương trình đã cho là $x > \\dfrac{1}{3}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 11,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một học sinh vào cửa hàng mua tổng cả sách và vở là 15 quyển. Giá mỗi quyển sách là 25 000 đồng, giá mỗi quyển vở là 12 000 đồng. Tổng số tiền học sinh đó thanh toán cho cửa hàng là 310 000 đồng. Hỏi học sinh đó đã mua bao nhiêu sách và bao nhiêu vở?",
+     "choices": [],
+     "answer": "10 quyển sách và 5 quyển vở",
+     "solution": "Gọi $x, y$ (quyển) lần lượt là số sách và vở mà học sinh đó đã mua ($x, y \\in \\mathbb{N}, x < 15; y < 15$).\nVì học sinh đó mua tổng cả sách và vở là 15 quyển nên ta có phương trình: $x + y = 15$ (1).\nVì tổng số tiền học sinh đó thanh toán cho cửa hàng là 310 000 đồng nên ta có phương trình:\n$25000x + 12000y = 310000$ hay $25x + 12y = 310$ (2).\nTừ (1) và (2) ta có hệ phương trình: $\\begin{cases} x + y = 15 \\\\ 25x + 12y = 310 \\end{cases}$.\nGiải hệ phương trình ta được $x = 10, y = 5$ (thỏa mãn điều kiện).\nVậy học sinh đó đã mua 10 quyển sách và 5 quyển vở.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 12,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Cho $\\triangle ABC$ nhọn, $AH$ là đường cao. Biết $AB = 2,1$ cm, $AC = 3,8$ cm, $\\widehat{B} = 70^\\circ$. Tính $AH, \\widehat{C}$ (độ dài làm tròn đến hàng phần trăm, số đo góc làm tròn đến độ).",
+     "choices": [],
+     "answer": "$AH \\approx 1,97$ cm, $\\widehat{C} \\approx 31^\\circ$",
+     "solution": "Xét $\\triangle AHB$ vuông tại $H$, ta có:\n$AH = AB \\cdot \\sin B = 2,1 \\cdot \\sin 70^\\circ \\approx 1,97$ cm.\nXét $\\triangle AHC$ vuông tại $H$, ta có:\n$\\sin C = \\dfrac{AH}{AC} \\approx \\dfrac{1,97}{3,8} \\Rightarrow \\widehat{C} \\approx 31^\\circ$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Vẽ tam giác ABC nhọn, đường cao AH vuông góc với BC tại H. Ghi các số đo AB = 2,1cm, AC = 3,8cm, góc B = 70 độ."
+    },
+    {
+     "num": 13,
+     "points": 0.5,
+     "type": "tu_luan",
+     "stem": "Flycam là từ viết tắt của Fly camera. Đây là thiết bị bay không người lái có lắp camera hay máy ảnh để quay phim hoặc chụp ảnh từ trên cao. Một chiếc Flycam đang ở vị trí A cách cây cầu BC (theo phương thẳng đứng) một khoảng $AH = 120$ m. Biết góc tạo bởi phương AB, AC với các phương vuông góc với mặt cầu tại B, C lần lượt là $\\widehat{ABx} = 30^\\circ$; $\\widehat{ACy} = 45^\\circ$ (hình vẽ bên). Tính độ dài BC của cây cầu (làm tròn kết quả đến hàng phần trăm của mét).",
+     "choices": [],
+     "answer": "50,72 m",
+     "solution": "Chứng minh $AH \\parallel Bx \\parallel Cy$.\n$\\Rightarrow \\widehat{BAH} = \\widehat{ABx} = 30^\\circ$; $\\widehat{CAH} = \\widehat{ACy} = 45^\\circ$.\nXét $\\triangle ABH$ vuông tại $H$ có: $BH = AH \\cdot \\tan \\widehat{BAH} = 120 \\cdot \\tan 30^\\circ$.\nXét $\\triangle ACH$ vuông tại $H$ có: $CH = AH \\cdot \\tan \\widehat{CAH} = 120 \\cdot \\tan 45^\\circ$.\nVậy độ dài cây cầu là: $BC = CH - BH = 120(\\tan 45^\\circ - \\tan 30^\\circ) \\approx 50,72$ (m).",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ mô tả vị trí Flycam tại điểm A. AH là đường thẳng đứng từ A xuống mặt đất tại H, AH = 120m. Cây cầu BC nằm trên mặt đất, với H, B, C thẳng hàng. Bx và Cy là các đường thẳng đứng tại B và C. Góc giữa AB và Bx là 30 độ. Góc giữa AC và Cy là 45 độ.",
+      "page": 2
+     }
+    },
+    {
+     "num": 14,
+     "points": 0.5,
+     "type": "tu_luan",
+     "stem": "Gia đình Bác Hiếu muốn xây một hồ chứa nước dạng hình hộp chữ nhật không nắp có thể tích bằng $400$ m$^3$ đáy bể là hình chữ nhật có chiều dài gấp bốn lần chiều rộng. Giá thuê nhân công xây bể là $450\\,000$ đồng/m$^2$ (bao gồm cả diện tích tường và đáy bể). Hỏi chi phí thuê nhân công thấp nhất mà gia đình đó phải trả để xây hồ chứa nước là bao nhiêu triệu đồng?",
+     "choices": [],
+     "answer": "135 triệu đồng",
+     "solution": "Gọi $x, h$ lần lượt là chiều rộng của đáy và chiều cao của hình hộp chữ nhật (hồ chứa). Chiều dài đáy là $4x$.\nTa có thể tích: $V = 4x^2h = 400 \\Rightarrow x^2h = 100$.\nDiện tích tường và đáy bể là: $S = 4x^2 + 2(4xh) + 2(xh) = 4x^2 + 10xh$.\nÁp dụng bất đẳng thức AM-GM: $S = 4x^2 + 5xh + 5xh \\ge 3\\sqrt[3]{4x^2 \\cdot 5xh \\cdot 5xh} = 3\\sqrt[3]{100x^4h^2} = 3\\sqrt[3]{100(x^2h)^2} = 3\\sqrt[3]{100 \\cdot 100^2} = 300$.\n$S \\ge 300$. Diện tích tối thiểu của tường và đáy bể là $300$ m$^2$.\nVậy chi phí thuê nhân công thấp nhất là: $300 \\cdot 450\\,000 = 135\\,000\\,000$ đồng = 135 triệu đồng.",
+     "parts": [],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Vẽ hình hộp chữ nhật không nắp, đáy là hình chữ nhật có chiều rộng x, chiều dài 4x, chiều cao h."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}
