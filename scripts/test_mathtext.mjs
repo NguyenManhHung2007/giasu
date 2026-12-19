@@ -1,0 +1,74 @@
+// Kiểm thử bộ sửa công thức (public/js/mathtext.js) theo đúng cách md() trong app.js vẽ chữ.
+// Mục tiêu: chữ AI viết ra dù thiếu $, lẻ $, sai cú pháp... cũng KHÔNG BAO GIỜ hiện mã LaTeX thô cho học sinh.
+// Chạy: node scripts/test_mathtext.mjs   (thoát mã 1 nếu có ca sai)
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
+const ROOT = new URL("..", import.meta.url).pathname;
+const katex = require(ROOT + "public/vendor/katex/katex.min.js");
+const { marked } = require(ROOT + "public/vendor/marked.min.js");
+const M = require(ROOT + "public/js/mathtext.js");
+const R = String.raw;
+console.warn = () => {};
+
+// Bản sao md() của app.js: trả về phần chữ thường, các công thức KaTeX vẽ được và các công thức phải hiện dạng chữ
+function render(src) {
+  const maths = [];
+  let s = M.fixTex(src);
+  s = s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_, a, b) => { maths.push([a ?? b, true]); return `@@M${maths.length - 1}@@`; });
+  s = s.replace(/\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
+  s = s.replace(/[^\s@$]*\\[a-zA-Z][^\s@$]*/g, (t) => M.toPlain(t));
+  const html = marked.parse(s, { breaks: true });
+  const ok = [], plain = [];
+  for (const [tex, d] of maths) {
+    try { katex.renderToString(tex, { displayMode: d, throwOnError: true, strict: false }); ok.push(tex); } catch { plain.push(M.toPlain(tex)); }
+  }
+  return { text: html.replace(/<[^>]+>/g, "").replace(/@@M\d+@@/g, "▢"), ok, plain, fixed: M.fixTex(src) };
+}
+const RAW = /\\[a-zA-Z]|\\\\|\^\{|_\{/;
+
+let fail = 0;
+const t = (name, cond, info) => { if (!cond) { fail++; console.log("SAI:", name, "\n   ", info); } };
+function noRaw(name, src, more = () => true) {
+  const r = render(src);
+  t(name + " (chữ thường không có mã thô)", !RAW.test(r.text), r.text);
+  t(name + " (công thức hỏng hiện dạng chữ, không có mã)", r.plain.every((p) => !/\\[a-zA-Z]/.test(p)), r.plain.join(" | "));
+  t(name + " (điều kiện riêng)", more(r), JSON.stringify(r.fixed));
+  return r;
+}
+
+// 1. Bài AI chép lại từ ảnh (đúng ảnh người dùng báo lỗi 19/12/2026)
+noRaw("bài chép từ ảnh", R`a) Áp dụng định lí Pythagore cho tam giác ABC vuông tại A, ta có:
+BC^2 = AB^2 + AC^2 = 5^2 + 12^2 = 169, suy ra BC = 13 (cm).
+Ta có \tan \widehat{ACB} = \frac{AB}{AC} = \frac{5}{12}, suy ra \widehat{ACB} \approx 23^\circ.
+Tam giác ABC vuông tại A nên \cos C = \frac{AC}{BC}, suy ra BC \cdot \cos C = AC (1).
+Vậy BC \cdot \sin C \cdot \cos C = AK .`, (r) => r.ok.length >= 5 && r.plain.length === 0 && r.fixed.includes("suy ra $BC \\cdot \\cos C = AC$ (1)") && r.fixed.includes("$BC \\cdot \\sin C \\cdot \\cos C = AK$ ."));
+// 2. Nhận xét có gạch đầu dòng, in đậm
+noRaw("nhận xét theo ý", R`**Chấm theo ý:**
+- ✅ Tìm điều kiện x \ne 0: **0,25/0,25**
+- ❌ Giải phương trình x^2 - 4 = 0: **0/0,5**`, (r) => r.fixed.includes("- ✅ Tìm điều kiện $x \\ne 0$") && r.fixed.includes("**0,25/0,25**"));
+// 3. Nhãn a), b), danh sách, đơn vị
+noRaw("nhãn và đơn vị", R`a) $x = 1$; b) 26 592 000\text{ đồng}; c) S = 12 cm^2`, (r) => r.fixed.startsWith("a) $x = 1$; b) ") && r.fixed.includes("\\mathrm{cm}^2"));
+// 4. Số dấu $ lẻ (thiếu dấu đóng / thừa dấu)
+noRaw("thiếu dấu $ đóng", R`Ta có $A = |\sqrt{3} - 2| + 2 = 4.`);
+noRaw("thừa dấu $", R`Cho tam giác ABC có góc \widehat{A} = 30^\circ, AB = 6\text{ cm}$. Vẽ tia Bt sao cho \widehat{tBC} = 30^\circ.`, (r) => r.ok.length === 3 && r.ok.every((m) => !M.VN.test(m.replace(/\\text\{[^}]*\}/g, ""))));
+// 5. "\\" và "\n" bị ghi thành chữ
+noRaw("xuống dòng viết thành chữ", R`Ta có $x = 2$.\\Do đó $y = 3$.\nb) Tính tiếp`, (r) => r.fixed.includes("\nDo đó") && r.fixed.includes("\nb) Tính"));
+// 6. % trong công thức
+noRaw("phần trăm", R`được $60%$ công việc`, (r) => r.ok.includes("60\\%"));
+// 7. Công thức sai cú pháp: không vẽ được thì hiện dạng chữ dễ đọc
+noRaw("công thức hỏng", R`Kết quả $\frac{1}{2 + \sqrt{x}$ và $\foo{x} \widehat{ABC}$`, (r) => r.plain.length === 2 && r.plain.some((p) => p.includes("∠ABC")) && r.plain.includes("1/(2 + √x)"));
+// 8. Lệnh sót ngoài công thức mà bộ bọc bỏ qua
+noRaw("lệnh sót ngoài công thức", R`Xét góc\widehat{ABC}và đường cao`);
+// 9. Không được bọc nhầm chữ thường
+for (const s of ["Vậy x = 2.", "a) Tính độ dài BC (cm).", "Xem file de_thi.pdf nhé", "Đổi 45 phút = 0,75 giờ"]) {
+  const r = render(s);
+  t("không bọc nhầm: " + s, r.ok.length === 0 && r.plain.length === 0, r.fixed);
+}
+// 10. Đổi sang chữ dễ đọc
+const P = [[R`\frac{AB}{AC}`, "AB/AC"], [R`\widehat{ACB} \approx 23^\circ`, "∠ACB ≈ 23°"], [R`BC^2 = AB^2 + AC^2`, "BC² = AB² + AC²"],
+  [R`\sqrt{x+1} \le \dfrac{a+b}{2}`, "√(x+1) ≤ (a+b)/2"], [R`x_1 + x_2 = \sqrt[3]{8}`, "x₁ + x₂ = ³√8"], [R`x \in \mathbb{R}, x \ne 2`, "x ∈ ℝ, x ≠ 2"],
+  [R`\begin{cases} x + y = 5 \\ 2x - y = 1 \end{cases}`, "{ x + y = 5 ; 2x - y = 1 }"]];
+for (const [a, b] of P) t("toPlain " + a, M.toPlain(a) === b, M.toPlain(a) + " ≠ " + b);
+
+console.log(fail ? `${fail} ca sai.` : "Tất cả ca kiểm thử công thức đều đạt.");
+process.exit(fail ? 1 : 0);

@@ -68,11 +68,18 @@ function md(text) {
   let s = fixTex(text);
   s = s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_, a, b) => { maths.push([a ?? b, true]); return `@@M${maths.length - 1}@@`; });
   s = s.replace(/\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
+  // Lệnh LaTeX còn sót ngoài công thức (không bọc được): đổi sang chữ dễ đọc, không để lộ mã
+  if (window.MathText) s = s.replace(/[^\s@$]*\\[a-zA-Z][^\s@$]*/g, (t) => MathText.toPlain(t));
   let html = window.marked ? marked.parse(s, { breaks: true }) : esc(s).replace(/\n/g, "<br>");
   html = html.replace(/<script/gi, "&lt;script").replace(/ on\w+=/gi, " data-x=");
   return html.replace(/@@M(\d+)@@/g, (_, i) => {
     const [tex, display] = maths[+i];
-    try { return window.katex ? katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false, macros: KMACROS }) : esc(tex); } catch { return esc(tex); }
+    // Công thức hỏng (AI viết sai cú pháp) hoặc chưa tải được KaTeX: hiện dạng chữ dễ đọc thay vì mã LaTeX đỏ
+    const plain = () => `<span class="mathfb">${esc(window.MathText ? MathText.toPlain(tex) : tex)}</span>`;
+    try {
+      if (!window.katex) return plain();
+      return katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: false, macros: KMACROS });
+    } catch { return plain(); }
   });
 }
 const mdi = (t) => md(t).replace(/^<p>([\s\S]*)<\/p>\s*$/, "$1");
