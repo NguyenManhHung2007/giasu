@@ -159,7 +159,7 @@ async function getStudents(force) {
 
 // ---------- Khung trang ----------
 const NAV = {
-  teacher: [["home", "", "Tổng quan"], ["lop", "", "Các khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"]],
+  teacher: [["home", "", "Tổng quan"], ["lop", "", "Các khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"]],
   student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"]],
 };
 const NAV_SEC = {
@@ -398,7 +398,9 @@ async function assignPage() {
   view().innerHTML = loading();
   const [bank, students] = await Promise.all([getBank(), getStudents(true)]);
   const picked = [];
+  const libDoc = state.giaoDoc; state.giaoDoc = null; // bấm "Giao đề" ở thư viện đề thi
   view().innerHTML = `<div class="top"><h1>Giao bài mới</h1></div>
+  ${libDoc ? `<div class="card libdoc" id="ld"></div>` : ""}
   <div class="grid g2" style="align-items:start">
   <div>
     <div class="card"><label>Tên bài</label><input type="text" id="title" placeholder="vd: Ôn tập hệ phương trình – tuần 1">
@@ -417,7 +419,7 @@ async function assignPage() {
   <div>
     <div class="card"><h3>Giao đề từ Luyện đề</h3><p class="small muted" style="margin-top:0">Chọn một đề có sẵn: cả đề (kèm hình vẽ, đáp án, lời giải và điểm từng câu) được thêm vào bài ở cột bên trái. Học sinh làm như bài giao thường, nộp ảnh cả bài được.</p>
       <div class="row"><select id="exsel"><option value="">Đang tải danh sách đề…</option></select><button class="btn sm auto" id="exadd" disabled>Thêm cả đề</button></div></div>
-    <div class="card"><h3>Lấy câu hỏi từ file đề</h3><p class="small muted" style="margin-top:0">Tải lên PDF hoặc ảnh chụp đề (tối đa 10 trang). AI đọc đề, tách từng câu, tự giải đáp án và lời giải; câu có hình được cắt hình từ ảnh chụp. Các câu được thêm vào bài ở cột bên trái để thầy cô <b>xem lại và sửa</b> trước khi giao.</p>
+    <div class="card"><h3>Lấy câu hỏi từ file đề</h3><p class="small muted" style="margin-top:0">Tải lên PDF hoặc ảnh chụp đề (tối đa 10 trang). AI đọc đề, tách từng câu, lấy đáp án và lời giải có trong file (câu nào không có thì AI tự giải); câu có hình được cắt hình từ ảnh chụp. Các câu được thêm vào bài ở cột bên trái để thầy cô <b>xem lại và sửa</b> trước khi giao.</p>
       <div class="row"><label class="btn sm white auto" style="margin:0">Chọn file đề<input type="file" accept="image/*,application/pdf" multiple hidden id="xf"></label><button class="btn sm auto" id="xgo" disabled>AI đọc đề và thêm câu</button></div>
       <div class="pages" id="xp"></div></div>
     <div class="card"><h3>Lấy từ kho (${bank.length} câu)</h3>${bankFilterHTML()}<div class="row" style="margin-top:8px"><button class="btn sm ghost auto" id="rand">Chọn ngẫu nhiên 5 câu theo bộ lọc</button></div></div>
@@ -426,7 +428,7 @@ async function assignPage() {
   </div></div>`;
   const drawPicked = () => {
     $("#pc").textContent = picked.length;
-    $("#picked").innerHTML = picked.length ? picked.map((q, i) => `<div class="q"><div class="qh"><b>Câu ${i + 1}</b><span>${q.type === "trac_nghiem" ? '<span class="tag gray">trắc nghiệm</span>' : ""}${q.hasFigure && !q.image ? '<span class="tag warn" title="Đề gốc có hình nhưng chưa có ảnh hình">thiếu hình</span>' : ""}${q.source === "Tải lên từ file đề" ? '<span class="tag">từ file</span>' : ""}<button class="btn sm white" data-ed="${i}">Sửa</button> <button class="btn sm red" data-rm="${i}">Đóng</button></span></div><div class="md small">${md(q.question.length > 300 ? q.question.slice(0, 300) + "…" : q.question)}</div>${q.image ? `<img class="qimg sm" src="${q.image}">` : ""}${q.answer ? `<div class="small muted md">Đáp án${q.source === "Tải lên từ file đề" && !q.edited ? ' <span class="tag warn">AI tự giải, cần kiểm tra</span>' : ""}: ${mdi(q.answer.length > 120 ? q.answer.slice(0, 120) + "…" : q.answer)}</div>` : ""}</div>`).join("") : '<p class="muted">Bấm "Thêm" ở các câu bên phải, hoặc tải file đề lên.</p>';
+    $("#picked").innerHTML = picked.length ? picked.map((q, i) => `<div class="q"><div class="qh"><b>Câu ${i + 1}</b><span>${q.type === "trac_nghiem" ? '<span class="tag gray">trắc nghiệm</span>' : ""}${q.hasFigure && !q.image ? '<span class="tag warn" title="Đề gốc có hình nhưng chưa có ảnh hình">thiếu hình</span>' : ""}${String(q.id).startsWith("f_") ? '<span class="tag">từ file</span>' : ""}<button class="btn sm white" data-ed="${i}">Sửa</button> <button class="btn sm red" data-rm="${i}">Đóng</button></span></div><div class="md small">${md(q.question.length > 300 ? q.question.slice(0, 300) + "…" : q.question)}</div>${q.image ? `<img class="qimg sm" src="${q.image}">` : ""}${q.answer ? `<div class="small muted md">Đáp án${String(q.id).startsWith("f_") && !q.edited ? (q.answerFrom === "de" ? ' <span class="tag ok">theo đáp án của đề</span>' : ' <span class="tag warn">AI tự giải, cần kiểm tra</span>') : ""}: ${mdi(q.answer.length > 120 ? q.answer.slice(0, 120) + "…" : q.answer)}</div>` : ""}</div>`).join("") : '<p class="muted">Bấm "Thêm" ở các câu bên phải, hoặc tải file đề lên.</p>';
     $$("[data-rm]").forEach((b) => (b.onclick = () => { picked.splice(+b.dataset.rm, 1); drawPicked(); drawList(); }));
     $$("[data-ed]").forEach((b) => (b.onclick = () => editPicked(picked, +b.dataset.ed, () => { drawPicked(); drawList(); })));
   };
@@ -481,22 +483,29 @@ async function assignPage() {
     }
     ev.target.value = ""; drawX();
   };
+  // AI đọc các trang đề (ảnh hoặc PDF), tách câu, cắt hình từ ảnh trang rồi thêm vào bài
+  const extractInto = async (pages, name) => {
+    const { items, model } = await api("ai/extract", { body: { grade: curGrade(), pages, name } });
+    let cut = 0;
+    for (const q of items) {
+      const src = q.figurePage && pages[q.figurePage - 1];
+      if (q.hasFigure && q.figureBox && src && src.startsWith("data:image/")) { try { q.image = await cropImage(src, q.figureBox); cut++; } catch {} }
+      delete q.figurePage; delete q.figureBox;
+    }
+    picked.push(...items); drawPicked(); drawList();
+    const fromKey = items.filter((q) => q.answerFrom === "de").length;
+    return { items, model, cut, fromKey, noFig: items.filter((q) => q.hasFigure && !q.image).length };
+  };
+  const ansNote = (r) => r.fromKey === r.items.length ? "Đáp án lấy theo file đề." : r.fromKey ? `${r.fromKey} câu lấy đáp án theo file đề, ${r.items.length - r.fromKey} câu AI tự giải (${r.model}).` : `File không có đáp án, AI tự giải (${r.model}).`;
   $("#xgo").onclick = async () => {
     const b = $("#xgo"); b.disabled = true; b.innerHTML = '<span class="spin"></span> AI đang đọc đề (có thể mất 1 phút)…';
     try {
-      const items = await api("ai/extract", { body: { grade: curGrade(),  pages: xpages } });
-      let cut = 0;
-      for (const q of items) {
-        const src = q.figurePage && xpages[q.figurePage - 1];
-        if (q.hasFigure && q.figureBox && src && src.startsWith("data:image/")) { try { q.image = await cropImage(src, q.figureBox); cut++; } catch {} }
-        delete q.figurePage; delete q.figureBox;
-      }
-      picked.push(...items); drawPicked(); drawList();
-      const noFig = items.filter((q) => q.hasFigure && !q.image).length;
-      toast(`Đã thêm ${items.length} câu từ file${cut ? `, cắt được ${cut} hình` : ""}. ${noFig ? `${noFig} câu có hình cần thầy cô thêm ảnh hình (bấm Sửa). ` : ""}Thầy cô xem lại đáp án trước khi giao nhé.`, 8000);
+      const r = await extractInto(xpages);
+      toast(`Đã thêm ${r.items.length} câu từ file${r.cut ? `, cắt được ${r.cut} hình` : ""}. ${ansNote(r)} ${r.noFig ? `${r.noFig} câu có hình cần thầy cô thêm ảnh hình (bấm Sửa). ` : ""}Thầy cô xem lại đáp án trước khi giao nhé.`, 9000);
     } catch (e) { toast(e.message, 6000); }
     b.disabled = !xpages.length; b.textContent = "AI đọc đề và thêm câu";
   };
+  if (libDoc) libDocFlow(libDoc, { extractInto, ansNote });
   $("#send").onclick = async () => {
     const studentIds = $$(".stu").filter((c) => c.checked).map((c) => c.value);
     const ga = $("#g-ai").checked, gt = $("#g-tc").checked;
@@ -507,6 +516,126 @@ async function assignPage() {
     } catch (e) { toast(e.message); }
   };
   drawPicked(); drawList();
+}
+
+// ---------- Tài liệu, đề thi (giáo viên) và nút "Giao đề" ----------
+async function docsPage() {
+  const g = curGrade();
+  view().innerHTML = `<div class="top"><div><h1>Tài liệu, đề thi</h1><div class="top-sub">Toán ${g}, đổi khối ở thanh bên trái. Bấm <b>Giao đề</b> ở một file: AI đọc đề, tách từng câu, lấy đáp án có sẵn trong file (câu nào không có thì AI tự giải), rồi mở trang Giao bài mới để thầy cô xem lại và giao.</div></div></div>${docsHTML(g)}`;
+  bindDocs(g);
+}
+// Bấm "Giao đề" ở một file trong thư viện: chuyển sang trang Giao bài mới, trang đó đọc file
+window.giaoDe = (doc) => {
+  state.giaoDoc = doc;
+  if (curGrade() !== doc.g) { setGrade(doc.g); toast(`Đã chuyển sang khối ${doc.g}`); }
+  location.hash = "#/assign";
+};
+
+// Đọc PDF ngay trên trình duyệt (pdf.js, chỉ tải khi cần) để đổi từng trang thành ảnh:
+// AI đọc ảnh trang và trình duyệt cắt được hình vẽ của từng câu từ ảnh đó.
+const MAX_X_PAGES = 10; // số trang tối đa mỗi lần AI đọc (giới hạn của /api/ai/extract)
+let PDFJS;
+async function openPdf(url) {
+  if (!PDFJS) {
+    PDFJS = await import("/vendor/pdfjs/pdf.min.js");
+    PDFJS.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.js";
+  }
+  return PDFJS.getDocument({ url, wasmUrl: "/vendor/pdfjs/wasm/", isEvalSupported: false }).promise;
+}
+// Vẽ trang n ra ảnh JPEG, cạnh dài nhất là size px
+async function pdfPageImage(pdf, n, size) {
+  const page = await pdf.getPage(n);
+  const v = page.getViewport({ scale: 1 });
+  const vp = page.getViewport({ scale: size / Math.max(v.width, v.height) });
+  const c = document.createElement("canvas");
+  c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  await page.render({ canvas: c, viewport: vp, background: "#fff" }).promise;
+  page.cleanup();
+  const url = c.toDataURL("image/jpeg", size > 600 ? 0.85 : 0.7);
+  c.width = c.height = 0; // trả bộ nhớ ngay (điện thoại)
+  return url;
+}
+
+// Thẻ đầu trang Giao bài mới khi đến từ nút "Giao đề": mở file, (chọn trang nếu file dài), AI đọc và thêm câu vào bài
+async function libDocFlow(doc, { extractInto, ansNote }) {
+  const box = $("#ld");
+  const set = (html) => {
+    if (!document.contains(box)) return false; // thầy cô đã rời trang
+    box.innerHTML = `<div class="ldh"><div><span class="small muted">Đề từ thư viện, Toán ${doc.g}</span><h3>${esc(doc.t)}</h3></div><a class="btn sm white auto" href="#/tailieu">Chọn đề khác</a></div>${html}`;
+    return true;
+  };
+  const wait = (msg) => set(`<p class="ldst"><span class="spin"></span> ${msg}</p>`);
+  if (!$("#title").value.trim()) $("#title").value = doc.t.slice(0, 120);
+  if (!$("#desc").value.trim()) $("#desc").value = "Làm ra giấy, ghi rõ Câu 1, Câu 2a… rồi chụp ảnh nộp cả bài.";
+  wait(`Đang mở file${doc.n ? ` (${doc.n} trang)` : ""}…`);
+  let pdf;
+  try { pdf = await openPdf(doc.f); } catch (e) {
+    return set(`<p class="fb bad">Không mở được file này trên trình duyệt (${esc(e.message || "lỗi không rõ")}). Thầy cô bấm Tải về rồi dùng "Lấy câu hỏi từ file đề" ở dưới nhé.</p>`);
+  }
+  const n = pdf.numPages, all = Array.from({ length: n }, (_, i) => i + 1);
+  const thumbs = {};
+  const run = async (nums) => {
+    try {
+      const pages = [];
+      for (const [i, k] of nums.entries()) { if (!wait(`Đang chuẩn bị trang ${i + 1}/${nums.length}…`)) return; pages.push(await pdfPageImage(pdf, k, 2000)); }
+      if (!wait(`AI đang đọc ${nums.length} trang, tách từng câu và lấy đáp án (có thể mất 1–2 phút)…`)) return;
+      const r = await extractInto(pages, doc.t);
+      set(`<div class="fb ok">Đã thêm <b>${r.items.length} câu</b> vào bài${r.cut ? `, cắt được ${r.cut} hình` : ""}. ${esc(ansNote(r))}${r.noFig ? ` ${r.noFig} câu có hình chưa cắt được, thầy cô bấm Sửa để thêm ảnh hình.` : ""}</div>
+        <div class="row" style="margin-top:10px"><span class="small muted">Xem lại từng câu ở mục <a href="#picked" id="ldsee">Đã chọn</a>, chọn học sinh, hạn nộp rồi bấm Giao bài.</span>${n > MAX_X_PAGES ? `<button class="btn sm white auto" id="ldmore">Đọc thêm trang khác</button>` : ""}</div>`);
+      $("#ldsee").onclick = (e) => { e.preventDefault(); $("#picked").scrollIntoView({ behavior: "smooth", block: "start" }); };
+      $("#ldmore") && ($("#ldmore").onclick = () => choose([]));
+    } catch (e) {
+      if (!set(`<p class="fb bad">${esc(e.message)}</p><button class="btn sm" id="ldre">Thử lại</button>`)) return;
+      $("#ldre").onclick = () => (n > MAX_X_PAGES ? choose(nums) : run(nums));
+    }
+  };
+  // File dài hơn 10 trang: thầy cô chọn trang (ảnh thu nhỏ hiện dần khi cuộn tới)
+  const choose = (start) => {
+    const sel = new Set(start);
+    set(`<p class="small" style="margin:8px 0">File có <b>${n} trang</b>, mỗi lần AI đọc được tối đa ${MAX_X_PAGES} trang. Bấm vào trang để chọn trang đề, chọn thêm cả trang đáp án (nếu có) để AI lấy đáp án theo đề.</p>
+      <div class="row ldpick"><span class="small auto">Chọn nhanh từ trang</span><input type="number" id="ld1" min="1" max="${n}" value="1"><span class="small auto">đến</span><input type="number" id="ld2" min="1" max="${n}" value="${Math.min(n, MAX_X_PAGES)}"><button class="btn sm white auto" id="ldr">Chọn</button></div>
+      <div class="pages ldpages" id="ldp">${all.map((k) => `<button type="button" class="pg" data-p="${k}" aria-label="Trang ${k}">${thumbs[k] ? `<img src="${thumbs[k]}" alt="">` : ""}<span class="pgn">${k}</span></button>`).join("")}</div>
+      <div class="row" style="margin-top:10px"><button class="btn auto" id="ldgo"></button><span class="small muted auto" id="ldc"></span></div>`);
+    const sync = () => {
+      $$("#ldp .pg").forEach((b) => { const on = sel.has(+b.dataset.p); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      $("#ldgo").textContent = sel.size ? `AI đọc ${sel.size} trang đã chọn` : "Chọn trang để AI đọc";
+      $("#ldgo").disabled = !sel.size;
+      $("#ldc").textContent = sel.size ? "Trang " + [...sel].sort((a, b) => a - b).join(", ") : "";
+    };
+    $$("#ldp .pg").forEach((b) => (b.onclick = () => {
+      const k = +b.dataset.p;
+      if (sel.has(k)) sel.delete(k); else if (sel.size >= MAX_X_PAGES) return toast(`Mỗi lần AI đọc tối đa ${MAX_X_PAGES} trang`); else sel.add(k);
+      sync();
+    }));
+    $("#ldr").onclick = () => {
+      const a = Math.max(1, Math.min(n, +$("#ld1").value || 1)), b = Math.max(a, Math.min(n, +$("#ld2").value || a));
+      sel.clear();
+      for (let k = a; k <= b && sel.size < MAX_X_PAGES; k++) sel.add(k);
+      if (b - a + 1 > MAX_X_PAGES) toast(`Đã chọn ${MAX_X_PAGES} trang đầu (trang ${a}–${a + MAX_X_PAGES - 1})`);
+      sync();
+      $(`#ldp [data-p="${a}"]`).scrollIntoView({ block: "nearest" });
+    };
+    $("#ldgo").onclick = () => run([...sel].sort((a, b) => a - b));
+    sync();
+    // Ảnh thu nhỏ: vẽ lần lượt từng trang khi trang đó cuộn tới
+    const queue = [];
+    let busy = false;
+    const pump = async () => {
+      if (busy) return;
+      busy = true;
+      while (queue.length) {
+        const el = queue.shift();
+        if (!document.contains(el) || el.querySelector("img")) continue;
+        const k = +el.dataset.p;
+        try { thumbs[k] = thumbs[k] || (await pdfPageImage(pdf, k, 240)); el.insertAdjacentHTML("afterbegin", `<img src="${thumbs[k]}" alt="">`); } catch {}
+      }
+      busy = false;
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); pump(); } }), { root: $("#ldp"), rootMargin: "300px" });
+    $$("#ldp .pg").forEach((b) => b.querySelector("img") || io.observe(b));
+  };
+  if (n <= MAX_X_PAGES) run(all);
+  else choose(all.slice(0, MAX_X_PAGES));
 }
 
 // Vẽ hình đề (SVG) ra ảnh PNG để lưu kèm câu hỏi trong bài giao
@@ -961,7 +1090,7 @@ async function route() {
   const [page, a, b] = location.hash.slice(2).split("/");
   const T = state.me.role === "teacher";
   const routes = T
-    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) }
+    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) }
     : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), do: () => doPage(a), practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) };
   shell("");
   try { await (routes[page] || routes.home)(); } catch (e) { view().innerHTML = `<div class="card fb bad">${esc(e.message)}</div>`; }
