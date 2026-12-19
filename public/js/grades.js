@@ -63,7 +63,7 @@ async function bindDocs(g) {
 }
 
 // ---------- Chọn khối ----------
-const BRAND_MARK = `<span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L12 4l8 16H4z"/></svg></span>`;
+const BRAND_MARK = `<span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3M3 21h18" stroke-width="1.6" opacity=".45"/><path d="M5 4c2.5 14 11.5 14 14 0"/></svg></span>`;
 
 // Bốn khối lớp: chữ số lớn, chia bằng đường kẻ, không dùng thẻ
 function gradeCardsHTML(link = (g) => `#/lop/${g}`) {
@@ -104,53 +104,31 @@ async function gradesPage(g) {
 }
 
 // ---------- Trang chủ công khai (chưa đăng nhập) ----------
-// Trang vở mẫu: bài làm viết tay đã được thầy cô chấm bằng bút đỏ.
-const NOTEBOOK = `<figure class="vo" aria-label="Trang vở mẫu: bài tìm giao điểm của parabol và đường thẳng, được chấm 10 điểm">
-  <div class="diem" aria-hidden="true">10</div>
-  <p><u>Bài 3.</u></p>
-  <p class="de">Tìm giao điểm của (P): y = x² và (d): y = x + 2.</p>
-  <svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" style="float:right;margin:0 0 0 8px">
-    <g stroke="#24408f" fill="none" stroke-linecap="round">
-      <path d="M2 140H156M66 156V6" stroke-width="1.2"/>
-      <path d="M8.8 14.2Q66 265.8 123.2 14.2" stroke-width="1.9"/>
-      <path d="M3.6 150.4L133.6 20.4" stroke-width="1.6"/>
-      <path d="M40 114V140M118 36V140M66 36H118" stroke-width="0.9" stroke-dasharray="3 3"/>
-    </g>
-    <g fill="#24408f"><circle cx="40" cy="114" r="2.8"/><circle cx="118" cy="36" r="2.8"/></g>
-    <g fill="#24408f" font-family="Patrick Hand, cursive" font-size="15"><text x="24" y="110">A</text><text x="124" y="42">B</text><text x="56" y="154">O</text><text x="148" y="154">x</text><text x="71" y="12">y</text></g>
-  </svg>
-  <p>Hoành độ giao điểm là nghiệm của</p>
-  <p>x² = x + 2 <span class="sym">⇔</span> x² − x − 2 = 0</p>
-  <p><span class="sym">⇔</span> x = −1 hoặc x = 2<span class="tick" aria-hidden="true">✓</span></p>
-  <p>Vậy A(−1; 1), B(2; 4).<span class="tick" aria-hidden="true">✓</span></p>
-  <p class="loiphe">Đúng, trình bày gọn.</p>
-</figure>`;
-
 async function publicPage() {
   await loadGrades();
   const [page, a] = location.hash.slice(2).split("/");
   const header = `<header class="pubtop"><a href="#/" class="brand">${BRAND_MARK}<div>Dạy Tốt Học Tốt<small>Toán THCS lớp 6–9</small></div></a><nav aria-label="Các lớp">${GRADE_LIST.map((g) => `<a href="#/lop/${g}" class="${page === "lop" && +a === g ? "on" : ""}">Lớp ${g}</a>`).join("")}</nav>${page === "dang-nhap" ? "" : `<a class="btn sm login-btn" href="#/dang-nhap">Đăng nhập</a>`}</header>`;
   const foot = `<footer class="pubfoot">Dạy Tốt Học Tốt. Toán THCS theo SGK Kết nối tri thức với cuộc sống.</footer>`;
   if (page === "lop" && GRADE_LIST.includes(+a)) {
-    $("#app").innerHTML = `<div class="pub"><div class="board-band">${header}</div><main class="pubmain">${gradePageHTML(+a, false)}</main>${foot}</div>`;
+    $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain">${gradePageHTML(+a, false)}</main>${foot}</div>`;
     bindGradePage(+a);
     return scrollTo(0, 0);
   }
   if (page === "dang-nhap") {
-    $("#app").innerHTML = `<div class="pub"><div class="board-band">${header}</div><main class="pubmain"><div class="auth-wrap">${loginBoxHTML()}</div></main>${foot}</div>`;
+    $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain"><div class="auth-wrap">${loginBoxHTML()}</div></main>${foot}</div>`;
     bindLogin();
     return scrollTo(0, 0);
   }
-  $("#app").innerHTML = `<div class="pub"><div class="board-band">${header}
+  $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div>
+    <main class="pubmain">
     <section class="hero">
       <div>
         <h1>Làm bài ra giấy, chụp ảnh nộp, nhận lời chấm từng ý.</h1>
         <p>Bài tập và đề thi Toán lớp 6 đến lớp 9 theo SGK Kết nối tri thức. Thầy cô giao bài và biết em nào đã làm. Bài nộp được AI chấm ngay hoặc gửi thầy cô chấm.</p>
         <div class="hero-cta"><a class="btn" href="#/dang-nhap">Đăng nhập</a><a href="#/lop/9">Xem Toán 9</a></div>
       </div>
-      ${NOTEBOOK}
-    </section></div>
-    <main class="pubmain">
+      ${window.heroPlotHTML ? heroPlotHTML() : ""}
+    </section>
       <h2 class="sec-title">Chọn lớp</h2>
       ${gradeCardsHTML()}
       <div class="who">
@@ -168,5 +146,6 @@ async function publicPage() {
         </ul></section>
       </div>
     </main>${foot}</div>`;
+  window.bindHeroPlot && bindHeroPlot();
   scrollTo(0, 0);
 }

@@ -172,7 +172,7 @@ function shell(content) {
   let cur = location.hash.slice(2).split("/")[0] || "home";
   if (cur === "exam") cur = "exams";
   const secs = NAV_SEC[me.role] || {};
-  const logoSvg = `<span class="logo-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L12 4l8 16H4z"/><circle cx="12" cy="14" r="2" fill="currentColor" stroke="none"/></svg></span>`;
+  const logoSvg = `<span class="logo-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3M3 21h18" stroke-width="1.6" opacity=".45"/><path d="M5 4c2.5 14 11.5 14 14 0"/></svg></span>`;
   $("#app").innerHTML = `<div class="layout">
     <div class="mbar no-print">
       <a class="logo" href="#/home" style="padding:0">${logoSvg}<div>Dạy Tốt Học Tốt</div></a>
