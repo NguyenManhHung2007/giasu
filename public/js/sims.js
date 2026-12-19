@@ -1,4 +1,4 @@
-/* Mô phỏng tương tác cho Toán 9. Mỗi mô phỏng: {id, icon, title, mount(el, {md})}. */
+/* Mô phỏng tương tác lớp 9 (lớp 6–8 ở sims2.js). Mỗi mô phỏng: {id, icon, title, mount(el, {md})}. */
 (function () {
   const R = String.raw;
   const fmt = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : +x.toFixed(d)).toLocaleString("vi-VN");
@@ -240,5 +240,9 @@ ${Math.abs(v.h - 2 * v.r) < 1e-9 ? "✨ Bây giờ $h = 2r$: tỉ lệ thể tí
     el.querySelectorAll("input").forEach((i) => (i.oninput = draw)); draw();
   } });
 
+  // Mô phỏng lớp 9 theo chương SGK KNTT
+  const T9 = { parabola: "Hàm số y = ax² và phương trình bậc hai", linsys: "Phương trình và hệ phương trình bậc nhất hai ẩn", trig: "Hệ thức lượng trong tam giác vuông", circle: "Đường tròn", inscribed: "Đường tròn ngoại tiếp và nội tiếp", prob: "Xác suất", solids: "Hình trụ, hình nón, hình cầu", sqrt: "Căn bậc hai và căn bậc ba" };
+  SIMS.forEach((s) => { s.grades = [9]; s.topic = T9[s.id]; });
   window.SIMS = SIMS;
+  window.SIMKIT = { setup, axes, plot, dot, fmt };
 })();

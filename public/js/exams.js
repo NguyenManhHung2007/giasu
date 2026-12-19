@@ -157,7 +157,7 @@
     view().innerHTML = `<div class="ex-bar"><a href="#/exams" class="btn white sm">←</a><b class="ex-title">${esc(e.title)}</b><span class="ex-timer" id="tm">--:--</span><span class="small muted" id="done"></span><button class="btn ok sm" id="sub">📤 Nộp bài</button></div>
       <div class="card whole no-print">
         <div class="row"><div><h3 style="margin:0">📸 Nộp bài làm trên giấy</h3><div class="small muted">Làm bài ra giấy như thi thật, ghi rõ “Câu 1, Câu 2a…”, rồi chụp tất cả các trang (tối đa 12 trang, ảnh hoặc PDF). Không cần gõ công thức trên máy. Trắc nghiệm thì bấm chọn ngay trên đề.</div></div>
-        <label class="btn auto" style="margin:0">➕ Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
+        <label class="btn auto" style="margin:0">＋ Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
         <div class="pages" id="wp"></div>
       </div>
       ${hasHint ? `<label class="hint-sw no-print small"><input type="checkbox" id="hsw"${localStorage.getItem("exnohint") ? "" : " checked"}> 💡 Hiện nút <b>Công thức làm bài</b> dưới mỗi câu <span class="muted">(bỏ tích nếu muốn làm như thi thật)</span></label>` : ""}
