@@ -484,6 +484,12 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .chip:hover { border-color: var(--ink-2); }
 .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .docs h3.dk { margin: 20px 0 4px; font-size: 15.5px; }
+.docs h3.dk small { font-family: var(--num); font-weight: 400; font-size: 14px; }
+.docs .tabs .cnt { margin-left: 5px; font-family: var(--num); font-size: 13px; color: var(--muted); }
+.dfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.dfilter input { flex: 1 1 240px; width: auto; }
+.dfilter select { flex: 0 1 220px; width: auto; }
+.dmore { margin: 8px 0 2px; }
 .files { display: grid; }
 .file { display: flex; align-items: center; gap: 14px; padding: 10px 2px; border-bottom: 1px solid var(--rule); }
 .file:last-child { border-bottom: 0; }
