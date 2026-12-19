@@ -398,7 +398,7 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 56px; align-items: center; padding: 28px 0 64px; }
 .hero h1 { font-size: 52px; line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 20px; max-width: 12em; }
-.hero p { margin: 0 0 28px; max-width: 32em; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+.hero p { margin: 0 0 28px; max-width: 32em; font-size: 18px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .hero-cta .btn { padding: 12px 22px; font-size: 16px; }
 .hero-cta a:not(.btn) { color: var(--ink); font-weight: 500; }

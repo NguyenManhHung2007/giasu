@@ -135,8 +135,8 @@ async function publicPage() {
     <main class="pubmain">
     <section class="hero">
       <div>
-        <h1>Làm bài ra giấy, chụp ảnh nộp, nhận lời chấm từng ý.</h1>
-        <p>Bài tập và đề thi Toán lớp 6 đến lớp 9 theo SGK Kết nối tri thức. Thầy cô giao bài và biết em nào đã làm. Bài nộp được AI chấm ngay hoặc gửi thầy cô chấm.</p>
+        <h1>Học Toán cho hiểu,<br> làm bài cho chắc.</h1>
+        <p>Bài tập theo từng bài trong SGK Kết nối tri thức lớp&nbsp;6 đến lớp&nbsp;9, đề thi thật của nhiều trường, mô phỏng để thấy hình và đồ thị thay đổi. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
         <div class="hero-cta"><a class="btn" href="#/dang-nhap">Đăng nhập</a><a href="#/lop/9">Xem Toán 9</a></div>
         <p class="hero-tutor">Cần gia sư Toán, Lý, Tin? <a href="#lien-he" id="tolh">Liên hệ với mình</a></p>
       </div>
