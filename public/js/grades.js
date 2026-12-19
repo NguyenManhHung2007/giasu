@@ -104,6 +104,18 @@ async function gradesPage(g) {
 }
 
 // ---------- Trang chủ công khai (chưa đăng nhập) ----------
+// Thông tin liên hệ của người dạy, chỉ hiện ở trang chủ
+const TUTOR_CONTACT = `<section class="tutor" id="lien-he" aria-labelledby="tutor-h">
+  <div>
+    <h2 id="tutor-h">Cần gia sư Toán, Lý, Tin?</h2>
+    <p>Mình nhận dạy kèm Toán, Vật lý và Tin học. Phụ huynh và các em cần gia sư thì nhắn cho mình qua Facebook hoặc Zalo.</p>
+  </div>
+  <ul class="contact">
+    <li><a class="btn" href="https://fb.com/hungne2007" target="_blank" rel="noopener">Nhắn Facebook</a><span>fb.com/hungne2007</span></li>
+    <li><a class="btn white" href="https://zalo.me/0395309570" target="_blank" rel="noopener">Nhắn Zalo</a><span>0395 309 570</span></li>
+  </ul>
+</section>`;
+
 async function publicPage() {
   await loadGrades();
   const [page, a] = location.hash.slice(2).split("/");
@@ -126,6 +138,7 @@ async function publicPage() {
         <h1>Làm bài ra giấy, chụp ảnh nộp, nhận lời chấm từng ý.</h1>
         <p>Bài tập và đề thi Toán lớp 6 đến lớp 9 theo SGK Kết nối tri thức. Thầy cô giao bài và biết em nào đã làm. Bài nộp được AI chấm ngay hoặc gửi thầy cô chấm.</p>
         <div class="hero-cta"><a class="btn" href="#/dang-nhap">Đăng nhập</a><a href="#/lop/9">Xem Toán 9</a></div>
+        <p class="hero-tutor">Cần gia sư Toán, Lý, Tin? <a href="#lien-he" id="tolh">Liên hệ với mình</a></p>
       </div>
       ${window.heroPlotHTML ? heroPlotHTML() : ""}
     </section>
@@ -145,7 +158,9 @@ async function publicPage() {
           <li>Đọc bài AI chấm, sửa điểm và viết nhận xét.</li>
         </ul></section>
       </div>
+      ${TUTOR_CONTACT}
     </main>${foot}</div>`;
   window.bindHeroPlot && bindHeroPlot();
+  $("#tolh").onclick = (e) => { e.preventDefault(); $("#lien-he").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   scrollTo(0, 0);
 }
