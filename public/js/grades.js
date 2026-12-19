@@ -19,17 +19,26 @@ function curGrade() {
 function setGrade(g) { localStorage.setItem("grade", g); }
 
 // ---------- Thư viện đề thi và tài liệu (file PDF lưu ngay trên web, /tl/<lớp>/...) ----------
+// Danh mục mỗi khối ở /tl/<lớp>/index.json, mỗi dòng: g lớp, k loại, r vùng (hcm/hn/tinh/all), p tỉnh, y năm học bắt đầu (0 = không rõ), t tên, f đường dẫn, n số trang, s MB.
 const REGIONS = [["hcm", "TP.HCM"], ["hn", "Hà Nội"], ["tinh", "Tỉnh khác"], ["tl", "Tài liệu"]];
-const KINDS = { gk1: "Giữa học kì 1", ck1: "Cuối học kì 1", gk2: "Giữa học kì 2", ck2: "Cuối học kì 2", dc: "Đề cương ôn tập", ks: "Khảo sát chất lượng", hsg: "Học sinh giỏi", v10: "Thi vào lớp 10", tl: "Tài liệu học tập", tl10: "Ôn thi vào lớp 10" };
-let LIB = null;
-async function loadLib() {
-  if (!LIB) try { LIB = await (await fetch("/tl/index.json")).json(); } catch { LIB = []; }
-  return LIB;
+const KINDS = {
+  gk1: "Giữa học kì 1", ck1: "Cuối học kì 1", gk2: "Giữa học kì 2", ck2: "Cuối học kì 2", dc: "Đề cương ôn tập", ks: "Khảo sát chất lượng",
+  hsgt: "Học sinh giỏi cấp tỉnh, thành phố", hsg: "Học sinh giỏi cấp trường, xã, phường", v10: "Đề tuyển sinh vào lớp 10", v10c: "Tuyển sinh vào lớp 10 chuyên", v10t: "Thi thử vào lớp 10",
+  sgk: "Sách giáo khoa, sách bài tập Kết nối tri thức", tlk: "Tài liệu theo sách Kết nối tri thức", tl: "Chuyên đề, tài liệu học tập", tl10: "Ôn thi vào lớp 10",
+};
+const LIB = {};
+async function loadLib(g) {
+  if (!LIB[g]) try { LIB[g] = await (await fetch(`/tl/${g}/index.json`)).json(); } catch { LIB[g] = []; }
+  return LIB[g];
 }
+// Bỏ dấu để tìm "le quy don" vẫn ra "Lê Quý Đôn"
+const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+const yearLabel = (y) => `${y} – ${y + 1}`;
 function docsHTML(g) {
   return `<div class="card docs" id="docs"><h2>Đề thi và tài liệu Toán ${g}</h2>
-    <p class="small muted" style="margin-top:-6px">Bấm Xem để mở đề ngay trên web, hoặc Tải về để in.</p>
-    <div class="tabs" id="rg">${REGIONS.map(([k, t]) => `<button data-r="${k}" class="${k === "hcm" ? "on" : ""}">${t}</button>`).join("")}</div>
+    <p class="small muted" style="margin-top:-6px" id="dsum">Bấm Xem để mở đề ngay trên web, hoặc Tải về để in.</p>
+    <div class="tabs" id="rg">${REGIONS.map(([k, t]) => `<button data-r="${k}" class="${k === "hcm" ? "on" : ""}">${t}<small class="cnt"></small></button>`).join("")}</div>
+    <div class="dfilter"><input type="search" id="dq" placeholder="Tìm tên trường, xã, phường, tỉnh…" aria-label="Tìm file"><select id="dy" aria-label="Năm học"></select><select id="dp" aria-label="Tỉnh, thành phố" hidden></select></div>
     <div class="chips" id="kf"></div><div id="dl"><div class="muted small">Đang tải…</div></div></div>`;
 }
 function pdfViewer(f, title) {
@@ -42,23 +51,57 @@ function pdfViewer(f, title) {
   d.onclick = (e) => { if (e.target === d) close(); };
 }
 async function bindDocs(g) {
-  const all = (await loadLib()).filter((x) => x.g === g);
+  const all = await loadLib(g);
   if (!document.getElementById("docs")) return;
-  let reg = "hcm", kind = "";
+  all.forEach((x) => x._q || (x._q = fold(x.t + " " + x.p)));
+  const inReg = (x, r) => (r === "tl" ? x.r === "all" : x.r === r);
+  let reg = "hcm", kind = "", q = "", yr = "", prov = "";
+  const more = {}; // số file đang hiện ở từng loại
+  const STEP = 6;
   const mobile = matchMedia("(max-width: 700px)").matches;
+  $("#dsum").textContent = `${all.length.toLocaleString("vi-VN")} file PDF. Bấm Xem để mở ngay trên web, hoặc Tải về để in.`;
+  $$("#rg button").forEach((b) => { const n = all.filter((x) => inReg(x, b.dataset.r)).length; b.querySelector(".cnt").textContent = n ? " " + n : ""; });
+  const fileRow = (x) => `
+      <div class="file"><span class="fi">PDF</span><div class="fm"><b>${esc(x.t)}</b><small>${reg === "tinh" && x.p ? esc(x.p) + ", " : ""}${x.n} trang, ${String(x.s).replace(".", ",")} MB</small></div>
+      <div class="fa">${mobile ? `<a class="btn sm ghost" href="${x.f}" target="_blank" rel="noopener">Xem</a>` : `<button class="btn sm ghost" data-v="${x.f}" data-t="${esc(x.t)}">Xem</button>`}<a class="btn sm white" href="${x.f}" download>Tải về</a></div></div>`;
+  const fillSelects = () => {
+    const pool = all.filter((x) => inReg(x, reg));
+    const ys = [...new Set(pool.map((x) => x.y).filter(Boolean))].sort((a, b) => b - a);
+    if (yr && !ys.includes(+yr)) yr = "";
+    $("#dy").innerHTML = `<option value="">Mọi năm học</option>` + ys.map((y) => `<option value="${y}" ${+yr === y ? "selected" : ""}>Năm học ${yearLabel(y)}</option>`).join("");
+    $("#dy").hidden = ys.length < 2;
+    const ps = {};
+    pool.forEach((x) => x.p && (ps[x.p] = (ps[x.p] || 0) + 1));
+    const names = Object.keys(ps).sort((a, b) => a.localeCompare(b, "vi"));
+    if (prov && !ps[prov]) prov = "";
+    $("#dp").innerHTML = `<option value="">Mọi tỉnh, thành phố</option>` + names.map((p) => `<option value="${esc(p)}" ${p === prov ? "selected" : ""}>${esc(p)} (${ps[p]})</option>`).join("");
+    $("#dp").hidden = reg !== "tinh";
+  };
   const draw = () => {
-    const pool = all.filter((x) => (reg === "tl" ? x.r === "all" : x.r === reg));
+    const fq = fold(q).trim().split(/\s+/).filter(Boolean);
+    const pool = all.filter((x) => inReg(x, reg) && (!yr || x.y === +yr) && (!prov || x.p === prov) && fq.every((w) => x._q.includes(w)));
     const kinds = Object.keys(KINDS).filter((k) => pool.some((x) => x.k === k));
-    if (kind && !kinds.includes(kind)) kind = "";
-    $("#kf").innerHTML = kinds.length > 1 ? `<button class="chip ${kind ? "" : "on"}" data-k="">Tất cả</button>` + kinds.map((k) => `<button class="chip ${k === kind ? "on" : ""}" data-k="${k}">${KINDS[k]}</button>`).join("") : "";
+    const chipKinds = Object.keys(KINDS).filter((k) => all.some((x) => inReg(x, reg) && x.k === k));
+    if (kind && !chipKinds.includes(kind)) kind = "";
+    $("#kf").innerHTML = chipKinds.length > 1 ? `<button class="chip ${kind ? "" : "on"}" data-k="">Tất cả</button>` + chipKinds.map((k) => `<button class="chip ${k === kind ? "on" : ""}" data-k="${k}">${KINDS[k]}</button>`).join("") : "";
     $$("#kf .chip").forEach((b) => (b.onclick = () => { kind = b.dataset.k; draw(); }));
     const show = kinds.filter((k) => !kind || k === kind);
-    $("#dl").innerHTML = !pool.length ? '<div class="empty">Mục này chưa có file.</div>' : show.map((k) => `<h3 class="dk">${KINDS[k]}</h3><div class="files">${pool.filter((x) => x.k === k).map((x) => `
-      <div class="file"><span class="fi">PDF</span><div class="fm"><b>${esc(x.t)}</b><small>${reg === "tinh" ? esc(x.p) + ", " : ""}${x.n} trang, ${x.s} MB</small></div>
-      <div class="fa">${mobile ? `<a class="btn sm ghost" href="${x.f}" target="_blank" rel="noopener">Xem</a>` : `<button class="btn sm ghost" data-v="${x.f}" data-t="${esc(x.t)}">Xem</button>`}<a class="btn sm white" href="${x.f}" download>Tải về</a></div></div>`).join("")}</div>`).join("");
+    const lim = (k) => more[k] || (kind ? 30 : STEP);
+    $("#dl").innerHTML = !show.length ? `<div class="empty">${q || yr || prov ? "Không có file nào khớp. Thử bỏ bớt điều kiện lọc." : "Mục này chưa có file."}</div>` : show.map((k) => {
+      const list = pool.filter((x) => x.k === k), n = lim(k);
+      const rest = list.length - n;
+      return `<h3 class="dk">${KINDS[k]} <small class="muted">${list.length}</small></h3><div class="files">${list.slice(0, n).map(fileRow).join("")}</div>${rest > 0 ? `<button class="btn sm ghost dmore" data-m="${k}">Xem thêm ${Math.min(rest, 20)} file (còn ${rest})</button>` : ""}`;
+    }).join("");
     $$("#dl [data-v]").forEach((b) => (b.onclick = () => pdfViewer(b.dataset.v, b.dataset.t)));
+    $$("#dl [data-m]").forEach((b) => (b.onclick = () => { const k = b.dataset.m; more[k] = lim(k) + 20; draw(); }));
   };
-  $$("#rg button").forEach((b) => (b.onclick = () => { reg = b.dataset.r; kind = ""; $$("#rg button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+  const reset = () => { for (const k in more) delete more[k]; };
+  $$("#rg button").forEach((b) => (b.onclick = () => { reg = b.dataset.r; kind = ""; prov = ""; reset(); $$("#rg button").forEach((x) => x.classList.toggle("on", x === b)); fillSelects(); draw(); }));
+  let tq;
+  $("#dq").oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => { q = e.target.value; reset(); draw(); }, 150); };
+  $("#dy").onchange = (e) => { yr = e.target.value; reset(); draw(); };
+  $("#dp").onchange = (e) => { prov = e.target.value; reset(); draw(); };
+  fillSelects();
   draw();
 }
 
