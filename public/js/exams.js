@@ -136,7 +136,8 @@
     const answers = draft?.answers || {};
     const startedAt = draft?.startedAt || Date.now();
     const end = startedAt + e.duration * 60e3;
-    view().innerHTML = `<div class="ex-bar"><a href="#/exams" class="btn white sm" aria-label="Về danh sách đề">←</a><b class="ex-title">${esc(e.title)}</b><span class="ex-timer" id="tm">--:--</span><span class="small muted" id="done"></span><button class="btn ok sm" id="sub">Nộp bài</button></div>
+    view().innerHTML = `<div class="ex-bar"><a href="#/exams" class="btn white sm" aria-label="Về danh sách đề">←</a><b class="ex-title">${esc(e.title)}</b><span class="ex-timer" id="tm">--:--</span><span class="tag bad" id="lv" hidden></span><span class="small muted" id="done"></span><button class="btn ok sm" id="sub">Nộp bài</button></div>
+      ${T ? "" : `<p class="fb warn small proctor-note">Trong lúc làm bài, mỗi lần em rời khỏi trang (chuyển tab, mở ứng dụng khác) đều được ghi lại và gửi kèm bài nộp cho thầy cô. Bấm “Thêm trang” để chụp ảnh bài làm thì không tính.</p>`}
       <div class="card whole no-print">
         <div class="row"><div><h3 style="margin:0">Nộp bài làm trên giấy</h3><div class="small muted">Làm bài ra giấy như thi thật, ghi rõ “Câu 1, Câu 2a…”, rồi chụp tất cả các trang (tối đa 12 trang, ảnh hoặc PDF). Không cần gõ công thức trên máy. Trắc nghiệm thì bấm chọn ngay trên đề.</div></div>
         <label class="btn auto" style="margin:0">Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
@@ -176,6 +177,7 @@
     $$(".choice").forEach((b) => (b.onclick = () => { answers[b.dataset.key] = b.dataset.l; $$(`.choice[data-key="${b.dataset.key}"]`).forEach((x) => x.classList.toggle("sel", x === b)); save(); count(); }));
     $$(".ex-ans").forEach((t) => (t.oninput = () => { answers[t.dataset.key] = t.value; save(); count(); }));
     count();
+    const proc = T || !window.Proctor ? null : Proctor.start(`exam:${state.me.id}:${id}`, view().firstElementChild, { badge: $("#lv") });
     let submitted = false;
     const tick = () => {
       if (!$("#tm")) return clearInterval(timer);
@@ -191,12 +193,14 @@
       const gm = ga && gt ? "both" : ga ? "ai" : gt ? "teacher" : "self";
       const empty = S.filter((s) => !String(answers[s.key] || "").trim()).length;
       const label = { ai: "AI chấm", teacher: "gửi thầy cô chấm", both: "AI chấm ngay + gửi thầy cô chấm lại", self: "tự chấm" }[gm];
+      proc && proc.allow();
       if (!force && !confirm(pages.length ? `Nộp bài kèm ${pages.length} trang ảnh và ${label}?` : empty ? `Em chưa chụp ảnh bài làm và còn ${empty} ý chưa gõ/chọn. Vẫn nộp bài (${label})?` : `Nộp bài và ${label}?`)) return;
       submitted = true; clearInterval(timer);
       const btns = [$("#sub"), $("#sub2")]; btns.forEach((b) => { b.disabled = true; b.innerHTML = `<span class="spin"></span> ${gm === "ai" || gm === "both" ? (pages.length ? "AI đang đọc và chấm bài…" : "AI đang chấm…") : gm === "teacher" && pages.length ? "Đang tách bài theo câu…" : "Đang nộp…"}`; });
       try {
-        const r = await api(`exams/${id}`, { body: { action: "submit", answers, pages, mode: gm, startedAt, timeUsed: Math.round((Date.now() - startedAt) / 1000) } });
+        const r = await api(`exams/${id}`, { body: { action: "submit", answers, pages, mode: gm, startedAt, timeUsed: Math.round((Date.now() - startedAt) / 1000), proctor: proc ? proc.data() : undefined } });
         localStorage.removeItem(draftKey);
+        if (proc) { proc.clear(); Proctor.stop(); }
         if (r.xp) celebrate(r.newBadges || [], r.xp);
         if (r.attempt.status === "done" && r.attempt.score / r.attempt.total >= 0.8) confetti();
         if (T) { state.teacherAttempt = r.attempt; state.teacherPages = pages; reviewPage(ctx, r.exam, r.attempt, pages); history.replaceState(null, "", `#/exam/${id}/r/local`); }
@@ -267,7 +271,7 @@
     const S = slots(e), free = S.filter((s) => s.q.type !== "trac_nghiem");
     const auto = Object.values(att.auto || {}).reduce((a, x) => a + x, 0);
     view().innerHTML = `<div class="top"><div><a href="#/exams" class="btn white sm">← Luyện đề</a></div><h1 style="margin:0">${esc(d.student?.name || "")} – ${esc(e.title)}</h1></div>
-      <p class="muted small">Nộp ${new Date(att.submittedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}, làm trong ${mmss(att.timeUsed || 0)}. Trắc nghiệm đã chấm tự động (${pts(auto)}). ${att.gradedBy === "teacher" ? `<span class="tag ok">Thầy cô đã chấm: ${att.score}/${att.total}</span>` : att.ai?.score != null ? `<span class="tag">AI đã chấm: ${att.ai.score}/${e.totalPoints}</span> Ô điểm đang điền sẵn điểm AI; thầy cô sửa lại từng ý rồi bấm Lưu. Hai điểm được lưu riêng, điểm thầy cô là điểm chính thức.` : "Thầy cô cho điểm từng ý tự luận bên dưới; có thể bấm <b>AI chấm gợi ý</b> rồi sửa lại."}</p>
+      <p class="muted small">Nộp ${new Date(att.submittedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}, làm trong ${mmss(att.timeUsed || 0)}. ${window.Proctor ? Proctor.summary(att) : ""} Trắc nghiệm đã chấm tự động (${pts(auto)}). ${att.gradedBy === "teacher" ? `<span class="tag ok">Thầy cô đã chấm: ${att.score}/${att.total}</span>` : att.ai?.score != null ? `<span class="tag">AI đã chấm: ${att.ai.score}/${e.totalPoints}</span> Ô điểm đang điền sẵn điểm AI; thầy cô sửa lại từng ý rồi bấm Lưu. Hai điểm được lưu riêng, điểm thầy cô là điểm chính thức.` : "Thầy cô cho điểm từng ý tự luận bên dưới; có thể bấm <b>AI chấm gợi ý</b> rồi sửa lại."}</p>
       ${att.pageCount ? `<div class="fb info small">Học sinh nộp ${att.pageCount} trang ảnh. ${att.transcripts && Object.keys(att.transcripts).length ? "Máy đã tách và chép lại bài làm theo từng ý (kèm số trang) để thầy cô đối chiếu với ảnh gốc." : "Thầy cô xem ảnh để chấm."}</div><p></p>` : ""}
       ${ctx.pagesHTML(d.pages, "Ảnh bài làm của học sinh")}
       ${paper(e, "grade", { md, mdi, attempt: att })}

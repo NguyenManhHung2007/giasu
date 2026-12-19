@@ -252,7 +252,7 @@ async function teacherHome() {
       const st = a.status[s.id];
       if (!st) { const late = a.dueAt && Date.now() > new Date(a.dueAt); return `<td class="${late ? "late" : "miss"}">${late ? "Quá hạn" : "Chưa làm"}</td>`; }
       if (st.score == null) return `<td><a href="#/review/${a.id}/${s.id}">Chấm bài</a></td>`;
-      return `<td><a href="#/review/${a.id}/${s.id}" class="mark" title="Xem bài làm">${st.score}</a>${st.reviewed ? "" : ' <span class="tag gray">chưa xem</span>'}</td>`;
+      return `<td><a href="#/review/${a.id}/${s.id}" class="mark" title="Xem bài làm">${st.score}</a>${st.reviewed ? "" : ' <span class="tag gray">chưa xem</span>'}${st.leaves ? ` <span class="tag bad" title="Số lần rời trang khi làm bài">rời trang ${st.leaves} lần</span>` : ""}</td>`;
     }).join("")}</tr>`).join("")}</table></div>`}</div>
   <div class="grid g2">
     <div class="card"><h2>Xếp hạng theo XP</h2>${leaderTable(students.map((s) => ({ name: s.name, xp: s.stats?.xp || 0, streak: s.stats?.streak || 0, badges: s.stats?.badges?.length || 0 })).sort((a, b) => b.xp - a.xp).slice(0, 10))}</div>
@@ -639,7 +639,7 @@ async function reviewPage(aid, sid) {
   const stu = students.find((s) => s.id === sid);
   if (!sub) { view().innerHTML = '<div class="card empty">Học sinh chưa nộp bài.</div>'; return; }
   view().innerHTML = `<div class="top"><h1>${esc(stu?.name)} – ${esc(a.title)}</h1><div>${sub.ai ? `<span class="tag ${sub.reviewed ? "gray" : ""}" style="font-size:16px">AI: ${sub.ai.score}</span> ` : ""}${sub.reviewed ? `<span class="tag ok" style="font-size:18px">GV: ${sub.finalScore ?? sub.score} / 10</span>` : `<span class="tag warn">GV chưa chấm</span>`}</div></div>
-  <p class="muted small">Nộp lúc ${fmtDate(sub.submittedAt)} ${sub.late ? '<span class="tag bad">nộp muộn</span>' : ""}. ${sub.reviewed
+  <p class="muted small">Nộp lúc ${fmtDate(sub.submittedAt)} ${sub.late ? '<span class="tag bad">nộp muộn</span>' : ""}${window.Proctor ? " " + Proctor.summary(sub) : ""}. ${sub.reviewed
     ? "Thầy cô đã chấm bài này; có thể sửa lại." : tmode
     ? "<b>Chế độ giáo viên chấm:</b> trắc nghiệm đã tự chấm, các câu tự luận chờ thầy cô cho điểm (0–1 mỗi câu). Có thể bấm “AI chấm gợi ý” rồi sửa lại."
     : gmode === "both" ? "<b>AI chấm + giáo viên chấm:</b> học sinh đã thấy điểm AI. Ô điểm bên dưới đang điền sẵn điểm AI, thầy cô sửa lại rồi bấm Lưu; điểm thầy cô là điểm chính thức, điểm AI vẫn được giữ để so sánh."
@@ -727,7 +727,8 @@ async function doPage(aid) {
   if (sub) return showResult(a, sub, oldPages);
   const pages = [];
   const answers = a.questions.map((_, i) => ({ text: draft?.answers?.[i]?.text || "", choice: draft?.answers?.[i]?.choice || "", image: "" }));
-  view().innerHTML = `<div class="top"><h1>${esc(a.title)}</h1><span class="tag">${a.questions.length} câu</span></div>
+  view().innerHTML = `<div class="top"><h1>${esc(a.title)}</h1><span><span class="tag bad" id="lv" hidden></span> <span class="tag">${a.questions.length} câu</span></span></div>
+  <p class="fb warn small proctor-note">Trong lúc làm bài, mỗi lần em rời khỏi trang (chuyển tab, mở ứng dụng khác) đều được ghi lại và gửi kèm bài nộp cho thầy cô. Bấm chọn ảnh hoặc chụp ảnh bài làm thì không tính.</p>
   ${a.description ? `<div class="fb info">${esc(a.description)}</div><p></p>` : ""}
   <div class="card whole">
     <div class="row"><div><h3 style="margin:0">Nộp cả bài</h3><div class="small muted">Làm hết ra giấy rồi chụp tất cả các trang một lần (tối đa 12 trang, ảnh hoặc PDF). ${gradingOf(a) === "teacher" ? "Hệ thống tự tách bài theo từng câu để thầy cô chấm." : gradingOf(a) === "both" ? "AI tự tách bài theo từng câu và chấm luôn, sau đó thầy cô chấm lại." : "AI tự tách bài theo từng câu và chấm luôn."} Nhớ ghi rõ “Câu 1, Câu 2…” trên giấy nhé.</div></div>
@@ -769,15 +770,17 @@ async function doPage(aid) {
     }
     e.target.value = ""; drawPages();
   };
+  const proc = window.Proctor ? Proctor.start(`assign:${state.me.id}:${aid}`, view().firstElementChild, { badge: $("#lv") }) : null;
   let timer;
   function saveDraft() { clearTimeout(timer); timer = setTimeout(() => api("assignments/" + aid, { body: { draft: true, answers } }).catch(() => {}), 3000); }
   $("#submit").onclick = async () => {
     const empty = pages.length ? 0 : answers.filter((x) => !x.text.trim() && !x.choice && !x.image).length;
+    proc && proc.allow();
     if (!confirm(pages.length ? `Nộp cả bài gồm ${pages.length} trang ảnh? Sau khi nộp sẽ không sửa được.` : empty ? `Còn ${empty} câu chưa làm. Vẫn nộp?` : "Nộp bài? Sau khi nộp sẽ không sửa được.")) return;
     clearTimeout(timer);
     const b = $("#submit"); b.disabled = true;
     b.innerHTML = `<span class="spin"></span> ${pages.length ? (gradingOf(a) === "teacher" ? "Đang tách bài theo câu…" : "AI đang đọc và chấm bài…") : gradingOf(a) === "teacher" ? "Đang nộp…" : "AI đang chấm…"}`;
-    try { const r = await api("assignments/" + aid, { body: { answers, pages } }); celebrate(r.newBadges, r.xp); if (r.submission.score >= 8) confetti(); showResult(r.assignment, r.submission, r.pages); } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Nộp bài"; }
+    try { const r = await api("assignments/" + aid, { body: { answers, pages, proctor: proc ? proc.data() : undefined } }); if (proc) { proc.clear(); Proctor.stop(); } celebrate(r.newBadges, r.xp); if (r.submission.score >= 8) confetti(); showResult(r.assignment, r.submission, r.pages); } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Nộp bài"; }
   };
 }
 
@@ -951,6 +954,7 @@ new MutationObserver(() => document.querySelectorAll("textarea.ans, textarea.ex-
 const EXCTX = { curGrade, docsHTML, bindDocs, api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages };
 async function route() {
   window.syncGuard && syncGuard();
+  window.Proctor && Proctor.stop();
   if (!state.me) return publicPage();
   TOPICS = gInfo(curGrade()).topics;
   const [page, a, b] = location.hash.slice(2).split("/");

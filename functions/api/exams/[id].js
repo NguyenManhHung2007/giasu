@@ -102,7 +102,7 @@ export async function onRequestPost({ request, env, params }) {
     if (sess.role !== "student" && (mode === "teacher" || mode === "both")) mode = "ai";
     const useAI = mode === "ai" || mode === "both";
     const att = { id: uid(8), examId: e.id, answers, auto, scores: { ...auto }, status: "selfcheck", mode, pageCount: pages.length,
-      startedAt: b.startedAt || null, submittedAt: Date.now(), timeUsed: Math.max(0, Math.min(36000, +b.timeUsed || 0)) };
+      startedAt: b.startedAt || null, submittedAt: Date.now(), timeUsed: Math.max(0, Math.min(36000, +b.timeUsed || 0)), ...proctorOf(b) };
     const hasFree = S.some((s) => s.q.type !== "trac_nghiem");
     const hasWork = pages.length || S.some((s) => s.q.type !== "trac_nghiem" && answers[s.key].trim());
     if (mode !== "self" && hasFree && hasWork) {
@@ -209,4 +209,11 @@ export async function onRequestPost({ request, env, params }) {
     return json({ attempt: att, xp, newBadges });
   }
   return bad("Thiếu action.");
+}
+
+// Số lần rời trang khi làm bài (do trình duyệt của học sinh đếm, xem public/js/proctor.js)
+function proctorOf(b) {
+  const p = b && b.proctor;
+  if (!p || typeof p !== "object") return {};
+  return { leaves: Math.max(0, Math.min(999, Math.floor(+p.leaves || 0))), away: Math.max(0, Math.min(36000, Math.round((+p.awayMs || 0) / 1000))) };
 }

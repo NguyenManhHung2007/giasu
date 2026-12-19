@@ -546,6 +546,14 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
   .file .fa .btn { flex: 1; }
   .msg { max-width: 92%; }
 }
+/* Cảnh báo rời trang khi làm bài (js/proctor.js) */
+[hidden] { display: none !important; }
+.proctor-warn { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(20, 33, 61, 0.55); }
+.proctor-warn > div { width: min(440px, 100%); padding: 24px 24px 20px; background: var(--paper); border-radius: 16px; border-top: 6px solid var(--bad); box-shadow: 0 24px 60px -20px rgba(20, 33, 61, 0.5); }
+.proctor-warn h2 { margin: 0 0 8px; font-size: 21px; }
+.proctor-warn p { margin: 0 0 18px; color: var(--ink-2); line-height: 1.55; }
+.proctor-note { margin: 0 0 14px; }
+
 /* Chặn bôi đen, chép nội dung với khách và học sinh (lớp .guard do js/guard.js gắn); ô nhập vẫn bôi đen được */
 html.guard body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 html.guard :is(input, textarea, select, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }

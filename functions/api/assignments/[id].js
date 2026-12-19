@@ -72,7 +72,7 @@ export async function onRequestPost({ request, env, params }) {
   } else grading = teacherMode ? gradeLocalOnly(a.questions, answers) : await gradeAnswers(env, a.questions, answers);
   const score = total(a, grading);
   const sub = { answers: finalAnswers, grading, score, mode: modeOf(a), pageCount: pages.length, splitError: splitError || undefined,
-    submittedAt: Date.now(), late: a.dueAt ? Date.now() > new Date(a.dueAt).getTime() : false };
+    submittedAt: Date.now(), late: a.dueAt ? Date.now() > new Date(a.dueAt).getTime() : false, ...proctorOf(b) };
   if (!teacherMode && !splitError) sub.ai = { grading: clone(grading), score, at: Date.now() };
   if (pages.length) await putJSON(env, `subpages:${a.id}:${sess.id}`, pages);
   const xp = teacherMode ? 20 : Math.round(20 + score * 8);
@@ -148,4 +148,11 @@ export async function onRequestDelete({ request, env, params }) {
   await putJSON(env, "assignments", list.filter((x) => x.id !== params.id));
   if (a) await Promise.all(a.studentIds.flatMap((sid) => [env.DB.delete(`sub:${a.id}:${sid}`), env.DB.delete(`subpages:${a.id}:${sid}`)]));
   return json({ ok: true });
+}
+
+// Số lần rời trang khi làm bài (do trình duyệt của học sinh đếm, xem public/js/proctor.js)
+function proctorOf(b) {
+  const p = b && b.proctor;
+  if (!p || typeof p !== "object") return {};
+  return { leaves: Math.max(0, Math.min(999, Math.floor(+p.leaves || 0))), away: Math.max(0, Math.min(36000, Math.round((+p.awayMs || 0) / 1000))) };
 }
