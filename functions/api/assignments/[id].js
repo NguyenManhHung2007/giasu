@@ -1,6 +1,7 @@
 import { json, bad, readBody, getJSON, putJSON, getSession, requireRole, addXP, awardBadges } from "../../_lib.js";
 import { strip } from "../bank.js";
 import { gradeAnswers, gradeLocalOnly, gradeWhole } from "../../_grade.js";
+import { canSeeAssignment } from "../../_accounts.js";
 
 const findA = async (env, id) => (await getJSON(env, "assignments", [])).find((a) => a.id === id);
 const total = (a, grading) => {
@@ -31,6 +32,7 @@ export async function onRequestGet({ request, env, params }) {
   const a = await findA(env, params.id);
   if (!a) return bad("Không tìm thấy bài.", 404);
   if (sess.role === "teacher") {
+    if (!canSeeAssignment(sess, a)) return bad("Bài này do giáo viên khác giao.", 403);
     const sid = new URL(request.url).searchParams.get("student");
     if (sid) return json({ assignment: a, submission: await getJSON(env, `sub:${a.id}:${sid}`), pages: await getJSON(env, `subpages:${a.id}:${sid}`, []) });
     return json({ assignment: a });
@@ -92,6 +94,7 @@ export async function onRequestPut({ request, env, params }) {
   const sess = await getSession(request, env);
   if (!requireRole(sess, "teacher")) return bad("Chỉ giáo viên.", 403);
   const a = await findA(env, params.id);
+  if (a && !canSeeAssignment(sess, a)) return bad("Bài này do giáo viên khác giao.", 403);
   const b = await readBody(request);
   const key = `sub:${params.id}:${b.studentId}`;
   const sub = await getJSON(env, key);
@@ -136,6 +139,8 @@ export async function onRequestPut({ request, env, params }) {
 export async function onRequestDelete({ request, env, params }) {
   const sess = await getSession(request, env);
   if (!requireRole(sess, "teacher")) return bad("Chỉ giáo viên.", 403);
+  const own = await findA(env, params.id);
+  if (own && !canSeeAssignment(sess, own)) return bad("Bài này do giáo viên khác giao.", 403);
   const url = new URL(request.url);
   const sid = url.searchParams.get("student");
   if (sid) { // cho HS làm lại

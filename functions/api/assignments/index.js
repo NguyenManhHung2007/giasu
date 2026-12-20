@@ -1,4 +1,5 @@
 import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole } from "../../_lib.js";
+import { canSeeAssignment, canSeeStudent } from "../../_accounts.js";
 
 // Cách chấm: "ai" | "teacher" | "both" (AI chấm ngay + giáo viên chấm lại, lưu cả hai điểm)
 const modeOf = (a) => (a.grading === "teacher" || a.grading === "both" ? a.grading : "ai");
@@ -10,7 +11,7 @@ export async function onRequestGet({ request, env }) {
   if (!sess) return bad("Cần đăng nhập.", 401);
   const list = await getJSON(env, "assignments", []);
   if (sess.role === "teacher") {
-    const out = await Promise.all(list.map(async (a) => {
+    const out = await Promise.all(list.filter((a) => canSeeAssignment(sess, a)).map(async (a) => {
       const subs = await Promise.all(a.studentIds.map((sid) => getJSON(env, `sub:${a.id}:${sid}`)));
       const status = {};
       a.studentIds.forEach((sid, i) => {
@@ -43,9 +44,13 @@ export async function onRequestPost({ request, env }) {
   if (!b.title?.trim()) return bad("Thiếu tên bài.");
   if (!Array.isArray(b.questions) || !b.questions.length) return bad("Chưa chọn câu hỏi nào.");
   if (!Array.isArray(b.studentIds) || !b.studentIds.length) return bad("Chưa chọn học sinh.");
+  const students = await getJSON(env, "students", []);
+  const ok = new Set(students.filter((s) => canSeeStudent(sess, s)).map((s) => s.id));
+  b.studentIds = b.studentIds.filter((id) => ok.has(id));
+  if (!b.studentIds.length) return bad("Chưa chọn học sinh.");
   const a = {
     id: uid(8), title: b.title.trim().slice(0, 120), description: (b.description || "").slice(0, 1000),
-    dueAt: b.dueAt || null, createdAt: Date.now(), studentIds: b.studentIds, grading: ["teacher", "both"].includes(b.grading) ? b.grading : "ai",
+    dueAt: b.dueAt || null, createdAt: Date.now(), teacherId: sess.uid, studentIds: b.studentIds, grading: ["teacher", "both"].includes(b.grading) ? b.grading : "ai",
     questions: b.questions.slice(0, 50).map((q) => ({
       id: q.id || uid(6), question: q.question, type: q.type, choices: q.choices || [], answer: q.answer || "", solution: q.solution || "",
       topic: q.topic || "", difficulty: q.difficulty || 1, hasFigure: !!q.hasFigure, source: q.source || "", points: +q.points || 1,
