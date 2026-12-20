@@ -1,4 +1,5 @@
 import { json, bad, getJSON, getSession } from "../../_lib.js";
+import { canSeeStudent } from "../../_accounts.js";
 import EXAMS from "../../_data/exams.js";
 
 const meta = (e) => ({ grade: e.grade || 9, id: e.id, title: e.title, group: e.group, source: e.source, duration: e.duration, totalPoints: e.totalPoints,
@@ -17,7 +18,7 @@ export async function onRequestGet({ request, env }) {
         waiting: atts.find((a) => a.examId === e.id && (a.status === "teacher" || a.teacherPending))?.id || null };
     }));
   }
-  const students = await getJSON(env, "students", []);
+  const students = (await getJSON(env, "students", [])).filter((s) => canSeeStudent(sess, s));
   const results = await Promise.all(students.map(async (s) => ({ id: s.id, name: s.name,
     attempts: (await getJSON(env, `examatt:${s.id}`, [])).filter((a) => a.status === "done").map(({ id, examId, score, total, finishedAt, timeUsed }) => ({ id, examId, score, total, finishedAt, timeUsed })) })));
   // Bài HS gửi thầy cô chấm

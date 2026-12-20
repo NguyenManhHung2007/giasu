@@ -1,0 +1,17 @@
+# Mỗi lần sửa code hoặc dữ liệu: kiểm tra công thức không bao giờ hiện mã LaTeX thô.
+# - test_mathtext: bộ sửa công thức (public/js/mathtext.js) xử lý đúng các kiểu chữ AI hay viết sai
+# - check_math: rà toàn bộ kho câu, đề Luyện đề, sổ công thức
+name: Kiểm tra công thức
+on:
+  push:
+  pull_request:
+jobs:
+  check-math:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/test_mathtext.mjs
+      - run: node scripts/check_math.mjs

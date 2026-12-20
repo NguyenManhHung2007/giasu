@@ -1,4 +1,5 @@
 import { studentGrade } from "./_grades.js";
+import { getSettings, getTeachers, permsOf, OWNER } from "./_accounts.js";
 // Tiện ích dùng chung cho các API (chạy trên Cloudflare Pages Functions).
 // Dữ liệu lưu trong KV binding tên DB. Key Gemini nằm trong biến bí mật GEMINI_API_KEY.
 
@@ -52,13 +53,20 @@ async function hmac(env, data) {
 }
 
 export async function makeSessionCookie(env, payload, days = 30) {
-  const body = b64u(enc.encode(JSON.stringify({ ...payload, exp: Date.now() + days * 864e5 })));
+  const body = b64u(enc.encode(JSON.stringify({ ...payload, iat: Date.now(), exp: Date.now() + days * 864e5 })));
   const token = body + "." + (await hmac(env, body));
   return `sess=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${days * 86400}`;
 }
 export const clearCookie = "sess=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
 
-export async function getSession(request, env) {
+// Phiên đăng nhập. Mỗi lần gọi đều đọc lại tài khoản: tài khoản bị khoá/xoá thì phiên mất hiệu lực ngay.
+// sess.perms: quyền thực tế; sess.admin: quản trị viên; sess.uid: id giáo viên (phiên cũ không có uid là tài khoản chủ).
+const sessMemo = new WeakMap();
+export function getSession(request, env) {
+  if (!sessMemo.has(request)) sessMemo.set(request, readSession(request, env));
+  return sessMemo.get(request);
+}
+async function readSession(request, env) {
   const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)sess=([^;]+)/);
   if (!m) return null;
   const [body, sig] = m[1].split(".");
@@ -66,14 +74,30 @@ export async function getSession(request, env) {
   try {
     const p = JSON.parse(new TextDecoder().decode(fromB64u(body)));
     if (p.exp < Date.now()) return null;
+    const settings = await getSettings(env);
     if (p.role === "student") {
       const students = await getJSON(env, "students", []);
       const s = students.find((x) => x.id === p.id);
-      if (!s) return null;
+      if (!s || (s.status && s.status !== "active")) return null;
+      if (s.pwAt && (p.iat || 0) < s.pwAt) return null;
       p.name = s.name;
       p.grade = studentGrade(s);
+      p.teacherId = s.teacherId || OWNER;
+      p.perms = permsOf(s, "student", settings);
+      return p;
     }
-    return p;
+    if (p.role === "teacher") {
+      const t = (await getTeachers(env)).find((x) => x.id === (p.uid || OWNER));
+      if (!t || t.status !== "active") return null;
+      // Phiên cũ tạo trước khi có mật khẩu mới: đổi mật khẩu thì các phiên cũ hết hạn
+      if (t.pwAt && (p.iat || 0) < t.pwAt) return null;
+      p.uid = t.id;
+      p.name = t.name;
+      p.admin = t.role === "admin";
+      p.perms = permsOf(t, "teacher", settings);
+      return p;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -88,6 +112,7 @@ export async function readBody(request) {
 }
 
 export const requireRole = (sess, ...roles) => sess && roles.includes(sess.role);
+export const can = (sess, perm) => !!(sess && sess.perms && sess.perms[perm]);
 
 // ---------- Gemini ----------
 // flash-lite: nhanh, hạn mức miễn phí cao nhất; các model sau chỉ dùng khi model trước quá tải/hết hạn mức.

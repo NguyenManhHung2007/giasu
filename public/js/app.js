@@ -68,11 +68,18 @@ function md(text) {
   let s = fixTex(text);
   s = s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_, a, b) => { maths.push([a ?? b, true]); return `@@M${maths.length - 1}@@`; });
   s = s.replace(/\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
+  // Lệnh LaTeX còn sót ngoài công thức (không bọc được): đổi sang chữ dễ đọc, không để lộ mã
+  if (window.MathText) s = s.replace(/[^\s@$]*\\[a-zA-Z][^\s@$]*/g, (t) => MathText.toPlain(t));
   let html = window.marked ? marked.parse(s, { breaks: true }) : esc(s).replace(/\n/g, "<br>");
   html = html.replace(/<script/gi, "&lt;script").replace(/ on\w+=/gi, " data-x=");
   return html.replace(/@@M(\d+)@@/g, (_, i) => {
     const [tex, display] = maths[+i];
-    try { return window.katex ? katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false, macros: KMACROS }) : esc(tex); } catch { return esc(tex); }
+    // Công thức hỏng (AI viết sai cú pháp) hoặc chưa tải được KaTeX: hiện dạng chữ dễ đọc thay vì mã LaTeX đỏ
+    const plain = () => `<span class="mathfb">${esc(window.MathText ? MathText.toPlain(tex) : tex)}</span>`;
+    try {
+      if (!window.katex) return plain();
+      return katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: false, macros: KMACROS });
+    } catch { return plain(); }
   });
 }
 const mdi = (t) => md(t).replace(/^<p>([\s\S]*)<\/p>\s*$/, "$1");
@@ -149,13 +156,26 @@ async function getStudents(force) {
 
 // ---------- Khung trang ----------
 const NAV = {
-  teacher: [["home", "", "Tổng quan"], ["lop", "", "Các khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"]],
-  student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"]],
+  teacher: [["home", "", "Tổng quan"], ["lop", "", "Các khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"], ["admin", "", "Quản trị"], ["account", "", "Tài khoản"]],
+  student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"], ["account", "", "Tài khoản"]],
 };
 const NAV_SEC = {
-  teacher: { home: "Quản lý lớp", bank: "Kho học liệu & AI", exams: "Luyện tập & Công cụ" },
+  teacher: { home: "Quản lý lớp", bank: "Kho học liệu & AI", exams: "Luyện tập & Công cụ", admin: "Quản trị web" },
   student: { home: "Học tập", sims: "Công cụ & Thi đua" },
 };
+// Mục nào cần quyền gì (quản trị viên bật/tắt ở trang Quản trị). Thiếu quyền thì ẩn khỏi menu.
+const PAGE_PERM = {
+  teacher: { assignments: "assign", assign: "assign", review: "assign", generate: "ai_tools", chat: "ai_tools" },
+  student: { exams: "exams", exam: "exams", practice: "practice", chat: "ai_chat", rank: "rank" },
+};
+const canUse = (page) => {
+  const me = state.me;
+  if (!me) return false;
+  if (page === "admin") return !!me.admin;
+  const need = (PAGE_PERM[me.role] || {})[page];
+  return !need || !me.perms || !!me.perms[need];
+};
+const can = (perm) => !state.me?.perms || !!state.me.perms[perm];
 
 function shell(content) {
   const me = state.me;
@@ -172,10 +192,10 @@ function shell(content) {
     <aside class="side" id="side">
       <a class="logo" href="#/home">${logoSvg}<div>Dạy Tốt Học Tốt<small>Toán THCS lớp 6–9</small></div></a>
       ${me.role === "teacher" ? `<div class="gsw"><span>Khối đang dạy</span><div>${GRADE_LIST.map((g) => `<button data-sg="${g}" class="${curGrade() === g ? "on" : ""}">${g}</button>`).join("")}</div></div>` : `<a class="gsw stu" href="#/lop/${curGrade()}">Đang học <b>Lớp ${curGrade()}</b></a>`}
-      <nav class="nav">${NAV[me.role].map(([k, i, t]) => `${secs[k] ? `<div class="nav-sec">${secs[k]}</div>` : ""}<a href="#/${k}" class="${cur === k ? "on" : ""}"${cur === k ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+      <nav class="nav">${(() => { const seen = new Set(); return NAV[me.role].filter(([k]) => canUse(k)).map(([k, i, t]) => { const sec = secs[k] && !seen.has(secs[k]) ? (seen.add(secs[k]), `<div class="nav-sec">${secs[k]}</div>`) : ""; const n = k === "admin" ? (me.pendingTeachers || 0) + (me.pendingStudents || 0) : k === "students" && !me.admin ? me.pendingStudents || 0 : 0; return `${sec}<a href="#/${k}" class="${cur === k ? "on" : ""}"${cur === k ? ' aria-current="page"' : ""}>${t}${n ? ` <span class="cnt-badge" title="Chờ duyệt">${n}</span>` : ""}</a>`; }).join(""); })()}</nav>
       <div class="me">
         <div class="me-info">
-          <div style="min-width:0"><span class="me-name">${esc(me.name || (me.role === "teacher" ? "Giáo viên" : "Học sinh"))}</span><span class="me-role">${me.role === "teacher" ? `Giáo viên, khối ${curGrade()}` : `Học sinh lớp ${curGrade()}`}</span></div>
+          <a href="#/account" class="me-link" title="Tài khoản"><span class="me-name">${esc(me.name || (me.role === "teacher" ? "Giáo viên" : "Học sinh"))}</span><span class="me-role">${me.role === "teacher" ? `${me.admin ? "Quản trị viên" : "Giáo viên"}, khối ${curGrade()}` : `Học sinh lớp ${curGrade()}`}</span></a>
         </div>
         <a href="#" id="logout">Đăng xuất</a>
       </div>
@@ -191,45 +211,21 @@ function shell(content) {
 }
 const view = () => $("#view");
 
-// ---------- Đăng nhập ----------
-function loginBoxHTML() {
-  return `<h1>Đăng nhập</h1>
-    <p class="muted" style="margin:6px 0 0">Học sinh nhập mã thầy cô đưa. Thầy cô đăng nhập bằng mật khẩu.</p>
-    <div class="card">
-      <div class="tabs" id="lt"><button data-r="student" class="on">Học sinh</button><button data-r="teacher">Giáo viên</button></div>
-      <form id="f"></form>
-    </div>`;
-}
-async function bindLogin() {
-  const st = await api("auth");
-  let role = "student";
-  const render = () => {
-    $$("#lt button").forEach((b) => b.classList.toggle("on", b.dataset.r === role));
-    $("#f").innerHTML = role === "student"
-      ? `<label>Mã học sinh (giáo viên đưa cho em)</label><input type="text" name="code" placeholder="vd: a7k2mq" autocomplete="off" autofocus><p></p><button class="btn" style="width:100%">Vào học</button>`
-      : st.teacherSetup
-        ? `<label>Mật khẩu giáo viên</label><input type="password" name="password" autofocus><p></p><button class="btn" style="width:100%">Đăng nhập</button>`
-        : `<p class="fb info">Lần đầu sử dụng: hãy đặt tên và mật khẩu cho tài khoản giáo viên.</p><label>Tên hiển thị</label><input type="text" name="name" placeholder="vd: Thầy Mạnh"><label>Mật khẩu mới (ít nhất 6 ký tự)</label><input type="password" name="password"><p></p><button class="btn" style="width:100%">Tạo tài khoản giáo viên</button>`;
-  };
-  $$("#lt button").forEach((b) => (b.onclick = (e) => { e.preventDefault(); role = b.dataset.r; render(); }));
-  render();
-  $("#f").onsubmit = async (e) => {
-    e.preventDefault();
-    const fd = Object.fromEntries(new FormData(e.target));
-    try { await api("auth", { body: { role, ...fd } }); location.hash = "#/home"; boot(); } catch (err) { toast(err.message); }
-  };
-}
+// Đăng nhập, đăng ký, quên mật khẩu, trang Tài khoản: public/js/accounts.js. Trang Quản trị: public/js/admin.js.
 
 // ---------- Trang chủ giáo viên ----------
 async function teacherHome() {
   view().innerHTML = loading();
-  const [students, assigns] = await Promise.all([getStudents(true), api("assignments")]);
+  const [allStu, assigns] = await Promise.all([getStudents(true), can("assign") ? api("assignments") : []]);
+  const students = allStu.filter((s) => s.status !== "pending");
+  const pendT = state.me.pendingTeachers || 0, pendS = state.me.pendingStudents || 0;
+  const pendNote = pendT + pendS ? `<div class="card fb warn">Có ${[pendT ? `${pendT} giáo viên` : "", pendS ? `${pendS} học sinh` : ""].filter(Boolean).join(" và ")} đăng ký đang chờ duyệt. <a href="${state.me.admin ? "#/admin" : "#/students"}">Xem và duyệt</a></div>` : "";
   let subCount = 0, expected = 0, pending = 0;
   assigns.forEach((a) => a.studentIds.forEach((sid) => { expected++; const s = a.status[sid]; if (s) { subCount++; if (s.pending || !s.reviewed) pending++; } }));
   const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
   const activeToday = students.filter((s) => s.stats?.lastDay === today).length;
   const recent = assigns.slice(0, 6);
-  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1><a class="btn" href="#/assign">Giao bài mới</a></div>
+  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1>${can("assign") ? '<a class="btn" href="#/assign">Giao bài mới</a>' : ""}</div>${pendNote}
   <dl class="sumrow">
     <div><dt>Học sinh</dt><dd>${students.length}</dd></div>
     <div><dt>Bài đã nộp</dt><dd>${subCount}<small> / ${expected}</small></dd></div>
@@ -258,29 +254,42 @@ function leaderTable(rows) {
 // ---------- Học sinh ----------
 async function studentsPage() {
   view().innerHTML = loading();
-  const list = await getStudents(true);
+  const [all, st] = await Promise.all([getStudents(true), authInfo()]);
+  const edit = can("students");
+  const pending = all.filter((s) => s.status === "pending");
+  const list = all.filter((s) => s.status !== "pending");
+  const inviteUrl = `${siteRoot()}#/dang-ky/hs/${state.me.uid}`;
   view().innerHTML = `<div class="top"><h1>Học sinh</h1></div>
-  <div class="card"><h3>Thêm học sinh</h3><form id="add" class="row"><input type="text" name="name" placeholder="Họ tên" required><select name="grade" class="auto" style="width:auto">${GRADE_LIST.map((g) => `<option value="${g}" ${g === curGrade() ? "selected" : ""}>Khối ${g}</option>`).join("")}</select><input type="text" name="className" placeholder="Lớp (vd 9A1)"><input type="text" name="note" placeholder="Ghi chú (điểm mạnh/yếu…)"><button class="btn auto">Thêm</button></form></div>
-  <div class="card">${!list.length ? '<div class="empty">Chưa có học sinh</div>' : `<div style="overflow-x:auto"><table><tr><th>Họ tên</th><th>Khối / lớp</th><th>Mã đăng nhập</th><th>Tiến độ</th><th>Ghi chú</th><th></th></tr>
-    ${list.map((s) => `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b></td><td><span class="tag gray">Khối ${s.grade || 9}</span> ${esc(s.className)}</td><td><code style="font-size:17px">${esc(s.code)}</code></td>
+  ${pending.length ? `<h2 class="sec-h">Chờ duyệt</h2><div class="exlist">${pending.map((s) => `<div class="exrow" data-id="${s.id}"><div><h3>${esc(s.name)}</h3><div class="small muted accsub">${esc(s.email || "")}<span class="sep"></span>Lớp ${s.grade || 9}${s.className ? ", " + esc(s.className) : ""}<span class="sep"></span>đăng ký ${fmtDate(s.createdAt)}</div></div><div class="st"></div><div class="act">${edit ? `<button class="btn sm" data-act="approve">Duyệt</button><button class="btn sm white" data-act="reject">Từ chối</button>` : ""}</div></div>`).join("")}</div>` : ""}
+  ${edit ? `<div class="card"><h3>Thêm học sinh</h3><form id="add" class="row"><input type="text" name="name" placeholder="Họ tên" required><select name="grade" class="auto" style="width:auto">${GRADE_LIST.map((g) => `<option value="${g}" ${g === curGrade() ? "selected" : ""}>Khối ${g}</option>`).join("")}</select><input type="text" name="className" placeholder="Lớp (vd 9A1)"><input type="text" name="note" placeholder="Ghi chú (điểm mạnh/yếu…)"><button class="btn auto">Thêm</button></form>
+    ${st.signup?.student ? `<p class="small muted" style="margin:12px 0 6px">Hoặc gửi link này để học sinh tự đăng ký bằng email, đăng ký xong em tự vào danh sách của thầy cô:</p><div class="row"><input type="text" readonly value="${esc(inviteUrl)}"><button class="btn sm ghost auto" id="cpinv">Chép link mời</button></div>` : ""}</div>` : ""}
+  <div class="card">${!list.length ? '<div class="empty">Chưa có học sinh</div>' : `<div style="overflow-x:auto"><table><tr><th>Họ tên</th><th>Khối / lớp</th><th>Đăng nhập</th><th>Tiến độ</th><th>Ghi chú</th>${edit ? "<th></th>" : ""}</tr>
+    ${list.map((s) => `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b>${s.status === "locked" ? ' <span class="tag bad">Đã khoá</span>' : ""}${state.me.admin || state.me.perms?.all_students ? `<div class="small muted">${esc(s.teacherName)}</div>` : ""}</td><td><span class="tag gray">Khối ${s.grade || 9}</span> ${esc(s.className)}</td><td><code style="font-size:17px">${esc(s.code)}</code>${s.email ? `<div class="small muted" style="overflow-wrap:anywhere">${esc(s.email)}</div>` : ""}</td>
     <td class="small">${s.stats ? `Cấp ${LEVEL(s.stats.xp).lv}, ${s.stats.xp} XP, chuỗi ${s.stats.streak} ngày<br>${s.stats.practiced} câu luyện, đúng ${s.stats.correct}<br>Học gần nhất: ${s.stats.lastDay || "–"}` : '<span class="muted">Chưa học</span>'}</td>
-    <td class="small">${esc(s.note)}</td><td class="row" style="flex-wrap:nowrap"><button class="btn sm ghost auto" data-act="edit">Sửa</button><button class="btn sm white auto" data-act="code">Đổi mã</button><button class="btn sm red auto" data-act="del">Xoá</button></td></tr>`).join("")}</table></div>
-    <p class="small muted">Học sinh vào trang web, chọn "Học sinh" và nhập mã để đăng nhập.</p>`}</div>`;
-  $("#add").onsubmit = async (e) => {
+    <td class="small">${esc(s.note)}</td>${edit ? `<td class="row" style="flex-wrap:nowrap"><button class="btn sm ghost auto" data-act="edit">Sửa</button><button class="btn sm white auto" data-act="code">Đổi mã</button>${s.status === "locked" ? '<button class="btn sm white auto" data-act="unlock">Mở khoá</button>' : ""}<button class="btn sm red auto" data-act="del">Xoá</button></td>` : ""}</tr>`).join("")}</table></div>
+    <p class="small muted">Học sinh đăng nhập bằng mã 6 ký tự (chọn "Học sinh" rồi nhập mã), hoặc bằng email nếu em tự đăng ký.</p>`}</div>`;
+  $("#cpinv") && ($("#cpinv").onclick = () => copyText(inviteUrl, "Đã chép link mời"));
+  $("#add") && ($("#add").onsubmit = async (e) => {
     e.preventDefault();
     try { const s = await api("students", { body: Object.fromEntries(new FormData(e.target)) }); toast(`Đã thêm ${s.name}. Mã: ${s.code}`, 5000); studentsPage(); } catch (err) { toast(err.message); }
-  };
-  $$("tr[data-id] button").forEach((b) => (b.onclick = async () => {
-    const id = b.closest("tr").dataset.id, s = list.find((x) => x.id === id);
-    if (b.dataset.act === "del") { if (!confirm(`Xoá học sinh ${s.name}?`)) return; await api("students?id=" + id, { method: "DELETE" }); }
-    if (b.dataset.act === "code") { if (!confirm("Tạo mã đăng nhập mới? Mã cũ sẽ không dùng được nữa.")) return; await api("students", { method: "PUT", body: { id, resetCode: true } }); }
-    if (b.dataset.act === "edit") {
-      const name = prompt("Họ tên", s.name); if (name == null) return;
-      const grade = prompt("Khối (6, 7, 8 hoặc 9)", s.grade || 9) ?? s.grade;
-      const className = prompt("Lớp", s.className || "") ?? s.className;
-      const note = prompt("Ghi chú", s.note || "") ?? s.note;
-      await api("students", { method: "PUT", body: { id, name, className, note, grade } });
-    }
+  });
+  $$("[data-id] button").forEach((b) => (b.onclick = async () => {
+    const id = b.closest("[data-id]").dataset.id, s = all.find((x) => x.id === id);
+    try {
+      if (b.dataset.act === "approve") { await api("students", { method: "PUT", body: { id, status: "active" } }); toast(`Đã duyệt ${s.name}`); if (state.me.pendingStudents) state.me.pendingStudents--; }
+      if (b.dataset.act === "reject") { if (!confirm(`Từ chối và xoá đăng ký của ${s.name}?`)) return; await api("students?id=" + id, { method: "DELETE" }); if (state.me.pendingStudents) state.me.pendingStudents--; }
+      if (b.dataset.act === "unlock") await api("students", { method: "PUT", body: { id, status: "active" } });
+      if (b.dataset.act === "del") { if (!confirm(`Xoá học sinh ${s.name}?`)) return; await api("students?id=" + id, { method: "DELETE" }); }
+      if (b.dataset.act === "code") { if (!confirm("Tạo mã đăng nhập mới? Mã cũ sẽ không dùng được nữa.")) return; await api("students", { method: "PUT", body: { id, resetCode: true } }); }
+      if (b.dataset.act === "edit") {
+        const name = prompt("Họ tên", s.name); if (name == null) return;
+        const grade = prompt("Khối (6, 7, 8 hoặc 9)", s.grade || 9) ?? s.grade;
+        const className = prompt("Lớp", s.className || "") ?? s.className;
+        const note = prompt("Ghi chú", s.note || "") ?? s.note;
+        await api("students", { method: "PUT", body: { id, name, className, note, grade } });
+      }
+    } catch (err) { toast(err.message); }
+    if (["approve", "reject"].includes(b.dataset.act)) return route();
     studentsPage();
   }));
 }
@@ -386,7 +395,8 @@ async function generatePage() {
 // ---------- Giao bài ----------
 async function assignPage() {
   view().innerHTML = loading();
-  const [bank, students] = await Promise.all([getBank(), getStudents(true)]);
+  const [bank, allStu] = await Promise.all([getBank(), getStudents(true)]);
+  const students = allStu.filter((s) => !s.status || s.status === "active"); // không giao bài cho tài khoản chờ duyệt / đã khoá
   const picked = [];
   const libDoc = state.giaoDoc; state.giaoDoc = null; // bấm "Giao đề" ở thư viện đề thi
   view().innerHTML = `<div class="top"><h1>Giao bài mới</h1></div>
@@ -814,7 +824,7 @@ async function studentHome() {
   const L = LEVEL(st.xp);
   const todo = list.filter((a) => !a.submitted), done = list.filter((a) => a.submitted);
   const weak = Object.entries(st.topics || {}).filter(([, v]) => v.n >= 3).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).slice(0, 3);
-  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1><div class="row" style="flex:0 0 auto"><a class="btn ghost auto" href="#/exams">Luyện đề</a><a class="btn auto" href="#/practice">Luyện tập</a></div></div>
+  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1><div class="row" style="flex:0 0 auto">${can("exams") ? '<a class="btn ghost auto" href="#/exams">Luyện đề</a>' : ""}${can("practice") ? '<a class="btn auto" href="#/practice">Luyện tập</a>' : ""}</div></div>
   <dl class="sumrow">
     <div><dt>Cấp ${L.lv}</dt><dd>${st.xp}<small> XP</small></dd><div class="progress" title="Còn ${L.need - L.cur} XP lên cấp ${L.lv + 1}"><div style="width:${(L.cur / L.need) * 100}%"></div></div></div>
     <div><dt>Ngày học liên tiếp</dt><dd>${st.streak}</dd></div>
@@ -829,7 +839,7 @@ async function studentHome() {
     <div>
       <div class="card"><h2>Huy hiệu</h2><div class="badge-grid">${Object.entries(BADGES).map(([k, [i, n]]) => `<div class="badge-tile ${st.badges?.includes(k) ? "earned" : "locked"}"><div class="bi">${i}</div><div class="small">${n}</div></div>`).join("")}</div></div>
       ${weak.length ? `<div class="card"><h2>Nên ôn thêm</h2>${weak.map(([t, v]) => `<div style="margin:8px 0"><div class="row"><span>${esc(t)}</span><span class="auto small">${v.c}/${v.n} đúng</span></div><div class="progress"><div style="width:${(v.c / v.n) * 100}%"></div></div></div>`).join("")}<a class="btn sm ghost" href="#/practice/${encodeURIComponent(weak[0][0])}">Luyện chủ đề yếu nhất</a></div>` : ""}
-      <div class="card"><h2>Top lớp</h2>${leaderTable(me.leaderboard.slice(0, 5))}</div>
+      ${can("rank") ? `<div class="card"><h2>Top lớp</h2>${leaderTable(me.leaderboard.slice(0, 5))}</div>` : ""}
     </div>
   </div>`;
 }
@@ -1080,9 +1090,10 @@ async function route() {
   const [page, a, b] = location.hash.slice(2).split("/");
   const T = state.me.role === "teacher";
   const routes = T
-    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) }
-    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), do: () => doPage(a), practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) };
+    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, admin: () => adminPage(a), account: accountPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) }
+    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), do: () => doPage(a), practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage, account: accountPage, dangbai: () => window.EXAMS_UI.dangbaiPage(EXCTX, a) };
   shell("");
+  if (routes[page] && !canUse(page)) { view().innerHTML = `<div class="card fb warn">${T ? "Tài khoản của thầy cô chưa được cấp quyền dùng mục này. Hãy liên hệ quản trị viên." : "Mục này chưa được mở cho tài khoản của em. Em hỏi thầy cô nhé."}</div>`; return; }
   try { await (routes[page] || routes.home)(); } catch (e) { view().innerHTML = `<div class="card fb bad">${esc(e.message)}</div>`; }
   scrollTo(0, 0);
 }
