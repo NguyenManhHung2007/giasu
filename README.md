@@ -19,6 +19,20 @@ Web gia sư cho giáo viên và học sinh lớp 9, chạy trên **Cloudflare Pa
 - Sổ tay công thức Toán 9 và 8 mô phỏng tương tác (parabol, hệ phương trình, lượng giác, cung tròn, góc nội tiếp, xác suất, hình khối, căn bậc hai).
 - Tạo hứng thú: XP, cấp độ, chuỗi ngày học 🔥, huy hiệu, bảng xếp hạng, pháo hoa khi làm tốt.
 
+## Tài khoản, đăng ký và quản trị
+
+- **Đăng ký**: học sinh và giáo viên tự tạo tài khoản bằng email (`#/dang-ky`), nhận **mã OTP 6 số** qua email để xác nhận. Có **Quên mật khẩu** (mã OTP), trang **Tài khoản** để đổi mật khẩu, gắn/đổi email. Học sinh vẫn đăng nhập được bằng mã 6 ký tự như cũ.
+- **Link mời**: mỗi giáo viên có link `#/dang-ky/hs/<id>`; học sinh đăng ký qua link tự vào danh sách của giáo viên đó.
+- **Quản trị** (`#/admin`, chỉ quản trị viên): duyệt/từ chối đăng ký, khoá/mở khoá, đặt lại mật khẩu, đổi vai trò (giáo viên/quản trị viên), đổi giáo viên phụ trách, tạo tài khoản, phân quyền theo vai trò và riêng từng người, bật/tắt đăng ký, nhật ký.
+- Tài khoản giáo viên cũ (chỉ có mật khẩu) tự trở thành **quản trị viên**; đăng nhập bằng cách để trống ô email, rồi gắn email ở trang Tài khoản.
+- Quyền được kiểm tra ở máy chủ (`functions/api/_middleware.js`). Giáo viên không có quyền “xem của giáo viên khác” chỉ thấy học sinh và bài giao của mình.
+
+### Gửi email mã xác nhận
+
+Cách miễn phí, không cần tên miền: vào **Quản trị → Đăng ký và email**, làm theo 5 bước (dán đoạn Google Apps Script có sẵn vào script.google.com bằng Gmail của thầy cô, triển khai dạng Ứng dụng web, dán link vào web). Gmail thường gửi được 100 thư/ngày. Khi chưa cài, mã vẫn được tạo và hiện ở bảng “Mã xác nhận đang chờ” để quản trị viên đọc cho người dùng.
+
+Cũng có thể cấu hình bằng biến môi trường Cloudflare: `MAIL_WEBHOOK_URL` + `MAIL_WEBHOOK_SECRET` (Apps Script), hoặc `BREVO_API_KEY` + `MAIL_FROM`, hoặc `RESEND_API_KEY` + `MAIL_FROM` (cần tên miền riêng).
+
 ## Cấu trúc
 
 ```
@@ -34,7 +48,7 @@ scripts/           công cụ trích bài từ PDF bằng Gemini
 2. Tạo một **KV namespace** (vd `giasu-db`), rồi vào *Settings → Bindings* thêm KV binding tên **`DB`** trỏ tới namespace đó.
 3. Vào *Settings → Variables and Secrets* thêm secret **`GEMINI_API_KEY`** = key Gemini (lấy ở https://aistudio.google.com/apikey). **Không** ghi key vào code.
 4. (Tuỳ chọn) biến `GEMINI_MODEL` để chọn model ưu tiên. Mặc định dùng `gemini-3.5-flash-lite`, tự chuyển model khác khi quá tải.
-5. Deploy lại. Lần đầu mở web, chọn **Giáo viên** để đặt mật khẩu giáo viên.
+5. Deploy lại. Lần đầu mở web, bấm **Đăng ký → Giáo viên**: tài khoản đầu tiên là quản trị viên.
 
 ## Chạy trên máy
 

@@ -1,4 +1,5 @@
 import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole, addXP, awardBadges } from "../../_lib.js";
+import { canSeeStudent } from "../../_accounts.js";
 import { gradeWhole, gradeAnswers } from "../../_grade.js";
 import EXAMS from "../../_data/exams.js";
 
@@ -70,8 +71,9 @@ export async function onRequestGet({ request, env, params }) {
   if (sess.role === "teacher") {
     const sid = url.searchParams.get("student");
     if (sid && attId) {
-      const att = (await getJSON(env, `examatt:${sid}`, [])).find((a) => a.id === attId);
       const st = (await getJSON(env, "students", [])).find((x) => x.id === sid);
+      if (st && !canSeeStudent(sess, st)) return bad("Học sinh này do giáo viên khác phụ trách.", 403);
+      const att = (await getJSON(env, `examatt:${sid}`, [])).find((a) => a.id === attId);
       return json({ exam: e, attempt: att || null, student: st ? { id: st.id, name: st.name } : null, pages: att?.pageCount ? await getJSON(env, `exampages:${sid}:${attId}`, []) : [] });
     }
     return json({ exam: url.searchParams.get("full") ? e : hide(e) });
@@ -147,6 +149,8 @@ export async function onRequestPost({ request, env, params }) {
   }
   if (b.action === "aiSuggest" || b.action === "tgrade") { // giáo viên chấm bài luyện đề của HS
     if (!requireRole(sess, "teacher")) return bad("Chỉ giáo viên.", 403);
+    const stu = (await getJSON(env, "students", [])).find((x) => x.id === b.studentId);
+    if (stu && !canSeeStudent(sess, stu)) return bad("Học sinh này do giáo viên khác phụ trách.", 403);
     const atts = await getJSON(env, `examatt:${b.studentId}`, []);
     const att = atts.find((a) => a.id === b.attemptId);
     if (!att) return bad("Không tìm thấy bài làm.", 404);

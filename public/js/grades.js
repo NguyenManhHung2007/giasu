@@ -164,17 +164,18 @@ const TUTOR_CONTACT = `<section class="tutor" id="lien-he" aria-labelledby="tuto
 
 async function publicPage() {
   await loadGrades();
-  const [page, a] = location.hash.slice(2).split("/");
-  const header = `<header class="pubtop"><a href="#/" class="brand">${BRAND_MARK}<div>Dạy Tốt Học Tốt<small>Toán THCS lớp 6–9</small></div></a><nav aria-label="Các lớp">${GRADE_LIST.map((g) => `<a href="#/lop/${g}" class="${page === "lop" && +a === g ? "on" : ""}">Lớp ${g}</a>`).join("")}</nav>${page === "dang-nhap" ? "" : `<a class="btn sm login-btn" href="#/dang-nhap">Đăng nhập</a>`}</header>`;
+  const [page, a, b] = location.hash.slice(2).split("/");
+  const AUTH_PAGES = ["dang-nhap", "dang-ky", "quen-mat-khau"];
+  const header = `<header class="pubtop"><a href="#/" class="brand">${BRAND_MARK}<div>Dạy Tốt Học Tốt<small>Toán THCS lớp 6–9</small></div></a><nav aria-label="Các lớp">${GRADE_LIST.map((g) => `<a href="#/lop/${g}" class="${page === "lop" && +a === g ? "on" : ""}">Lớp ${g}</a>`).join("")}</nav>${AUTH_PAGES.includes(page) ? "" : `<div class="pub-auth"><a class="reg-link" href="#/dang-ky">Đăng ký</a><a class="btn sm login-btn" href="#/dang-nhap">Đăng nhập</a></div>`}</header>`;
   const foot = `<footer class="pubfoot">Dạy Tốt Học Tốt. Toán THCS theo SGK Kết nối tri thức với cuộc sống.</footer>`;
   if (page === "lop" && GRADE_LIST.includes(+a)) {
     $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain">${gradePageHTML(+a, false)}</main>${foot}</div>`;
     bindGradePage(+a);
     return scrollTo(0, 0);
   }
-  if (page === "dang-nhap") {
-    $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain"><div class="auth-wrap">${loginBoxHTML()}</div></main>${foot}</div>`;
-    bindLogin();
+  if (AUTH_PAGES.includes(page)) {
+    $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain"><div class="auth-wrap">${authPageHTML(page)}</div></main>${foot}</div>`;
+    bindAuthPage(page, a, b);
     return scrollTo(0, 0);
   }
   $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div>
@@ -183,7 +184,7 @@ async function publicPage() {
       <div>
         <h1>Học Toán cho hiểu,<br> làm bài cho chắc.</h1>
         <p>Bài tập theo từng bài trong SGK Kết nối tri thức lớp&nbsp;6 đến lớp&nbsp;9, đề thi thật của nhiều trường, mô phỏng để thấy hình và đồ thị thay đổi. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
-        <div class="hero-cta"><a class="btn" href="#/dang-nhap">Đăng nhập</a><a href="#/lop/9">Xem Toán 9</a></div>
+        <div class="hero-cta"><a class="btn" href="#/dang-ky">Tạo tài khoản miễn phí</a><a class="btn white" href="#/dang-nhap">Đăng nhập</a><a href="#/lop/9">Xem Toán 9</a></div>
         <p class="hero-tutor">Cần gia sư Toán, Lý, Tin? <a href="#lien-he" id="tolh">Liên hệ với mình</a></p>
       </div>
       ${window.heroPlotHTML ? heroPlotHTML() : ""}
@@ -198,7 +199,7 @@ async function publicPage() {
           <li>Hỏi gia sư AI, gửi kèm ảnh đề bài.</li>
         </ul></section>
         <section><h2>Thầy cô</h2><ul>
-          <li>Thêm học sinh, mỗi em có một mã đăng nhập riêng.</li>
+          <li>Gửi link mời, học sinh tự đăng ký bằng email là vào lớp.</li>
           <li>Giao bài từ kho câu hỏi, từ đề có sẵn hoặc từ file PDF.</li>
           <li>Xem em nào đã nộp, em nào quá hạn.</li>
           <li>Đọc bài AI chấm, sửa điểm và viết nhận xét.</li>
