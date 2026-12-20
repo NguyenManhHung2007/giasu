@@ -5,12 +5,11 @@ import {
   normEmail, validEmail, publicStudent, publicTeacher, logEvent,
 } from "../_accounts.js";
 import { listOtps } from "../_otp.js";
-import { mailConfig, sendMail, noticeMail, appsScriptCode } from "../_mail.js";
+import { mailConfig, sendMail, noticeMail, appsScriptCode, senderName } from "../_mail.js";
 
 // Trang Quản trị (chỉ quản trị viên): tài khoản, duyệt đăng ký, khoá, phân quyền, cài đặt đăng ký và gửi email.
 
 const tempPassword = () => uid(4) + "-" + uid(4);
-const siteUrl = (request) => new URL(request.url).origin + "/";
 
 async function mailInfo(env) {
   const c = await mailConfig(env);
@@ -22,6 +21,7 @@ async function mailInfo(env) {
   }
   return {
     provider: c.provider, configured: !!c.provider, fromEnv: !!c.fromEnv, url: c.fromEnv ? "" : c.url || "", setupAt: c.setupAt || null, testedAt: c.testedAt || null,
+    fromName: await senderName(env), fromNameSet: !!c.fromName,
     script: c.fromEnv ? "" : appsScriptCode(secret),
   };
 }
@@ -64,7 +64,7 @@ export async function onRequestPost({ request, env }) {
   if (act === "mailUrl") {
     const url = String(b.url || "").trim();
     const cur = (await getJSON(env, "config:mail", {})) || {};
-    if (!url) { await putJSON(env, "config:mail", { secret: cur.secret }); return json({ ok: true, mail: await mailInfo(env) }); }
+    if (!url) { await putJSON(env, "config:mail", { secret: cur.secret, fromName: cur.fromName }); return json({ ok: true, mail: await mailInfo(env) }); }
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return bad("Link chưa đúng. Link ứng dụng web của Apps Script có dạng https://script.google.com/macros/s/.../exec");
     const secret = cur.secret || uid(24);
     // Gọi thử (không gửi thư) để kiểm tra link và mã bí mật
@@ -80,14 +80,21 @@ export async function onRequestPost({ request, env }) {
         : d?.error ? String(d.error).slice(0, 200) : "không gọi được link này. Kiểm tra lại link và cách triển khai.";
       return bad("Chưa kết nối được: " + why);
     }
-    await putJSON(env, "config:mail", { url, secret, setupAt: Date.now() });
+    await putJSON(env, "config:mail", { url, secret, setupAt: Date.now(), fromName: cur.fromName });
     await logEvent(env, "Kết nối gửi email qua Gmail (Apps Script)", by);
     return json({ ok: true, remaining: d.remaining, mail: await mailInfo(env) });
+  }
+  if (act === "mailFrom") { // tên người gửi hiện trong hộp thư và ký cuối thư
+    const fromName = String(b.fromName || "").trim().replace(/\s+/g, " ").replace(/[<>"@]/g, "").slice(0, 60);
+    const cur = (await getJSON(env, "config:mail", {})) || {};
+    if (fromName) cur.fromName = fromName; else delete cur.fromName;
+    await putJSON(env, "config:mail", cur);
+    return json({ ok: true, mail: await mailInfo(env) });
   }
   if (act === "mailTest") {
     const to = normEmail(b.to);
     if (!validEmail(to)) return bad("Email nhận thư thử chưa đúng.");
-    const r = await sendMail(env, { to, ...noticeMail("Thư thử", ["Web gửi email được rồi. Học sinh và giáo viên sẽ nhận mã xác nhận qua email như thư này."], siteUrl(request)) });
+    const r = await sendMail(env, { to, make: (sender) => noticeMail("Thư thử", ["Chào bạn,", "Đây là thư thử: web đã gửi email được. Học sinh và giáo viên sẽ nhận mã xác nhận qua email giống thư này.", "Nếu thư này nằm trong mục Thư rác, bấm “Báo cáo không phải là thư rác” để những thư sau vào hộp thư đến."], sender) });
     if (!r.ok) return bad(r.error || "Chưa gửi được.");
     const cur = await getJSON(env, "config:mail", null);
     if (cur?.url) await putJSON(env, "config:mail", { ...cur, testedAt: Date.now() });
@@ -136,14 +143,14 @@ export async function onRequestPost({ request, env }) {
   const label = `${kind === "teacher" ? (acc.role === "admin" ? "quản trị viên" : "giáo viên") : "học sinh"} ${acc.name}`;
   const isSelf = kind === "teacher" && acc.id === sess.uid;
   const otherAdmins = kind === "teacher" ? list.filter((t) => t.role === "admin" && t.status === "active" && t.id !== acc.id).length : 1;
-  const notify = (title, lines) => acc.email ? sendMail(env, { to: acc.email, ...noticeMail(title, lines, siteUrl(request)) }) : null;
+  const notify = (title, lines) => acc.email ? sendMail(env, { to: acc.email, make: (sender) => noticeMail(title, lines, sender) }) : null;
 
   if (act === "approve") {
     if (acc.status !== "pending") return bad("Tài khoản này không chờ duyệt.");
     acc.status = "active";
     await save();
     await logEvent(env, `Duyệt ${label}`, by);
-    await notify("Tài khoản đã được duyệt", [`Chào ${acc.name}, tài khoản ${kind === "teacher" ? "giáo viên" : "học sinh"} của bạn trên Dạy Tốt Học Tốt đã được duyệt.`, `Đăng nhập bằng email ${acc.email} và mật khẩu đã đặt khi đăng ký.`]);
+    await notify("Tài khoản đã được duyệt", [`Chào ${acc.name},`, `Tài khoản ${kind === "teacher" ? "giáo viên" : "học sinh"} của bạn trên web Dạy Tốt Học Tốt đã được duyệt.`, `Bạn đăng nhập bằng email ${acc.email} và mật khẩu đã đặt khi đăng ký.`]);
     return json({ ok: true });
   }
   if (act === "lock" || act === "unlock") {

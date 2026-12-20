@@ -38,7 +38,7 @@ export async function onRequest({ request, env }) {
     }
     await putJSON(env, "students", students);
     if (b.status) await logEvent(env, `${approved ? "Duyệt" : b.status === "locked" ? "Khoá" : "Mở khoá"} học sinh ${s.name}`, sess.name);
-    if (approved && s.email) await sendMail(env, { to: s.email, ...noticeMail("Tài khoản đã được duyệt", [`Chào ${s.name}, thầy cô đã duyệt tài khoản của em trên Dạy Tốt Học Tốt.`, `Em đăng nhập bằng email ${s.email} và mật khẩu đã đặt khi đăng ký nhé.`], new URL(request.url).origin + "/#/dang-nhap") });
+    if (approved && s.email) await sendMail(env, { to: s.email, make: (sender) => noticeMail("Tài khoản đã được duyệt", [`Chào ${s.name},`, "Thầy cô đã duyệt tài khoản của em trên web Dạy Tốt Học Tốt.", `Em đăng nhập bằng email ${s.email} và mật khẩu đã đặt khi đăng ký nhé.`], sender) });
     return json(publicStudent(s));
   }
   if (m === "DELETE") {

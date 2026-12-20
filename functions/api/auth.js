@@ -15,8 +15,6 @@ const statusError = (acc, kind) =>
   : acc.status === "locked" ? bad("Tài khoản này đã bị khoá. Hãy liên hệ " + (kind === "teacher" ? "quản trị viên." : "thầy cô."), 403)
   : null;
 
-const siteUrl = (request) => new URL(request.url).origin + "/";
-
 export async function onRequestGet({ request, env }) {
   const sess = await getSession(request, env);
   const [teachers, settings] = await Promise.all([getTeachers(env), getSettings(env)]);
@@ -169,7 +167,7 @@ async function verify(request, env, b) {
   if (t.status === "pending") {
     // Báo cho các quản trị viên có email
     const admins = teachers.filter((x) => x.role === "admin" && x.status === "active" && x.email);
-    await Promise.all(admins.map((a) => sendMail(env, { to: a.email, ...noticeMail("Có giáo viên mới chờ duyệt", [`${t.name} (${email}) vừa đăng ký tài khoản giáo viên.`, t.intro ? `Giới thiệu: ${t.intro}` : "", "Vào trang Quản trị để duyệt hoặc từ chối."].filter(Boolean), siteUrl(request) + "#/admin") })));
+    await Promise.all(admins.map((a) => sendMail(env, { to: a.email, make: (sender) => noticeMail("Có giáo viên mới chờ duyệt", [`${t.name} (${email}) vừa đăng ký tài khoản giáo viên.`, t.intro ? `Giới thiệu: ${t.intro}` : "", "Vào trang Quản trị để duyệt hoặc từ chối."], sender) })));
     return json({ ok: true, pending: true, role: "teacher" });
   }
   return loginAs(env, "teacher", t, { welcome: true });

@@ -242,7 +242,20 @@ function drawRegSettings() {
     <div class="card" id="mailcard"><h2>Gửi email mã xác nhận</h2>
       ${m.configured ? `<p class="fb ok" style="margin-top:0">${m.fromEnv ? `Đang gửi email bằng cấu hình trong Cloudflare (${esc(m.provider)}).` : `Đã kết nối Gmail qua Apps Script${m.setupAt ? " từ " + fmtDate(m.setupAt) : ""}.`}${m.testedAt ? ` Lần gửi thử thành công: ${fmtDate(m.testedAt)}.` : ""}</p>`
         : `<p class="fb warn" style="margin-top:0">Chưa cài. Người đăng ký chưa nhận được mã qua email; thầy cô xem mã ở bảng “Mã xác nhận đang chờ” bên dưới rồi nhắn cho họ.</p>`}
-      <form id="mtest" class="row" style="margin-top:8px"><input type="email" name="to" value="${esc(me?.email || "")}" placeholder="Email nhận thư thử" required><button class="btn sm white auto" ${m.configured ? "" : "disabled"}>Gửi thư thử</button></form>
+      <label for="mfrom">Tên người gửi</label>
+      <form id="mfrom-f" class="row"><input type="text" id="mfrom" name="fromName" value="${esc(m.fromName || "")}" placeholder="vd: Cô Lan dạy Toán" maxlength="60"><button class="btn sm white auto">Lưu tên</button></form>
+      <p class="small muted" style="margin:4px 0 0">Hiện trong hộp thư người nhận và ký cuối thư. Nên dùng tên thật của thầy cô, khớp với tài khoản Gmail gửi thư.</p>
+      <label for="mtest-to">Gửi thư thử</label>
+      <form id="mtest" class="row"><input type="email" id="mtest-to" name="to" value="${esc(me?.email || "")}" placeholder="Email nhận thư thử" required><button class="btn sm white auto" ${m.configured ? "" : "disabled"}>Gửi thư thử</button></form>
+      <details class="howto"><summary>Thư vào mục Thư rác thì làm sao?</summary>
+        <ul class="steps">
+          <li>Mở thư trong mục Thư rác, bấm <b>Báo cáo không phải là thư rác</b>. Gmail học theo: những thư sau từ địa chỉ này sẽ vào hộp thư đến. Nhắc học sinh làm giống vậy với thư đầu tiên (trang nhập mã đã có lời nhắc).</li>
+          <li>Thêm địa chỉ Gmail gửi thư vào Danh bạ của người nhận, hoặc nhờ học sinh trả lời thư một lần: Gmail tin địa chỉ đã từng trao đổi.</li>
+          <li>Dùng tài khoản Gmail thầy cô đã dùng lâu (có lịch sử gửi nhận) thay vì tài khoản mới tạo. Tài khoản mới gửi tự động dễ bị lọc hơn.</li>
+          <li>Đừng gửi thử liên tục nhiều thư một lúc.</li>
+        </ul>
+        <p class="small muted">Thư của web đã được viết như thư cá nhân: tiêu đề thường, không có đường link, ký tên người gửi. Muốn chắc chắn vào hộp thư đến hơn nữa thì cần tên miền riêng (khoảng 250.000 đồng một năm) để gửi qua dịch vụ email chuyên dụng.</p>
+      </details>
       ${m.fromEnv ? "" : `<details class="howto" ${m.configured ? "" : "open"}><summary>${m.configured ? "Kết nối lại hoặc đổi tài khoản Gmail" : "Cách cài: dùng Gmail của thầy cô, miễn phí, 100 thư mỗi ngày"}</summary>
         <ol class="steps">
           <li>Mở <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> bằng tài khoản Gmail muốn dùng để gửi thư (web sẽ tạo một dự án mới).</li>
@@ -252,7 +265,7 @@ function drawRegSettings() {
           <li>Dán URL vào ô dưới rồi bấm Kết nối. Web sẽ gọi thử để kiểm tra.
             <form id="murl" class="row" style="margin-top:8px"><input type="text" name="url" value="${esc(m.url)}" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false"><button class="btn sm auto">Kết nối</button></form></li>
         </ol>
-        <p class="small muted">Thư gửi đi đứng tên “Dạy Tốt Học Tốt”, từ địa chỉ Gmail của thầy cô. Đổi tài khoản Gmail khác thì làm lại các bước trên với tài khoản đó.</p>
+        <p class="small muted">Thư gửi đi từ địa chỉ Gmail của thầy cô, đứng tên theo ô Tên người gửi ở trên. Đổi tài khoản Gmail khác thì làm lại các bước trên với tài khoản đó.</p>
       </details>`}
     </div></div>
     <div class="card"><h2>Mã xác nhận đang chờ</h2><p class="small muted" style="margin-top:-6px">Mã còn hiệu lực trong 15 phút. Khi email chưa tới, thầy cô đọc mã cho người dùng qua Zalo hoặc Facebook.</p>
@@ -270,6 +283,11 @@ function drawRegSettings() {
     try { const r = await busy($("button", e.target), () => adminAct({ action: "mailUrl", url: formData(e.target).url }, "Đã kết nối gửi email")); if (r.remaining != null) toast(`Đã kết nối. Hôm nay Gmail còn gửi được ${r.remaining} thư.`, 4500); }
     catch (x) { toast(x.message, 7000); }
   });
+  $("#mfrom-f").onsubmit = async (e) => {
+    e.preventDefault();
+    try { await busy($("button", e.target), () => adminAct({ action: "mailFrom", fromName: formData(e.target).fromName }, "Đã lưu tên người gửi")); }
+    catch (x) { toast(x.message); }
+  };
   $("#mtest").onsubmit = async (e) => {
     e.preventDefault();
     try { const r = await busy($("#mtest button"), () => api("admin", { body: { action: "mailTest", to: formData(e.target).to } })); toast(`Đã gửi thư thử${r.remaining != null ? `, hôm nay còn gửi được ${r.remaining} thư` : ""}. Kiểm tra hộp thư (cả mục Thư rác).`, 5000); reloadAdmin(); }
