@@ -13,16 +13,31 @@ export async function mailConfig(env) {
   if (env.BREVO_API_KEY && env.MAIL_FROM) return { provider: "brevo", fromEnv: true };
   if (env.RESEND_API_KEY && env.MAIL_FROM) return { provider: "resend", fromEnv: true };
   const c = await env.DB.get("config:mail", "json");
-  if (c?.url && c?.secret) return { provider: "gas", url: c.url, secret: c.secret, setupAt: c.setupAt, testedAt: c.testedAt };
-  return { provider: null, secret: c?.secret || null };
+  if (c?.url && c?.secret) return { provider: "gas", url: c.url, secret: c.secret, setupAt: c.setupAt, testedAt: c.testedAt, fromName: c.fromName || "" };
+  return { provider: null, secret: c?.secret || null, fromName: c?.fromName || "" };
 }
 
-// Trả về { ok, error? }. Không ném lỗi để luồng đăng ký vẫn chạy khi chưa cài email.
-export async function sendMail(env, { to, subject, text, html }) {
+// Tên người gửi hiện ở hộp thư và ký cuối thư: tên quản trị viên đặt trong trang Quản trị,
+// mặc định là tên quản trị viên (vd "Thầy Mạnh"). Tên người thật khớp với Gmail cá nhân thì ít bị coi là giả mạo.
+export async function senderName(env, cfg) {
+  if (env.MAIL_FROM_NAME) return String(env.MAIL_FROM_NAME).trim().slice(0, 60);
+  const c = cfg || (await env.DB.get("config:mail", "json"));
+  if (c?.fromName) return c.fromName;
+  const t = (await env.DB.get("teachers", "json")) || [];
+  return (t.find((x) => x.role === "admin" && x.status === "active")?.name || "").slice(0, 60);
+}
+
+// mail: { to, make(sender) → { subject, text, html } }. Trả về { ok, error? }.
+// Không ném lỗi để luồng đăng ký vẫn chạy khi chưa cài email.
+export async function sendMail(env, { to, make }) {
   const c = await mailConfig(env);
+  if (!c.provider) return { ok: false, error: "Web chưa cài đặt gửi email.", notConfigured: true };
+  const sender = await senderName(env, c.fromName ? c : null);
+  const { subject, text, html } = make(sender);
+  const fromName = sender || SITE;
   try {
     if (c.provider === "gas") {
-      const r = await fetch(c.url, { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify({ secret: c.secret, to, subject, text, html, fromName: SITE }), redirect: "follow" });
+      const r = await fetch(c.url, { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify({ secret: c.secret, to, subject, text, html, fromName }), redirect: "follow" });
       const raw = await r.text();
       let d = null;
       try { d = JSON.parse(raw); } catch {}
@@ -35,18 +50,18 @@ export async function sendMail(env, { to, subject, text, html }) {
     if (c.provider === "brevo") {
       const r = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST", headers: { "content-type": "application/json", "api-key": String(env.BREVO_API_KEY).trim() },
-        body: JSON.stringify({ sender: { email: env.MAIL_FROM, name: SITE }, to: [{ email: to }], subject, htmlContent: html, textContent: text }),
+        body: JSON.stringify({ sender: { email: env.MAIL_FROM, name: fromName }, to: [{ email: to }], subject, htmlContent: html, textContent: text }),
       });
       return r.ok ? { ok: true } : { ok: false, error: `Brevo lỗi ${r.status}: ${(await r.text()).slice(0, 200)}` };
     }
     if (c.provider === "resend") {
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + String(env.RESEND_API_KEY).trim() },
-        body: JSON.stringify({ from: `${SITE} <${env.MAIL_FROM}>`, to: [to], subject, html, text }),
+        body: JSON.stringify({ from: `${fromName} <${env.MAIL_FROM}>`, to: [to], subject, html, text }),
       });
       return r.ok ? { ok: true } : { ok: false, error: `Resend lỗi ${r.status}: ${(await r.text()).slice(0, 200)}` };
     }
-    return { ok: false, error: "Web chưa cài đặt gửi email." , notConfigured: true };
+    return { ok: false, error: "Web chưa cài đặt gửi email.", notConfigured: true };
   } catch (e) {
     return { ok: false, error: "Không gửi được email: " + String(e.message || e).slice(0, 200) };
   }
@@ -54,39 +69,41 @@ export async function sendMail(env, { to, subject, text, html }) {
 
 const escH = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function layout(title, bodyHtml) {
-  return `<!doctype html><html lang="vi"><body style="margin:0;padding:24px 12px;background:#f7f8fb;font-family:Arial,Helvetica,sans-serif;color:#14213d">
-<div style="max-width:480px;margin:0 auto;background:#fff;border:1px solid #e1e6ee;border-radius:12px;padding:28px 26px">
-<div style="font-weight:700;font-size:16px;margin-bottom:18px"><span style="color:#f26b3a">&#9679;</span> ${SITE}</div>
-<h1 style="font-size:20px;margin:0 0 12px">${escH(title)}</h1>${bodyHtml}
-<p style="margin:26px 0 0;font-size:12.5px;color:#5d697d">Thư này được gửi tự động, em và thầy cô không cần trả lời.</p>
-</div></body></html>`;
-}
+// Thư viết như thư cá nhân của thầy cô để Gmail ít xếp vào Thư rác:
+// tiêu đề thường (không bắt đầu bằng con số), không có đường link (link *.pages.dev hay bị lọc vì kẻ gian dùng nhiều),
+// HTML đơn giản không khung màu, bản chữ thường cùng nội dung, ký tên người gửi thật.
+const P = (t) => `<p style="margin:0 0 12px">${escH(t)}</p>`;
+const wrap = (inner) => `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222">${inner}</div>`;
+const signOf = (sender) => (sender ? [sender, "Dạy Tốt Học Tốt"] : ["Dạy Tốt Học Tốt"]);
 
 const PURPOSE = {
-  reg: ["Mã xác nhận đăng ký", "Mã xác nhận email để hoàn tất đăng ký tài khoản"],
-  reset: ["Mã đặt lại mật khẩu", "Mã để đặt lại mật khẩu tài khoản"],
-  email: ["Mã xác nhận email mới", "Mã xác nhận để gắn email này vào tài khoản"],
+  reg: ["Mã xác nhận đăng ký tài khoản", "để hoàn tất đăng ký tài khoản trên web Dạy Tốt Học Tốt"],
+  reset: ["Mã đặt lại mật khẩu", "để đặt lại mật khẩu tài khoản trên web Dạy Tốt Học Tốt"],
+  email: ["Mã xác nhận email mới", "để gắn email này vào tài khoản trên web Dạy Tốt Học Tốt"],
 };
 
-export function otpMail(code, purpose, name) {
-  const [title, line] = PURPOSE[purpose] || PURPOSE.reg;
-  const hi = name ? `Chào ${name},` : "Xin chào,";
+// sender: tên người gửi (vd "Thầy Mạnh"), ký cuối thư
+export function otpMail(code, purpose, name, sender = "") {
+  const [title, why] = PURPOSE[purpose] || PURPOSE.reg;
+  const hi = `Chào ${name || "bạn"},`;
+  const l1 = `Mã xác nhận của bạn là ${code}. Nhập mã này ${why}.`;
+  const l2 = "Mã dùng được trong 15 phút. Nếu bạn không yêu cầu mã này thì cứ bỏ qua thư.";
+  const l3 = "Nếu thư nằm trong mục Thư rác, bạn bấm “Báo cáo không phải là thư rác” để những thư sau vào hộp thư đến.";
+  const sign = signOf(sender);
   return {
-    subject: `${code} là ${title.toLowerCase()} ${SITE}`,
-    text: `${hi}\n\n${line} ${SITE}: ${code}\n\nMã có hiệu lực trong 15 phút. Nếu không phải bạn yêu cầu, hãy bỏ qua thư này.`,
-    html: layout(title, `<p style="margin:0 0 14px;font-size:15px;line-height:1.6">${escH(hi)}<br>${escH(line)} ${SITE}:</p>
-<div style="font-family:'Courier New',monospace;font-size:34px;font-weight:700;letter-spacing:10px;padding:14px 0;text-align:center;background:#fff0ea;border-radius:8px;color:#14213d">${escH(code)}</div>
-<p style="margin:14px 0 0;font-size:14px;line-height:1.6;color:#39465f">Mã có hiệu lực trong 15 phút. Nếu không phải bạn yêu cầu, hãy bỏ qua thư này.</p>`),
+    subject: `${title} Dạy Tốt Học Tốt`,
+    text: [hi, "", l1, "", l2, l3, "", ...sign].join("\n"),
+    html: wrap(P(hi) + P(l1) + `<p style="margin:14px 0;font-size:28px;font-weight:bold;letter-spacing:4px">${escH(code)}</p>` + P(l2) + P(l3) + `<p style="margin:18px 0 0">${sign.map(escH).join("<br>")}</p>`),
   };
 }
 
-export function noticeMail(title, lines, link) {
+// Thư báo (duyệt tài khoản, thư thử). Không kèm link: người nhận mở web như mọi khi.
+export function noticeMail(title, lines, sender = "") {
+  const body = lines.filter(Boolean), sign = signOf(sender);
   return {
-    subject: `${title} – ${SITE}`,
-    text: [...lines, link ? `\n${link}` : ""].join("\n"),
-    html: layout(title, lines.map((l) => `<p style="margin:0 0 10px;font-size:15px;line-height:1.6">${escH(l)}</p>`).join("") +
-      (link ? `<p style="margin:18px 0 0"><a href="${escH(link)}" style="display:inline-block;padding:10px 18px;background:#f26b3a;color:#14213d;font-weight:700;text-decoration:none;border-radius:8px">Mở trang web</a></p>` : "")),
+    subject: `${title} trên Dạy Tốt Học Tốt`,
+    text: [body.join("\n\n"), "", ...sign].join("\n"),
+    html: wrap(body.map(P).join("") + `<p style="margin:18px 0 0">${sign.map(escH).join("<br>")}</p>`),
   };
 }
 

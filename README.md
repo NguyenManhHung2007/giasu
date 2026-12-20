@@ -31,7 +31,9 @@ Web gia sư cho giáo viên và học sinh lớp 9, chạy trên **Cloudflare Pa
 
 Cách miễn phí, không cần tên miền: vào **Quản trị → Đăng ký và email**, làm theo 5 bước (dán đoạn Google Apps Script có sẵn vào script.google.com bằng Gmail của thầy cô, triển khai dạng Ứng dụng web, dán link vào web). Gmail thường gửi được 100 thư/ngày. Khi chưa cài, mã vẫn được tạo và hiện ở bảng “Mã xác nhận đang chờ” để quản trị viên đọc cho người dùng.
 
-Cũng có thể cấu hình bằng biến môi trường Cloudflare: `MAIL_WEBHOOK_URL` + `MAIL_WEBHOOK_SECRET` (Apps Script), hoặc `BREVO_API_KEY` + `MAIL_FROM`, hoặc `RESEND_API_KEY` + `MAIL_FROM` (cần tên miền riêng).
+Cũng có thể cấu hình bằng biến môi trường Cloudflare: `MAIL_WEBHOOK_URL` + `MAIL_WEBHOOK_SECRET` (Apps Script), hoặc `BREVO_API_KEY` + `MAIL_FROM`, hoặc `RESEND_API_KEY` + `MAIL_FROM` (cần tên miền riêng). Tên người gửi đặt ở ô “Tên người gửi” trong trang Quản trị hoặc biến `MAIL_FROM_NAME` (mặc định là tên quản trị viên).
+
+Để thư ít bị Gmail xếp vào Thư rác, thư của web viết như thư cá nhân: tiêu đề thường (không mở đầu bằng con số), không có đường link (link `*.pages.dev` hay bị lọc vì kẻ gian dùng nhiều), có bản chữ thường kèm HTML đơn giản, ký tên người gửi thật. Người nhận bấm “Báo cáo không phải là thư rác” ở thư đầu tiên thì các thư sau vào hộp thư đến.
 
 ## Cấu trúc
 
