@@ -16,7 +16,7 @@ Web gia sư cho giáo viên và học sinh lớp 9, chạy trên **Cloudflare Pa
 - Làm bài được giao: trắc nghiệm, tự luận (gõ hoặc chụp ảnh), xin gợi ý, tự lưu nháp; xem kết quả, lời giải, nhờ AI giải thích chỗ sai.
 - Luyện tập không giới hạn theo chủ đề, “bài tương tự” do AI tạo.
 - Gia sư AI trò chuyện (gợi mở kiểu Socrates, gửi được ảnh đề bài).
-- Sổ tay công thức Toán 9 và 8 mô phỏng tương tác (parabol, hệ phương trình, lượng giác, cung tròn, góc nội tiếp, xác suất, hình khối, căn bậc hai).
+- Sổ tay công thức và 37 mô phỏng tương tác lớp 6–9. Mô phỏng thanh trượt (canvas) ở `sims.js`, `sims2.js`; mô phỏng kéo điểm (SVG, có thử thách nhỏ) ở `dragsims.js`, dùng khung `dragfig.js`. Năm hình ở đầu trang chủ chọn trong danh sách `HERO` của `heroplot.js`.
 - Tạo hứng thú: XP, cấp độ, chuỗi ngày học 🔥, huy hiệu, bảng xếp hạng, pháo hoa khi làm tốt.
 
 ## Tài khoản, đăng ký và quản trị

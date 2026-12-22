@@ -182,8 +182,8 @@ async function publicPage() {
     <main class="pubmain">
     <section class="hero">
       <div>
-        <h1>Học Toán cho hiểu,<br> làm bài cho chắc.</h1>
-        <p>Bài tập theo từng bài trong SGK Kết nối tri thức lớp&nbsp;6 đến lớp&nbsp;9, đề thi thật của nhiều trường, mô phỏng để thấy hình và đồ thị thay đổi. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
+        <h1>Kéo thử một điểm,<br> xem hình đổi theo.</h1>
+        <p>Web có ${(window.SIMS || []).length} mô phỏng Toán lớp&nbsp;6 đến lớp&nbsp;9, kèm bài tập theo từng bài trong SGK Kết nối tri thức và đề thi thật của nhiều trường. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
         <div class="hero-cta"><a class="btn" href="#/dang-ky">Tạo tài khoản miễn phí</a><a class="btn white" href="#/dang-nhap">Đăng nhập</a><a href="#/lop/9">Xem Toán 9</a></div>
         <p class="hero-tutor">Cần gia sư Toán, Lý, Tin? <a href="#lien-he" id="tolh">Liên hệ với mình</a></p>
       </div>
@@ -195,7 +195,7 @@ async function publicPage() {
         <section><h2>Học sinh</h2><ul>
           <li>Luyện tập theo từng chủ đề trong SGK, bí thì xin gợi ý.</li>
           <li>Luyện đề có bấm giờ, làm ra giấy rồi chụp ảnh nộp.</li>
-          <li>Kéo điểm, đổi hệ số trong mô phỏng để thấy đồ thị và hình thay đổi.</li>
+          <li>Xem mô phỏng theo từng chương, từ số nguyên lớp 6 đến đường tròn lớp 9.</li>
           <li>Hỏi gia sư AI, gửi kèm ảnh đề bài.</li>
         </ul></section>
         <section><h2>Thầy cô</h2><ul>

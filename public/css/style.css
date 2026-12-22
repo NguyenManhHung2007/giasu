@@ -397,43 +397,98 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .pubmain { flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; padding: 36px 32px 56px; }
 .pubfoot { padding: 22px 32px; text-align: center; color: var(--muted); font-size: 14px; background: var(--paper); border-top: 1px solid var(--rule); }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 56px; align-items: center; padding: 28px 0 64px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 56px; align-items: center; padding: 0 0 64px; }
 .hero h1 { font-size: 52px; line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 20px; max-width: 12em; }
 .hero p { margin: 0 0 28px; max-width: 32em; font-size: 18px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .hero-cta .btn { padding: 12px 22px; font-size: 16px; }
 .hero-cta a:not(.btn) { color: var(--ink); font-weight: 500; }
 
-/* Đồ thị kéo được ở trang chủ */
-.plot { margin: 0; padding: 16px 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 24px 60px -28px rgba(20, 33, 61, 0.35); }
-.plot-f { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; min-height: 30px; font-size: 17px; }
-.plot-f > span { display: flex; flex-wrap: wrap; gap: 2px 18px; }
-.plot-f small { font-size: 13px; color: var(--muted); }
+/* Mô phỏng kéo thả (js/dragfig.js): khung .plot, dùng ở đầu trang chủ và mục Mô phỏng (.plot.app) */
+.plot { margin: 0; padding: 8px 18px 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 24px 60px -28px rgba(20, 33, 61, 0.35); }
+.fig-tabs { display: flex; justify-content: space-between; gap: 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin: 0 -6px 12px; border-bottom: 1px solid var(--rule); }
+.fig-tabs button { flex: 0 1 auto; padding: 6px 8px 8px; margin-bottom: -1px; cursor: pointer; text-align: left; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); font: 500 15px/1.3 var(--sans); white-space: nowrap; }
+.fig-tabs button small { display: flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.fig-tabs button small svg { color: var(--ok); }
+.fig-tabs button:hover { color: var(--ink); border-bottom-color: var(--rule-2); }
+.fig-tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--pri); }
+.fig-goal, .hero p.fig-goal { margin: 0 0 4px; max-width: none; min-height: 1.6em; font-size: 16.5px; line-height: 1.6; font-weight: 500; color: var(--ink); }
+.fig-goal .ok { display: flex; gap: 6px; color: var(--ok); }
+.fig-goal .ok > svg { flex: 0 0 auto; margin-top: 5px; }
+.plot-f { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; min-height: 28px; font-size: 16px; color: var(--ink); }
 .plot .fP { color: var(--plot-1); }
+.plot .fA { color: var(--pri-ink); }
 .plot .fD { color: var(--ink); }
-.plot svg { display: block; width: 100%; height: auto; margin: 10px 0 12px; border-radius: var(--r-ctl); background: #fcfdff; outline: 1px solid var(--rule); touch-action: none; user-select: none; }
+.fig > svg { display: block; width: 100%; height: auto; margin: 6px 0 10px; border-radius: var(--r-ctl); background: #fcfdff; outline: 1px solid var(--rule); touch-action: pan-y; user-select: none; }
 .plot .pg path { stroke: var(--grid); stroke-width: 1; }
 .plot .pa path { stroke: var(--ink-2); stroke-width: 1.3; }
 .plot .pt text { font-family: var(--num); font-size: 12.5px; fill: var(--muted); }
 .plot text.it { font-family: var(--num); font-style: italic; font-size: 15px; fill: var(--ink); }
-.plot text.nm { font-size: 17px; font-weight: 700; fill: var(--pri-ink); }
-.plot .cv { fill: none; stroke: var(--plot-1); stroke-width: 2.6; stroke-linecap: round; }
-.plot .ln { stroke: var(--ink); stroke-width: 2; }
+.plot text.nm { font-family: var(--num); font-style: italic; font-size: 17px; font-weight: 700; fill: var(--pri-ink); }
+.plot text.dg { font-family: var(--num); font-size: 14px; fill: var(--ink); }
+.plot text.sqt { font-family: var(--num); font-style: italic; font-size: 25px; fill: var(--pri-ink); }
+.plot text.big { font-family: var(--num); font-size: 22px; fill: var(--pri-ink); }
+.plot text.sm { font-size: 12.5px; fill: var(--muted); }
+.plot .cv { fill: none; stroke: var(--plot-1); stroke-width: 2.4; stroke-linecap: round; }
+.plot .ci { fill: none; stroke: var(--plot-1); stroke-width: 1.2; opacity: 0.55; }
+.plot .ln { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.plot .ln2 { stroke: var(--ink); stroke-width: 1.4; }
+.plot .nf { fill: none; }
+.plot .tg { stroke: var(--pri); stroke-width: 2.4; stroke-linecap: round; }
+.plot .ds { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 5 4; }
 .plot .pj { stroke: var(--pri); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.plot .sq { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.plot .tk { stroke: var(--ink-2); stroke-width: 1.4; }
+.plot .fa { fill: rgba(242, 107, 58, 0.08); }
+.plot .fb0 { fill: rgba(47, 107, 219, 0.06); }
+.plot .wa { fill: rgba(242, 107, 58, 0.42); }
+.plot .wb { fill: rgba(47, 107, 219, 0.36); }
+.plot .wc { fill: rgba(20, 33, 61, 0.24); }
+.plot .wg { fill: rgba(20, 33, 61, 0.06); }
+.plot .em { fill: #ffd9c9; stroke: var(--ink); stroke-width: 1.6; }
+.plot .tri { fill: #c9d9f7; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.plot .tl { fill: #c9d9f7; stroke: #fff; stroke-width: 1.6; }
+.plot .done .tl { fill: #a9c3f2; }
 .plot .ix { fill: var(--pri); stroke: #fff; stroke-width: 2; }
-.plot .hd { cursor: grab; outline: none; }
+.plot .pt0 { fill: var(--ink); }
+.plot .hd { cursor: grab; outline: none; touch-action: none; }
+.plot .hd circle { touch-action: none; }
 .plot .hd.drag { cursor: grabbing; }
 .plot .hd .hit { fill: transparent; }
 .plot .hd .hv { fill: #fff; stroke: var(--ink); stroke-width: 2.4; transition: r 0.12s; }
 .plot .hd:hover .hv, .plot .hd.drag .hv { r: 9.5; }
 .plot .hd:focus-visible .hv { stroke: var(--link); stroke-width: 3.5; r: 9.5; }
+/* Vòng loé hai lần khi vừa mở, báo điểm nào kéo được; chạm vào là thôi */
+.plot .hd .hp { fill: none; stroke: var(--pri); stroke-width: 2; opacity: 0; }
+.fresh .hd .hp { animation: ping 1.5s ease-out 0.5s 2; }
+@keyframes ping { 0% { r: 7.5px; opacity: 0.9; } 80%, 100% { r: 22px; opacity: 0; } }
+.plot-ctrl { min-height: 34px; display: grid; align-items: center; }
 .plot-ctrl label { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 3.2em; gap: 0 12px; align-items: center; font-weight: 400; }
 .plot-ctrl label span { font-family: var(--num); font-style: italic; font-size: 19px; }
-.plot-ctrl output { font-family: var(--num); font-size: 17px; text-align: right; }
+.plot-ctrl label span.w { font-family: inherit; font-style: normal; font-size: 15px; }
+.plot-ctrl output { font-family: var(--num); font-size: 17px; text-align: right; white-space: nowrap; }
 .plot-ctrl input { width: 100%; accent-color: var(--plot-1); }
-.plot-note { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--rule-2); font-size: 15px; line-height: 1.75; color: var(--ink-2); min-height: 5.25em; }
+.fig-play { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.fig-play .btn { min-width: 6.4em; }
+.fig-seg { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 1px; border: 1px solid var(--rule-2); border-radius: var(--r-ctl); overflow: hidden; background: var(--rule-2); }
+.fig-seg button { padding: 6px 8px; cursor: pointer; border: 0; background: var(--paper); color: var(--ink-2); font: 500 14px/1.4 var(--sans); }
+.fig-seg button:hover { background: var(--bg); }
+.fig-seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.fig-seg button:focus-visible { outline-offset: -3px; }
+.plot-note { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule-2); font-size: 15px; line-height: 1.7; color: var(--ink-2); min-height: calc(5.1em + 9px); }
 .plot-note .katex { font-size: 1.08em; color: var(--ink); }
 .plot-note .eq { white-space: nowrap; }
+/* Trong mục Mô phỏng: hình bên trái, lời giải bên phải khi đủ rộng */
+.plot.app { padding: 4px 0 0; border: 0; box-shadow: none; border-radius: 0; }
+@media (min-width: 1080px) {
+  .plot.app .fig { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 28px; }
+  .plot.app .fig > svg { grid-column: 1; grid-row: 1 / 5; margin: 0; }
+  .plot.app .fig > :not(svg) { grid-column: 2; }
+  .plot.app .fig-goal { font-size: 18px; margin-bottom: 10px; }
+  .plot.app .plot-f { font-size: 17px; margin-bottom: 14px; }
+  .plot.app .plot-note { margin-top: 14px; padding-top: 14px; }
+  .plot.app .fig-seg { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+}
 
 /* Chọn lớp: chữ số LaTeX lớn */
 .sec-title { margin: 0 0 16px; font-size: 22px; }
@@ -544,7 +599,11 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
   .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 4px 0 40px; }
   .hero h1 { font-size: 36px; }
   .hero p { font-size: 16.5px; }
-  .plot { padding: 12px; }
+  .plot { padding: 6px 12px 12px; }
+  .fig-tabs { margin: 0 -4px 10px; }
+  .fig-tabs button { padding: 6px 3px 8px; font-size: clamp(12.5px, 3.55vw, 14.5px); letter-spacing: -0.01em; }
+  .plot-note { min-height: calc(6.8em + 9px); }
+  .fig-seg { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .pubmain { padding: 24px 16px 40px; }
   .gpick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .gp { padding: 14px 14px 16px; }
