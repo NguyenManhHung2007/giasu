@@ -1051,7 +1051,7 @@ function simsPage(which) {
   // Mở link mô phỏng của khối khác (giáo viên): chuyển khối đang xem theo mô phỏng đó
   if (pick && !pick.grades.includes(curGrade()) && state.me.role === "teacher") setGrade(pick.grades[0]);
   const g = curGrade(), S = simsFor(g);
-  const cur = (pick && pick.grades.includes(g) ? pick : null) || S[0];
+  const cur = (pick && pick.grades.includes(g) ? pick : null) || S.find((m) => m.drag) || S[0]; // chưa chọn thì mở mô phỏng kéo thả trước
   const topics = (gInfo(g).topics || []).filter((t) => S.some((m) => simTopic(m, g) === t));
   view().innerHTML = `<div class="top"><h1>Mô phỏng Toán ${g}</h1><span class="small muted">${S.length} mô phỏng theo SGK Kết nối tri thức</span></div>
   <div class="card simnav">${topics.map((t) => `<div class="simgrp"><div class="small muted">${esc(t)}</div><div class="row">${S.filter((m) => simTopic(m, g) === t).map((m) => `<a class="btn sm ${m === cur ? "" : "ghost"} auto" href="#/sims/${m.id}">${esc(m.title)}</a>`).join("")}</div></div>`).join("")}</div>
