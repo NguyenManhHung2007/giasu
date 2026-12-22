@@ -182,7 +182,7 @@ async function publicPage() {
     <main class="pubmain">
     <section class="hero">
       <div>
-        <h1>Kéo thử một điểm,<br> xem hình đổi theo.</h1>
+        <h1>Công thức từ đâu ra?<br> Kéo hình là thấy.</h1>
         <p>Web có ${(window.SIMS || []).length} mô phỏng Toán lớp&nbsp;6 đến lớp&nbsp;9, kèm bài tập theo từng bài trong SGK Kết nối tri thức và đề thi thật của nhiều trường. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
         <div class="hero-cta"><a class="btn" href="#/dang-ky">Tạo tài khoản miễn phí</a><a class="btn white" href="#/dang-nhap">Đăng nhập</a><a href="#/lop/9">Xem Toán 9</a></div>
         <p class="hero-tutor">Cần gia sư Toán, Lý, Tin? <a href="#lien-he" id="tolh">Liên hệ với mình</a></p>
