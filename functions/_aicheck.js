@@ -4,7 +4,7 @@
 const ALIAS = { raiz: "sqrt", rox: "approx", aprox: "approx", approxeq: "approx", can: "sqrt", sqr: "sqrt", rarr: "rightarrow", Rarr: "Rightarrow", dfracc: "dfrac" };
 const OK = new Set(("begin end frac dfrac tfrac sqrt cdot times div le ge leq geq neq ne pi alpha beta gamma Delta delta epsilon varepsilon theta lambda mu sigma omega phi varphi rho tau " +
   "text textbf textit mathrm mathbf left right big Big bigg Rightarrow Leftrightarrow Leftarrow rightarrow leftarrow leftrightarrow to mapsto iff implies pm mp infty circ angle triangle " +
-  "widehat overline underline overrightarrow sin cos tan cot log ln in notin subset subseteq supset mathbb quad qquad approx perp parallel cup cap emptyset varnothing cdots ldots dots vdots " +
+  "widehat overline underline overrightarrow xrightarrow ce Omega eta Phi Psi rightleftharpoons uparrow downarrow mathcal textsubscript textsuperscript sin cos tan cot log ln in notin subset subseteq supset mathbb quad qquad approx perp parallel cup cap emptyset varnothing cdots ldots dots vdots " +
   "hat vec max min sim simeq cong equiv sum prod int lt gt forall exists not neg wedge vee setminus mid nmid backslash displaystyle boxed square blacksquare checkmark star bullet " +
   "hline cline hspace vspace stackrel overset underset frown smile degree prime percent colon cases array matrix pmatrix bmatrix aligned align lfloor rfloor lceil rceil langle rangle " +
   "lbrace rbrace odot oplus ominus otimes ast bot top vartriangle triangledown measuredangle sphericalangle widetilde tilde bar dot ddot unicode lVert rVert Vert vert").split(" "));

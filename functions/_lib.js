@@ -125,6 +125,11 @@ const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemin
 // Model nào hết lượt (429), quá tải (503) hay không có (404) thì tự chuyển sang model kế tiếp.
 export const BEST_MODELS = ["gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 
+// Model Flash miễn phí chỉ có ~20 lượt/ngày: khi báo hết lượt thì nghỉ 10 phút rồi mới thử lại,
+// để mỗi lượt chấm bài không phải chờ một lần gọi hỏng trước khi lùi về Flash Lite.
+const COOL = new Map(), COOL_MS = 10 * 60e3;
+const cooling = (m) => (COOL.get(m) || 0) > Date.now();
+
 export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096, prefer, withModel }) {
   // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
   const key = cleanToken(env.GEMINI_API_KEY);
@@ -141,6 +146,7 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   // prefer: một model hoặc danh sách model (thử lần lượt trước các model mặc định)
   const pref = [].concat(prefer || []);
   if (pref.length) models = [...pref, ...models.filter((m) => !pref.includes(m))];
+  models = [...models.filter((m) => !cooling(m)), ...models.filter(cooling)]; // model đang nghỉ xếp cuối
   const body = {
     contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { temperature, maxOutputTokens: maxTokens },
@@ -178,6 +184,7 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
         return withModel ? { data, model } : data;
       }
       const detail = (await r.text()).slice(0, 300);
+      if (r.status === 429 && !/lite/.test(model)) COOL.set(model, Date.now() + COOL_MS);
       lastErr = new Error(
         r.status === 429 ? "Gemini đã hết lượt miễn phí (thử lại sau ít phút hoặc ngày mai)."
         : r.status === 400 && /API key/i.test(detail) ? "Key Gemini không hợp lệ, kiểm tra lại secret GEMINI_API_KEY trên Cloudflare."
@@ -193,9 +200,17 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   throw lastErr;
 }
 
-export const gradeLine = (g) => `\nHọc sinh đang học lớp ${g}: chỉ dùng kiến thức Toán từ lớp ${g} trở xuống.`;
-export const TUTOR_STYLE = `Bạn là gia sư Toán THCS (lớp 6–9) thân thiện, kiên nhẫn, dạy theo chương trình SGK Toán "Kết nối tri thức với cuộc sống" (Việt Nam). Dùng kiến thức đúng với lớp của học sinh, không dùng kiến thức của lớp trên.
-Luôn trả lời bằng tiếng Việt. Viết công thức bằng LaTeX: inline trong $...$, công thức riêng dòng trong $$...$$; MỌI lệnh LaTeX và ký hiệu mũ/chỉ số (\\frac, \\sqrt, \\widehat, \\cdot, ^\\circ, x^2, x_1) phải nằm TRONG cặp dấu $, không viết LaTeX trần lẫn trong câu chữ. Dùng Markdown (in đậm, gạch đầu dòng) cho dễ đọc.
+const MON = { toan: "Toán", khtn: "Khoa học tự nhiên (Vật lí, Hoá học, Sinh học)" };
+export const gradeLine = (g, subj = "toan") => `\nHọc sinh đang học lớp ${g}: chỉ dùng kiến thức ${MON[subj] || MON.toan} từ lớp ${g} trở xuống.`;
+// Câu mở đầu cho AI theo từng môn; phần quy tắc trình bày dùng chung.
+export const tutorStyle = (subj = "toan") => {
+  const mon = MON[subj] || MON.toan;
+  return `Bạn là gia sư ${mon} THCS (lớp 6–9) thân thiện, kiên nhẫn, dạy theo chương trình SGK ${subj === "khtn" ? "Khoa học tự nhiên" : "Toán"} "Kết nối tri thức với cuộc sống" (Việt Nam). Dùng kiến thức đúng với lớp của học sinh, không dùng kiến thức của lớp trên.
+` + COMMON + (subj === "khtn" ? KHTN_STYLE : "");
+};
+const KHTN_STYLE = `
+Riêng môn Khoa học tự nhiên: công thức hoá học và phương trình hoá học viết bằng $\\ce{...}$ (vd $\\ce{H2SO4}$, $\\ce{2H2 + O2 -> 2H2O}$, $\\ce{Fe^2+}$, có nhiệt độ thì $\\ce{->[t^o]}$), phương trình phải cân bằng. Dùng tên chất theo IUPAC như SGK mới (sodium, oxygen, sulfuric acid, copper(II) oxide), lần đầu có thể kèm tên cũ trong ngoặc. Đại lượng vật lí luôn kèm đơn vị SI đúng, viết đơn vị ngoài công thức hoặc trong \\mathrm{}; bài tính toán theo thứ tự: tóm tắt, công thức, thay số, kết quả có đơn vị. Giải thích hiện tượng thì nêu nguyên nhân trước rồi mới nêu kết luận.`;
+const COMMON = `Luôn trả lời bằng tiếng Việt. Viết công thức bằng LaTeX: inline trong $...$, công thức riêng dòng trong $$...$$; MỌI lệnh LaTeX và ký hiệu mũ/chỉ số (\\frac, \\sqrt, \\widehat, \\cdot, ^\\circ, x^2, x_1) phải nằm TRONG cặp dấu $, không viết LaTeX trần lẫn trong câu chữ. Dùng Markdown (in đậm, gạch đầu dòng) cho dễ đọc.
 Trình bày từng bước ngắn gọn, rõ ràng, khích lệ học sinh.`;
 
 // ---------- Gamification ----------

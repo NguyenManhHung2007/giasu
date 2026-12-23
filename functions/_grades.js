@@ -22,7 +22,8 @@ export const KHTN = {
 };
 // Môn học: câu hỏi, đề, bài giao có trường subj ("khtn"); không có trường này là Toán.
 export const SUBJECTS = { toan: { name: "Toán", grades: GRADES }, khtn: { name: "Khoa học tự nhiên", grades: KHTN } };
-export const subjOf = (x) => (x === "khtn" ? "khtn" : "toan");
+// Môn của một câu hỏi, đề, bài giao (đọc trường subj) hoặc của chuỗi "toan"/"khtn"; dữ liệu cũ không có subj là môn Toán.
+export const subjOf = (x) => ((x && typeof x === "object" ? x.subj : x) === "khtn" ? "khtn" : "toan");
 export const topicsOf = (subj, grade) => SUBJECTS[subjOf(subj)].grades[gradeOf(grade)].topics;
 export const gradeOf = (x) => (GRADES[+x] ? +x : 9);
 // Khối của học sinh: trường grade, nếu chưa có thì đoán từ tên lớp (vd "7A2" → 7), mặc định 9.
