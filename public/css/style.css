@@ -96,6 +96,8 @@ b, strong { font-weight: 600; }
 .gsw button:first-child { border-left: 0; }
 .gsw button:hover { background: var(--bg); }
 .gsw button.on { background: var(--pri); color: var(--on-pri); }
+.gsw.khoi div { flex-wrap: wrap; }
+.gsw.khoi button { flex: 1 0 14%; min-width: 0; }
 .gsw.mon button { padding: 6px 0; font-family: var(--sans); font-size: 14.5px; font-weight: 500; line-height: 1.4; }
 /* Nút đổi môn Toán / KHTN ở đầu trang công khai và thanh trên của điện thoại */
 .msw { display: inline-flex; flex-shrink: 0; border: 1px solid var(--rule-2); border-radius: var(--r-ctl); overflow: hidden; }
@@ -245,6 +247,41 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .choice.right { border-color: var(--ok); background: var(--ok-soft); }
 .choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .choice:disabled { color: inherit; cursor: default; }
+
+/* Câu đúng/sai 4 ý và trả lời ngắn (đề thi tốt nghiệp THPT, js/qtypes.js) */
+.ds { margin-top: 12px; border-top: 1px solid var(--rule); }
+.dsr { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--rule); }
+.dsr .L { font-weight: 700; color: var(--ink-2); }
+.dsb { display: inline-flex; border: 1.5px solid var(--rule-2); border-radius: var(--r-ctl); overflow: hidden; }
+.dsb button { min-width: 62px; min-height: 40px; padding: 4px 10px; border: 0; background: var(--paper); color: var(--ink); cursor: pointer; }
+.dsb button + button { border-left: 1.5px solid var(--rule-2); }
+.dsb button:hover { background: var(--bg); }
+.dsb button.sel { background: var(--pri); color: var(--on-pri); font-weight: 600; }
+.dsk { min-width: 62px; text-align: right; }
+.dsk small, .tln-res small { display: block; color: var(--muted); font-size: 13px; }
+.dsr.right { background: var(--ok-soft); }
+.dsr.right .dsk b { color: var(--ok); }
+.dsr.wrong { background: var(--bad-soft); }
+.dsr.wrong .dsk b { color: var(--bad); }
+.tln { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; font-weight: 500; }
+.tln input { width: 170px; font-family: var(--num); font-size: 21px; padding: 6px 12px; }
+.tln-res { display: inline-block; margin-top: 12px; padding: 8px 14px; border: 1.5px solid var(--rule-2); border-radius: var(--r-ctl); }
+.tln-res.right { border-color: var(--ok); background: var(--ok-soft); }
+.tln-res.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.tln-blank { margin: 6px 0 0 18px; }
+.qpts { margin-top: 6px; color: var(--ink-2); }
+.ex-note { margin: 0 0 4px; }
+/* Phiếu trả lời của đề chấm tự động: bấm số câu để tới câu đó */
+.qnav { position: sticky; top: 58px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 14px; padding: 10px 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-box); }
+.qnav div { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.qnav span { margin-right: 3px; }
+.qnav a { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--rule-2); border-radius: 50%; color: var(--ink); font-family: var(--num); font-size: 16px; text-decoration: none; }
+.qnav a:hover { border-color: var(--ink-2); }
+.qnav a.half { border-color: var(--pri); border-style: dashed; }
+.qnav a.ok { background: var(--pri); border-color: var(--pri); color: var(--on-pri); }
+.ex-q { scroll-margin-top: 150px; }
+.secpts td { vertical-align: top; }
+.secpts .r { white-space: nowrap; font-family: var(--num); font-size: 18px; }
 
 .fb { margin-top: 10px; padding: 12px 14px; border-left: 3px solid var(--link); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; background: var(--link-soft); }
 .fb.ok { border-left-color: var(--ok); background: var(--ok-soft); }
@@ -399,6 +436,8 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .pubtop .brand small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 2px; letter-spacing: 0; }
 .pubtop nav { display: flex; align-items: center; gap: 4px; }
 .pubtop nav a { padding: 6px 10px; color: var(--ink-2); text-decoration: none; font-size: 15px; border-radius: var(--r-ctl); }
+.pubtop .gnav span { color: var(--muted); font-size: 14px; margin-right: 2px; }
+.pubtop .gnav a { font-family: var(--num); font-size: 18px; }
 .pubtop nav a:hover { color: var(--ink); background: var(--bg); }
 .pubtop nav a.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--pri); border-radius: 0; }
 .pubmain { flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; padding: 36px 32px 56px; }
@@ -504,6 +543,8 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 /* Chọn lớp: chữ số LaTeX lớn */
 .sec-title { margin: 0 0 16px; font-size: 22px; }
 .gpick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 56px; }
+.gpick.tight { margin-bottom: 16px; }
+.gpick.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gp { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px 20px; color: var(--ink); text-decoration: none; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-box); transition: border-color 0.12s; }
 .gp b { font-family: var(--num); font-weight: 400; font-size: 76px; line-height: 0.95; color: var(--ink); transition: color 0.12s; }
 .gp strong { font-size: 17px; margin-top: 8px; }
@@ -661,6 +702,14 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
   .fig-seg { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .pubmain { padding: 24px 16px 40px; }
   .gpick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gpick.c3 { grid-template-columns: minmax(0, 1fr); }
+  .gpick.c3 .gp { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .gpick.c3 .gp b { grid-row: span 3; min-width: 1.15em; }
+  .gpick.c3 .gp strong { margin-top: 0; }
+  .gpick.c3 .gp small { padding-top: 2px; }
+  .qnav { position: static; }
+  .dsr { grid-template-columns: 22px minmax(0, 1fr); }
+  .dsb, .dsk { grid-column: 2; justify-self: start; text-align: left; }
   .gp { padding: 14px 14px 16px; }
   .gp b { font-size: 60px; }
   .who { grid-template-columns: minmax(0, 1fr); }

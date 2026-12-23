@@ -1,14 +1,17 @@
-/* Dạy Tốt Học Tốt – trang chủ, hai môn Toán và Khoa học tự nhiên, trang từng khối lớp 6–9 và thư viện đề thi, tài liệu (PDF lưu trên web). */
+/* Dạy Tốt Học Tốt – trang chủ, hai môn Toán và Khoa học tự nhiên, trang từng khối lớp (Toán 6–12, KHTN 6–9) và thư viện đề thi, tài liệu (PDF lưu trên web). */
 "use strict";
 
 // Dữ liệu chủ đề lấy từ /api/grades (tĩnh, trình duyệt lưu đệm). Bản dự phòng nếu chưa tải được.
 window.GRADE_DATA = null;
 async function loadGrades() {
   if (window.GRADE_DATA) return window.GRADE_DATA;
-  try { window.GRADE_DATA = await (await fetch("/api/grades?v=2")).json(); } catch { window.GRADE_DATA = {}; }
+  try { window.GRADE_DATA = await (await fetch("/api/grades?v=3")).json(); } catch { window.GRADE_DATA = {}; }
   return window.GRADE_DATA;
 }
-const GRADE_LIST = [6, 7, 8, 9];
+const GRADE_LIST = [6, 7, 8, 9, 10, 11, 12];
+// Cấp 3 (lớp 10–12) chỉ có môn Toán, có thêm dạng câu đúng/sai và trả lời ngắn như đề thi tốt nghiệp
+const isTHPT = (g = curGrade()) => +g >= 10;
+const gradesOf = (s) => (s === "khtn" ? GRADE_LIST.filter((g) => !isTHPT(g)) : GRADE_LIST);
 
 // ---------- Môn học ----------
 // Toán và Khoa học tự nhiên dùng chung mọi tính năng; môn đang xem nhớ trong trình duyệt.
@@ -17,7 +20,7 @@ const SUBJ = {
   khtn: { name: "Khoa học tự nhiên", short: "KHTN", path: "khtn" },
 };
 const subjOf = (x) => ((x && typeof x === "object" ? x.subj : x) === "khtn" ? "khtn" : "toan"); // dữ liệu cũ không ghi môn là Toán
-function curSubj() { return subjOf(localStorage.getItem("mon")); }
+function curSubj() { return state.me && isTHPT() ? "toan" : subjOf(localStorage.getItem("mon")); }
 function setSubj(s) { localStorage.setItem("mon", subjOf(s)); }
 const monLop = (g = curGrade(), s = curSubj()) => `${SUBJ[s].short} ${g}`; // "Toán 9", "KHTN 9"
 const gInfo = (g, s = curSubj()) => { const d = window.GRADE_DATA || {}; return (s === "khtn" ? d.khtn || {} : d)[g] || { name: "Lớp " + g, tagline: "", topics: ["Khác"] }; };
@@ -36,6 +39,7 @@ function setGrade(g) { localStorage.setItem("grade", g); }
 const REGIONS = [["hcm", "TP.HCM"], ["hn", "Hà Nội"], ["tinh", "Tỉnh khác"], ["tl", "Tài liệu"]];
 const KINDS = {
   gk1: "Giữa học kì 1", ck1: "Cuối học kì 1", gk2: "Giữa học kì 2", ck2: "Cuối học kì 2", dc: "Đề cương ôn tập", ks: "Khảo sát chất lượng",
+  tn: "Đề thi tốt nghiệp THPT của Bộ", tnt: "Thi thử tốt nghiệp THPT",
   hsgt: "Học sinh giỏi cấp tỉnh, thành phố", hsg: "Học sinh giỏi cấp trường, xã, phường", v10: "Đề tuyển sinh vào lớp 10", v10c: "Tuyển sinh vào lớp 10 chuyên", v10t: "Thi thử vào lớp 10",
   sgk: "Sách giáo khoa, sách bài tập Kết nối tri thức", tlk: "Tài liệu theo sách Kết nối tri thức", tl: "Chuyên đề, tài liệu học tập", tl10: "Ôn thi vào lớp 10",
 };
@@ -125,12 +129,15 @@ async function bindDocs(g, s = curSubj()) {
 // ---------- Chọn khối ----------
 const BRAND_MARK = `<span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3M3 21h18" stroke-width="1.6" opacity=".45"/><path d="M5 4c2.5 14 11.5 14 14 0"/></svg></span>`;
 
-// Bốn khối lớp: chữ số lớn, chia bằng đường kẻ, không dùng thẻ
+// Các khối lớp (Toán: bốn khối cấp 2 rồi ba khối cấp 3): chữ số lớn, chia bằng đường kẻ, không dùng thẻ
 function gradeCardsHTML(s = "toan") {
-  return `<nav class="gpick" aria-label="${SUBJ[s].name}, chọn lớp">${GRADE_LIST.map((g) => {
+  const card = (g) => {
     const x = gInfo(g, s);
-    return `<a class="gp" href="#/${SUBJ[s].path}/${g}"><b aria-hidden="true">${g}</b><strong>${SUBJ[s].short} lớp ${g}</strong><span>${esc(x.tagline)}</span><small>${x.topics.length - 1} ${s === "khtn" ? "chương" : "chủ đề"}</small></a>`;
-  }).join("")}</nav>`;
+    return `<a class="gp" href="#/${SUBJ[s].path}/${g}"><b aria-hidden="true">${g}</b><strong>${SUBJ[s].short} lớp ${g}</strong><span>${esc(x.tagline)}</span><small>${x.topics.length - 1} ${s === "khtn" || isTHPT(g) ? "chương" : "chủ đề"}</small></a>`;
+  };
+  const row = (list, cls = "") => `<nav class="gpick${cls}" aria-label="${SUBJ[s].name}, chọn lớp">${list.map(card).join("")}</nav>`;
+  const all = gradesOf(s), cap3 = all.filter((g) => isTHPT(g));
+  return cap3.length ? row(all.filter((g) => !isTHPT(g)), " tight") + row(cap3, " c3") : row(all);
 }
 
 // Trang một khối. inApp: đang đăng nhập (trong khung có menu).
@@ -138,7 +145,7 @@ function gradePageHTML(g, inApp, s = curSubj()) {
   const x = gInfo(g, s), K = s === "khtn", T = state.me?.role === "teacher";
   const go = (h) => (inApp ? h : "#/dang-nhap");
   return `<div class="gtitle"><div class="num" aria-hidden="true">${g}</div><div class="gtext"><h1>${SUBJ[s].name} lớp&nbsp;${g}</h1><p>${esc(x.tagline)}</p>
-      <div class="row">${inApp && T && curGrade() !== g ? `<button class="btn ok auto" id="usegrade">Dạy khối ${g}</button>` : ""}<a class="btn auto" href="${go(`#/practice`)}" data-g="${g}">Luyện tập</a><a class="btn white auto" href="${go("#/exams")}" data-g="${g}">Luyện đề</a>${K ? `<a class="btn white auto" href="#bai" id="tobai">Kiến thức từng bài</a>` : `<a class="btn white auto" href="${go("#/formulas")}" data-g="${g}">Công thức</a>`}<a class="btn white auto" href="#docs" id="todocs">${K ? "Đề thi, tài liệu" : "Đề thi các tỉnh"}</a></div></div></div>
+      <div class="row">${inApp && T && curGrade() !== g ? `<button class="btn ok auto" id="usegrade">Dạy khối ${g}</button>` : ""}<a class="btn auto" href="${go(`#/practice`)}" data-g="${g}">Luyện tập</a><a class="btn white auto" href="${go("#/exams")}" data-g="${g}">Luyện đề</a>${K ? `<a class="btn white auto" href="#bai" id="tobai">Kiến thức từng bài</a>` : `<a class="btn white auto" href="${go("#/formulas")}" data-g="${g}">Công thức</a>`}<a class="btn white auto" href="#docs" id="todocs">${K || isTHPT(g) ? "Đề thi, tài liệu" : "Đề thi các tỉnh"}</a></div></div></div>
     ${K ? `<div class="card" id="bai"><h2>Các bài trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự SGK Kết nối tri thức với cuộc sống. Bấm một chương để xem các bài, bấm một bài để đọc kiến thức cần nhớ, công thức và ví dụ.</p><div id="ktl"><div class="muted small">Đang tải…</div></div></div>`
     : `<div class="card"><h2>Chủ đề trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự SGK Kết nối tri thức với cuộc sống. Bấm một chủ đề để luyện tập${inApp ? "" : " (cần đăng nhập)"}.</p>
       <ol class="topics">${x.topics.filter((t) => t !== "Khác").map((t, i) => `<li><a class="topic" href="${go("#/practice/" + encodeURIComponent(t))}" data-g="${g}"><span>${i + 1}</span>${esc(t)}</a></li>`).join("")}</ol></div>`}
@@ -158,7 +165,7 @@ function bindGradePage(g, s = curSubj()) {
 async function gradesPage(g, s = curSubj()) {
   await loadGrades();
   g = +g;
-  if (!GRADE_LIST.includes(g)) {
+  if (!gradesOf(s).includes(g)) {
     view().innerHTML = `<div class="top"><div><h1>Môn học và khối lớp</h1><div class="top-sub">Đang dạy: <b>${SUBJ[s].name} lớp ${curGrade()}</b> (đổi nhanh ở thanh bên trái)</div></div></div>${Object.keys(SUBJ).map((k) => `<h2 class="sec-title">${SUBJ[k].name}</h2>${gradeCardsHTML(k)}`).join("")}`;
     return;
   }
@@ -182,13 +189,13 @@ const TUTOR_CONTACT = `<section class="tutor" id="lien-he" aria-labelledby="tuto
 async function publicPage() {
   await loadGrades();
   const [page, a, b] = location.hash.slice(2).split("/");
-  const mon = page === "khtn" ? "khtn" : "toan", onGrade = (page === "lop" || page === "khtn") && GRADE_LIST.includes(+a);
+  const mon = page === "khtn" ? "khtn" : "toan", onGrade = (page === "lop" || page === "khtn") && gradesOf(mon).includes(+a);
   if (onGrade) setSubj(mon);
   const AUTH_PAGES = ["dang-nhap", "dang-ky", "quen-mat-khau"];
-  const header = `<header class="pubtop"><a href="#/" class="brand">${BRAND_MARK}<div>Dạy Tốt Học Tốt<small>Toán và KHTN lớp 6–9</small></div></a>${onGrade
-    ? `<div class="msw" role="group" aria-label="Môn học">${Object.keys(SUBJ).map((k) => `<a href="#/${SUBJ[k].path}/${+a}" class="${k === mon ? "on" : ""}"${k === mon ? ' aria-current="true"' : ""}>${SUBJ[k].short}</a>`).join("")}</div><nav aria-label="Các lớp">${GRADE_LIST.map((g) => `<a href="#/${SUBJ[mon].path}/${g}" class="${+a === g ? "on" : ""}">Lớp ${g}</a>`).join("")}</nav>`
+  const header = `<header class="pubtop"><a href="#/" class="brand">${BRAND_MARK}<div>Dạy Tốt Học Tốt<small>Toán 6–12, KHTN 6–9</small></div></a>${onGrade
+    ? `${isTHPT(a) ? "" : `<div class="msw" role="group" aria-label="Môn học">${Object.keys(SUBJ).map((k) => `<a href="#/${SUBJ[k].path}/${+a}" class="${k === mon ? "on" : ""}"${k === mon ? ' aria-current="true"' : ""}>${SUBJ[k].short}</a>`).join("")}</div>`}<nav class="gnav" aria-label="Các lớp"><span aria-hidden="true">Lớp</span>${gradesOf(mon).map((g) => `<a href="#/${SUBJ[mon].path}/${g}" class="${+a === g ? "on" : ""}" aria-label="Lớp ${g}"${+a === g ? ' aria-current="page"' : ""}>${g}</a>`).join("")}</nav>`
     : `<nav class="mons" aria-label="Môn học"><a href="#/toan">Toán</a><a href="#/khtn">Khoa học tự nhiên</a></nav>`}${AUTH_PAGES.includes(page) ? "" : `<div class="pub-auth"><a class="reg-link" href="#/dang-ky">Đăng ký</a><a class="btn sm login-btn" href="#/dang-nhap">Đăng nhập</a></div>`}</header>`;
-  const foot = `<footer class="pubfoot">Dạy Tốt Học Tốt. Toán và Khoa học tự nhiên THCS theo SGK Kết nối tri thức với cuộc sống.</footer>`;
+  const foot = `<footer class="pubfoot">Dạy Tốt Học Tốt. Toán lớp 6 đến 12 và Khoa học tự nhiên lớp 6 đến 9 theo SGK Kết nối tri thức với cuộc sống.</footer>`;
   if (onGrade) {
     const lesson = mon === "khtn" && +b;
     $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain">${lesson ? '<div id="les"></div>' : gradePageHTML(+a, false, mon)}</main>${foot}</div>`;
@@ -206,9 +213,9 @@ async function publicPage() {
     <section class="hero">
       <div>
         <h1>Công thức từ đâu ra?<br> Kéo hình là thấy.</h1>
-        <p>Web có ${(window.SIMS || []).length} mô phỏng Toán và Khoa học tự nhiên lớp&nbsp;6 đến lớp&nbsp;9, kèm bài tập theo từng bài trong SGK Kết nối tri thức và đề thi thật của nhiều trường. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
+        <p>Web có ${(window.SIMS || []).length} mô phỏng Toán lớp&nbsp;6 đến lớp&nbsp;12 và Khoa học tự nhiên cấp&nbsp;2, kèm bài tập theo SGK Kết nối tri thức, đề thi thật của nhiều trường và đề luyện thi tốt nghiệp THPT. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
         <div class="hero-cta"><a class="btn" href="#/dang-ky">Tạo tài khoản miễn phí</a><a class="btn white" href="#/dang-nhap">Đăng nhập</a></div>
-        <p class="hero-see">Xem trước <a href="#/lop/9">Toán 9</a> hoặc <a href="#/khtn/9">KHTN 9</a></p>
+        <p class="hero-see">Xem trước <a href="#/lop/9">Toán 9</a>, <a href="#/lop/12">Toán 12</a> hoặc <a href="#/khtn/9">KHTN 9</a></p>
         <p class="hero-tutor">Cần gia sư Toán, Lý, Tin? <a href="#lien-he" id="tolh">Liên hệ với mình</a></p>
       </div>
       ${window.heroPlotHTML ? heroPlotHTML() : ""}
@@ -218,7 +225,8 @@ async function publicPage() {
         <section><h2>Học sinh</h2><ul>
           <li>Luyện tập theo từng chủ đề trong SGK, bí thì xin gợi ý.</li>
           <li>Luyện đề có bấm giờ, làm ra giấy rồi chụp ảnh nộp.</li>
-          <li>Xem mô phỏng theo từng chương, từ chuyển thể của nước lớp 6 đến đường tròn, thấu kính lớp 9.</li>
+          <li>Cấp 3 luyện đề đúng cấu trúc thi tốt nghiệp: trắc nghiệm, đúng/sai, trả lời ngắn, nộp xong có điểm.</li>
+          <li>Xem mô phỏng theo từng chương, từ đường tròn lớp 9 đến khối tròn xoay, tích phân lớp 12.</li>
           <li>Hỏi gia sư AI, gửi kèm ảnh đề bài.</li>
         </ul></section>
         <section><h2>Thầy cô</h2><ul>

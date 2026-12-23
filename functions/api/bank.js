@@ -21,9 +21,9 @@ export const strip = ({ answer, solution, ...q }) => q;
 export async function onRequestGet({ request, env }) {
   const sess = await getSession(request, env);
   if (!sess) return bad("Cần đăng nhập.", 401);
-  // ?subj=toan|khtn: chỉ lấy câu của một môn cho nhẹ; không có thì trả cả hai
-  const want = new URL(request.url).searchParams.get("subj");
-  const all = (await allQuestions(env)).filter((q) => !want || subjOf(q) === subjOf(want));
+  // ?subj=toan|khtn&grade=6..12: chỉ lấy câu của một môn, một khối cho nhẹ; không có thì trả hết
+  const p = new URL(request.url).searchParams, want = p.get("subj"), g = +p.get("grade");
+  const all = (await allQuestions(env)).filter((q) => (!want || subjOf(q) === subjOf(want)) && (!g || (q.grade || 9) === g));
   return json(sess.role === "teacher" ? all : all.map(strip));
 }
 
