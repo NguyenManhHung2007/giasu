@@ -6,6 +6,7 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 9, chạy trên **Clou
 
 - Nút đổi môn ở thanh bên (máy tính) và thanh trên (điện thoại). Kho bài, luyện tập, đề, sổ công thức, mô phỏng, thư viện, gia sư AI đều theo môn đang chọn. Dữ liệu cũ không ghi môn được hiểu là Toán.
 - KHTN soạn theo mục lục SGK Kết nối tri thức với cuộc sống: 195 bài có tóm tắt kiến thức và câu tự kiểm tra (`#/khtn/<lớp>/<bài>`), 575 câu trong kho, 16 đề giữa kì, cuối kì, 19 mô phỏng (`khtnsims.js`). Nguồn và cách sửa: `data/khtn/README.md`.
+- Thư viện KHTN ở `public/tl/khtn/<lớp>/`: file tự soạn (dòng `"w":1` trong `index.json`, sinh bằng `scripts/khtn_pdf.mjs`) và 315 đề giữa kì, cuối kì năm học 2024 – 2025, 2025 – 2026 của các trường.
 - Danh sách chương của cả hai môn ở `functions/_grades.js`.
 
 ## Tính năng
