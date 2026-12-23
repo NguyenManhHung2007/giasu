@@ -20,5 +20,16 @@ for (const [a, v] of [["2,5", 1], ["2.50", 1], ["5/2", 1], ["2", 0], ["", 0]]) {
 const tn = { type: "trac_nghiem", choices: ["1", "2", "3", "4"], answer: "B" };
 for (const [a, v] of [["B", 1], ["b", 1], ["A", 0], ["", 0]]) { eq("trắc nghiệm " + a, S.autoGrade(tn, a).score, v); eq("trắc nghiệm trình duyệt " + a, C.right(tn, a), !!v); }
 for (const q of [ds, tln, tn, { type: "tu_luan" }]) eq("isAuto " + q.type, C.isAuto(q), S.isAuto(q));
+
+// Kho câu và đề có sẵn: câu chấm tự động phải có đáp án dùng được và tự chấm đúng chính đáp án đó; không trùng mã câu
+const { BANK, EXAMS } = await import("../functions/_data/all.js");
+const autoQ = [...BANK.filter((q) => !q.hasFigure).map((q) => [q.id, q]), ...EXAMS.flatMap((e) => e.sections.flatMap((s, i) => s.questions.map((q, k) => [`${e.id} ${i}.${k}`, q])))].filter(([, q]) => S.isAuto(q) && q.answer);
+for (const [id, q] of autoQ) {
+  if (q.type !== "trac_nghiem" && S.badAnswer(q)) eq("đáp án " + id, q.answer, "đúng khuôn");
+  if (q.type !== "trac_nghiem" || /^[A-D]$/.test(q.answer)) eq("tự chấm " + id, S.autoGrade(q, q.answer).score, 1);
+}
+eq("số mã câu", new Set(BANK.map((q) => q.id)).size, BANK.length);
+eq("số mã đề", new Set(EXAMS.map((e) => e.id)).size, EXAMS.length);
+console.log(`${autoQ.length} câu chấm tự động trong kho và đề`);
 console.log(bad ? `${bad} lỗi` : "Không có lỗi");
 process.exit(bad ? 1 : 0);

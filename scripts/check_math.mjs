@@ -10,10 +10,7 @@ globalThis.katex = katex; // mhchem gắn \\ce{} vào KaTeX (công thức hoá h
 new Function("require", "module", "exports", readFileSync(ROOT + "public/vendor/katex/mhchem.min.js", "utf8"))(() => katex, { exports: {} }, {});
 const { marked } = require(ROOT + "public/vendor/marked.min.js");
 const { fixTex } = require(ROOT + "public/js/mathtext.js");
-const load = async (f) => (await import(ROOT + "functions/" + f)).default;
-const khtnBank = await load("_data/bank_khtn.js"), khtnExams = await load("_data/exams_khtn.js");
-const bank = [...(await load("_data/bank.js")), ...khtnBank];
-const exams = [...(await load("_data/exams.js")), ...khtnExams];
+const { BANK: bank, EXAMS: exams } = await import(ROOT + "functions/_data/all.js"); // đủ các môn, các khối
 const { KHTN } = await import(ROOT + "functions/_grades.js");
 globalThis.window = {};
 new Function(readFileSync(ROOT + "public/js/formulas.js", "utf8"))();

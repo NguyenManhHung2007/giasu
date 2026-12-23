@@ -4,6 +4,7 @@ import { gradeWhole, gradeAnswers } from "../../_grade.js";
 import { EXAMS } from "../../_data/all.js";
 import { subjOf } from "../../_grades.js";
 import { isAuto, normAns, autoGrade } from "../../_qtype.js";
+import { isMix, mixExam, mixIds } from "../../_mix.js";
 
 const hide = (e) => ({ ...e, sections: e.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, solution, parts, solFigure, ...q }) => ({ ...q, parts: parts.map(({ answer, solution, ...p }) => p) })) })) });
 // Các ô chấm điểm: mỗi ý (hoặc cả câu nếu không có ý) là một ô, khoá "s.q" hoặc "s.q.p"
@@ -17,6 +18,8 @@ export function slots(e) {
   }));
   return out;
 }
+// Đề có sẵn, hoặc đề máy ghép (mix-...); qids: danh sách câu đã lưu trong bài làm
+const findExam = (id, qids) => EXAMS.find((x) => x.id === id) || (isMix(id) ? mixExam(id, qids) : null);
 const MAX_PAGES = 12;
 const cleanPages = (pages) => (Array.isArray(pages) ? pages : [])
   .filter((p) => typeof p === "string" && /^data:(image\/(jpeg|png|webp)|application\/pdf);base64,/.test(p) && p.length < 6_000_000)
@@ -68,7 +71,7 @@ const autoPts = (s, ans) => Math.round(autoGrade(s.q, ans).score * s.points * 10
 export async function onRequestGet({ request, env, params }) {
   const sess = await getSession(request, env);
   if (!sess) return bad("Cần đăng nhập.", 401);
-  const e = EXAMS.find((x) => x.id === params.id);
+  let e = findExam(params.id);
   if (!e) return bad("Không tìm thấy đề.", 404);
   const url = new URL(request.url);
   const attId = url.searchParams.get("attempt");
@@ -78,12 +81,14 @@ export async function onRequestGet({ request, env, params }) {
       const st = (await getJSON(env, "students", [])).find((x) => x.id === sid);
       if (st && !canSeeStudent(sess, st)) return bad("Học sinh này do giáo viên khác phụ trách.", 403);
       const att = (await getJSON(env, `examatt:${sid}`, [])).find((a) => a.id === attId);
+      if (att?.qids) e = findExam(params.id, att.qids);
       return json({ exam: e, attempt: att || null, student: st ? { id: st.id, name: st.name } : null, pages: att?.pageCount ? await getJSON(env, `exampages:${sid}:${attId}`, []) : [] });
     }
     return json({ exam: url.searchParams.get("full") ? e : hide(e) });
   }
   const atts = await getJSON(env, `examatt:${sess.id}`, []);
   const att = attId ? atts.find((a) => a.id === attId && a.examId === e.id) : null;
+  if (att?.qids) e = findExam(params.id, att.qids);
   const pages = att?.pageCount ? await getJSON(env, `exampages:${sess.id}:${att.id}`, []) : [];
   // Đã nộp thì được xem lời giải
   return json({ exam: att ? e : hide(e), attempt: att || null, pages, history: atts.filter((a) => a.examId === e.id && a.status === "done").map(({ id, score, total, finishedAt }) => ({ id, score, total, finishedAt })) });
@@ -92,9 +97,13 @@ export async function onRequestGet({ request, env, params }) {
 export async function onRequestPost({ request, env, params }) {
   const sess = await getSession(request, env);
   if (!sess) return bad("Cần đăng nhập.", 401);
-  const e = EXAMS.find((x) => x.id === params.id);
-  if (!e) return bad("Không tìm thấy đề.", 404);
   const b = await readBody(request);
+  let e = findExam(params.id);
+  if (!e) return bad("Không tìm thấy đề.", 404);
+  if (e.mix && b.attemptId) { // chấm tiếp một bài đã nộp: dùng đúng các câu của bài đó
+    const old = (await getJSON(env, `examatt:${sess.role === "teacher" ? b.studentId : sess.id}`, [])).find((a) => a.id === b.attemptId);
+    if (old?.qids) e = findExam(params.id, old.qids);
+  }
   const S = slots(e);
   if (b.action === "submit") {
     const answers = {};
@@ -110,7 +119,7 @@ export async function onRequestPost({ request, env, params }) {
     if (!hasFree) mode = "ai"; // đề chỉ có câu chấm tự động (kiểu tốt nghiệp THPT): có điểm ngay, không cần chờ thầy cô
     const useAI = mode === "ai" || mode === "both";
     const att = { id: uid(8), examId: e.id, answers, auto, scores: { ...auto }, status: "selfcheck", mode, pageCount: pages.length,
-      startedAt: b.startedAt || null, submittedAt: Date.now(), timeUsed: Math.max(0, Math.min(36000, +b.timeUsed || 0)), ...proctorOf(b) };
+      startedAt: b.startedAt || null, submittedAt: Date.now(), timeUsed: Math.max(0, Math.min(36000, +b.timeUsed || 0)), ...(e.mix ? { qids: mixIds(e.id) } : {}), ...proctorOf(b) };
     const hasWork = hasFree ? pages.length || S.some((s) => !isAuto(s.q) && answers[s.key].trim()) : pages.length && S.some((s) => !answers[s.key]);
     if (mode !== "self" && hasWork) {
       try {
