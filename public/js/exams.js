@@ -120,7 +120,7 @@
     if (mode === "g" && T) { const h = location.hash.split("/"); return gradePage(ctx, id, h[4], h[5]); }
     const d = await api(`exams/${id}${attId && attId !== "local" ? "?attempt=" + attId : T ? "?full=1" : ""}`);
     const e = d.exam;
-    state.workSubj = ctx.subjOf(e);
+    ctx.workOn(ctx.subjOf(e));
     const P = { md, mdi };
     if (mode === "r" && attId === "local" && state.teacherAttempt) return reviewPage(ctx, d.exam, state.teacherAttempt, state.teacherPages || []);
     if (mode === "r" && d.attempt) return reviewPage(ctx, e, d.attempt, d.pages || []);

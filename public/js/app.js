@@ -869,7 +869,7 @@ async function rankPage() {
 async function doPage(aid) {
   view().innerHTML = loading();
   const { assignment: a, submission: sub, draft, pages: oldPages } = await api("assignments/" + aid);
-  state.workSubj = subjOf(a);
+  workOn(subjOf(a));
   if (sub) return showResult(a, sub, oldPages);
   const pages = [];
   const answers = a.questions.map((_, i) => ({ text: draft?.answers?.[i]?.text || "", choice: draft?.answers?.[i]?.choice || "", image: "" }));
@@ -1099,7 +1099,7 @@ const MATH_KEYS = [["√", "√()", 2], ["x²", "²"], ["x³", "³"], ["a/b", "(
 const KHTN_KEYS = [["x₂", "₂"], ["x₃", "₃"], ["x₄", "₄"], ["→", " → "], ["↑", "↑"], ["↓", "↓"], ["x⁺", "⁺"], ["x⁻", "⁻"], ["x²", "²"], ["x³", "³"], ["a/b", "()/()", 1], ["°C", "°C"], ["Ω", "Ω"], ["Δ", "Δ"], ["ρ", "ρ"], ["λ", "λ"], ["·", "·"], ["≈", "≈"], ["⇒", "⇒"], ["√", "√()", 2]];
 function attachMathKeys(t) {
   if (t.dataset.mk) return; t.dataset.mk = 1;
-  const KEYS = (state.workSubj || curSubj()) === "khtn" ? KHTN_KEYS : MATH_KEYS;
+  const KEYS = curSubj() === "khtn" ? KHTN_KEYS : MATH_KEYS;
   const bar = document.createElement("div"); bar.className = "mathkeys";
   bar.innerHTML = KEYS.map(([l], k) => `<button type="button" data-k="${k}" tabindex="-1">${l}</button>`).join("");
   bar.onmousedown = (ev) => ev.preventDefault();
@@ -1116,7 +1116,15 @@ function attachMathKeys(t) {
 new MutationObserver(() => document.querySelectorAll("textarea.ans, textarea.ex-ans, textarea#ta").forEach(attachMathKeys)).observe(document.body, { childList: true, subtree: true });
 
 // ---------- Router ----------
-const EXCTX = { curGrade, curSubj, subjOf, monLop, docsHTML, bindDocs, api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages };
+const EXCTX = { curGrade, curSubj, subjOf, workOn, monLop, docsHTML, bindDocs, api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages };
+// Mở bài giao hoặc đề của môn kia: chuyển hẳn sang môn đó để nút đổi môn, menu, bàn phím ký hiệu khớp với bài
+function workOn(s) {
+  if (s === curSubj()) return;
+  setSubj(s);
+  TOPICS = gInfo(curGrade()).topics;
+  shell("");
+}
+
 async function route() {
   window.syncGuard && syncGuard();
   window.Proctor && Proctor.stop();
@@ -1126,7 +1134,6 @@ async function route() {
   if (page === "khtn") setSubj("khtn");
   if (page === "lop" && a) setSubj("toan");
   if (page === "sims" && a) { const m = (window.SIMS || []).find((x) => x.id === a); if (m) setSubj(subjOf(m)); }
-  state.workSubj = null; // môn của bài đang làm (bài giao, đề), để hiện đúng bàn phím ký hiệu
   TOPICS = gInfo(curGrade()).topics;
   const T = state.me.role === "teacher";
   const routes = T
