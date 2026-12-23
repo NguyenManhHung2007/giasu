@@ -2,6 +2,11 @@ import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole } f
 import { checkQuestions } from "../_aicheck.js";
 import { BANK } from "../_data/all.js";
 import { gradeOf, subjOf } from "../_grades.js";
+import { QTYPES, normDS } from "../_qtype.js";
+
+const typeOf = (t) => (QTYPES.includes(t) ? t : "tu_luan");
+// Câu đúng/sai lưu đáp án dạng "DSSD", các dạng khác giữ nguyên
+const answerOf = (type, a) => (type === "dung_sai" ? normDS(a) : String(a || ""));
 
 export async function allQuestions(env) {
   const [custom, over] = await Promise.all([getJSON(env, "bank:custom", []), getJSON(env, "bank:override", {})]);
@@ -27,8 +32,8 @@ export async function onRequestPost({ request, env }) {
   if (!requireRole(sess, "teacher")) return bad("Chỉ giáo viên.", 403);
   const b = await readBody(request);
   const items = (Array.isArray(b.items) ? b.items : []).filter((q) => q.question).map((q) => ({
-    id: "c_" + uid(8), question: q.question, type: q.type === "trac_nghiem" ? "trac_nghiem" : "tu_luan", choices: q.choices || [],
-    answer: q.answer || "", solution: q.solution || "", topic: q.topic || "Khác", difficulty: +q.difficulty || 1, hasFigure: false,
+    id: "c_" + uid(8), question: q.question, type: typeOf(q.type), choices: q.choices || [],
+    answer: answerOf(q.type, q.answer), solution: q.solution || "", topic: q.topic || "Khác", difficulty: +q.difficulty || 1, hasFigure: false,
     source: q.source || "Giáo viên tạo", grade: gradeOf(q.grade), subj: subjOf(q),
   }));
   const custom = await getJSON(env, "bank:custom", []);
@@ -44,8 +49,8 @@ export async function onRequestPut({ request, env }) {
   const patch = {};
   for (const k of ["question", "answer", "solution", "topic"]) if (typeof b[k] === "string") patch[k] = b[k].slice(0, 8000);
   if (b.difficulty) patch.difficulty = Math.max(1, Math.min(3, +b.difficulty));
-  if (b.type === "trac_nghiem" || b.type === "tu_luan") patch.type = b.type;
-  if (Array.isArray(b.choices)) patch.choices = b.type === "tu_luan" ? [] : b.choices.map((c) => String(c).slice(0, 1000)).slice(0, 6);
+  if (QTYPES.includes(b.type)) { patch.type = b.type; if (patch.answer !== undefined) patch.answer = answerOf(b.type, patch.answer); }
+  if (Array.isArray(b.choices)) patch.choices = b.type === "tu_luan" || b.type === "tra_loi_ngan" ? [] : b.choices.map((c) => String(c).slice(0, 1000)).slice(0, 6);
   if (String(b.id).startsWith("c_")) {
     const custom = await getJSON(env, "bank:custom", []);
     const q = custom.find((x) => x.id === b.id);

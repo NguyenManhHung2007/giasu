@@ -1,4 +1,4 @@
-import { gradeOf } from "../_grades.js";
+import { gradeOf, gradeInName } from "../_grades.js";
 import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole } from "../_lib.js";
 import { canSeeStudent, publicStudent, getTeachers, logEvent } from "../_accounts.js";
 import { sendMail, noticeMail } from "../_mail.js";
@@ -20,7 +20,7 @@ export async function onRequest({ request, env }) {
     if (!b.name?.trim()) return bad("Thiếu tên học sinh.");
     let code;
     do code = uid(6); while (students.some((s) => s.code === code));
-    const s = { id: uid(), name: b.name.trim().slice(0, 80), className: (b.className || "").slice(0, 40), note: (b.note || "").slice(0, 500), grade: gradeOf(b.grade || String(b.className || "").match(/[6-9]/)?.[0]), code, createdAt: Date.now(), status: "active", teacherId: sess.uid, via: "teacher" };
+    const s = { id: uid(), name: b.name.trim().slice(0, 80), className: (b.className || "").slice(0, 40), note: (b.note || "").slice(0, 500), grade: gradeOf(b.grade || gradeInName(b.className)), code, createdAt: Date.now(), status: "active", teacherId: sess.uid, via: "teacher" };
     students.push(s);
     await putJSON(env, "students", students);
     return json(publicStudent(s));

@@ -3,6 +3,7 @@ import { canSeeStudent } from "../../_accounts.js";
 import { gradeWhole, gradeAnswers } from "../../_grade.js";
 import { EXAMS } from "../../_data/all.js";
 import { subjOf } from "../../_grades.js";
+import { isAuto, normAns, autoGrade } from "../../_qtype.js";
 
 const hide = (e) => ({ ...e, sections: e.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, solution, parts, solFigure, ...q }) => ({ ...q, parts: parts.map(({ answer, solution, ...p }) => p) })) })) });
 // Các ô chấm điểm: mỗi ý (hoặc cả câu nếu không có ý) là một ô, khoá "s.q" hoặc "s.q.p"
@@ -21,18 +22,18 @@ const cleanPages = (pages) => (Array.isArray(pages) ? pages : [])
   .filter((p) => typeof p === "string" && /^data:(image\/(jpeg|png|webp)|application\/pdf);base64,/.test(p) && p.length < 6_000_000)
   .slice(0, MAX_PAGES);
 // Mỗi ô chấm thành một "câu" để Gemini tách/chấm
-const asQuestions = (S, subj) => S.map((s) => ({
-  subj,
+const asQuestions = (S, e) => S.map((s) => ({
+  subj: subjOf(e), grade: e.grade || 9,
   question: (s.p ? `${s.q.stem || ""}\nÝ ${s.p.label}) ${s.p.text}` : s.q.stem || "") + ` (tối đa ${s.points} điểm)`,
-  type: s.q.type === "trac_nghiem" && s.q.choices?.length ? "trac_nghiem" : "tu_luan", choices: s.q.choices || [],
+  type: isAuto(s.q) ? s.q.type : "tu_luan", choices: s.q.choices || [],
   answer: (s.p || s.q).answer || "", solution: (s.p || s.q).solution || "", points: s.points,
 }));
 const sum = (o) => Math.round(Object.values(o).reduce((a, x) => a + (+x || 0), 0) * 100) / 100;
 
 // AI đọc ảnh/chữ và chấm. Trả về {scores, feedback, transcripts, pagesOf}
 async function aiGrade(env, e, S, answers, pages, score = true) {
-  const qs = asQuestions(S, subjOf(e));
-  const ans = S.map((s) => ({ text: s.q.type === "trac_nghiem" ? "" : answers[s.key] || "", choice: s.q.type === "trac_nghiem" ? answers[s.key] || "" : "" }));
+  const qs = asQuestions(S, e);
+  const ans = S.map((s) => ({ text: isAuto(s.q) ? "" : answers[s.key] || "", choice: isAuto(s.q) ? answers[s.key] || "" : "" }));
   let r;
   if (pages.length) r = await gradeWhole(env, qs, ans, pages, { score });
   else r = { answers: ans, grading: score ? await gradeAnswers(env, qs, ans) : qs.map(() => ({ pending: true, score: 0 })) };
@@ -40,7 +41,7 @@ async function aiGrade(env, e, S, answers, pages, score = true) {
   S.forEach((s, i) => {
     const a = r.answers[i] || {}, g = r.grading[i] || {};
     if (a.fromWhole) { out.transcripts[s.key] = a.text || ""; out.pagesOf[s.key] = a.pages || []; }
-    if (s.q.type === "trac_nghiem" && a.choice) out.choices[s.key] = a.choice;
+    if (isAuto(s.q) && a.choice) out.choices[s.key] = a.choice;
     if (g.pending) out.pending.push(s.key);
     out.scores[s.key] = Math.round(Math.max(0, Math.min(1, +g.score || 0)) * s.points * 100) / 100;
     if (g.feedback) out.feedback[s.key] = g.feedback;
@@ -61,7 +62,8 @@ async function finish(env, sid, e, att) {
   await putJSON(env, `stats:${sid}`, st);
   return { xp, newBadges };
 }
-const L = (s) => String(s || "").trim().toUpperCase().replace(/[^A-D]/g, "").slice(0, 1);
+// Điểm câu chấm tự động (trắc nghiệm, đúng/sai, trả lời ngắn)
+const autoPts = (s, ans) => Math.round(autoGrade(s.q, ans).score * s.points * 1000) / 1000;
 
 export async function onRequestGet({ request, env, params }) {
   const sess = await getSession(request, env);
@@ -98,23 +100,24 @@ export async function onRequestPost({ request, env, params }) {
     const answers = {};
     for (const s of S) answers[s.key] = String(b.answers?.[s.key] ?? "").slice(0, 3000);
     const auto = {};
-    for (const s of S) if (s.q.type === "trac_nghiem") auto[s.key] = L(answers[s.key]) && L(answers[s.key]) === L(s.q.answer) ? s.points : 0;
+    for (const s of S) if (isAuto(s.q)) { answers[s.key] = normAns(s.q, answers[s.key]); auto[s.key] = autoPts(s, answers[s.key]); }
     const pages = cleanPages(b.pages);
     if (pages.reduce((n, p) => n + p.length, 0) > 20_000_000) return bad("Ảnh quá nặng, em bớt số trang hoặc chụp lại nhỏ hơn nhé.");
     // mode: "ai" | "teacher" | "both" (AI chấm ngay + gửi thầy cô chấm lại) | "self"
     let mode = ["ai", "teacher", "both", "self"].includes(b.mode) ? b.mode : "ai";
     if (sess.role !== "student" && (mode === "teacher" || mode === "both")) mode = "ai";
+    const hasFree = S.some((s) => !isAuto(s.q));
+    if (!hasFree) mode = "ai"; // đề chỉ có câu chấm tự động (kiểu tốt nghiệp THPT): có điểm ngay, không cần chờ thầy cô
     const useAI = mode === "ai" || mode === "both";
     const att = { id: uid(8), examId: e.id, answers, auto, scores: { ...auto }, status: "selfcheck", mode, pageCount: pages.length,
       startedAt: b.startedAt || null, submittedAt: Date.now(), timeUsed: Math.max(0, Math.min(36000, +b.timeUsed || 0)), ...proctorOf(b) };
-    const hasFree = S.some((s) => s.q.type !== "trac_nghiem");
-    const hasWork = pages.length || S.some((s) => s.q.type !== "trac_nghiem" && answers[s.key].trim());
-    if (mode !== "self" && hasFree && hasWork) {
+    const hasWork = hasFree ? pages.length || S.some((s) => !isAuto(s.q) && answers[s.key].trim()) : pages.length && S.some((s) => !answers[s.key]);
+    if (mode !== "self" && hasWork) {
       try {
-        const r = await aiGrade(env, e, S, answers, pages, useAI);
+        const r = await aiGrade(env, e, S, answers, pages, useAI && hasFree);
         att.transcripts = r.transcripts; att.pagesOf = r.pagesOf;
-        // trắc nghiệm HS khoanh trên giấy: AI đọc ra đáp án
-        for (const [k, c] of Object.entries(r.choices)) if (!answers[k]) { answers[k] = c; const s = S.find((x) => x.key === k); auto[k] = L(c) === L(s.q.answer) ? s.points : 0; }
+        // HS ghi đáp án trên giấy (trắc nghiệm, đúng/sai, trả lời ngắn): AI đọc ra đáp án
+        for (const [k, c] of Object.entries(r.choices)) if (!answers[k]) { answers[k] = c; const s = S.find((x) => x.key === k); auto[k] = autoPts(s, c); }
         if (useAI) {
           att.feedback = r.feedback;
           att.scores = { ...r.scores, ...auto };
@@ -123,10 +126,13 @@ export async function onRequestPost({ request, env, params }) {
           att.gradedBy = "ai";
           att.ai = { scores: { ...att.scores }, feedback: { ...r.feedback }, score: sum(att.scores), pendingKeys: r.pending, at: Date.now() };
         }
-      } catch (err) { att.aiError = err.message; }
+      } catch (err) {
+        att.aiError = err.message;
+        if (!hasFree) { att.status = "done"; att.gradedBy = "ai"; } // không đọc được ảnh: vẫn chấm phần đã điền trên web
+      }
     } else if (useAI) { // không có bài tự luận (hoặc bỏ trống hết): chấm luôn
       att.status = "done"; att.gradedBy = "ai";
-      for (const s of S) if (s.q.type !== "trac_nghiem") att.scores[s.key] = 0;
+      for (const s of S) if (!isAuto(s.q)) att.scores[s.key] = 0;
       att.ai = { scores: { ...att.scores }, feedback: {}, score: sum(att.scores), pendingKeys: [], at: Date.now() };
     }
     if (mode === "teacher" || (mode === "both" && att.status !== "done")) att.status = "teacher";
@@ -166,7 +172,7 @@ export async function onRequestPost({ request, env, params }) {
       return json({ scores: { ...r.scores, ...att.auto }, feedback: r.feedback, transcripts: r.transcripts, pagesOf: r.pagesOf });
     }
     for (const s of S) {
-      if (s.q.type === "trac_nghiem") continue;
+      if (isAuto(s.q)) continue;
       const v = +b.scores?.[s.key];
       att.scores[s.key] = Math.max(0, Math.min(s.points, isFinite(v) ? v : 0));
     }
@@ -180,10 +186,10 @@ export async function onRequestPost({ request, env, params }) {
     return json({ attempt: att, ...extra });
   }
   if (b.action === "grade") {
-    // HS tự chấm phần tự luận theo lời giải; trắc nghiệm đã chấm tự động
+    // HS tự chấm phần tự luận theo lời giải; phần còn lại đã chấm tự động
     const scores = {};
     for (const s of S) {
-      if (s.q.type === "trac_nghiem") continue;
+      if (isAuto(s.q)) continue;
       const v = +b.scores?.[s.key];
       scores[s.key] = Math.max(0, Math.min(s.points, isFinite(v) ? v : 0));
     }
