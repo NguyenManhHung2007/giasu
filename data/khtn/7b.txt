@@ -179,7 +179,7 @@
 - tim hút oxygen vào
 - mũi đẩy oxygen vào máu
 = Khí khuếch tán từ nơi có nồng độ cao sang nơi có nồng độ thấp.
-@ 29 | Vai trò của nước và chất dinh dưỡng đối với cơ thể sinh vật
+@ 29 | Vai trò của nước và chất dinh dưỡng đối với sinh vật
 - Phân tử **nước** gồm một nguyên tử O liên kết với hai nguyên tử H, có **tính phân cực** nên hoà tan được nhiều chất.
 - Nước chiếm phần lớn khối lượng cơ thể (người trưởng thành khoảng 70%), là thành phần cấu tạo, dung môi, nguyên liệu và môi trường cho các phản ứng, điều hoà thân nhiệt, vận chuyển chất.
 - **Chất dinh dưỡng** của động vật: carbohydrate, lipid, protein (cung cấp năng lượng và vật liệu); vitamin, chất khoáng (tham gia điều hoà). Của thực vật: chất khoáng như N, P, K, Ca, Mg.

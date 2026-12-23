@@ -197,7 +197,8 @@ input[type=checkbox], input[type=radio] { width: auto; }
 label { display: block; margin: 12px 0 5px; font-weight: 500; font-size: 14.5px; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .row > * { flex: 1 1 0; min-width: 150px; }
-.row > .auto { flex: 0 0 auto; min-width: 0; }
+.row > .auto { flex: 0 0 auto; min-width: 0; max-width: 100%; }
+.row > .btn.auto { white-space: normal; }
 .row > select, .row > input[type=text], .row > input[type=email], .row > input[type=number] { width: auto; }
 
 /* Ô viết lời giải: giấy kẻ ô */
@@ -358,7 +359,7 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .sgrid span.mul.div { background: linear-gradient(135deg, #cfdcf6 50%, #cdebdc 50%); }
 .sgrid span.x { color: #b3bccb; text-decoration: line-through; }
 .sgrid span.pr { border-color: var(--bad); color: var(--bad); }
-.formula { margin: 6px 0; padding: 8px 14px; background: var(--bg); border-left: 3px solid var(--pri); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
+.formula { margin: 6px 0; padding: 8px 14px; background: var(--bg); border-left: 3px solid var(--pri); overflow-x: auto; overflow-y: hidden; border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
 .card .fi { margin: 12px 0 0; }
 .card .fi > b { font-weight: 500; }
 
@@ -733,6 +734,7 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
   .contact li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 @media (max-width: 700px) {
+  .tag { white-space: normal; max-width: 100%; }
   .file { flex-wrap: wrap; }
   .file .fa { width: 100%; }
   .file .fa .btn { flex: 1; }

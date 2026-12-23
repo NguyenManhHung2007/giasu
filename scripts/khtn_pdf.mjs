@@ -30,7 +30,7 @@ const CSS = `
 const br = await chromium.launch(), page = await br.newPage();
 await page.goto(BASE + "/#/"); await page.waitForFunction(() => window.katex && window.marked && document.fonts);
 await page.evaluate(() => (document.querySelector("base") || 0, document.fonts.load("600 16px Onest")));
-const made = {};
+const made = {}; // lớp -> các dòng index.json
 // html là hàm chạy trong trang (dùng md, mdi, esc của web)
 async function pdf(g, file, title, kind, fn, data) {
   await page.evaluate(({ fn, data, css }) => {
@@ -59,13 +59,13 @@ const examHTML = (d) => {
   }
   return h + "</div>";
 };
-const ktHTML = (d) => `<div class="hd"><div><small>Dạy Tốt Học Tốt</small><h1>Kiến thức cần nhớ KHTN ${d.g}</h1><div>Tóm tắt từng bài theo sách Kết nối tri thức với cuộc sống</div></div><div><div>${d.chs.length} chương</div><div>${d.chs.reduce((a, c) => a + c.ls.length, 0)} bài</div></div></div>`
-  + d.chs.map((c, i) => `<h2${i ? ' style="margin-top:22pt"' : ""}>Chương ${i + 1}. ${esc(c.t)}</h2>` + c.ls.map((l) => `<div class="les"><h3>Bài ${l.n}. ${esc(l.t)}</h3><ul>${(l.k || []).map((x) => `<li>${mdi(x)}</li>`).join("")}</ul>${(l.f || []).map(([n, f]) => `<div class="fm md"><b>${mdi(n)}:</b> ${mdi(f)}</div>`).join("")}${l.e?.length ? `<p style="margin-top:4pt;break-after:avoid"><b>Ví dụ</b></p><ul>${l.e.map((x) => `<li>${mdi(x)}</li>`).join("")}</ul>` : ""}${l.w?.length ? `<ul class="warn">${l.w.map((x) => `<li>${mdi(x)}</li>`).join("")}</ul>` : ""}</div>`).join("")).join("");
+const ktHTML = (d) => `<div class="hd"><div><small>Dạy Tốt Học Tốt</small><h1>Kiến thức cần nhớ KHTN ${d.g}</h1><div>Tóm tắt từng bài theo sách Kết nối tri thức với cuộc sống</div></div><div><div>${d.chs.filter((c) => c.no).length} chương</div><div>${d.chs.reduce((a, c) => a + c.ls.length, 0)} bài</div></div></div>`
+  + d.chs.map((c, i) => `<h2${i ? ' style="margin-top:22pt"' : ""}>${c.no ? `Chương ${c.no}. ` : ""}${esc(c.t)}</h2>` + c.ls.map((l) => `<div class="les"><h3>Bài ${l.n}. ${esc(l.t)}</h3><ul>${(l.k || []).map((x) => `<li>${mdi(x)}</li>`).join("")}</ul>${(l.f || []).map(([n, f]) => `<div class="fm md"><b>${mdi(n)}:</b> ${mdi(f)}</div>`).join("")}${l.e?.length ? `<p style="margin-top:4pt;break-after:avoid"><b>Ví dụ</b></p><ul>${l.e.map((x) => `<li>${mdi(x)}</li>`).join("")}</ul>` : ""}${l.w?.length ? `<ul class="warn">${l.w.map((x) => `<li>${mdi(x)}</li>`).join("")}</ul>` : ""}</div>`).join("")).join("");
 const btHTML = (d) => {
   let k = 0; const num = new Map(); d.qs.forEach((q) => num.set(q.id, ++k));
   const cols = (c) => { const m = Math.max(...c.map((x) => x.replace(/\$|\\ce|[{}\\]/g, "").length)); return m <= 17 ? 4 : m <= 40 ? 2 : 1; };
   return `<div class="hd"><div><small>Dạy Tốt Học Tốt</small><h1>Bài tập KHTN ${d.g} theo từng bài</h1><div>Sách Kết nối tri thức với cuộc sống, có đáp án và lời giải</div></div><div><b>${d.qs.length} câu</b></div></div>`
-    + d.chs.map((c, i) => `<h2>Chương ${i + 1}. ${esc(c.t)}</h2>` + c.ls.map((l) => { const qs = d.qs.filter((q) => q.bai === l.n); return qs.length ? `<h3>Bài ${l.n}. ${esc(l.t)}</h3>` + qs.map((q) => `<div class="pq"><div class="md"><b>Câu ${num.get(q.id)}.</b> ${md(q.question)}</div>${q.choices?.length ? `<div class="ch" style="--c:${cols(q.choices)}">${q.choices.map((x, j) => `<div><b>${"ABCD"[j]}.</b> ${mdi(x)}</div>`).join("")}</div>` : ""}</div>`).join("") : ""; }).join("")).join("")
+    + d.chs.map((c, i) => `<h2>${c.no ? `Chương ${c.no}. ` : ""}${esc(c.t)}</h2>` + c.ls.map((l) => { const qs = d.qs.filter((q) => q.bai === l.n); return qs.length ? `<h3>Bài ${l.n}. ${esc(l.t)}</h3>` + qs.map((q) => `<div class="pq"><div class="md"><b>Câu ${num.get(q.id)}.</b> ${md(q.question)}</div>${q.choices?.length ? `<div class="ch" style="--c:${cols(q.choices)}">${q.choices.map((x, j) => `<div><b>${"ABCD"[j]}.</b> ${mdi(x)}</div>`).join("")}</div>` : ""}</div>`).join("") : ""; }).join("")).join("")
     + `<div class="pb"><h1>Đáp án và lời giải</h1><div class="key">${d.qs.map((q) => `<div class="blk"><b>Câu ${num.get(q.id)}. ${q.choices?.length ? q.answer : mdi(q.answer || "")}</b>${md(q.solution || "")}</div>`).join("")}</div></div>`;
 };
 

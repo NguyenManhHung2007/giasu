@@ -7,8 +7,15 @@ async function loadKT(g) {
   if (!KT[g]) try { KT[g] = await (await fetch(`/kt/khtn/${g}.json`)).json(); } catch { return []; }
   return KT[g];
 }
-const ktLessons = (chs) => chs.flatMap((c, i) => c.ls.map((l) => ({ ...l, ch: c.t, ci: i })));
+const ktLessons = (chs) => chs.flatMap((c, i) => c.ls.map((l) => ({ ...l, ch: c.t, ci: i, no: c.no })));
 const lessonUrl = (g, n) => `#/khtn/${g}/${n}`;
+// Bản đọc trực tuyến chính thức của NXB Giáo dục Việt Nam (nguồn: data/khtn/sgk.json)
+const SGK_KHTN = {
+  6: "https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-khoa-hoc-tu-nhien-6.4699875855",
+  7: "https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-khoa-hoc-tu-nhien-7.4700027658",
+  8: "https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-khoa-hoc-tu-nhien-8.4700112690",
+  9: "https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-khoa-hoc-tu-nhien-9.4700446949",
+};
 
 // Mục lục: mỗi chương gập mở được, trong đó là các bài. q: lọc theo tên bài và nội dung.
 function lessonsHTML(chs, g, q = "") {
@@ -17,7 +24,7 @@ function lessonsHTML(chs, g, q = "") {
   const html = chs.map((c, i) => {
     const ls = words.length ? c.ls.filter(hit) : c.ls;
     if (!ls.length) return "";
-    return `<details class="ktc"${words.length ? " open" : ""}><summary><span class="no">${i + 1}</span><b>${esc(c.t)}</b><small>${ls.length} bài</small></summary>
+    return `<details class="ktc"${words.length ? " open" : ""}><summary><span class="no">${c.no || ""}</span><b>${esc(c.t)}</b><small>${ls.length} bài</small></summary>
       <ol>${ls.map((l) => `<li><a href="${lessonUrl(g, l.n)}"><span>Bài ${l.n}</span>${esc(l.t)}</a></li>`).join("")}</ol></details>`;
   }).join("");
   return html || '<div class="empty">Không có bài nào khớp. Thử từ khác xem sao.</div>';
@@ -31,7 +38,7 @@ async function bindLessons(box, g, q = "") {
 // Trong ứng dụng: #/kienthuc
 async function lessonsPage() {
   const g = curGrade();
-  view().innerHTML = `<div class="top"><div><h1>Kiến thức từng bài KHTN ${g}</h1><div class="top-sub">Đủ các bài theo SGK Kết nối tri thức, tóm tắt để xem lại trước khi làm bài.</div></div><input type="text" id="ks" placeholder="Tìm bài, khái niệm…" aria-label="Tìm bài" style="max-width:260px"></div><div class="card" id="ktl">${loading()}</div>`;
+  view().innerHTML = `<div class="top"><div><h1>Kiến thức từng bài KHTN ${g}</h1><div class="top-sub">Đủ các bài theo <a href="${SGK_KHTN[g]}" target="_blank" rel="noopener">SGK Kết nối tri thức</a>, tóm tắt để xem lại trước khi làm bài.</div></div><input type="text" id="ks" placeholder="Tìm bài, khái niệm…" aria-label="Tìm bài" style="max-width:260px"></div><div class="card" id="ktl">${loading()}</div>`;
   await bindLessons($("#ktl"), g);
   let tm;
   $("#ks").oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => bindLessons($("#ktl"), g, e.target.value), 150); };
@@ -47,7 +54,7 @@ async function lessonView(box, g, n, inApp) {
   const near = (x, t) => (x ? `<a class="${t === "Bài trước" ? "prev" : "next"}" href="${lessonUrl(g, x.n)}"><small>${t}</small>Bài ${x.n}. ${esc(x.t)}</a>` : "<span></span>");
   box.innerHTML = `<div class="top no-print"><a href="${inApp ? "#/kienthuc" : `#/khtn/${g}`}" class="btn white sm">Các bài KHTN ${g}</a><button class="btn white sm" id="lprint">In bài này</button></div>
   <div class="lesgrid"><div><article class="card lesson">
-    <p class="small muted lch">KHTN ${g}, chương ${l.ci + 1}: ${esc(l.ch)}</p>
+    <p class="small muted lch">KHTN ${g}, ${l.no ? `chương ${l.no}: ${esc(l.ch)}` : "bài mở đầu"}. <a class="no-print" href="${SGK_KHTN[g]}" target="_blank" rel="noopener">Đọc trong SGK, trang ${l.p}</a></p>
     <h1>Bài ${l.n}. ${esc(l.t)}</h1>
     <h2>Kiến thức cần nhớ</h2><ul class="lk">${list(l.k || [])}</ul>
     ${l.f?.length ? `<h2>Công thức</h2>${l.f.map(([name, f]) => `<div class="fi"><b>${mdi(name)}</b><div class="formula md">${md(f)}</div></div>`).join("")}` : ""}
@@ -57,6 +64,13 @@ async function lessonView(box, g, n, inApp) {
   </article>
   <nav class="lesnav no-print" aria-label="Bài trước, bài sau">${near(all[i - 1], "Bài trước")}${near(all[i + 1], "Bài sau")}</nav></div>
   <aside class="lesside no-print"><h2>Cùng chương</h2><ol>${all.filter((x) => x.ci === l.ci).map((x) => `<li><a href="${lessonUrl(g, x.n)}"${x.n === n ? ' class="on" aria-current="page"' : ""}><span>Bài ${x.n}</span>${esc(x.t)}</a></li>`).join("")}</ol></aside></div>`;
+  // Phản ứng dài hơn khung (điện thoại): thu nhỏ vừa khung, nhỏ quá 70% thì để vuốt ngang
+  const fit = () => box.querySelectorAll(".formula").forEach((e) => {
+    e.style.fontSize = "";
+    if (e.scrollWidth > e.clientWidth) e.style.fontSize = Math.max(70, Math.floor(97 * (e.clientWidth - 28) / (e.scrollWidth - 28))) + "%";
+  });
+  fit();
+  document.fonts?.ready.then(fit); // đo lại khi phông công thức tải xong
   $("#lprint").onclick = () => print();
   $("#lask").onclick = () => {
     if (!inApp) return (location.hash = "#/dang-nhap");
