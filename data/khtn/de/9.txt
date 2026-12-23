@@ -1,0 +1,508 @@
+%% k9gk1 | 9 | Giữa kì 1: năng lượng cơ học, ánh sáng | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Động năng của vật phụ thuộc vào
++ khối lượng và tốc độ của vật
+- độ cao của vật
+- hình dạng của vật
+- vật liệu làm vật
+= $W_đ = \dfrac{1}{2} m v^2$.
+? Vật khối lượng 4 kg, tốc độ 5 m/s có động năng
++ 50 J
+- 100 J
+- 20 J
+- 10 J
+= $\dfrac{1}{2} \cdot 4 \cdot 25 = 50$ (J).
+? Thế năng trọng trường của vật nặng 30 N ở độ cao 2 m so với mặt đất là
++ 60 J
+- 15 J
+- 600 J
+- 32 J
+= $W_t = 30 \cdot 2 = 60$ (J).
+? Khi con lắc đi từ vị trí cao nhất xuống vị trí thấp nhất thì
++ thế năng chuyển hoá thành động năng
+- động năng chuyển hoá thành thế năng
+- cơ năng tăng
+- thế năng không đổi
+= Độ cao giảm, tốc độ tăng.
+? Công thức tính công suất là
++ $\mathcal{P} = \dfrac{A}{t}$
+- $\mathcal{P} = A \cdot t$
+- $\mathcal{P} = \dfrac{t}{A}$
+- $\mathcal{P} = F \cdot s$
+= Công suất là công thực hiện trong một đơn vị thời gian.
+? Máy thực hiện công 6 000 J trong 1 phút. Công suất của máy là
++ 100 W
+- 6 000 W
+- 360 000 W
+- 10 W
+= $6\,000 : 60 = 100$ (W).
+? Tia sáng truyền từ nước ra không khí với góc tới $30^\circ$ thì góc khúc xạ
++ lớn hơn $30^\circ$
+- nhỏ hơn $30^\circ$
+- bằng $30^\circ$
+- bằng $90^\circ$
+= Từ môi trường chiết suất lớn sang nhỏ thì $r > i$.
+? Chiết suất của nước là 1,33. Tốc độ ánh sáng trong nước khoảng
++ $2{,}26 \cdot 10^8$ m/s
+- $3 \cdot 10^8$ m/s
+- $3{,}99 \cdot 10^8$ m/s
+- $1{,}33 \cdot 10^8$ m/s
+= $v = \dfrac{3 \cdot 10^8}{1{,}33} \approx 2{,}26 \cdot 10^8$ (m/s).
+? Điều kiện để có phản xạ toàn phần là ánh sáng truyền từ môi trường
++ chiết suất lớn sang chiết suất nhỏ và góc tới lớn hơn hoặc bằng góc tới hạn
+- chiết suất nhỏ sang chiết suất lớn
+- chiết suất lớn sang nhỏ với góc tới bất kì
+- bất kì với góc tới $90^\circ$
+= Cần đủ cả hai điều kiện.
+? Ứng dụng của phản xạ toàn phần là
++ cáp quang
+- kính lúp
+- gương phẳng
+- kính cận
+= Ánh sáng phản xạ toàn phần nhiều lần trong lõi sợi quang.
+? Dải màu khi ánh sáng trắng qua lăng kính theo thứ tự góc lệch tăng dần là
++ đỏ, cam, vàng, lục, lam, chàm, tím
+- tím, chàm, lam, lục, vàng, cam, đỏ
+- đỏ, lục, lam
+- vàng, cam, đỏ, tím
+= Tia đỏ lệch ít nhất, tia tím lệch nhiều nhất.
+? Thấu kính hội tụ có đặc điểm
++ phần rìa mỏng hơn phần giữa
+- phần rìa dày hơn phần giữa
+- hai mặt đều phẳng
+- làm bằng kim loại
+= Thấu kính rìa mỏng là thấu kính hội tụ (trong không khí).
+? Vật đặt trước thấu kính phân kì luôn cho ảnh
++ ảo, cùng chiều, nhỏ hơn vật
+- ảo, cùng chiều, lớn hơn vật
+- thật, ngược chiều
+- thật, cùng chiều
+= Ảnh qua thấu kính phân kì luôn là ảnh ảo nhỏ hơn vật.
+? Kính lúp 4x có tiêu cự
++ 6,25 cm
+- 4 cm
+- 100 cm
+- 25 cm
+= $25 : 4 = 6{,}25$ (cm).
+? Khi nhìn quả cà chua chín dưới ánh sáng lục, quả trông có màu
++ gần như đen
+- đỏ
+- lục
+- vàng
+= Quả đỏ hấp thụ ánh sáng lục, không có ánh sáng đỏ để phản xạ.
+? Vật nào chuyển động có cơ năng không đổi (bỏ qua lực cản)?
++ Viên bi rơi tự do
+- Ô tô phanh trên đường
+- Thùng hàng trượt trên sàn nhám
+- Xe đạp hãm phanh
+= Khi không có ma sát, cơ năng được bảo toàn.
+% II. Tự luận (6,0 điểm)
+#1.5 Một vật khối lượng 2 kg rơi tự do từ độ cao 20 m so với mặt đất. Bỏ qua lực cản không khí.
+a) Tính cơ năng của vật lúc bắt đầu rơi. | 0.5
+= 400 J
+== $W = W_t = 10 \cdot 2 \cdot 20 = 400$ (J) (động năng ban đầu bằng 0).
+b) Tính tốc độ của vật ngay trước khi chạm đất. | 0.5
+= 20 m/s
+== $\dfrac{1}{2} \cdot 2 \cdot v^2 = 400$, suy ra $v^2 = 400$, $v = 20$ (m/s).
+c) Ở độ cao nào động năng bằng thế năng? | 0.5
+= 10 m
+== Khi $W_đ = W_t$ thì $W_t = \dfrac{400}{2} = 200$ (J), $h = \dfrac{200}{20} = 10$ (m).
+#1 Một cần cẩu nâng kiện hàng 2 tấn lên cao 6 m trong 15 giây. Tính công và công suất của cần cẩu (bỏ qua hao phí).
+= 120 000 J; 8 000 W
+== $P = 10 \cdot 2\,000 = 20\,000$ (N); $A = 20\,000 \cdot 6 = 120\,000$ (J).
+$\mathcal{P} = \dfrac{120\,000}{15} = 8\,000$ (W) = 8 kW.
+#1 Chiếu tia sáng từ không khí vào thuỷ tinh ($n = 1{,}5$) với góc tới $60^\circ$. Tính góc khúc xạ và vẽ đường đi tia sáng.
+= $r \approx 35{,}3^\circ$
+== $\sin r = \dfrac{\sin 60^\circ}{1{,}5} = \dfrac{0{,}866}{1{,}5} \approx 0{,}577$, suy ra $r \approx 35{,}3^\circ$.
+Hình vẽ: tia khúc xạ nằm phía bên kia pháp tuyến, gần pháp tuyến hơn tia tới.
+#1.5 Vật AB cao 3 cm đặt vuông góc với trục chính của thấu kính hội tụ tiêu cự 10 cm, cách thấu kính 30 cm.
+a) Dựng ảnh A'B' và nêu tính chất của ảnh. | 0.5
+= Ảnh thật, ngược chiều, nhỏ hơn vật
+== Vẽ hai tia đặc biệt từ B: tia qua quang tâm truyền thẳng, tia song song trục chính cho tia ló qua F'. Giao điểm là B', hạ vuông góc xuống trục chính được A'. Ảnh thật, ngược chiều, nhỏ hơn vật (vì $d = 30 > 2f$).
+b) Tính khoảng cách từ ảnh đến thấu kính và chiều cao của ảnh. | 1
+= 15 cm; 1,5 cm
+== $\dfrac{A'B'}{AB} = \dfrac{d'}{30}$ (1); $\dfrac{A'B'}{AB} = \dfrac{d' - 10}{10}$ (2).
+Từ (1), (2): $\dfrac{d'}{30} = \dfrac{d' - 10}{10}$, $10d' = 30d' - 300$, $d' = 15$ (cm).
+$A'B' = 3 \cdot \dfrac{15}{30} = 1{,}5$ (cm).
+#1 Vì sao người thợ kim hoàn dùng kính lúp khi làm việc? Khi quan sát, phải đặt vật ở vị trí nào so với kính?
+= Để thấy ảnh ảo lớn hơn vật, dễ nhìn chi tiết nhỏ; đặt vật trong khoảng tiêu cự
+== Kính lúp là thấu kính hội tụ có tiêu cự ngắn, tạo ảnh ảo, cùng chiều, lớn hơn vật nên nhìn rõ các chi tiết rất nhỏ của đồ trang sức.
+Vật phải đặt trong khoảng tiêu cự của kính, mắt đặt sát kính và điều chỉnh khoảng cách để thấy ảnh rõ nét.
+%% k9ck1 | 9 | Cuối kì 1: điện, điện từ, kim loại | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Công thức của định luật Ohm là
++ $I = \dfrac{U}{R}$
+- $I = U \cdot R$
+- $I = \dfrac{R}{U}$
+- $U = \dfrac{I}{R}$
+= Dòng điện tỉ lệ thuận với hiệu điện thế, tỉ lệ nghịch với điện trở.
+? Điện trở của dây dẫn KHÔNG phụ thuộc vào
++ hiệu điện thế giữa hai đầu dây
+- chiều dài dây
+- tiết diện dây
+- vật liệu làm dây
+= $R = \rho \dfrac{l}{S}$.
+? Hai điện trở 20 Ω giống nhau mắc song song có điện trở tương đương
++ 10 Ω
+- 40 Ω
+- 20 Ω
+- 400 Ω
+= $R_{tđ} = \dfrac{20 \cdot 20}{40} = 10$ (Ω).
+? Đoạn mạch nối tiếp gồm $R_1 = 5$ Ω, $R_2 = 7$ Ω, hiệu điện thế 24 V. Cường độ dòng điện là
++ 2 A
+- 4,8 A
+- 3,4 A
+- 12 A
+= $R_{tđ} = 12$ Ω, $I = 24 : 12 = 2$ (A).
+? Đơn vị đo điện năng tiêu thụ trên công tơ điện là
++ kW·h
+- kW
+- V
+- A
+= Công tơ điện đo điện năng theo kW·h (số điện).
+? Bóng đèn 220 V – 60 W sáng bình thường trong 5 giờ tiêu thụ
++ 0,3 kW·h
+- 300 kW·h
+- 12 kW·h
+- 0,06 kW·h
+= $0{,}06 \cdot 5 = 0{,}3$ (kW·h).
+? Dòng điện cảm ứng xuất hiện khi
++ số đường sức từ xuyên qua cuộn dây kín biến thiên
+- đặt nam châm đứng yên cạnh cuộn dây
+- nối cuộn dây với pin rồi ngắt hẳn
+- cuộn dây hở
+= Đây là điều kiện xuất hiện dòng điện cảm ứng.
+? Bộ phận quay của máy phát điện xoay chiều gọi là
++ rotor
+- stator
+- cầu chì
+- điện kế
+= Rotor quay, stator đứng yên.
+? Kim loại dẻo nhất là
++ vàng
+- nhôm
+- đồng
+- bạc
+= Vàng có thể dát thành lá rất mỏng.
+? Kim loại nào tác dụng với dung dịch $\ce{HCl}$ giải phóng khí hydrogen?
++ Aluminium
+- Copper
+- Silver
+- Gold
+= Aluminium đứng trước H trong dãy hoạt động hoá học.
+? Kim loại nào đẩy được Ag ra khỏi dung dịch $\ce{AgNO3}$?
++ Cu
+- Au
+- Pt
+- Không kim loại nào đẩy được Ag
+= Cu đứng trước Ag: $\ce{Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag}$.
+? Oxide của phi kim thường là
++ oxide acid
+- oxide base
+- oxide lưỡng tính
+- base
+= Ví dụ $\ce{SO2}$, $\ce{CO2}$ là oxide acid.
+? Gang và thép là hợp kim của sắt với
++ carbon
+- oxygen
+- nitrogen
+- copper
+= Gang chứa 2 đến 5% C, thép dưới 2% C.
+? Phương pháp sản xuất nhôm là
++ điện phân nóng chảy $\ce{Al2O3}$
+- khử $\ce{Al2O3}$ bằng CO
+- nhiệt phân $\ce{Al(OH)3}$
+- cho Fe tác dụng với $\ce{Al2O3}$
+= Nhôm hoạt động mạnh nên phải điện phân nóng chảy.
+? Dùng dây chì trong cầu chì vì chì
++ có nhiệt độ nóng chảy thấp
+- dẫn điện tốt nhất
+- rất cứng
+- không dẫn điện
+= Dòng điện quá mức làm chì nóng chảy, ngắt mạch.
+? Dòng điện xoay chiều ở nước ta có tần số
++ 50 Hz
+- 60 Hz
+- 220 Hz
+- 100 Hz
+= Lưới điện Việt Nam 220 V, 50 Hz.
+% II. Tự luận (6,0 điểm)
+#2 Cho mạch điện gồm $R_1 = 12$ Ω và $R_2 = 6$ Ω mắc song song vào hiệu điện thế 12 V.
+a) Tính điện trở tương đương và cường độ dòng điện mạch chính. | 1
+= 4 Ω; 3 A
+== $R_{tđ} = \dfrac{12 \cdot 6}{12 + 6} = 4$ (Ω); $I = \dfrac{12}{4} = 3$ (A).
+b) Tính công suất tiêu thụ của mỗi điện trở và điện năng đoạn mạch tiêu thụ trong 10 phút. | 1
+= 12 W; 24 W; 21 600 J
+== $\mathcal{P}_1 = \dfrac{12^2}{12} = 12$ (W); $\mathcal{P}_2 = \dfrac{12^2}{6} = 24$ (W).
+Điện năng: $W = (12 + 24) \cdot 600 = 21\,600$ (J).
+#1 Vì sao để giảm hao phí điện năng trên đường dây dẫn người ta thường dùng dây có điện trở nhỏ? Nêu hai cách giảm điện trở của dây dẫn dài.
+= Nhiệt toả ra $Q = I^2 R t$ tỉ lệ với $R$; tăng tiết diện dây, chọn vật liệu điện trở suất nhỏ (đồng, nhôm).
+== Khi dòng điện chạy qua, dây nóng lên và toả nhiệt $Q = I^2 R t$, với cùng $I$ thì nhiệt hao phí tỉ lệ thuận với $R$.
+Giảm $R$ bằng cách: tăng tiết diện $S$ của dây; dùng vật liệu có điện trở suất nhỏ (đồng, nhôm).
+#1.5 Hoà tan hoàn toàn 11,2 g sắt vào dung dịch $\ce{H2SO4}$ loãng dư (Fe = 56).
+a) Viết PTHH và tính thể tích khí thu được (đkc). | 0.75
+= $\ce{Fe + H2SO4 -> FeSO4 + H2}$; 4,958 L
+== $\ce{Fe + H2SO4 -> FeSO4 + H2 ^}$
+$n_{\ce{Fe}} = 0{,}2$ mol, $n_{\ce{H2}} = 0{,}2$ mol, $V = 0{,}2 \cdot 24{,}79 = 4{,}958$ (L).
+b) Dẫn khí thu được qua ống đựng $\ce{CuO}$ dư nung nóng. Tính khối lượng Cu sinh ra (hiệu suất 100%, Cu = 64). | 0.75
+= 12,8 g
+== $\ce{CuO + H2 ->[t^o] Cu + H2O}$, $n_{\ce{Cu}} = 0{,}2$ mol, $m = 12{,}8$ (g).
+#1.5 Có ba mẩu kim loại bị mất nhãn: Na, Zn, Ag. Chỉ dùng nước và dung dịch $\ce{HCl}$, nêu cách nhận biết và viết PTHH.
+= Cho vào nước: Na phản ứng mạnh, sủi bọt; cho vào HCl: Zn sủi bọt, Ag không phản ứng
+== - Cho mẩu nhỏ từng kim loại vào nước: mẩu nào tan nhanh, chạy trên mặt nước, có khí thoát ra là **Na**: $\ce{2Na + 2H2O -> 2NaOH + H2 ^}$
+- Hai mẩu còn lại cho vào dung dịch $\ce{HCl}$: mẩu nào có khí thoát ra là **Zn**: $\ce{Zn + 2HCl -> ZnCl2 + H2 ^}$
+- Mẩu không có hiện tượng gì là **Ag**.
+%% k9gk2 | 9 | Giữa kì 2: hợp chất hữu cơ, polymer, khoáng sản | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Hydrocarbon là hợp chất chỉ chứa
++ carbon và hydrogen
+- carbon, hydrogen, oxygen
+- carbon và oxygen
+- hydrogen và oxygen
+= Định nghĩa hydrocarbon.
+? Công thức phân tử của ethane là
++ $\ce{C2H6}$
+- $\ce{C2H4}$
+- $\ce{C2H2}$
+- $\ce{CH4}$
+= Alkane có 2 C.
+? Chất nào là alkene?
++ $\ce{C3H6}$
+- $\ce{C3H8}$
+- $\ce{CH4}$
+- $\ce{C6H6}$
+= $\ce{C3H6}$ có dạng $\ce{C_nH_{2n}}$.
+? Khí ethylene kích thích
++ quả mau chín
+- lá xanh lâu hơn
+- cây ra rễ
+- hạt nảy mầm chậm
+= Ethylene là chất kích thích chín quả.
+? Dầu mỏ là
++ hỗn hợp nhiều hydrocarbon
+- một đơn chất
+- một hợp chất duy nhất
+- nước lẫn muối
+= Dầu mỏ gồm hàng trăm hydrocarbon khác nhau.
+? Độ cồn của rượu 45° nghĩa là
++ 100 mL rượu có 45 mL ethylic alcohol nguyên chất
+- 45 mL rượu có 100 mL ethylic alcohol
+- rượu sôi ở 45 °C
+- 1 L rượu có 45 mL ethylic alcohol
+= Theo định nghĩa độ cồn.
+? Nhóm –COOH có trong phân tử
++ acetic acid
+- ethylic alcohol
+- glucose
+- ethylene
+= Nhóm –COOH làm acetic acid có tính acid.
+? Sản phẩm của phản ứng ester hoá giữa acetic acid và ethylic alcohol là
++ ethyl acetate và nước
+- ethylene và nước
+- $\ce{CO2}$ và $\ce{H2O}$
+- glucose
+= $\ce{CH3COOC2H5}$ có mùi thơm.
+? Thuỷ phân chất béo trong môi trường kiềm thu được
++ glycerol và muối của acid béo
+- glucose và acid béo
+- ethylic alcohol
+- glycerol và acid amin
+= Phản ứng xà phòng hoá.
+? Glucose có nhiều trong
++ quả nho chín
+- dầu ăn
+- lòng trắng trứng
+- bông sợi
+= Glucose còn gọi là đường nho.
+? Nhỏ iodine vào hồ tinh bột xuất hiện màu
++ xanh tím
+- đỏ gạch
+- vàng
+- hồng
+= Đây là phản ứng nhận biết tinh bột.
+? Protein khi đun nóng thường bị
++ đông tụ
+- hoà tan hoàn toàn
+- chuyển thành tinh bột
+- chuyển thành chất béo
+= Ví dụ lòng trắng trứng đông lại khi luộc.
+? PE là viết tắt của
++ polyethylene
+- polypropylene
+- polyvinyl chloride
+- polystyrene
+= PE tạo từ trùng hợp ethylene.
+? Nguyên liệu chính sản xuất xi măng là
++ đá vôi và đất sét
+- cát và soda
+- quặng bauxite
+- dầu mỏ
+= Nung đá vôi và đất sét, thêm thạch cao.
+? Khí nào là khí nhà kính?
++ Methane
+- Nitrogen
+- Oxygen
+- Argon
+= $\ce{CH4}$, $\ce{CO2}$ là khí nhà kính.
+? Phân biệt hai chất lỏng ethylic alcohol và acetic acid bằng cách đơn giản nhất
++ quỳ tím
+- nước
+- đốt
+- ngửi mùi trực tiếp
+= Acetic acid làm quỳ tím hoá đỏ.
+% II. Tự luận (6,0 điểm)
+#1.5 Hoàn thành các PTHH sau (ghi điều kiện nếu có):
+a) $\ce{C2H4 + Br2 ->}$ ... | 0.5
+= $\ce{C2H4 + Br2 -> C2H4Br2}$
+== $\ce{CH2=CH2 + Br2 -> CH2Br-CH2Br}$
+b) $\ce{CH3COOH + NaOH ->}$ ... | 0.5
+= $\ce{CH3COOH + NaOH -> CH3COONa + H2O}$
+== $\ce{CH3COOH + NaOH -> CH3COONa + H2O}$
+c) $\ce{C6H12O6 ->[\text{enzyme}]}$ ... (lên men rượu) | 0.5
+= $\ce{C6H12O6 ->[\text{enzyme}] 2C2H5OH + 2CO2}$
+== $\ce{C6H12O6 ->[\text{enzyme}] 2C2H5OH + 2CO2 ^}$
+#1.5 Đốt cháy hoàn toàn 4,6 g ethylic alcohol (C = 12, H = 1, O = 16).
+a) Tính thể tích oxygen cần dùng (đkc). | 0.75
+= 7,437 L
+== $\ce{C2H5OH + 3O2 ->[t^o] 2CO2 + 3H2O}$; $n = 0{,}1$ mol, $n_{\ce{O2}} = 0{,}3$ mol, $V = 7{,}437$ (L).
+b) Dẫn sản phẩm cháy qua nước vôi trong dư. Tính khối lượng kết tủa. | 0.75
+= 20 g
+== $n_{\ce{CO2}} = 0{,}2$ mol; $\ce{CO2 + Ca(OH)2 -> CaCO3 v + H2O}$; $n_{\ce{CaCO3}} = 0{,}2$ mol, $m = 20$ (g).
+#1.5 Từ 1 kg gạo chứa 80% tinh bột, tính thể tích ethylic alcohol nguyên chất thu được sau hai giai đoạn (thuỷ phân và lên men), biết hiệu suất chung 70% và khối lượng riêng của ethylic alcohol là 0,8 g/mL.
+= khoảng 397,5 mL
+== Khối lượng tinh bột: $1\,000 \cdot 80\% = 800$ (g).
+Sơ đồ: $\ce{C6H10O5}$ (162 g) $\rightarrow$ $\ce{C6H12O6}$ (180 g) $\rightarrow$ $\ce{2C2H5OH}$ (92 g).
+Khối lượng lí thuyết: $800 \cdot \dfrac{92}{162} \approx 454{,}3$ (g); thực tế $454{,}3 \cdot 70\% \approx 318$ (g).
+Thể tích: $318 : 0{,}8 \approx 397{,}5$ (mL).
+#1 Vì sao không nên đốt túi nylon, vỏ chai nhựa để xử lí rác? Nêu hai biện pháp hạn chế rác thải nhựa.
+= Đốt nhựa sinh khí độc (dioxin, CO); giảm dùng đồ nhựa một lần, tái chế
+== - Khi đốt, nhựa cháy không hoàn toàn sinh nhiều khói bụi, khí độc như CO, dioxin (nhất là nhựa chứa chlorine như PVC), gây ung thư, ô nhiễm không khí.
+- Biện pháp: hạn chế đồ nhựa dùng một lần, thay bằng túi vải, hộp thuỷ tinh; phân loại, thu gom để tái chế; dùng nhựa phân huỷ sinh học.
+#0.5 Vì sao dầu ăn dùng để chiên nhiều lần lại có hại?
+= Dầu bị oxi hoá, phân huỷ tạo chất có hại ở nhiệt độ cao
+== Đun ở nhiệt độ cao nhiều lần, chất béo bị oxi hoá, phân huỷ tạo các chất độc hại, gây ung thư, bệnh tim mạch. Nên thay dầu mới, không đun quá nóng.
+%% k9ck2 | 9 | Cuối kì 2: di truyền, tiến hoá | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Cây có kiểu gene AA là thể
++ đồng hợp trội
+- đồng hợp lặn
+- dị hợp
+- lưỡng bội
+= Hai allele A giống nhau.
+? Phép lai Aa × Aa cho tỉ lệ kiểu gene đời con là
++ 1 AA : 2 Aa : 1 aa
+- 3 AA : 1 aa
+- 1 Aa : 1 aa
+- 100% Aa
+= Mỗi bên cho hai loại giao tử A và a với tỉ lệ bằng nhau.
+? Cho lai cây AaBb × aabb, đời con có tỉ lệ kiểu hình
++ 1 : 1 : 1 : 1
+- 9 : 3 : 3 : 1
+- 3 : 1
+- 1 : 1
+= AaBb cho 4 loại giao tử, aabb chỉ cho giao tử ab.
+? Đơn phân cấu tạo nên DNA là
++ nucleotide
+- amino acid
+- glucose
+- acid béo
+= DNA gồm các nucleotide A, T, G, C.
+? Một phân tử DNA có 1 200 cặp nucleotide thì tổng số nucleotide là
++ 2 400
+- 1 200
+- 600
+- 3 600
+= Hai mạch nên $1\,200 \cdot 2 = 2\,400$.
+? RNA khác DNA ở chỗ có nucleotide loại
++ U thay cho T
+- T thay cho U
+- G thay cho C
+- A thay cho C
+= RNA chứa A, U, G, C.
+? Phân tử mRNA mang thông tin từ gene đến
++ ribosome để tổng hợp protein
+- nhân để tái bản DNA
+- màng tế bào
+- lục lạp
+= mRNA làm khuôn cho dịch mã.
+? Trong nguyên phân, một tế bào mẹ tạo ra
++ 2 tế bào con có bộ NST giống tế bào mẹ
+- 4 tế bào con có bộ NST giảm một nửa
+- 2 tế bào con có bộ NST giảm một nửa
+- 4 tế bào con giống tế bào mẹ
+= Nguyên phân giữ nguyên bộ NST $2n$.
+? Tế bào sinh dục cái của người (trứng) có bộ NST là
++ 22A + X
+- 44A + XX
+- 22A + Y
+- 44A + XY
+= Trứng mang bộ đơn bội, luôn có NST X.
+? Hội chứng Down do
++ thừa một NST số 21
+- thiếu một NST X
+- thừa một NST Y
+- mất đoạn NST số 5
+= $2n + 1 = 47$ NST.
+? Phương pháp lai phân tích dùng để
++ xác định kiểu gene của cơ thể mang tính trạng trội
+- tạo dòng thuần nhanh nhất
+- tạo thể đa bội
+- phát hiện bệnh di truyền ở người
+= Lai với cơ thể đồng hợp lặn.
+? Hai anh em sinh đôi cùng trứng luôn có
++ cùng giới tính
+- khác giới tính
+- khác nhóm máu
+- kiểu gene khác nhau
+= Hai người từ cùng một hợp tử nên có kiểu gene giống nhau.
+? Vật nuôi, cây trồng được cải tạo theo ý muốn nhờ
++ chọn lọc nhân tạo
+- chọn lọc tự nhiên
+- đột biến
+- giao phối ngẫu nhiên
+= Con người chọn giữ lại những cá thể có tính trạng mong muốn.
+? Theo Darwin, nhân tố chính của tiến hoá là
++ chọn lọc tự nhiên
+- thay đổi tập quán
+- sự rèn luyện của cá thể
+- con người
+= Chọn lọc tự nhiên giữ lại biến dị có lợi.
+? Bằng chứng trực tiếp về lịch sử tiến hoá của sinh vật là
++ hoá thạch
+- kính hiển vi
+- cây trồng hiện nay
+- khí hậu
+= Hoá thạch là dấu vết sinh vật cổ xưa.
+? Tạo giống lúa chuyển gene tổng hợp β-carotene ("gạo vàng") là ứng dụng của
++ công nghệ di truyền
+- lai xa
+- nuôi cấy mô
+- chọn lọc tự nhiên
+= Gene được chuyển vào tế bào lúa.
+% II. Tự luận (6,0 điểm)
+#1.5 Ở đậu hà lan, thân cao (T) trội so với thân thấp (t). Cho cây thân cao lai với cây thân thấp thu được 121 cây thân cao, 119 cây thân thấp.
+a) Xác định kiểu gene của hai cây bố mẹ. | 0.75
+= Tt × tt
+== Tỉ lệ đời con xấp xỉ 1 : 1. Cây thân thấp có kiểu gene tt chỉ cho giao tử t; đời con có thân thấp (tt) nên cây thân cao phải cho giao tử t, vậy cây thân cao có kiểu gene Tt.
+b) Viết sơ đồ lai. | 0.75
+= Tt × tt cho 1 Tt : 1 tt
+== P: Tt (thân cao) × tt (thân thấp)
+G: T, t và t
+F1: 1 Tt : 1 tt, kiểu hình 1 thân cao : 1 thân thấp.
+#1.5 Một gene có 3 000 nucleotide, trong đó A chiếm 30%.
+a) Tính số nucleotide từng loại. | 0.75
+= A = T = 900; G = C = 600
+== $A = T = 3\,000 \cdot 30\% = 900$; $G = C = 1\,500 - 900 = 600$.
+b) Tính chiều dài gene (nm) và số nucleotide môi trường cung cấp khi gene tái bản 3 lần. | 0.75
+= 510 nm; 21 000 nucleotide
+== $L = 1\,500 \cdot 0{,}34 = 510$ (nm).
+Số nucleotide môi trường cung cấp: $3\,000 \cdot (2^3 - 1) = 21\,000$ (nucleotide).
+#1.5 Giải thích vì sao tỉ lệ con trai và con gái sinh ra xấp xỉ 1 : 1. Bố mẹ sinh hai người con, tính xác suất cả hai đều là con trai.
+= Bố cho hai loại tinh trùng X, Y với tỉ lệ ngang nhau; xác suất 25%
+== Mẹ (XX) chỉ cho trứng mang X. Bố (XY) cho hai loại tinh trùng mang X và mang Y với tỉ lệ ngang nhau.
+Tinh trùng X gặp trứng cho con gái (XX), tinh trùng Y gặp trứng cho con trai (XY), xác suất mỗi loại xấp xỉ $\dfrac{1}{2}$.
+Xác suất hai con đều là con trai: $\dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{4} = 25\%$.
+#1.5 Vì sao vi khuẩn kháng thuốc kháng sinh ngày càng phổ biến? Nêu ba điều cần làm khi dùng kháng sinh.
+= Chọn lọc tự nhiên giữ lại vi khuẩn mang gene kháng thuốc; dùng theo đơn, đủ liều, không tự ý dừng, không dùng cho bệnh do virus
+== - Trong quần thể vi khuẩn có sẵn những cá thể mang gene kháng thuốc do đột biến. Khi dùng kháng sinh, vi khuẩn không kháng bị diệt, vi khuẩn kháng thuốc sống sót, sinh sản nhanh, tỉ lệ ngày càng tăng.
+- Khi dùng kháng sinh: chỉ dùng khi có chỉ định của bác sĩ; uống đủ liều, đủ ngày; không tự ý dùng lại đơn cũ, không dùng để chữa bệnh do virus như cảm cúm.

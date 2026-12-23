@@ -2,9 +2,12 @@
 // Mục tiêu: chữ AI viết ra dù thiếu $, lẻ $, sai cú pháp... cũng KHÔNG BAO GIỜ hiện mã LaTeX thô cho học sinh.
 // Chạy: node scripts/test_mathtext.mjs   (thoát mã 1 nếu có ca sai)
 import { createRequire } from "module";
+import { readFileSync } from "fs";
 const require = createRequire(import.meta.url);
 const ROOT = new URL("..", import.meta.url).pathname;
 const katex = require(ROOT + "public/vendor/katex/katex.min.js");
+globalThis.katex = katex;
+new Function("require", "module", "exports", readFileSync(ROOT + "public/vendor/katex/mhchem.min.js", "utf8"))(() => katex, { exports: {} }, {});
 const { marked } = require(ROOT + "public/vendor/marked.min.js");
 const M = require(ROOT + "public/js/mathtext.js");
 const R = String.raw;
@@ -64,9 +67,15 @@ for (const s of ["Vậy x = 2.", "a) Tính độ dài BC (cm).", "Xem file de_th
   const r = render(s);
   t("không bọc nhầm: " + s, r.ok.length === 0 && r.plain.length === 0, r.fixed);
 }
+// 9b. Công thức hoá học và đơn vị của môn KHTN
+noRaw("phương trình hoá học không có $", R`Ta có \ce{Fe + 2HCl -> FeCl2 + H2 ^}, suy ra n = 0,1 mol và V = 2,479 lít.`, (r) => r.ok.length === 1 && r.ok[0].includes("FeCl2"));
+noRaw("công thức hoá học trong câu", R`Chất $\ce{H2SO4}$ tác dụng với \ce{Al2O3}.`, (r) => r.ok.length === 2 && !r.plain.length);
+noRaw("ion, điều kiện phản ứng", R`$\ce{CaCO3 ->[t^o] CaO + CO2 ^}$, ion $\ce{SO4^{2-}}$, $\ce{CH3COOH <=> CH3COO- + H+}$`, (r) => r.ok.length === 3 && !r.plain.length);
+noRaw("độ C sau dấu cách nhỏ", R`Nước sôi ở $100\,^\circ\text{C}$, $R = 5\,\Omega$`, (r) => r.ok.length === 2 && !r.plain.length);
 // 10. Đổi sang chữ dễ đọc
 const P = [[R`\frac{AB}{AC}`, "AB/AC"], [R`\widehat{ACB} \approx 23^\circ`, "∠ACB ≈ 23°"], [R`BC^2 = AB^2 + AC^2`, "BC² = AB² + AC²"],
   [R`\sqrt{x+1} \le \dfrac{a+b}{2}`, "√(x+1) ≤ (a+b)/2"], [R`x_1 + x_2 = \sqrt[3]{8}`, "x₁ + x₂ = ³√8"], [R`x \in \mathbb{R}, x \ne 2`, "x ∈ ℝ, x ≠ 2"],
+  [R`\ce{2H2 + O2 -> 2H2O}`, "2H₂ + O₂ → 2H₂O"], [R`\ce{Ca(OH)2}`, "Ca(OH)₂"], [R`R = \rho \dfrac{l}{S}`, "R = ρ l/S"],
   [R`\begin{cases} x + y = 5 \\ 2x - y = 1 \end{cases}`, "{ x + y = 5 ; 2x - y = 1 }"]];
 for (const [a, b] of P) t("toPlain " + a, M.toPlain(a) === b, M.toPlain(a) + " ≠ " + b);
 

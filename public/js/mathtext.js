@@ -5,7 +5,7 @@
 // Chạy được cả trên trình duyệt (window.MathText) lẫn Node (require) để kiểm tra kho câu hỏi.
 (function (root) {
   const VN = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-  const TEXCMD = "begin|end|frac|dfrac|tfrac|sqrt|cdot|times|div|le|ge|leq|geq|neq|ne|pi|alpha|beta|gamma|Delta|delta|text|textbf|left|right|Rightarrow|Leftrightarrow|Leftarrow|iff|implies|pm|mp|infty|circ|angle|triangle|widehat|overline|sin|cos|tan|cot|in|notin|mathbb|quad|qquad|approx|perp|parallel|cup|cap|emptyset|varnothing|cdots|ldots|dots|hat|vec|log|max|min|sim|equiv|over|limits|sum|prod|int|lt|gt|%";
+  const TEXCMD = "begin|end|frac|dfrac|tfrac|sqrt|cdot|times|div|le|ge|leq|geq|neq|ne|pi|alpha|beta|gamma|Delta|delta|text|textbf|left|right|Rightarrow|Leftrightarrow|Leftarrow|iff|implies|pm|mp|infty|circ|angle|triangle|widehat|overline|sin|cos|tan|cot|in|notin|mathbb|quad|qquad|approx|perp|parallel|cup|cap|emptyset|varnothing|cdots|ldots|dots|hat|vec|log|max|min|sim|equiv|over|limits|sum|prod|int|lt|gt|ce|rightarrow|xrightarrow|Omega|rho|lambda|mathrm|%";
   const FN = /^(sin|cos|tan|cot|tg|cotg|log|ln|max|min|lim)$/;
   // Đoạn đã là công thức: $$..$$, $..$, \(..\), \[..\]
   const MATH = /\$\$[\s\S]+?\$\$|\$[^$]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g;
@@ -103,7 +103,7 @@
     const flush = () => {
       if (run.length) {
         const m = run.map((x) => x.s).join("");
-        out += run.some((x) => x.k === "strong") ? "$" + tidy(m).replace(/(^|[^\\])%/g, "$1\\%") + "$" : m;
+        out += run.some((x) => x.k === "strong") ? "$" + mend(tidy(m)) + "$" : m;
       }
       run = []; open = 0;
     };
@@ -154,13 +154,16 @@
     return best;
   }
 
+  // Trong công thức: "60%" (% là chú thích của LaTeX) và "25\\,^\\circ C" (KaTeX báo lỗi khi mũ đứng ngay sau dấu cách nhỏ)
+  const mend = (m) => m.replace(/(^|[^\\])%/g, "$1\\%").replace(/(\\[,;:! ])\s*\^/g, "$1{}^");
+
   function autoWrap(s) {
     s = balance(s);
     const parts = [];
     let last = 0, m;
     MATH.lastIndex = 0;
     while ((m = MATH.exec(s))) {
-      parts.push(wrapPlain(s.slice(last, m.index)), m[0].replace(/(^|[^\\])%/g, "$1\\%")); // "60%" trong công thức: % là chú thích của LaTeX
+      parts.push(wrapPlain(s.slice(last, m.index)), mend(m[0]));
       last = m.index + m[0].length;
     }
     parts.push(wrapPlain(s.slice(last)));
@@ -178,7 +181,7 @@
       .replace(/\x08/g, "\\b").replace(/\x0c/g, "\\f").replace(/\r(?=[a-zA-Z])/g, "\\r").replace(/\t(?=[a-zA-Z])/g, "\\t")
       .replace(new RegExp("\\\\\\\\(?=(" + TEXCMD + ")(?![a-zA-Z]))", "g"), "\\")
       .replace(/\\n(?!(Rightarrow|Leftarrow|Leftrightarrow))(?=\*\*|\s|$|\$|[A-ZĐ0-9(\-]|[a-h]\))/g, "\n");
-    if (!s.includes("$") && !/\\\(|\\\[/.test(s) && /\\[a-zA-Z]+|\^\{|_\{/.test(s) && !VN.test(s) && !/\n/.test(s.trim())) return "$" + s + "$";
+    if (!s.includes("$") && !/\\\(|\\\[/.test(s) && /\\[a-zA-Z]+|\^\{|_\{/.test(s) && !VN.test(s) && !/\n/.test(s.trim())) return "$" + mend(s) + "$";
     return autoWrap(s);
   }
 
@@ -186,7 +189,7 @@
   // (a/b, √x, ∠ACB, x², ≤...) thay vì hiện mã LaTeX đỏ.
   const SYM = {
     cdot: "·", cdotp: "·", times: "×", div: ":", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", approx: "≈", pm: "±", mp: "∓",
-    infty: "∞", pi: "π", alpha: "α", beta: "β", gamma: "γ", Delta: "Δ", delta: "δ", varphi: "φ", phi: "φ", Omega: "Ω", omega: "ω", lambda: "λ", mu: "μ",
+    infty: "∞", pi: "π", alpha: "α", beta: "β", gamma: "γ", Delta: "Δ", delta: "δ", varphi: "φ", phi: "φ", Omega: "Ω", rho: "ρ", eta: "η", theta: "θ", Lambda: "Λ", omega: "ω", lambda: "λ", mu: "μ",
     angle: "∠", triangle: "△", perp: "⊥", parallel: "∥", in: "∈", notin: "∉", subset: "⊂", cup: "∪", cap: "∩", emptyset: "∅", varnothing: "∅",
     Rightarrow: "⇒", implies: "⇒", Leftarrow: "⇐", Leftrightarrow: "⇔", iff: "⇔", rightarrow: "→", to: "→", sim: "∼", equiv: "≡", circ: "°", degree: "°",
     ldots: "…", cdots: "…", dots: "…", quad: "  ", qquad: "    ", lt: "<", gt: ">", sin: "sin ", cos: "cos ", tan: "tan ", cot: "cot ", log: "log ", backslash: "\\",
@@ -200,8 +203,11 @@
     if (x === "°") return "°";
     return [...x].every((c) => map[c]) ? [...x].map((c) => map[c]).join("") : mark + wrapIf(x);
   }
+  // \\ce{2H2 + O2 -> 2H2O} → 2H₂ + O₂ → 2H₂O
+  const chem = (x) => x.replace(/<=>/g, "⇌").replace(/->(\[[^\]]*\])*/g, "→").replace(/\s[\^](?=\s|$)/g, "↑").replace(/\sv(?=\s|$)/g, "↓")
+    .replace(/([A-Za-z)\]])(\d+)/g, (_, a, n) => a + [...n].map((c) => SUB[c]).join(""));
   function toPlain(tex) {
-    let s = String(tex ?? "");
+    let s = String(tex ?? "").replace(new RegExp("\\\\ce\\s*" + ARG, "g"), (_, a) => chem(a));
     const miss = (s.match(/(^|[^\\]){/g) || []).length - (s.match(/(^|[^\\])}/g) || []).length;
     if (miss > 0) s += "}".repeat(miss); // thiếu ngoặc đóng: đóng ở cuối
     for (let k = 0; k < 6; k++) {

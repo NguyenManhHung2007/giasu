@@ -1,0 +1,501 @@
+%% k6gk1 | 6 | Giữa kì 1: mở đầu, chất quanh ta | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Hoạt động nào là hoạt động nghiên cứu khoa học tự nhiên?
++ Tìm hiểu nguyên nhân cá chết hàng loạt ở một hồ nước
+- Dệt vải bằng khung cửi
+- Hát dân ca
+- Dạy học trên lớp
+= Tìm nguyên nhân của một hiện tượng tự nhiên là nghiên cứu khoa học.
+? Vật nào là vật sống?
++ Con ong
+- Cái bàn gỗ
+- Hòn sỏi
+- Đám mây
+= Con ong có trao đổi chất, lớn lên, sinh sản, cảm ứng.
+? Kí hiệu cảnh báo hình tam giác viền đỏ có ngọn lửa cho biết
++ chất dễ cháy
+- chất ăn mòn
+- nơi có bình chữa cháy
+- cấm ăn uống
+= Hình ngọn lửa cảnh báo chất dễ cháy.
+? Để quan sát các tế bào trên lá cây, dụng cụ phù hợp là
++ kính hiển vi quang học
+- kính lúp cầm tay
+- kính cận
+- ống nhòm
+= Tế bào rất nhỏ, cần kính hiển vi có độ phóng đại lớn.
+? Trên một thước thẳng, số lớn nhất là 30 cm, giữa hai vạch chia liên tiếp là 1 mm. Giới hạn đo và độ chia nhỏ nhất của thước là
++ 30 cm và 1 mm
+- 30 cm và 1 cm
+- 1 mm và 30 cm
+- 30 mm và 1 cm
+= GHĐ là số đo lớn nhất ghi trên thước, ĐCNN là khoảng cách giữa hai vạch liên tiếp.
+? Để đo khối lượng của một quả cam, dùng dụng cụ nào?
++ Cân đồng hồ
+- Thước cuộn
+- Nhiệt kế
+- Đồng hồ bấm giây
+= Cân là dụng cụ đo khối lượng.
+? Đơn vị đo khối lượng trong hệ đo lường chính thức của nước ta là
++ kilôgam (kg)
+- mét (m)
+- giây (s)
+- độ C
+= Kilôgam là đơn vị khối lượng.
+? 2,5 tạ bằng
++ 250 kg
+- 25 kg
+- 2 500 kg
+- 2,5 kg
+= 1 tạ = 100 kg nên 2,5 tạ = 250 kg.
+? Nhiệt độ cơ thể người bình thường khoảng
++ 37 °C
+- 35 °C
+- 42 °C
+- 27 °C
+= Thân nhiệt bình thường của người khoảng 37 °C.
+? Vật thể nào là vật thể nhân tạo?
++ Chiếc xe đạp
+- Cây bàng
+- Dòng sông
+- Con cá
+= Xe đạp do con người chế tạo.
+? Tính chất nào của đường là tính chất hoá học?
++ Khi đun nóng chuyển thành than màu đen
+- Có vị ngọt
+- Tan tốt trong nước
+- Là chất rắn màu trắng
+= Biến thành than là có chất mới tạo thành.
+? Ở thể nào chất có thể lan toả theo mọi hướng, dễ bị nén?
++ Thể khí
+- Thể rắn
+- Thể lỏng
+- Thể rắn và thể lỏng
+= Các hạt ở thể khí ở xa nhau, chuyển động tự do nên dễ lan toả, dễ nén.
+? Hiện tượng nước đọng thành giọt bên ngoài cốc nước đá là
++ sự ngưng tụ hơi nước trong không khí
+- sự bay hơi của nước trong cốc
+- nước thấm qua thành cốc
+- sự nóng chảy của cốc
+= Hơi nước trong không khí gặp thành cốc lạnh ngưng tụ thành giọt nước.
+? Quá trình chất chuyển từ thể rắn sang thể lỏng gọi là
++ sự nóng chảy
+- sự đông đặc
+- sự bay hơi
+- sự ngưng tụ
+= Nóng chảy là rắn sang lỏng, đông đặc là lỏng sang rắn.
+? Oxygen chiếm khoảng bao nhiêu phần trăm thể tích không khí?
++ 21%
+- 78%
+- 1%
+- 50%
+= Không khí gồm khoảng 78% nitrogen, 21% oxygen, 1% các khí khác.
+? Hành động nào gây ô nhiễm không khí?
++ Đốt rác thải nhựa ngoài trời
+- Trồng cây xanh
+- Đi xe đạp đến trường
+- Phun nước rửa đường
+= Đốt rác nhựa sinh khói bụi và khí độc.
+% II. Tự luận (6,0 điểm)
+#1.5 Đổi đơn vị và trả lời câu hỏi.
+a) Đổi: 1,2 km = ... m; 350 g = ... kg; 2 giờ 15 phút = ... giây. | 0.75
+= 1 200 m; 0,35 kg; 8 100 giây
+== $1{,}2$ km $= 1\,200$ m; $350$ g $= 0{,}35$ kg.
+2 giờ 15 phút $= 2 \cdot 3\,600 + 15 \cdot 60 = 7\,200 + 900 = 8\,100$ (giây).
+b) Một bạn dùng thước có ĐCNN 1 mm đo chiều dài bút chì được kết quả ghi là 17,55 cm. Kết quả ghi như vậy đúng hay sai? Vì sao? | 0.75
+= Sai, vì với ĐCNN 1 mm chỉ đọc chính xác đến 0,1 cm
+== Thước có ĐCNN 1 mm = 0,1 cm nên kết quả đo phải là bội của 0,1 cm (ví dụ 17,5 cm hoặc 17,6 cm).
+Giá trị 17,55 cm có chữ số hàng phần trăm không đo được bằng thước này, vì vậy ghi như vậy là sai.
+#1 Nêu các bước đo nhiệt độ cơ thể bằng nhiệt kế y tế điện tử hoặc nhiệt kế thuỷ ngân và một lưu ý an toàn khi dùng nhiệt kế thuỷ ngân.
+= Vẩy nhiệt kế, kẹp vào nách, chờ khoảng 5 phút (nhiệt kế thuỷ ngân), lấy ra đọc; tránh làm vỡ vì thuỷ ngân độc.
+== Với nhiệt kế thuỷ ngân:
+1. Lau sạch, vẩy cho mực thuỷ ngân xuống dưới 35 °C.
+2. Đặt đầu nhiệt kế vào nách, kẹp chặt khoảng 5 phút.
+3. Lấy ra, đọc số chỉ ngang tầm mắt, không cầm vào bầu nhiệt kế.
+Lưu ý: tránh làm rơi vỡ, thuỷ ngân bay hơi rất độc; nếu vỡ phải thu gom bằng giấy, rắc bột lưu huỳnh, mở cửa thông thoáng.
+#1.5 Cho các hiện tượng: (1) nến chảy ra khi đốt; (2) sương mù tan khi có nắng; (3) nước trong khay đá đông lại; (4) quần áo ướt phơi khô; (5) xuất hiện hơi nước trắng ở miệng ấm nước sôi. Hãy cho biết mỗi hiện tượng gắn với sự chuyển thể nào.
+= (1) nóng chảy; (2) bay hơi; (3) đông đặc; (4) bay hơi; (5) ngưng tụ
+== (1) Nến (thể rắn) thành nến lỏng: **nóng chảy**.
+(2) Các giọt nước nhỏ li ti trong sương mù thành hơi: **bay hơi**.
+(3) Nước lỏng thành đá: **đông đặc**.
+(4) Nước trong quần áo thành hơi: **bay hơi**.
+(5) Hơi nước gặp không khí lạnh hơn thành các giọt nước nhỏ: **ngưng tụ**.
+#1 Giải thích vì sao khi dập đám cháy xăng, dầu người ta dùng cát hoặc chăn ướt phủ lên mà không dùng nước.
+= Phủ kín để ngăn oxygen; xăng dầu nhẹ hơn nước, nổi lên nên dùng nước làm đám cháy lan rộng.
+== - Sự cháy cần oxygen. Phủ cát hoặc chăn ướt ngăn không cho không khí (oxygen) tiếp xúc với xăng dầu nên lửa tắt.
+- Xăng, dầu không tan trong nước và nhẹ hơn nước. Nếu dội nước, xăng dầu nổi lên trên, theo nước lan ra làm đám cháy rộng hơn.
+#1 Một phòng học dài 8 m, rộng 6 m, cao 3,5 m. Tính thể tích oxygen có trong phòng, biết oxygen chiếm khoảng 21% thể tích không khí (coi phòng trống).
+= $35{,}28\ \text{m}^3$
+== Thể tích không khí trong phòng: $8 \cdot 6 \cdot 3{,}5 = 168$ (m³).
+Thể tích oxygen: $168 \cdot 21\% = 35{,}28$ (m³).
+%% k6ck1 | 6 | Cuối kì 1: chất, hỗn hợp, tế bào, cơ thể | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Vật liệu nào dẫn điện tốt?
++ Kim loại
+- Nhựa
+- Gỗ
+- Thuỷ tinh
+= Kim loại dẫn điện, dẫn nhiệt tốt.
+? Nhiên liệu nào ở thể lỏng ở điều kiện thường?
++ Xăng
+- Than đá
+- Khí gas
+- Củi
+= Xăng, dầu, cồn là nhiên liệu lỏng.
+? Nhóm thực phẩm nào giàu chất đạm (protein)?
++ Thịt, cá, trứng, đậu
+- Gạo, ngô, khoai
+- Dầu ăn, mỡ, bơ
+- Rau xanh, quả chín
+= Thịt, cá, trứng, sữa, đậu chứa nhiều protein.
+? Hỗn hợp nào là hỗn hợp đồng nhất?
++ Nước muối
+- Nước và cát
+- Dầu ăn và nước
+- Bột sắn dây và nước lạnh
+= Muối phân bố đều trong nước, không phân biệt được bằng mắt thường.
+? Hỗn hợp gồm các giọt chất lỏng này lơ lửng trong chất lỏng khác (như dầu và giấm lắc đều) gọi là
++ nhũ tương
+- huyền phù
+- dung dịch
+- chất tinh khiết
+= Nhũ tương là chất lỏng phân tán trong chất lỏng, huyền phù là chất rắn lơ lửng trong chất lỏng.
+? Để tách muối ra khỏi nước muối, dùng cách
++ cô cạn
+- lọc
+- chiết
+- dùng nam châm
+= Đun cho nước bay hơi hết, còn lại muối rắn.
+? Để tách dầu ăn ra khỏi nước, cách phù hợp nhất là
++ chiết
+- cô cạn
+- lọc
+- dùng nam châm
+= Hai chất lỏng không tan vào nhau, dùng phễu chiết để tách.
+? Thành phần nào có ở mọi tế bào?
++ Màng tế bào
+- Thành tế bào
+- Lục lạp
+- Nhân hoàn chỉnh
+= Mọi tế bào đều có màng tế bào, tế bào chất, vật chất di truyền.
+? Tế bào vi khuẩn là tế bào
++ nhân sơ
+- nhân thực
+- thực vật
+- động vật
+= Vi khuẩn chưa có màng nhân nên là tế bào nhân sơ.
+? Một tế bào sau 4 lần phân chia liên tiếp tạo thành
++ 16 tế bào
+- 8 tế bào
+- 4 tế bào
+- 32 tế bào
+= $2^4 = 16$.
+? Cấp độ tổ chức nào gồm các tế bào giống nhau cùng thực hiện một chức năng?
++ Mô
+- Cơ quan
+- Hệ cơ quan
+- Cơ thể
+= Mô là tập hợp tế bào giống nhau cùng chức năng.
+? Cơ thể nào là cơ thể đa bào?
++ Con thỏ
+- Trùng giày
+- Vi khuẩn lactic
+- Tảo lục đơn bào
+= Thỏ gồm rất nhiều tế bào.
+? Bộ phận của kính hiển vi dùng để điều chỉnh rõ nét ảnh khi quan sát ở vật kính 40x là
++ ốc nhỏ (ốc vi cấp)
+- bàn kính
+- chân kính
+- đèn chiếu sáng
+= Ốc nhỏ chỉnh tiêu cự chính xác khi dùng vật kính lớn.
+? Khi để thức ăn thừa ngoài không khí nóng ẩm, thức ăn nhanh hỏng vì
++ vi khuẩn, nấm mốc phát triển nhanh
+- nước bay hơi hết
+- thức ăn nặng thêm
+- oxygen biến mất
+= Nhiệt độ ấm và độ ẩm cao thuận lợi cho vi sinh vật sinh sản.
+? Cao su là vật liệu có tính chất nổi bật là
++ đàn hồi
+- dẫn điện tốt
+- trong suốt
+- giòn, dễ vỡ
+= Cao su đàn hồi, cách điện nên dùng làm lốp xe, dây chun.
+? Chất tan trong nước mía là
++ đường
+- nước
+- vỏ mía
+- không khí
+= Nước mía là dung dịch trong đó đường là chất tan, nước là dung môi.
+% II. Tự luận (6,0 điểm)
+#1.5 Nêu cách tách riêng từng chất ra khỏi hỗn hợp gồm bột sắt, cát và muối ăn.
+= Dùng nam châm hút sắt; hoà tan phần còn lại vào nước, lọc lấy cát; cô cạn nước muối thu muối.
+== 1. Dùng nam châm bọc giấy hút **bột sắt** ra khỏi hỗn hợp.
+2. Cho phần còn lại (cát, muối) vào nước, khuấy đều cho muối tan hết, rồi **lọc**: thu được **cát** trên giấy lọc.
+3. **Cô cạn** nước muối thu được **muối ăn** rắn.
+#1.5 Vẽ hoặc mô tả tế bào thực vật, chú thích các thành phần và nêu chức năng của ba thành phần chính: màng tế bào, tế bào chất, nhân.
+= Màng: bao bọc, kiểm soát chất ra vào; tế bào chất: nơi diễn ra hoạt động sống; nhân: chứa vật chất di truyền, điều khiển.
+== Các thành phần của tế bào thực vật: thành tế bào, màng tế bào, tế bào chất, nhân, lục lạp, không bào.
+- **Màng tế bào**: bao bọc tế bào chất, kiểm soát các chất đi vào và đi ra khỏi tế bào.
+- **Tế bào chất**: nơi diễn ra phần lớn các hoạt động sống của tế bào.
+- **Nhân**: chứa vật chất di truyền, điều khiển mọi hoạt động sống của tế bào.
+#1 Vẽ sơ đồ các cấp tổ chức của cơ thể đa bào và lấy ví dụ minh hoạ mỗi cấp ở cơ thể người.
+= Tế bào (tế bào cơ tim), mô (mô cơ tim), cơ quan (tim), hệ cơ quan (hệ tuần hoàn), cơ thể (người).
+== Tế bào → mô → cơ quan → hệ cơ quan → cơ thể.
+Ví dụ: tế bào cơ tim → mô cơ tim → tim → hệ tuần hoàn (tim, mạch máu) → cơ thể người.
+#1 Pha 25 g muối vào 475 g nước. Tính khối lượng dung dịch nước muối thu được. Muốn muối tan nhanh hơn, có thể làm những cách nào?
+= 500 g; khuấy, dùng nước nóng, nghiền nhỏ muối
+== Khối lượng dung dịch: $25 + 475 = 500$ (g).
+Muối tan nhanh hơn khi: khuấy đều, dùng nước nóng (đun nóng), nghiền nhỏ muối.
+#1 Vì sao dùng túi nylon một lần gây hại cho môi trường? Nêu hai việc em có thể làm để giảm rác thải nhựa.
+= Nylon khó phân huỷ, gây ô nhiễm đất, nước, hại sinh vật; dùng túi vải, tái sử dụng, phân loại rác.
+== - Túi nylon rất khó phân huỷ (hàng trăm năm), làm ô nhiễm đất, tắc cống, trôi ra biển làm hại sinh vật; đốt thì sinh khí độc.
+- Hai việc: mang túi vải, giỏ khi đi mua đồ; dùng lại túi, chai nhiều lần và phân loại rác nhựa để tái chế.
+%% k6gk2 | 6 | Giữa kì 2: đa dạng thế giới sống, lực | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Bậc phân loại nào nằm ngay trên bậc loài?
++ Chi (giống)
+- Họ
+- Bộ
+- Lớp
+= Thứ tự: loài, chi, họ, bộ, lớp, ngành, giới.
+? Sinh vật nào thuộc giới Nguyên sinh?
++ Trùng biến hình
+- Vi khuẩn lao
+- Nấm rơm
+- Cây rêu
+= Trùng biến hình là sinh vật nhân thực, đơn bào.
+? Bệnh dại do
++ virus gây ra, lây qua vết cắn của chó, mèo
+- vi khuẩn gây ra
+- nấm gây ra
+- giun gây ra
+= Virus dại có trong nước bọt của chó, mèo bệnh.
+? Loại vi khuẩn có ích trong làm sữa chua, muối dưa là
++ vi khuẩn lactic
+- vi khuẩn lao
+- vi khuẩn tả
+- vi khuẩn uốn ván
+= Vi khuẩn lactic lên men tạo acid lactic.
+? Dấu hiệu thường gặp ở nhiều loài nấm độc là
++ thường có màu sặc sỡ, vòng cuống, bao gốc
+- luôn mọc trên thân gỗ
+- luôn có màu nâu
+- không có mũ nấm
+= Đây là dấu hiệu thường gặp, nhưng không phải tuyệt đối nên không ăn nấm lạ.
+? Cây dương xỉ sinh sản bằng
++ bào tử
+- hạt
+- hoa
+- quả
+= Túi bào tử nằm ở mặt dưới lá.
+? Cây vạn tuế thuộc nhóm
++ hạt trần
+- hạt kín
+- dương xỉ
+- rêu
+= Vạn tuế có nón, hạt nằm lộ trên lá noãn.
+? Nhóm động vật nào có xương sống?
++ Cá, ếch, chim
+- Sứa, giun, ốc
+- Tôm, cua, nhện
+- Mực, trai, sò
+= Cá, lưỡng cư, chim đều có xương sống.
+? Đặc điểm chung của lớp Chim là
++ có lông vũ, chi trước biến thành cánh, đẻ trứng
+- có lông mao, đẻ con
+- da trần, ẩm ướt
+- có vảy sừng, thở bằng mang
+= Lông vũ là đặc điểm chỉ có ở chim.
+? Rừng ngập mặn ở nước ta có vai trò
++ chắn sóng, chống xói lở bờ biển, là nơi ở của nhiều loài
+- làm giảm lượng oxygen
+- làm nước biển mặn hơn
+- gây xói lở
+= Rừng ngập mặn giữ đất, chắn sóng, là nơi sinh sản của nhiều loài.
+? Lực là
++ tác dụng đẩy hoặc kéo của vật này lên vật khác
+- khối lượng của vật
+- thể tích của vật
+- sự rơi của vật
+= Định nghĩa lực.
+? Khi biểu diễn lực, gốc mũi tên cho biết
++ điểm đặt của lực
+- độ lớn của lực
+- phương của lực
+- khối lượng của vật
+= Gốc mũi tên đặt tại vật chịu lực tác dụng.
+? Một quả cân có khối lượng 200 g. Trọng lượng của nó là
++ 2 N
+- 20 N
+- 0,2 N
+- 200 N
+= $P = 10 \cdot 0{,}2 = 2$ (N).
+? Lò xo dài 8 cm, khi treo vật dài 10,5 cm. Độ dãn của lò xo là
++ 2,5 cm
+- 18,5 cm
+- 8 cm
+- 10,5 cm
+= $10{,}5 - 8 = 2{,}5$ (cm).
+? Trường hợp nào ma sát có ích?
++ Ma sát giữa má phanh và vành bánh xe khi phanh
+- Ma sát làm mòn đế giày
+- Ma sát ở ổ trục làm máy nóng lên
+- Ma sát giữa thùng hàng và sàn khi kéo lê
+= Nhờ ma sát mà phanh làm xe dừng lại.
+? Vì sao người nhảy dù rơi chậm lại khi dù mở?
++ Dù có diện tích lớn nên lực cản của không khí lớn
+- Dù làm người nhẹ đi
+- Trọng lực bằng 0
+- Dù đẩy không khí đi hết
+= Diện tích mặt cản lớn làm lực cản lớn.
+% II. Tự luận (6,0 điểm)
+#1.5 Vì sao rừng được gọi là "lá phổi xanh" của Trái Đất? Nêu hai biện pháp bảo vệ rừng.
+= Cây rừng quang hợp hút $\ce{CO2}$, nhả $\ce{O2}$; trồng rừng, cấm chặt phá, phòng cháy rừng.
+== - Cây xanh trong rừng quang hợp: hấp thụ khí carbon dioxide và thải ra khí oxygen, giúp điều hoà thành phần không khí, giống như phổi giúp cơ thể trao đổi khí.
+- Biện pháp: trồng rừng, phủ xanh đất trống; cấm chặt phá, khai thác bừa bãi; phòng cháy rừng; tuyên truyền ý thức bảo vệ rừng.
+#1.5 Kể tên hai bệnh do vi khuẩn, hai bệnh do virus ở người và nêu ba biện pháp phòng bệnh truyền nhiễm.
+= Vi khuẩn: lao, tả. Virus: cúm, sởi. Phòng: tiêm vaccine, vệ sinh cá nhân, ăn chín uống sôi, đeo khẩu trang.
+== - Bệnh do vi khuẩn: lao phổi, tả (hoặc thương hàn, uốn ván).
+- Bệnh do virus: cúm, sởi (hoặc sốt xuất huyết, COVID-19).
+- Phòng bệnh: tiêm vaccine đầy đủ; rửa tay, vệ sinh cá nhân; ăn chín uống sôi; đeo khẩu trang; diệt muỗi; giữ môi trường sạch.
+#1.5 Biểu diễn lực và tính trọng lượng.
+a) Một thùng hàng có khối lượng 40 kg đặt trên sàn. Tính trọng lượng của thùng. | 0.5
+= 400 N
+== $P = 10m = 10 \cdot 40 = 400$ (N).
+b) Mô tả cách biểu diễn trọng lực của thùng hàng với tỉ xích 1 cm ứng với 100 N. | 1
+= Mũi tên thẳng đứng, hướng xuống, gốc tại vật, dài 4 cm
+== - Điểm đặt: tại vật (tâm thùng hàng).
+- Phương thẳng đứng, chiều từ trên xuống dưới.
+- Độ dài: $400 : 100 = 4$ (cm).
+#1.5 Một lò xo dài 15 cm. Treo vật 50 g thì lò xo dài 16,5 cm.
+a) Tính độ dãn của lò xo khi treo vật 50 g. | 0.5
+= 1,5 cm
+== $\Delta l = 16{,}5 - 15 = 1{,}5$ (cm).
+b) Khi treo vật 200 g, lò xo dài bao nhiêu? (lò xo vẫn đàn hồi) | 1
+= 21 cm
+== 200 g gấp 4 lần 50 g nên độ dãn là $4 \cdot 1{,}5 = 6$ (cm).
+Chiều dài lò xo: $15 + 6 = 21$ (cm).
+%% k6ck2 | 6 | Cuối kì 2: lực, năng lượng, bầu trời | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Đơn vị đo năng lượng là
++ jun (J)
+- niutơn (N)
+- kilôgam (kg)
+- độ C (°C)
+= Jun là đơn vị của năng lượng.
+? Dạng năng lượng nào được dự trữ trong pin?
++ Năng lượng hoá học
+- Năng lượng âm
+- Động năng
+- Thế năng hấp dẫn
+= Pin lưu trữ năng lượng hoá học, khi dùng biến thành điện năng.
+? Khi máy bơm nước hoạt động, phần năng lượng có ích là
++ động năng, thế năng của nước được bơm lên
+- nhiệt làm nóng động cơ
+- tiếng ồn của máy
+- ma sát ở trục quay
+= Mục đích là đưa nước lên cao, còn nhiệt và âm là hao phí.
+? Nguồn năng lượng nào KHÔNG phải năng lượng tái tạo?
++ Than đá
+- Gió
+- Mặt trời
+- Thuỷ triều
+= Than hình thành qua hàng triệu năm, dùng sẽ cạn kiệt.
+? Trọng lực tác dụng lên vật có chiều
++ từ trên xuống dưới, hướng về phía Trái Đất
+- từ dưới lên trên
+- từ trái sang phải
+- từ phải sang trái
+= Trọng lực là lực hút của Trái Đất.
+? Lực nào là lực tiếp xúc?
++ Lực của chân cầu thủ đá vào quả bóng
+- Lực hút của Trái Đất lên quả táo
+- Lực nam châm hút đinh sắt ở xa
+- Lực hút giữa Mặt Trời và Trái Đất
+= Chân chạm vào bóng nên là lực tiếp xúc.
+? Vì sao trên băng tải người ta gắn các gờ cao su?
++ Tăng ma sát để hàng không bị trượt
+- Giảm ma sát
+- Làm băng tải nhẹ hơn
+- Trang trí
+= Gờ cao su làm tăng ma sát giữa hàng và băng tải.
+? Biện pháp nào giúp tiết kiệm điện trong lớp học?
++ Tắt quạt, đèn khi cả lớp ra về
+- Mở hết đèn vào ban ngày
+- Bật quạt khi không có người
+- Mở cửa sổ khi bật điều hoà
+= Tắt thiết bị khi không dùng là cách tiết kiệm đơn giản nhất.
+? Trái Đất tự quay quanh trục một vòng hết khoảng
++ 24 giờ
+- 365 ngày
+- 30 ngày
+- 12 giờ
+= Đó là một ngày đêm.
+? Thiên thể nào là hành tinh?
++ Mộc tinh
+- Mặt Trời
+- Mặt Trăng
+- Sao Bắc Cực
+= Mộc tinh quay quanh Mặt Trời, không tự phát sáng.
+? Mặt Trăng là
++ vệ tinh tự nhiên của Trái Đất
+- hành tinh
+- ngôi sao
+- thiên hà
+= Mặt Trăng quay quanh Trái Đất.
+? Hành tinh nào ở xa Mặt Trời nhất?
++ Hải Vương tinh
+- Thổ tinh
+- Thiên Vương tinh
+- Hoả tinh
+= Thứ tự cuối cùng là Hải Vương tinh.
+? Hệ Mặt Trời gồm mấy hành tinh?
++ 8
+- 9
+- 7
+- 10
+= Thuỷ, Kim, Trái Đất, Hoả, Mộc, Thổ, Thiên Vương, Hải Vương.
+? Một vật có trọng lượng 15 N thì khối lượng là
++ 1,5 kg
+- 150 kg
+- 15 kg
+- 0,15 kg
+= $m = P : 10 = 1{,}5$ (kg).
+? Đa dạng sinh học thấp nhất là ở
++ hoang mạc
+- rừng mưa nhiệt đới
+- rạn san hô
+- rừng ngập mặn
+= Hoang mạc khô, nóng, rất ít loài sống được.
+? Khi bóng đèn LED sáng, điện năng biến đổi chủ yếu thành
++ quang năng
+- động năng
+- hoá năng
+- năng lượng âm
+= Đèn LED phát sáng, một phần nhỏ thành nhiệt.
+% II. Tự luận (6,0 điểm)
+#1.5 Một quả bóng rơi từ trên cao xuống sàn rồi nảy lên. Mô tả sự chuyển hoá năng lượng và giải thích vì sao độ cao sau mỗi lần nảy giảm dần.
+= Thế năng thành động năng, thành thế năng đàn hồi rồi động năng, thế năng; một phần thành nhiệt, âm nên độ cao giảm.
+== - Khi rơi: thế năng hấp dẫn chuyển hoá thành động năng.
+- Khi chạm sàn: động năng chuyển thành thế năng đàn hồi (bóng bị méo), rồi thành động năng khi bóng nảy lên, lên cao thì thành thế năng hấp dẫn.
+- Mỗi lần va chạm và khi chuyển động trong không khí, một phần năng lượng biến thành nhiệt và âm nên năng lượng còn lại giảm, bóng nảy thấp dần.
+#1.5 Vẽ hình (hoặc mô tả) vị trí Mặt Trời, Trái Đất, Mặt Trăng khi có trăng tròn và khi không trăng.
+= Trăng tròn: Trái Đất nằm khoảng giữa Mặt Trời và Mặt Trăng; không trăng: Mặt Trăng nằm khoảng giữa Mặt Trời và Trái Đất.
+== - **Trăng tròn**: Trái Đất nằm khoảng giữa Mặt Trời và Mặt Trăng, từ Trái Đất nhìn thấy toàn bộ nửa được chiếu sáng của Mặt Trăng.
+- **Không trăng**: Mặt Trăng nằm khoảng giữa Mặt Trời và Trái Đất, nửa được chiếu sáng quay về phía Mặt Trời, ta chỉ thấy nửa tối nên không nhìn thấy trăng.
+#1.5 Một gia đình dùng bóng đèn sợi đốt 75 W, mỗi ngày thắp 4 giờ. Họ thay bằng đèn LED 9 W có độ sáng tương đương.
+a) Tính điện năng tiết kiệm được trong 30 ngày (theo kW·h). | 0.75
+= 7,92 kW·h
+== Công suất giảm: $75 - 9 = 66$ (W) $= 0{,}066$ (kW).
+Điện năng tiết kiệm: $0{,}066 \cdot 4 \cdot 30 = 7{,}92$ (kW·h).
+b) Nếu 1 kW·h giá 2 500 đồng thì mỗi tháng tiết kiệm bao nhiêu tiền? | 0.75
+= 19 800 đồng
+== $7{,}92 \cdot 2\,500 = 19\,800$ (đồng).
+#1.5 Một vật có khối lượng 6 kg.
+a) Tính trọng lượng của vật trên Trái Đất. | 0.5
+= 60 N
+== $P = 10 \cdot 6 = 60$ (N).
+b) Trên Mặt Trăng trọng lượng vật chỉ bằng $\dfrac{1}{6}$ trên Trái Đất. Tính trọng lượng của vật trên Mặt Trăng. Khối lượng vật có thay đổi không? | 1
+= 10 N; khối lượng không đổi, vẫn 6 kg
+== Trọng lượng trên Mặt Trăng: $60 : 6 = 10$ (N).
+Khối lượng là số đo lượng chất nên không đổi, vẫn là 6 kg.
