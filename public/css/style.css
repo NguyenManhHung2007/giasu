@@ -587,6 +587,8 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
 .chip { padding: 4px 11px; cursor: pointer; font-size: 14px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--rule-2); border-radius: 999px; }
 .chip:hover { border-color: var(--ink-2); }
+#pb { max-width: 100%; min-width: 0; flex: 1 1 220px; }
+#sug .btn { white-space: normal; text-align: left; }
 .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .docs h3.dk { margin: 20px 0 4px; font-size: 15.5px; }
 .docs h3.dk small { font-family: var(--num); font-weight: 400; font-size: 14px; }

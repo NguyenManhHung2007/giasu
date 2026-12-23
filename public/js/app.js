@@ -897,7 +897,7 @@ async function doPage(aid) {
   }));
   $$(".hint").forEach((b) => (b.onclick = async () => {
     const i = +b.dataset.i; b.disabled = true;
-    try { const r = await api("ai/explain", { body: { question: a.questions[i].question, mode: "hint", subj: subjOf(a.questions[i]), grade: a.questions[i].grade } }); $(`.hintbox[data-i="${i}"]`).innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
+    try { const r = await api("ai/explain", { body: { question: a.questions[i].question, mode: "hint", subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade() } }); $(`.hintbox[data-i="${i}"]`).innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
     b.disabled = false;
   }));
   const drawPages = () => {
@@ -948,7 +948,7 @@ function showResult(a, sub, pages = []) {
     <button class="btn sm ghost explain" data-i="${i}" style="margin-top:8px">Giải thích kỹ hơn</button><div class="exp" data-i="${i}"></div>` }); }).join("")}`;
   $$(".explain").forEach((b) => (b.onclick = async () => {
     const i = +b.dataset.i, ans = sub.answers[i] || {}; b.disabled = true; b.innerHTML = '<span class="spin"></span>';
-    try { const r = await api("ai/explain", { body: { question: a.questions[i].question, studentAnswer: ans.text || ans.choice, mode: ans.text || ans.choice ? "mistake" : "solution" } }); $(`.exp[data-i="${i}"]`).innerHTML = `<div class="fb info md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
+    try { const r = await api("ai/explain", { body: { subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade(), question: a.questions[i].question, studentAnswer: ans.text || ans.choice, mode: ans.text || ans.choice ? "mistake" : "solution" } }); $(`.exp[data-i="${i}"]`).innerHTML = `<div class="fb info md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
     b.disabled = false; b.textContent = "Giải thích kỹ hơn";
   }));
   bindPages(pages);

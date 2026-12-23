@@ -137,7 +137,7 @@ function gradeCardsHTML(s = "toan") {
 function gradePageHTML(g, inApp, s = curSubj()) {
   const x = gInfo(g, s), K = s === "khtn", T = state.me?.role === "teacher";
   const go = (h) => (inApp ? h : "#/dang-nhap");
-  return `<div class="gtitle"><div class="num" aria-hidden="true">${g}</div><div class="gtext"><h1>${SUBJ[s].name} lớp ${g}</h1><p>${esc(x.tagline)}</p>
+  return `<div class="gtitle"><div class="num" aria-hidden="true">${g}</div><div class="gtext"><h1>${SUBJ[s].name} lớp&nbsp;${g}</h1><p>${esc(x.tagline)}</p>
       <div class="row">${inApp && T && curGrade() !== g ? `<button class="btn ok auto" id="usegrade">Dạy khối ${g}</button>` : ""}<a class="btn auto" href="${go(`#/practice`)}" data-g="${g}">Luyện tập</a><a class="btn white auto" href="${go("#/exams")}" data-g="${g}">Luyện đề</a>${K ? `<a class="btn white auto" href="#bai" id="tobai">Kiến thức từng bài</a>` : `<a class="btn white auto" href="${go("#/formulas")}" data-g="${g}">Công thức</a>`}<a class="btn white auto" href="#docs" id="todocs">${K ? "Đề thi, tài liệu" : "Đề thi các tỉnh"}</a></div></div></div>
     ${K ? `<div class="card" id="bai"><h2>Các bài trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự SGK Kết nối tri thức với cuộc sống. Bấm một chương để xem các bài, bấm một bài để đọc kiến thức cần nhớ, công thức và ví dụ.</p><div id="ktl"><div class="muted small">Đang tải…</div></div></div>`
     : `<div class="card"><h2>Chủ đề trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự SGK Kết nối tri thức với cuộc sống. Bấm một chủ đề để luyện tập${inApp ? "" : " (cần đăng nhập)"}.</p>
