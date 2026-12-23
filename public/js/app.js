@@ -521,7 +521,9 @@ async function assignPage() {
     const ga = $("#g-ai").checked, gt = $("#g-tc").checked;
     if (!ga && !gt) return toast("Thầy cô chọn ít nhất một cách chấm (AI hoặc giáo viên) nhé");
     try {
-      await api("assignments", { body: { title: $("#title").value, description: $("#desc").value, grading: ga && gt ? "both" : gt ? "teacher" : "ai", dueAt: $("#due").value ? new Date($("#due").value).toISOString() : null, studentIds, questions: picked } });
+      // Bài giao chỉ lưu ảnh: hình vẽ của câu trong ngân hàng được chuyển thành ảnh trước khi gửi
+      const questions = await Promise.all(picked.map(async (q) => (q.figure && !q.image ? { ...q, figure: undefined, image: await svgToPng(window.renderFigure(q.figure)).catch(() => undefined) } : q)));
+      await api("assignments", { body: { title: $("#title").value, description: $("#desc").value, grading: ga && gt ? "both" : gt ? "teacher" : "ai", dueAt: $("#due").value ? new Date($("#due").value).toISOString() : null, studentIds, questions } });
       toast("Đã giao bài "); location.hash = "#/assignments";
     } catch (e) { toast(e.message); }
   };

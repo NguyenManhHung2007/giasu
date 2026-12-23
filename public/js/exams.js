@@ -5,6 +5,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pts = (x) => (Math.round(x * 100) / 100).toLocaleString("vi-VN") + " điểm";
+  const so = (x) => (Math.round(x * 100) / 100).toLocaleString("vi-VN");
   const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   let timer = null;
   const QT = window.QT;
@@ -91,7 +92,7 @@
     let html = `<div class="top"><h1>Luyện đề ${ML}</h1><span class="muted small">${exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
       ${!exams.length ? `<div class="card empty">Luyện đề ${ML} chưa có đề gõ sẵn.${T ? " Thầy cô có thể giao đề " + ML + " cho học sinh bằng mục \"Lấy câu hỏi từ file đề\" ở Giao bài mới (AI đọc PDF/ảnh đề)." : " Trong lúc chờ, em xem đề thi các trường ở dưới nhé."}</div>${ctx.docsHTML(G)}` : ""}
       <div class="fb info small">Bấm <b>Làm bài</b> ${ctx.isTHPT(G) ? "để bắt đầu tính giờ như thi thật. Đề theo cấu trúc thi tốt nghiệp THPT có ba phần: trắc nghiệm, đúng/sai và trả lời ngắn, chọn và điền đáp án ngay trên web, nộp xong có điểm và lời giải. Điểm câu đúng/sai tính như thi thật: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.</div><p></p>" : `để bắt đầu tính giờ như thi thật. Làm ra giấy rồi <b>chụp ảnh nộp cả bài</b> (hoặc gõ nếu muốn), sau đó chọn <b>AI chấm</b> ngay hoặc <b>gửi thầy cô chấm</b>. Trắc nghiệm bấm chọn trên web, chấm tự động. Mỗi đề làm xong được XP.</div><p></p>`}`;
-    if (MIX && M === "toan") html += `<div class="card mixcard"><div><h2>Tạo đề mới theo đúng cấu trúc thi</h2><p class="muted">Máy ghép 12 câu trắc nghiệm, 4 câu đúng/sai và 6 câu trả lời ngắn từ kho câu ${ML}, rải đều các chương. Mỗi lần bấm là một đề khác, mọi câu đều có lời giải.</p></div><div class="row">${MIX.map(([k, n]) => `<button class="btn" data-mix="${k}">${n}</button>`).join("")}</div></div>`;
+    if (MIX && M === "toan") html += `<div class="card mixcard"><div><h2>Tạo đề mới theo đúng cấu trúc thi</h2><p class="muted">Máy ghép 12 câu trắc nghiệm, 4 câu đúng/sai và 6 câu trả lời ngắn từ kho câu ${ML}, rải đều các chương. Mỗi lần bấm là một đề khác, mọi câu đều có lời giải.</p></div><div class="row">${MIX.map(([k, n], i) => `<button class="btn${i ? " ghost" : ""}" data-mix="${k}">${n}</button>`).join("")}</div></div>`;
     if (T && data.queue?.length) html += `<div class="card"><h2>Bài luyện đề chờ thầy cô chấm (${data.queue.length})</h2><table>${data.queue.map((q) => `<tr><td><b>${esc(q.name)}</b></td><td>${esc(allEx.find((e) => e.id === q.examId)?.title || q.examId)}</td><td class="small muted">nộp ${new Date(q.submittedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}${q.pageCount ? `, ${q.pageCount} trang` : ""}${q.aiScore != null ? `, AI chấm ${q.aiScore}${q.total ? "/" + q.total : ""}` : ""}</td><td><a class="btn sm" href="#/exam/${q.examId}/g/${q.studentId}/${q.id}">Chấm bài</a></td></tr>`).join("")}</table></div>`;
     for (const g of groups) {
       html += `<h2 class="exgroup">${esc(g)}</h2><div class="exlist">${exams.filter((e) => e.group === g).map((e) => `<div class="exrow">
@@ -128,7 +129,7 @@
     if (mode !== "take") {
       view().innerHTML = `<div class="top no-print"><a href="#/exams" class="btn white sm">← Danh sách đề</a><div class="row" style="flex:0 0 auto"><button class="btn sm white auto" onclick="print()">In đề</button><a class="btn sm auto" href="#/exam/${id}/take">Làm bài</a></div></div>
         ${paper(e, T ? "teacher" : "view", P)}
-        ${!T && d.history?.length ? `<div class="card no-print"><h3>Các lần đã làm</h3>${d.history.map((h) => `<a class="tag ${h.score / h.total >= 0.8 ? "ok" : h.score / h.total >= 0.5 ? "warn" : "bad"}" href="#/exam/${id}/r/${h.id}">${h.score}/${h.total}, ${new Date(h.finishedAt).toLocaleDateString("vi-VN")}</a>`).join(" ")}</div>` : ""}`;
+        ${!T && d.history?.length ? `<div class="card no-print"><h3>Các lần đã làm</h3>${d.history.map((h) => `<a class="tag ${h.score / h.total >= 0.8 ? "ok" : h.score / h.total >= 0.5 ? "warn" : "bad"}" href="#/exam/${id}/r/${h.id}">${so(h.score)}/${so(h.total)}, ${new Date(h.finishedAt).toLocaleDateString("vi-VN")}</a>`).join(" ")}</div>` : ""}`;
       return;
     }
     // Làm bài
@@ -139,7 +140,7 @@
     const startedAt = draft?.startedAt || Date.now();
     const end = startedAt + e.duration * 60e3;
     view().innerHTML = `<div class="ex-bar"><a href="#/exams" class="btn white sm" aria-label="Về danh sách đề">←</a><b class="ex-title">${esc(e.title)}</b><span class="ex-timer" id="tm">--:--</span><span class="tag bad" id="lv" hidden></span><span class="small muted" id="done"></span><button class="btn ok sm" id="sub">Nộp bài</button></div>
-      ${T ? "" : `<p class="fb warn small proctor-note">Trong lúc làm bài, mỗi lần em rời khỏi trang (chuyển tab, mở ứng dụng khác) đều được ghi lại và gửi kèm bài nộp cho thầy cô. Bấm “Thêm trang” để chụp ảnh bài làm thì không tính.</p>`}
+      ${T ? "" : `<p class="fb warn small proctor-note">Trong lúc làm bài, mỗi lần em rời khỏi trang (chuyển tab, mở ứng dụng khác) đều được ghi lại và gửi kèm bài nộp cho thầy cô.${AUTO ? "" : " Bấm “Thêm trang” để chụp ảnh bài làm thì không tính."}</p>`}
       ${AUTO ? `<nav class="qnav no-print" aria-label="Các câu trong đề">${e.sections.map((s, si) => `<div><span class="small muted">${esc(s.title.split(".")[0])}</span>${s.questions.map((q, qi) => `<a href="#q-${si}-${qi}" data-q="${si}.${qi}">${q.num}</a>`).join("")}</div>`).join("")}</nav>` : `<div class="card whole no-print">
         <div class="row"><div><h3 style="margin:0">Nộp bài làm trên giấy</h3><div class="small muted">Làm bài ra giấy như thi thật, ghi rõ “Câu 1, Câu 2a…”, rồi chụp tất cả các trang (tối đa 12 trang, ảnh hoặc PDF). Không cần gõ công thức trên máy. Trắc nghiệm thì bấm chọn ngay trên đề.</div></div>
         <label class="btn auto" style="margin:0">Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
@@ -241,7 +242,7 @@
     else if (att.teacherPending) note = `<div class="fb info small">Đây là <b>điểm AI chấm</b> (tạm thời). Em đã gửi thầy cô chấm lại; khi thầy cô chấm xong, điểm thầy cô là điểm chính thức và em vẫn xem được cả hai điểm.</div><p></p>`;
     else if (allAuto(e)) note = scoreBySection(e, att);
     else if (att.gradedBy === "ai") note = `<div class="fb info small">Phần tự luận do AI chấm, có thể chưa hoàn toàn chính xác. Thấy chưa hợp lý thì hỏi lại thầy cô nhé.</div><p></p>`;
-    view().innerHTML = `<div class="top"><a href="#/exams" class="btn white sm">← Danh sách đề</a>${done ? `<span>${att.gradedBy === "teacher" && att.ai ? `<span class="tag gray">AI: ${att.ai.score}</span> ` : ""}${att.teacherPending ? '<span class="tag warn">chờ thầy cô</span> ' : ""}<span class="tag ${att.score / att.total >= 0.8 ? "ok" : att.score / att.total >= 0.5 ? "warn" : "bad"}" style="font-size:20px;padding:6px 14px">${att.gradedBy === "teacher" ? "" : att.gradedBy === "ai" ? "" : ""}${att.score} / ${att.total}</span></span>` : waiting ? '<span class="tag warn" style="font-size:16px;padding:6px 14px">Chờ thầy cô chấm</span>' : ""}</div>
+    view().innerHTML = `<div class="top"><a href="#/exams" class="btn white sm">← Danh sách đề</a>${done ? `<span>${att.gradedBy === "teacher" && att.ai ? `<span class="tag gray">AI: ${att.ai.score}</span> ` : ""}${att.teacherPending ? '<span class="tag warn">chờ thầy cô</span> ' : ""}<span class="tag ${att.score / att.total >= 0.8 ? "ok" : att.score / att.total >= 0.5 ? "warn" : "bad"}" style="font-size:20px;padding:6px 14px">${att.gradedBy === "teacher" ? "" : att.gradedBy === "ai" ? "" : ""}${so(att.score)} / ${so(att.total)}</span></span>` : waiting ? '<span class="tag warn" style="font-size:16px;padding:6px 14px">Chờ thầy cô chấm</span>' : ""}</div>
       ${note}
       ${ctx.pagesHTML(pages, "Bài làm đã nộp")}
       ${paper(e, "review", { md, mdi, attempt: att })}

@@ -7,6 +7,7 @@
      step               bước phím mũi tên
      ctrls: [{type: "range" | "play" | "seg" | "act", ...}]   seg có thêm title (nhãn nhìn thấy); act: nút bấm gọi run(s)
      subj: "khtn" (không ghi là Toán), les: {khối: [số bài]}   để nối với trang Kiến thức từng bài
+     orbit: true        hình không gian: kéo trên nền để xoay (đổi s.yaw, s.pit); dùng cam() để chiếu điểm (x, y, z) lên khung
      draw(s) → {svg, top, note, done, ok}   ok: câu hiện khi làm xong thử thách }
    Toạ độ trong move/pos là toạ độ toán học (y hướng lên), khung vẽ luôn W × H điểm. */
 (function () {
@@ -73,6 +74,36 @@
     return p;
   }
 
+  // ----- Hình không gian: phép chiếu vuông góc, trục Oz hướng lên như hình vẽ trong SGK -----
+  const V3 = {
+    add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
+    dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+    len: (a) => Math.hypot(...a), lerp: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t],
+  };
+  function cam(s, c = [0, 0]) { // c: chỗ đặt gốc toạ độ không gian trên khung
+    const ca = Math.cos(s.yaw), sa = Math.sin(s.yaw), cb = Math.cos(s.pit), sb = Math.sin(s.pit);
+    const at = ([x, y, z]) => [c[0] - x * sa + y * ca, c[1] + z * cb - (x * ca + y * sa) * sb];
+    const eye = [ca * cb, sa * cb, sb]; // hướng từ hình tới mắt
+    return {
+      at, eye, depth: (P) => V3.dot(P, eye),
+      // Vị trí t (0..1) trên đoạn AB gần điểm (x, y) của khung nhất; đoạn bị nhìn dọc thì trả về null
+      along: (A, B, x, y) => { const a = at(A), d = G.sub(at(B), a), l = G.dot(d, d); return l < 0.02 ? null : G.dot([x - a[0], y - a[1]], d) / l; },
+      seg: (p, A, B, k) => p.seg(at(A), at(B), k), poly: (p, Ps, k) => p.poly(Ps.map(at), k), dot: (p, A, ...a) => p.dot(at(A), ...a),
+      name: (p, A, t, C, ...a) => p.name(at(A), t, at(C), ...a),
+      right: (p, A, Q, B, k = 0.35) => { const n = (M) => { const d = V3.sub(M, Q); return V3.mul(d, k / (V3.len(d) || 1)); }, a = n(A), b = n(B); return `<path class="sq" d="M${[V3.add(Q, a), V3.add(V3.add(Q, a), b), V3.add(Q, b)].map((M) => { const [x, y] = at(M); return `${p.X(x)} ${p.Y(y)}`; }).join("L")}"/>`; },
+      // Khối đa diện lồi: V = {tên: điểm}, F = ["SAB", ...]; cạnh khuất vẽ nét đứt
+      solid(p, V, F, { fill = "f3", skip = "" } = {}) {
+        const pts = Object.values(V), O = pts.reduce((a, b) => V3.add(a, b), [0, 0, 0]).map((v) => v / pts.length), E = {}; let faces = "";
+        for (const f of F) {
+          const Q = [...f].map((k) => V[k]); let n = V3.cross(V3.sub(Q[1], Q[0]), V3.sub(Q[2], Q[0])); if (V3.dot(n, V3.sub(Q[0], O)) < 0) n = V3.mul(n, -1);
+          const front = V3.dot(n, eye) > 1e-6; if (front && fill) faces += p.poly(Q.map(at), fill);
+          [...f].forEach((a, i) => { const b = f[(i + 1) % f.length], k = a < b ? a + b : b + a; E[k] = E[k] || front; });
+        }
+        return faces + Object.entries(E).sort((a, b) => a[1] - b[1]).map(([k, on]) => (skip.includes(k) ? "" : p.seg(at(V[k[0]]), at(V[k[1]]), on ? "ln" : "ds"))).join("");
+      },
+    };
+  }
+
   function background(def) {
     const { x0, y1, u } = def.view, x1 = x0 + W / u, y0 = y1 - H / u, p = pen(def.view);
     if (def.bg === "none") return "";
@@ -108,6 +139,7 @@
       <p class="fig-goal"></p>
       <div class="plot-f"></div>
       <svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${def.title}">${background(def)}<g class="pv"></g><g class="ph"></g></svg>
+      ${def.orbit ? `<p class="fig-hint">Kéo ngang trên nền hình để xoay${def.handles?.length ? ", kéo chấm tròn để đổi hình" : ""}.</p>` : ""}
       ${ctrls.length ? `<div class="plot-ctrl">${ctrls.map((c) => ctrlHTML(c, s)).join("")}</div>` : ""}
       <div class="plot-note" aria-live="polite"></div>
     </div>`;
@@ -117,14 +149,19 @@
     $(".ph").innerHTML = (def.handles || []).map((h) => `<g class="hd" data-k="${h.k}" tabindex="0" role="button"><circle class="hit" r="21"/><circle class="hp" r="7.5"/><circle class="hv" r="7.5"/></g>`).join("");
     const hands = [...fig.querySelectorAll(".hd")];
 
+    // Dấu câu đứng ngay sau công thức không được rớt xuống dòng một mình: đưa nó vào cuối công thức
+    const put = (sel, h) => {
+      const el = $(sel); el.innerHTML = h || "";
+      el.querySelectorAll(".katex").forEach((k) => { const t = k.nextSibling, b = k.querySelectorAll(".katex-html > .base"), m = t && t.nodeType === 3 && /^[.,;:?!)]+/.exec(t.data); if (m && b.length) { b[b.length - 1].append(m[0]); t.data = t.data.slice(m[0].length); } });
+    };
     function draw() {
       const o = def.draw(s, p);
       $(".pv").innerHTML = o.svg;
       if ($(".plot-f").innerHTML !== o.top) $(".plot-f").innerHTML = o.top || "";
       $(".plot-f").hidden = !o.top;
-      $(".plot-note").innerHTML = o.note;
+      put(".plot-note", o.note);
       const goal = o.done ? `<span class="ok">${TICK}<span>${o.ok}</span></span>` : def.goal(s);
-      if (goal !== lastGoal) { $(".fig-goal").innerHTML = goal; lastGoal = goal; }
+      if (goal !== lastGoal) { put(".fig-goal", goal); lastGoal = goal; }
       fig.classList.toggle("done", !!o.done);
       if (o.done && !solved) { solved = true; opt.onDone && opt.onDone(def.id); }
       hands.forEach((g, i) => {
@@ -166,6 +203,21 @@
       });
     });
 
+    if (def.orbit) { // xoay hình không gian; trên điện thoại vuốt dọc vẫn cuộn trang (touch-action: pan-y)
+      svg.classList.add("orbit"); svg.setAttribute("tabindex", "0"); svg.setAttribute("aria-label", `${def.title}. Dùng phím mũi tên để xoay hình.`);
+      const turn = (dx, dy) => { s.yaw -= dx * 0.011; s.pit = clamp(s.pit + dy * 0.009, 0.02, 1.5); draw(); };
+      let last = null;
+      svg.addEventListener("pointerdown", (e) => { if (e.target.closest(".hd")) return; touched(); last = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); svg.classList.add("drag"); });
+      svg.addEventListener("pointermove", (e) => { if (!last || !svg.hasPointerCapture(e.pointerId)) return; turn(e.clientX - last[0], e.clientY - last[1]); last = [e.clientX, e.clientY]; });
+      const stop = () => { last = null; svg.classList.remove("drag"); };
+      svg.addEventListener("pointerup", stop); svg.addEventListener("pointercancel", stop); svg.addEventListener("lostpointercapture", stop);
+      svg.addEventListener("keydown", (e) => {
+        if (e.target !== svg) return;
+        const dx = { ArrowLeft: -12, ArrowRight: 12 }[e.key] || 0, dy = { ArrowDown: 12, ArrowUp: -12 }[e.key] || 0;
+        if (dx || dy) { e.preventDefault(); touched(); turn(dx, dy); }
+      });
+    }
+
     fig.addEventListener("input", (e) => {
       const id = e.target.dataset.r; if (!id) return;
       cancelAnimationFrame(raf); touched(); s[id] = +e.target.value; draw();
@@ -198,5 +250,5 @@
     window.FIGS.push(def);
     if (def.topic && window.SIMS) window.SIMS.push({ id: def.id, title: def.title, grades: [def.grade], topic: def.topic, subj: def.subj, les: def.les, drag: true, mount(el) { el.innerHTML = '<div class="plot app"></div>'; mountFig(el.firstChild, def); } });
   }
-  window.FIGKIT = { mountFig, addFig, pen, tex, dec, eqv, plain, clamp, G, W, H };
+  window.FIGKIT = { mountFig, addFig, cam, V3, pen, tex, dec, eqv, plain, clamp, G, W, H };
 })();

@@ -840,3 +840,51 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
 .mixcard p { margin: 0; }
 .mixcard .row > * { flex: 0 0 auto; min-width: 0; }
 @media (max-width: 760px) { .mixcard { grid-template-columns: minmax(0, 1fr); } .mixcard .row > * { flex: 1 1 auto; } }
+
+/* Mô phỏng Toán cấp 3 (js/thptsims.js): hình không gian xoay được, dải dấu, lưới 1000 ô */
+.plot svg.orbit { cursor: grab; touch-action: pan-y; outline: none; border-radius: 8px; }
+.plot svg.orbit.drag { cursor: grabbing; }
+.plot svg.orbit:focus-visible { box-shadow: 0 0 0 2px var(--link); }
+.fig-hint { margin: 2px 0 6px; font-size: 13.5px; color: var(--muted); }
+.plot .wide { stroke-width: 3.4; }
+.plot .tg1 { stroke: var(--plot-1); stroke-width: 2; stroke-linejoin: round; }
+.plot .gd { stroke: var(--grid); stroke-width: 1.2; }
+.plot .dsb { stroke: var(--plot-1); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.plot .ixb { fill: var(--plot-1); stroke: #fff; stroke-width: 2; }
+.plot .fl { fill: var(--pri-ink); }
+.plot .flb { fill: var(--plot-1); }
+.plot .fb1 { fill: rgba(47, 107, 219, 0.14); }
+.plot .f3 { fill: rgba(47, 107, 219, 0.07); }
+.plot .f3a { fill: rgba(242, 107, 58, 0.2); }
+.plot .f3b { fill: rgba(47, 107, 219, 0.16); }
+.plot .f3w { fill: rgba(201, 217, 247, 0.82); }
+.plot .sec { fill: rgba(242, 107, 58, 0.3); }
+.plot .disc { fill: rgba(242, 107, 58, 0.55); }
+.plot .ball { fill: rgba(47, 107, 219, 0.08); stroke: var(--plot-1); stroke-width: 2; }
+.plot .pln { fill: rgba(20, 33, 61, 0.07); stroke: var(--ink-2); stroke-width: 1; }
+.plot .cih { fill: none; stroke: var(--plot-1); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
+.plot .rc { fill: rgba(47, 107, 219, 0.2); stroke: var(--plot-1); stroke-width: 1; }
+.plot .rc.thin { stroke-width: 0.4; }
+.plot .br1 { fill: #c9d9f7; }
+.plot .br2 { fill: #ffd9c9; }
+.plot text.big.wt { font-style: normal; fill: var(--ink); }
+.plot .pA { fill: var(--pri); }
+.plot .pB { fill: #f7b79d; }
+.plot .pC { fill: var(--plot-1); }
+.plot .pD { fill: #dfe4ec; }
+.plot-note .lg { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; }
+.plot-note .lg.pA { background: var(--pri); }
+.plot-note .lg.pC { background: var(--plot-1); }
+@media (min-width: 1080px) {
+  .plot.app .fig:has(.fig-hint) { grid-template-rows: auto auto auto auto 1fr; }
+  .plot.app .fig:has(.fig-hint) > svg { grid-row: 1 / 6; }
+}
+.plot svg.orbit text, .plot .pv text.sm { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+.plot-ctrl > .fig-seg + *, .plot-ctrl > * + .fig-seg { margin-top: 8px; }
+.simgrp .btn { white-space: normal; text-align: left; line-height: 1.35; flex: 0 1 auto; max-width: 100%; }
+#fl .btn { white-space: normal; line-height: 1.35; margin-top: 4px; }
+.qh .tag.gray { white-space: normal; }
+.md table { position: relative; display: block; width: max-content; max-width: 100%; overflow-x: auto; margin: 8px 0; }
+.md th, .md td { padding: 7px 12px; }
+.md th { white-space: nowrap; }
+@media (max-width: 640px) { .md th, .md td { padding: 6px 9px; } }

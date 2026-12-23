@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gộp kho câu và đề Toán cấp 3 (data/thpt/*.py) thành functions/_data/bank_thpt.js và exams_thpt.js.
 Mỗi câu đều có máy tính lại đáp số (sympy); sai một câu là dừng. Chạy: python3 scripts/build_thpt.py   (cần pip install sympy)"""
-import sys, json, hashlib, pathlib
+import sys, re, json, hashlib, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "data/thpt")); sys.dont_write_bytecode = True
 import lib
@@ -11,12 +11,16 @@ OUT = ROOT / "functions/_data"
 HEAD = "// File do scripts/build_thpt.py tạo ra từ data/thpt. Đừng sửa tay.\nexport default "
 def dump(name, data): (OUT / name).write_text(HEAD + "[\n" + ",\n".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) for d in data) + "\n];\n", encoding="utf-8")
 
+# Bảng Markdown phải có dòng trống phía sau, nếu không câu văn kế tiếp bị nuốt vào bảng
+TB = lambda s: re.sub(r"(?m)^(\|.*)\n(?=[^|\s])", r"\1\n\n", s)
+for q in lib.Q + [q for d in de12.E12 for q in d["qs"]]: q["question"], q["solution"] = TB(q["question"]), TB(q["solution"])
+
 bank, ids = [], set()
 for q in lib.Q:
     h = hashlib.md5((q["question"] + "|".join(q["choices"])).encode()).hexdigest()[:7]; i = f"t{q['grade']}_{h}"
     if i in ids and q.get("tpl"): continue  # câu máy sinh trùng câu đã soạn
     assert i not in ids, f"trùng câu: {q['question'][:80]}"; ids.add(i)
-    bank.append({"id": i, **q, "hasFigure": False, "subj": "toan", "source": "Kho câu Toán cấp 3"})
+    bank.append({"id": i, **q, "hasFigure": False, "subj": "toan", "source": ""})
 bank.sort(key=lambda q: q["grade"])  # giữ thứ tự chương trong từng khối
 dump("bank_thpt.js", bank)
 

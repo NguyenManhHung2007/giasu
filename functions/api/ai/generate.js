@@ -41,8 +41,8 @@ export async function onRequestPost({ request, env }) {
       solution: { type: "STRING" }, answer: { type: "STRING" } }, required: ["question", "type", "choices", "solution", "answer"],
       propertyOrdering: ["question", "type", "choices", "solution", "answer"] } },
   });
-  // Toán cấp 3: AI giải lại độc lập từng câu, có chạy mã để kiểm tra phép tính; chỉ giữ câu hai lần giải khớp nhau
-  const verify = (items) => (thpt ? doubleCheck(items, (p, schema) => gemini(env, { system: tutorStyle(subj, grade), prompt: p, schema, temperature: 0.2, ...THPT_THINK, prefer: ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], code: true })) : items);
+  // Toán cấp 3: AI giải lại độc lập từng câu (mức suy nghĩ cao); chỉ giữ câu hai lần giải khớp nhau
+  const verify = (items) => (thpt ? doubleCheck(items, (p, schema) => gemini(env, { system: tutorStyle(subj, grade), prompt: p, schema, temperature: 0.2, ...THPT_THINK, prefer: ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"] })) : items);
   const make = async (n) => verify(checkQuestions(await ask(n)).good);
   try {
     // Lọc câu lỗi (LaTeX lạ, lời giải tự sửa, đáp án mâu thuẫn); thiếu thì hỏi thêm đúng 1 lần.

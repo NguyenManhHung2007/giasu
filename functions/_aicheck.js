@@ -53,6 +53,12 @@ export function checkQuestions(items) {
 /* Toán cấp 3: cho AI giải lại độc lập các câu vừa tạo (không cho xem đáp án của câu trắc nghiệm, đúng/sai, trả lời ngắn;
    câu tự luận thì cho xem đáp số để đối chiếu), rồi chỉ giữ câu mà hai lần giải khớp nhau. ask(prompt, schema) gọi Gemini. */
 export async function doubleCheck(items, ask) {
+  if (items.length > 2) { // chia nhóm 2 câu, hỏi song song: nhanh hơn nhiều so với gửi cả loạt; nhóm nào lỗi mạng thì bỏ nhóm đó
+    const packs = []; for (let i = 0; i < items.length; i += 2) packs.push(items.slice(i, i + 2));
+    const done = await Promise.allSettled(packs.map((p) => doubleCheck(p, ask))), ok = done.filter((r) => r.status === "fulfilled");
+    if (!ok.length) throw done[0].reason;
+    return ok.flatMap((r) => r.value);
+  }
   if (!items.length) return [];
   const list = items.map((q, i) => {
     let s = `### Câu ${i} (${{ trac_nghiem: "trắc nghiệm", dung_sai: "đúng/sai từng ý", tra_loi_ngan: "trả lời ngắn", tu_luan: "tự luận" }[q.type]})\n${q.question}`;
