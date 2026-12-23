@@ -175,6 +175,7 @@ Suy ra $r \approx 32^\circ$.
 - Ba yếu tố: **quang tâm** $O$, **trục chính**, **tiêu điểm** $F$, $F'$; **tiêu cự** $f = OF = OF'$.
 - Ba tia đặc biệt qua thấu kính hội tụ: qua quang tâm $O$ thì truyền thẳng; song song trục chính thì ló ra qua $F'$; đi qua $F$ thì ló ra song song với trục chính.
 - Ảnh qua **hội tụ**: vật ngoài khoảng tiêu cự ($d > f$) cho **ảnh thật, ngược chiều**; vật trong khoảng tiêu cự ($d < f$) cho **ảnh ảo, cùng chiều, lớn hơn vật**. Qua **phân kì**: luôn cho **ảnh ảo, cùng chiều, nhỏ hơn vật**.
+- **Ảnh thật** hứng được trên màn, **ảnh ảo** không hứng được trên màn.
 * Công thức thấu kính (dùng để kiểm tra nhanh, ảnh thật) :: $\dfrac{1}{f} = \dfrac{1}{d} + \dfrac{1}{d'}$
 * Tỉ số độ cao :: $\dfrac{h'}{h} = \dfrac{d'}{d}$
 ~ Vật cách thấu kính hội tụ 30 cm, $f = 20$ cm: ảnh thật cách thấu kính 60 cm, cao gấp đôi vật.
@@ -218,6 +219,7 @@ Chiều cao ảnh: $A'B' = 2 \cdot \dfrac{36}{18} = 4$ (cm).
 - **Kính lúp** là thấu kính hội tụ có **tiêu cự ngắn** (cỡ vài cm), dùng để quan sát vật nhỏ.
 - **Số bội giác** ghi trên vành kính, ví dụ 5x, cho biết ảnh lớn gấp bao nhiêu lần so với khi nhìn trực tiếp ở khoảng cách 25 cm.
 - Cách dùng: đặt vật **trong khoảng tiêu cự** của kính, điều chỉnh để thấy ảnh ảo rõ nét, lớn hơn vật.
+- Giải bài thấu kính bằng cách vẽ: chọn tỉ lệ xích, đổi $f$, $d$, $h$ theo tỉ lệ đó, vẽ hai tia đặc biệt để dựng ảnh rồi đo $d'$, $h'$ và đổi ngược lại.
 * Số bội giác của kính lúp :: $G = \dfrac{25}{f}$ ($f$ tính bằng cm)
 ~ Kính lúp 5x có tiêu cự $25 : 5 = 5$ cm.
 ?1 Kính lúp là
@@ -371,6 +373,7 @@ Thời gian đun: $t = \dfrac{Q}{\mathcal{P}} = \dfrac{787\,500}{1\,000} = 787{,
 - Năng lượng của Trái Đất đến từ Mặt Trời (nguồn chính), địa nhiệt và lực hấp dẫn của Mặt Trăng, Mặt Trời (thuỷ triều). Năng lượng Mặt Trời làm không khí, nước chuyển động (gió, vòng tuần hoàn nước) và nuôi sống sinh vật (quang hợp).
 - **Năng lượng hoá thạch** (than đá, dầu mỏ, khí tự nhiên) hình thành từ xác sinh vật qua hàng triệu năm, thực chất là năng lượng Mặt Trời tích trữ.
 - Ưu điểm: tiện dùng, năng lượng lớn. Nhược điểm: **sẽ cạn kiệt**, khi cháy thải $\ce{CO2}$, $\ce{SO2}$, $\ce{NO_x}$, bụi gây ô nhiễm, hiệu ứng nhà kính, mưa acid.
+- **Giá nhiên liệu** phụ thuộc vào chi phí khai thác, ngoài ra còn chi phí vận chuyển, lưu kho, khắc phục môi trường.
 ?1 Nguồn gốc chính của năng lượng trên Trái Đất là
 + Mặt Trời
 - Mặt Trăng
@@ -386,6 +389,7 @@ Thời gian đun: $t = \dfrac{Q}{\mathcal{P}} = \dfrac{787\,500}{1\,000} = 787{,
 @ 17 | Một số dạng năng lượng tái tạo
 - **Năng lượng mặt trời**: pin quang điện, bình nước nóng năng lượng mặt trời. **Năng lượng gió**: tuabin gió. **Năng lượng từ sóng biển, dòng sông (thuỷ điện)**, thuỷ triều.
 - Ưu điểm: không bị cạn kiệt, ít phát thải. Nhược điểm: phụ thuộc thời tiết, địa điểm, chi phí đầu tư ban đầu cao; thuỷ điện lớn ảnh hưởng hệ sinh thái.
+- Dùng năng lượng hiệu quả: tận dụng ánh sáng và gió tự nhiên, dùng thiết bị tiết kiệm điện, tắt thiết bị khi không dùng.
 - Công suất điện mặt trời phụ thuộc cường độ bức xạ, diện tích tấm pin và hiệu suất.
 * Công suất điện của tấm pin :: $\mathcal{P} = H \cdot E \cdot S$ ($E$: công suất bức xạ trên 1 m²)
 ~ Tấm pin 2 m², hiệu suất 20%, bức xạ 1 000 W/m² cho công suất $0{,}2 \cdot 1\,000 \cdot 2 = 400$ W.
@@ -404,11 +408,11 @@ Thời gian đun: $t = \dfrac{Q}{\mathcal{P}} = \dfrac{787\,500}{1\,000} = 787{,
 @@ Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại
 @ 18 | Tính chất chung của kim loại
 - **Tính chất vật lí**: có **ánh kim**, **dẻo** (dát mỏng, kéo sợi; dẻo nhất là vàng), **dẫn điện** (tốt nhất là bạc, sau đó đồng, vàng, nhôm), **dẫn nhiệt**.
-- **Tính chất hoá học**: tác dụng với **oxygen** tạo oxide (trừ Ag, Au, Pt); tác dụng với phi kim khác (chlorine, sulfur) tạo muối; kim loại hoạt động mạnh (Na, K, Ca) tác dụng với **nước** ở nhiệt độ thường; tác dụng với **dung dịch acid** tạo muối và $\ce{H2}$; tác dụng với **dung dịch muối** của kim loại yếu hơn.
+- **Tính chất hoá học**: tác dụng với **oxygen** tạo oxide (trừ Ag, Au, Pt); tác dụng với phi kim khác (chlorine, sulfur) tạo muối; kim loại hoạt động mạnh (Na, K, Ca) tác dụng với **nước** ở nhiệt độ thường; Zn, Fe tác dụng với **hơi nước** ở nhiệt độ cao tạo oxide và $\ce{H2}$; tác dụng với **dung dịch acid** tạo muối và $\ce{H2}$; tác dụng với **dung dịch muối** của kim loại yếu hơn.
 - Một số ứng dụng: nhôm làm vỏ máy bay, dây cao thế; sắt thép trong xây dựng; vàng làm trang sức, vi mạch.
 * Tác dụng với oxygen :: $\ce{3Fe + 2O2 ->[t^o] Fe3O4}$; $\ce{4Al + 3O2 ->[t^o] 2Al2O3}$
 * Tác dụng với chlorine :: $\ce{2Fe + 3Cl2 ->[t^o] 2FeCl3}$
-* Tác dụng với nước :: $\ce{2Na + 2H2O -> 2NaOH + H2 ^}$
+* Tác dụng với nước :: $\ce{2Na + 2H2O -> 2NaOH + H2 ^}$; $\ce{Zn + H2O ->[t^o] ZnO + H2}$ (hơi nước)
 * Tác dụng với acid :: $\ce{Zn + H2SO4 -> ZnSO4 + H2 ^}$
 * Tác dụng với muối :: $\ce{Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag v}$
 ! Fe tác dụng với $\ce{HCl}$, $\ce{H2SO4}$ loãng tạo muối **iron(II)**, tác dụng với $\ce{Cl2}$ tạo **iron(III) chloride**.
@@ -466,12 +470,14 @@ Phản ứng hết 0,02 mol $\ce{CuSO4}$: Zn tan 0,02 mol, Cu sinh ra 0,02 mol b
 Khối lượng Zn tan: $0{,}02 \cdot 65 = 1{,}3$ (g). Khối lượng Cu bám: $0{,}02 \cdot 64 = 1{,}28$ (g).
 Khối lượng lá kẽm giảm $1{,}3 - 1{,}28 = 0{,}02$ (g).
 @ 20 | Tách kim loại và việc sử dụng hợp kim
-- **Tách kim loại** khỏi hợp chất (quặng): **điện phân nóng chảy** cho kim loại hoạt động mạnh (Na, Mg, Al); **nhiệt luyện** (dùng C, CO, $\ce{H2}$...) cho kim loại trung bình (Zn, Fe, Pb).
+- **Tách kim loại** khỏi hợp chất (quặng): **điện phân nóng chảy** cho kim loại hoạt động mạnh (Na, Mg, Al); **nhiệt luyện** (dùng C, CO, $\ce{H2}$...) cho kim loại trung bình (Zn, Fe, Pb); **thuỷ luyện** (dùng kim loại mạnh hơn đẩy ra khỏi dung dịch muối) cho kim loại yếu (Cu, Ag, Au).
 - **Hợp kim** là hỗn hợp của một kim loại cơ bản với kim loại hoặc phi kim khác, thường **cứng và bền hơn** kim loại nguyên chất.
 - **Gang**: hợp kim của sắt với carbon (2 đến 5%) và một số nguyên tố, cứng, giòn. **Thép**: hàm lượng carbon dưới 2%, dẻo, cứng. **Inox**: thép chứa Cr, Ni, không gỉ. **Duralumin**: nhôm với Cu, Mg, Mn, nhẹ và bền.
 - **Luyện gang** trong lò cao: khử oxide sắt bằng CO ở nhiệt độ cao. **Luyện thép**: oxi hoá bớt C và tạp chất trong gang.
 * Điện phân nóng chảy aluminium oxide :: $\ce{2Al2O3 ->[\text{điện phân nóng chảy}][\text{cryolite}] 4Al + 3O2 ^}$
 * Phản ứng chính trong lò cao :: $\ce{Fe2O3 + 3CO ->[t^o] 2Fe + 3CO2}$
+* Tạo xỉ trong lò cao :: $\ce{CaO + SiO2 ->[t^o] CaSiO3}$
+* Tách kẽm từ zinc sulfide :: $\ce{2ZnS + 3O2 ->[t^o] 2ZnO + 2SO2}$; $\ce{ZnO + C ->[t^o] Zn + CO}$
 ?1 Phương pháp tách nhôm từ $\ce{Al2O3}$ trong công nghiệp là
 + điện phân nóng chảy
 - khử bằng CO

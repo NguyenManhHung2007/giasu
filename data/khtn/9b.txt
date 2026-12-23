@@ -80,7 +80,7 @@ Chỉ ethylene phản ứng: $\ce{C2H4 + Br2 -> C2H4Br2}$
 $n_{\ce{C2H4}} = n_{\ce{Br2}} = \dfrac{16}{160} = 0{,}1$ (mol).
 Phần trăm thể tích ethylene: $\dfrac{0{,}1}{0{,}2} \cdot 100\% = 50\%$; methane: 50%.
 @ 25 | Nguồn nhiên liệu
-- **Dầu mỏ**: hỗn hợp nhiều hydrocarbon, lỏng, sánh, màu nâu đen, không tan trong nước, nhẹ hơn nước. **Khí thiên nhiên**: chủ yếu methane (khoảng 80 đến 98%). **Khí mỏ dầu** (khí đồng hành): methane, ethane, propane, butane...
+- **Dầu mỏ**: hỗn hợp nhiều hydrocarbon, lỏng, sánh, màu nâu đen, không tan trong nước, nhẹ hơn nước. **Khí thiên nhiên**: chủ yếu methane (khoảng 95%). **Khí mỏ dầu** (khí đồng hành): methane, ethane, propane, butane...
 - Chế biến dầu mỏ: **chưng cất phân đoạn** thu được khí đốt, xăng, dầu hoả, dầu diesel, dầu mazut, nhựa đường; cracking để tăng lượng xăng.
 - **Nhiên liệu**: chất cháy được, toả nhiệt và phát sáng: rắn (than, gỗ), lỏng (xăng, dầu, cồn), khí (gas, khí thiên nhiên, biogas).
 - Dùng nhiên liệu hiệu quả: **cung cấp đủ không khí (oxygen)**; **tăng diện tích tiếp xúc** giữa nhiên liệu và không khí; duy trì sự cháy ở mức độ cần thiết. Hướng tới nhiên liệu sinh học, hydrogen.
@@ -108,7 +108,7 @@ Phần trăm thể tích ethylene: $\dfrac{0{,}1}{0{,}2} \cdot 100\% = 50\%$; me
 * Đốt cháy :: $\ce{C2H5OH + 3O2 ->[t^o] 2CO2 + 3H2O}$
 * Tác dụng với Na :: $\ce{2C2H5OH + 2Na -> 2C2H5ONa + H2 ^}$
 * Lên men glucose :: $\ce{C6H12O6 ->[\text{enzyme}] 2C2H5OH + 2CO2 ^}$
-* Từ ethylene :: $\ce{C2H4 + H2O ->[\text{H2SO4, } t^o] C2H5OH}$
+* Từ ethylene :: $\ce{C2H4 + H2O ->[H2SO4,  t^o] C2H5OH}$
 ~ Rượu 30° có nghĩa trong 100 mL rượu có 30 mL ethylic alcohol nguyên chất.
 ?1 Trong 500 mL rượu 40° có bao nhiêu mL ethylic alcohol nguyên chất?
 + 200 mL
@@ -135,10 +135,11 @@ $n_{\ce{C2H5OH}} = \dfrac{9{,}2}{46} = 0{,}2$ (mol), suy ra $n_{\ce{CO2}} = 0{,}
 $V = 0{,}4 \cdot 24{,}79 = 9{,}916$ (L).
 @ 27 | Acetic acid
 - **Acetic acid**: $\ce{CH3COOH}$, chất lỏng không màu, vị chua, tan vô hạn trong nước. **Giấm ăn** là dung dịch acetic acid 2 đến 5%. Nhóm **–COOH** gây tính acid.
-- Tính chất: là **acid yếu** nhưng có đủ tính chất của acid (quỳ tím hoá đỏ; tác dụng với kim loại, oxide base, base, muối carbonate); phản ứng **ester hoá** với ethylic alcohol tạo ethyl acetate (mùi thơm).
+- Tính chất: là **acid yếu** nhưng có đủ tính chất của acid (quỳ tím hoá đỏ; tác dụng với kim loại, oxide base, base, muối carbonate); **cháy** tạo $\ce{CO2}$ và $\ce{H2O}$; phản ứng **ester hoá** với ethylic alcohol tạo ethyl acetate (mùi thơm).
 - Điều chế: **lên men giấm** từ ethylic alcohol. Ứng dụng: chất bảo quản thực phẩm, sản xuất chất dẻo, tơ, dược phẩm.
 * Tác dụng với muối carbonate :: $\ce{2CH3COOH + CaCO3 -> (CH3COO)2Ca + CO2 ^ + H2O}$
-* Phản ứng ester hoá :: $\ce{CH3COOH + C2H5OH <=>[\text{H2SO4 đặc}][t^o] CH3COOC2H5 + H2O}$
+* Phản ứng ester hoá :: $\ce{CH3COOH + C2H5OH <=>[H2SO4\text{ đặc}][t^o] CH3COOC2H5 + H2O}$
+* Đốt cháy :: $\ce{CH3COOH + 2O2 ->[t^o] 2CO2 + 2H2O}$
 * Lên men giấm :: $\ce{C2H5OH + O2 ->[\text{men giấm}] CH3COOH + H2O}$
 ~ Dùng giấm lau cặn trắng trong ấm đun nước: acetic acid hoà tan $\ce{CaCO3}$.
 ?1 Giấm ăn là dung dịch acetic acid có nồng độ khoảng
@@ -163,7 +164,8 @@ $V = 0{,}05 \cdot 24{,}79 = 1{,}2395$ (L).
 - **Lipid** là hợp chất hữu cơ có trong tế bào sống, **không tan trong nước**, tan trong dung môi hữu cơ (xăng, benzene). Gồm chất béo, sáp, steroid...
 - **Chất béo** là triester của **glycerol** với **acid béo**, công thức chung $\ce{(RCOO)3C3H5}$. Dầu thực vật thường lỏng (nhiều gốc acid béo không no), mỡ động vật thường rắn.
 - Tính chất: chất béo tác dụng với dung dịch kiềm (**xà phòng hoá**) tạo glycerol và muối của acid béo (thành phần chính của xà phòng).
-- Dùng chất béo hợp lí: không ăn quá nhiều mỡ động vật, không dùng lại dầu đã chiên nhiều lần.
+- Vai trò: tham gia **cấu tạo tế bào**, **dự trữ năng lượng** cho cơ thể; sáp trên mặt lá, da, lông giúp chống nước.
+- Dùng chất béo hợp lí: ăn lượng vừa đủ, ưu tiên dầu thực vật và chất béo trong cá, hạn chế mỡ động vật, đồ chiên rán, không dùng lại dầu đã chiên nhiều lần để tránh béo phì.
 * Xà phòng hoá :: $\ce{(RCOO)3C3H5 + 3NaOH ->[t^o] 3RCOONa + C3H5(OH)3}$
 ?1 Khi đun chất béo với dung dịch $\ce{NaOH}$ thu được
 + glycerol và muối của acid béo
@@ -181,7 +183,9 @@ $V = 0{,}05 \cdot 24{,}79 = 1{,}2395$ (L).
 - **Carbohydrate** (chất bột đường) là hợp chất hữu cơ chứa C, H, O, thường có công thức chung $\ce{C_n(H2O)_m}$.
 - **Glucose** $\ce{C6H12O6}$: rắn, không màu, vị ngọt, tan tốt trong nước; có trong quả chín (nho), máu người khoảng 0,1%. Phản ứng **tráng bạc**, phản ứng lên men rượu.
 - **Saccharose** $\ce{C12H22O11}$ (đường mía, củ cải đường): vị ngọt, tan tốt; **thuỷ phân** trong môi trường acid hoặc enzyme tạo **glucose và fructose**; không tham gia phản ứng tráng bạc.
-* Phản ứng tráng bạc (rút gọn) :: $\ce{C6H12O6 + Ag2O ->[\text{NH3}, t^o] C6H12O7 + 2Ag v}$
+- Vai trò, ứng dụng: glucose là **nguồn năng lượng chính của tế bào**, dùng pha dịch truyền, sản xuất vitamin C, ethylic alcohol; saccharose cung cấp năng lượng, làm bánh kẹo, nước giải khát.
+* Phản ứng tráng bạc (rút gọn) :: $\ce{C6H12O6 + Ag2O ->[NH3, t^o] C6H12O7 + 2Ag v}$
+* Lên men glucose :: $\ce{C6H12O6 ->[\text{enzyme}] 2C2H5OH + 2CO2}$
 * Thuỷ phân saccharose :: $\ce{C12H22O11 + H2O ->[\text{acid, } t^o] C6H12O6 + C6H12O6}$ (glucose và fructose)
 ~ Tráng ruột phích, làm gương soi dùng phản ứng tráng bạc của glucose.
 ?1 Đường có nhiều trong cây mía là
@@ -227,7 +231,7 @@ $n_{\ce{C2H5OH}} = 0{,}2$ mol, $m = 0{,}2 \cdot 46 = 9{,}2$ (g).
 Cứ 162 kg tinh bột ($\ce{C6H10O5}$) tạo ra 180 kg glucose.
 Lí thuyết: $810 \cdot \dfrac{180}{162} = 900$ (kg). Thực tế: $900 \cdot 90\% = 810$ (kg).
 @ 31 | Protein
-- **Protein** được tạo thành từ nhiều **amino acid** liên kết với nhau bằng **liên kết peptide**. Thành phần gồm C, H, O, N và có thể có S, P.
+- **Protein** là hợp chất có khối lượng phân tử rất lớn, được tạo thành từ nhiều **amino acid** liên kết với nhau bằng **liên kết peptide**. Thành phần gồm C, H, O, N và có thể có S, P.
 - Có trong thịt, cá, trứng, sữa, đậu, tóc, móng, sừng.
 - Tính chất: bị **thuỷ phân** (enzyme, acid) tạo thành amino acid; **đông tụ** khi đun nóng, thêm acid, base; đốt cháy có **mùi khét** đặc trưng.
 - Vai trò: cấu trúc cơ thể, enzyme xúc tác, vận chuyển, bảo vệ (kháng thể), hormone.
@@ -246,9 +250,11 @@ Lí thuyết: $810 \cdot \dfrac{180}{162} = 900$ (kg). Thực tế: $900 \cdot 9
 = Nhiệt độ cao làm protein đông tụ.
 @ 32 | Polymer
 - **Polymer** là những chất có phân tử khối rất lớn do nhiều **mắt xích** (monomer) liên kết với nhau. Polymer **thiên nhiên** (tinh bột, cellulose, protein, cao su thiên nhiên) và **tổng hợp** (PE, PP, PVC, cao su buna, nylon-6,6).
-- Phần lớn là chất rắn, không bay hơi, không tan trong nước. Điều chế: **trùng hợp**, trùng ngưng.
-- Vật liệu: **chất dẻo**, **tơ sợi**, **cao su**, **vật liệu composite**.
+- Phần lớn là chất rắn, không bay hơi, không tan trong nước, **không có nhiệt độ nóng chảy xác định**. Điều chế: **trùng hợp**, trùng ngưng.
+- Vật liệu polymer: **chất dẻo** (có tính dẻo), **tơ** (mạch không phân nhánh, kéo được thành sợi), **cao su** (có tính đàn hồi), **composite** (vật liệu cốt trộn với vật liệu nền, bền và nhẹ).
+- Dùng an toàn: không để đồ nhựa gần nguồn nhiệt, xem kí hiệu trên hộp nhựa trước khi đựng thức ăn nóng; tránh để cao su dính xăng, dầu mỡ hay phơi nắng lâu.
 - Vấn đề môi trường: polymer tổng hợp khó phân huỷ gây rác thải nhựa: **giảm thiểu, tái sử dụng, tái chế**, dùng polymer phân huỷ sinh học.
+* Trùng hợp propylene tạo PP :: $n\,\ce{CH2=CH-CH3} \xrightarrow{t^o,\, p,\, xt} (\ce{-CH2-CH(CH3)-})_n$
 * Trùng hợp vinyl chloride tạo PVC :: $n\,\ce{CH2=CHCl} \xrightarrow{t^o,\, p,\, xt} (\ce{-CH2-CHCl-})_n$
 ?1 Polymer nào có nguồn gốc thiên nhiên?
 + Cellulose
@@ -278,9 +284,10 @@ Số mắt xích: $n = \dfrac{420\,000}{28} = 15\,000$.
 - iron
 = Oxygen chiếm khoảng 46% khối lượng vỏ Trái Đất.
 @ 34 | Khai thác đá vôi. Công nghiệp silicate
-- **Đá vôi** (chủ yếu $\ce{CaCO3}$) dùng nung vôi, sản xuất xi măng, làm đường, sản xuất soda. Khai thác đá vôi cần bảo vệ cảnh quan, giảm bụi.
+- **Đá vôi** (chủ yếu $\ce{CaCO3}$) dùng nung vôi, sản xuất xi măng, làm đường, sản xuất soda. Vôi sống $\ce{CaO}$ và vôi tôi $\ce{Ca(OH)2}$ dùng khử chua đất, khử trùng, xây dựng. Khai thác đá vôi cần bảo vệ cảnh quan, giảm bụi.
 - **Silicon** (Si): vật liệu bán dẫn trong điện tử, pin mặt trời. **Silicon dioxide** $\ce{SiO2}$: thành phần chính của cát, thạch anh.
 - **Công nghiệp silicate**: **thuỷ tinh** (cát, đá vôi, soda nung chảy), **đồ gốm** (đất sét, thạch anh nung), **xi măng** (đá vôi, đất sét, thạch cao).
+- Các công đoạn chính: **đồ gốm** nhào đất sét, tạo hình, phơi khô rồi nung; **thuỷ tinh** trộn cát, đá vôi, soda, nung chảy ở khoảng 1 400 °C, làm nguội rồi ép, thổi thành đồ vật; **xi măng** nghiền, trộn nguyên liệu, nung thành clinker rồi nghiền với thạch cao.
 * Nung vôi :: $\ce{CaCO3 ->[t^o] CaO + CO2 ^}$
 ~ Ấm sứ, gạch, ngói, chai thuỷ tinh đều là sản phẩm của công nghiệp silicate.
 ?1 Thành phần chính của cát là
@@ -296,7 +303,8 @@ Số mắt xích: $n = \dfrac{420\,000}{28} = 15\,000$.
 - 560 kg
 = $m_{\ce{CaCO3}} = 900$ kg; lí thuyết $900 \cdot \dfrac{56}{100} = 504$ kg; thực tế $504 \cdot 85\% = 428{,}4$ kg.
 @ 35 | Khai thác nhiên liệu hoá thạch. Nguồn carbon. Chu trình carbon và sự ấm lên toàn cầu
-- **Nguồn carbon** trong tự nhiên: trong khí quyển ($\ce{CO2}$, $\ce{CH4}$), sinh vật, đại dương, đá vôi, nhiên liệu hoá thạch.
+- **Nhiên liệu hoá thạch** (than, dầu mỏ, khí thiên nhiên) hình thành từ xác sinh vật bị chôn vùi hàng triệu năm. **Methane** có nguồn gốc tự nhiên (mỏ khí, đầm lầy) và nhân tạo (chăn nuôi, trồng lúa nước, bãi rác).
+- **Nguồn carbon** trong tự nhiên: đơn chất (than, kim cương), hợp chất vô cơ và hữu cơ; có trong khí quyển ($\ce{CO2}$, $\ce{CH4}$), sinh vật, đại dương, đá vôi, nhiên liệu hoá thạch.
 - **Chu trình carbon**: carbon luân chuyển giữa khí quyển, sinh vật, đất, đại dương qua quang hợp, hô hấp, phân huỷ, hoà tan, đốt nhiên liệu.
 - **Ấm lên toàn cầu** do tăng khí nhà kính ($\ce{CO2}$, $\ce{CH4}$, $\ce{N2O}$...) chủ yếu từ đốt nhiên liệu hoá thạch, phá rừng. Hậu quả: băng tan, nước biển dâng, thời tiết cực đoan.
 - Giải pháp: chuyển sang năng lượng sạch, tiết kiệm năng lượng, trồng rừng, thu giữ $\ce{CO2}$.
@@ -371,9 +379,11 @@ Aa × Aa: $\dfrac{3}{4}$ vàng, $\dfrac{1}{4}$ xanh; AA chiếm $\dfrac{1}{4}$.
 Bb × Bb: $\dfrac{3}{4}$ trơn, $\dfrac{1}{4}$ nhăn; BB chiếm $\dfrac{1}{4}$.
 Vàng trơn: $\dfrac{3}{4} \cdot \dfrac{3}{4} = \dfrac{9}{16}$. Xanh nhăn: $\dfrac{1}{4} \cdot \dfrac{1}{4} = \dfrac{1}{16}$. AABB: $\dfrac{1}{4} \cdot \dfrac{1}{4} = \dfrac{1}{16}$.
 @ 38 | Nucleic acid và gene
-- **Nucleic acid** (DNA, RNA) là đại phân tử cấu tạo từ các **nucleotide**. DNA có 4 loại nucleotide: **A, T, G, C**; RNA có **A, U, G, C**.
+- **Nucleic acid** (DNA, RNA) là đại phân tử cấu tạo từ các **nucleotide**. DNA có 4 loại nucleotide: **A, T, G, C**; RNA có **A, U, G, C** và thường chỉ có **một mạch**.
 - **DNA** có cấu trúc **xoắn kép** gồm hai mạch song song, ngược chiều, liên kết theo **nguyên tắc bổ sung**: A liên kết với T, G liên kết với C.
 - Mỗi chu kì xoắn có 10 cặp nucleotide, dài 3,4 nm.
+- Chức năng của DNA: **lưu giữ, bảo quản và truyền đạt** thông tin di truyền. Chỉ bốn loại nucleotide nhưng khác nhau về số lượng, thành phần và trình tự sắp xếp nên DNA rất đa dạng.
+- Mỗi người có hệ gene đặc trưng, nhờ đó phân tích DNA giúp xác định huyết thống, truy tìm tội phạm.
 - **Gene** là một đoạn DNA mang thông tin quy định một sản phẩm (RNA hoặc chuỗi polypeptide).
 * Nguyên tắc bổ sung :: $A = T$; $\ G = C$; $\ A + G = 50\%$ tổng số nucleotide
 * Tổng số nucleotide :: $N = 2A + 2G$
@@ -435,7 +445,7 @@ Vàng trơn: $\dfrac{3}{4} \cdot \dfrac{3}{4} = \dfrac{9}{16}$. Xanh nhăn: $\df
 = Số codon: $600 : 3 = 200$, trừ codon kết thúc còn 199 amino acid.
 @ 41 | Đột biến gene
 - **Đột biến gene** là những biến đổi trong cấu trúc gene, liên quan đến một hoặc một số cặp nucleotide: **mất, thêm, thay thế** một cặp nucleotide.
-- Nguyên nhân: rối loạn tái bản DNA, tác nhân vật lí (tia UV, phóng xạ), hoá học, virus. Tính chất: ngẫu nhiên, có thể có lợi, có hại hoặc trung tính, đa số có hại.
+- Nguyên nhân: rối loạn tái bản DNA, tác nhân vật lí (tia UV, phóng xạ), hoá học, virus. Tính chất: ngẫu nhiên, có thể có lợi, có hại hoặc trung tính, tuỳ tổ hợp gene và điều kiện môi trường.
 - Ý nghĩa: nguồn nguyên liệu cho tiến hoá và chọn giống; hậu quả: bệnh di truyền như hồng cầu hình liềm, bạch tạng.
 ~ Thay một cặp nucleotide làm mất tính đàn hồi của hồng cầu, gây bệnh hồng cầu hình liềm.
 ?1 Đột biến gene là biến đổi
@@ -452,7 +462,7 @@ Vàng trơn: $\dfrac{3}{4} \cdot \dfrac{3}{4} = \dfrac{9}{16}$. Xanh nhăn: $\df
 = Số cặp giảm đi 1 nên là đột biến mất một cặp.
 @@ Di truyền nhiễm sắc thể
 @ 42 | Nhiễm sắc thể và bộ nhiễm sắc thể
-- **Nhiễm sắc thể (NST)** nằm trong nhân tế bào, gồm **DNA và protein histone**; nhìn rõ nhất ở **kì giữa** nguyên phân. NST kép gồm hai **chromatid** dính nhau ở **tâm động**.
+- **Nhiễm sắc thể (NST)** nằm trong nhân tế bào, gồm **DNA và protein histone**; nhìn rõ nhất ở **kì giữa** nguyên phân. NST kép gồm hai **chromatid** dính nhau ở **tâm động**. NST mang gene, các gene xếp theo chiều dọc của NST.
 - **Bộ NST lưỡng bội** $2n$ có trong tế bào sinh dưỡng; **đơn bội** $n$ có trong giao tử. Mỗi loài có bộ NST đặc trưng: người $2n = 46$, ruồi giấm $2n = 8$, đậu hà lan $2n = 14$, gà $2n = 78$.
 - **Cặp NST tương đồng**: hai NST giống nhau về hình dạng, kích thước, một từ bố, một từ mẹ.
 * Số cặp NST tương đồng :: $n$ (người có 23 cặp)
@@ -472,6 +482,7 @@ Vàng trơn: $\dfrac{3}{4} \cdot \dfrac{3}{4} = \dfrac{9}{16}$. Xanh nhăn: $\df
 - **Nguyên phân**: từ một tế bào mẹ $2n$ tạo **hai tế bào con $2n$** giống tế bào mẹ. Giúp cơ thể lớn lên, tái sinh mô, là cơ sở sinh sản vô tính.
 - **Giảm phân**: xảy ra ở tế bào sinh dục chín, gồm **hai lần phân bào** liên tiếp, từ một tế bào $2n$ tạo **bốn tế bào con $n$**. Trong kì đầu I có thể trao đổi chéo.
 - Kết hợp **nguyên phân, giảm phân và thụ tinh** giúp bộ NST của loài ổn định qua các thế hệ; giảm phân và thụ tinh tạo biến dị tổ hợp.
+- Ứng dụng: giâm, chiết, ghép cành và nuôi cấy mô dựa trên nguyên phân; lai giống tạo tổ hợp tính trạng mới dựa trên giảm phân và thụ tinh.
 * Số tế bào con sau $k$ lần nguyên phân :: $2^k$
 * Số NST môi trường cung cấp cho $k$ lần nguyên phân của một tế bào :: $2n \cdot (2^k - 1)$
 ?1 Một tế bào người ($2n = 46$) qua giảm phân tạo ra
@@ -491,7 +502,7 @@ Vàng trơn: $\dfrac{3}{4} \cdot \dfrac{3}{4} = \dfrac{9}{16}$. Xanh nhăn: $\df
 == $2^k = 32$ nên $k = 5$ (lần).
 Số NST môi trường cung cấp: $14 \cdot (32 - 1) = 434$ (NST).
 @ 44 | Nhiễm sắc thể giới tính và cơ chế xác định giới tính
-- Bộ NST gồm **NST thường** và một cặp **NST giới tính**. Ở người, thú, ruồi giấm: nữ (cái) **XX**, nam (đực) **XY**; ở chim, bướm: cái ZW, đực ZZ; ở châu chấu: đực XO.
+- Bộ NST gồm **NST thường** và một cặp **NST giới tính**. Ở người, thú, ruồi giấm: nữ (cái) **XX**, nam (đực) **XY**; ở chim, bướm: cái ZW, đực ZZ; ở châu chấu: đực XO; ở ong, kiến: trứng không thụ tinh ($n$) nở ra con đực.
 - Cơ chế xác định giới tính ở người: nữ cho một loại trứng (22A + X), nam cho hai loại tinh trùng (22A + X và 22A + Y) với tỉ lệ ngang nhau, nên tỉ lệ con trai : con gái xấp xỉ **1 : 1**.
 - Giới tính còn chịu ảnh hưởng của hormone, nhiệt độ (rùa, cá sấu), ánh sáng.
 ! Sinh con trai hay con gái phụ thuộc vào **tinh trùng của người bố** kết hợp với trứng, không phải do người mẹ.

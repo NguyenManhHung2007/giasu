@@ -64,6 +64,13 @@ async function lessonView(box, g, n, inApp) {
   </article>
   <nav class="lesnav no-print" aria-label="Bài trước, bài sau">${near(all[i - 1], "Bài trước")}${near(all[i + 1], "Bài sau")}</nav></div>
   <aside class="lesside no-print"><h2>Cùng chương</h2><ol>${all.filter((x) => x.ci === l.ci).map((x) => `<li><a href="${lessonUrl(g, x.n)}"${x.n === n ? ' class="on" aria-current="page"' : ""}><span>Bài ${x.n}</span>${esc(x.t)}</a></li>`).join("")}</ol></aside></div>`;
+  // Phản ứng dài hơn khung (điện thoại): thu nhỏ vừa khung, nhỏ quá 70% thì để vuốt ngang
+  const fit = () => box.querySelectorAll(".formula").forEach((e) => {
+    e.style.fontSize = "";
+    if (e.scrollWidth > e.clientWidth) e.style.fontSize = Math.max(70, Math.floor(97 * (e.clientWidth - 28) / (e.scrollWidth - 28))) + "%";
+  });
+  fit();
+  document.fonts?.ready.then(fit); // đo lại khi phông công thức tải xong
   $("#lprint").onclick = () => print();
   $("#lask").onclick = () => {
     if (!inApp) return (location.hash = "#/dang-nhap");
