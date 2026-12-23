@@ -38,3 +38,9 @@ a) ý nhỏ | 0.5
 = đáp án
 == lời giải
 ```
+
+## Đối chiếu với SGK
+
+`sgk.json` ghi link bản đọc trực tuyến của NXB Giáo dục Việt Nam và trang bắt đầu của từng bài (lấy theo mục lục SGK).
+Script build ghi trang này vào mỗi bài (`p`) và số chương đúng như SGK (`no`): KHTN 7, 8, 9 có bài mở đầu đứng trước chương I, nên bài mở đầu mang số 0 và không hiện số chương.
+Trang web chỉ dẫn link tới sách, không chép lại sách.
