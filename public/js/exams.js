@@ -86,11 +86,11 @@
     view().innerHTML = loading("Đang tải đề…");
     const T = state.me.role === "teacher";
     const data = await api("exams");
-    const G = ctx.curGrade();
-    const allEx = T ? data.exams : data, exams = allEx.filter((e) => (e.grade || 9) === G);
+    const G = ctx.curGrade(), M = ctx.curSubj(), ML = ctx.monLop(G, M);
+    const allEx = T ? data.exams : data, exams = allEx.filter((e) => (e.grade || 9) === G && ctx.subjOf(e) === M);
     const groups = [...new Set(exams.map((e) => e.group))];
-    let html = `<div class="top"><h1>Luyện đề Toán ${G}</h1><span class="muted small">${exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
-      ${!exams.length ? `<div class="card empty">Luyện đề lớp ${G} chưa có đề gõ sẵn.${T ? " Thầy cô có thể giao đề lớp " + G + " cho học sinh bằng mục \"Lấy câu hỏi từ file đề\" ở Giao bài mới (AI đọc PDF/ảnh đề)." : " Trong lúc chờ, em xem đề thi các trường ở dưới nhé."}</div>${ctx.docsHTML(G)}` : ""}
+    let html = `<div class="top"><h1>Luyện đề ${ML}</h1><span class="muted small">${exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
+      ${!exams.length ? `<div class="card empty">Luyện đề ${ML} chưa có đề gõ sẵn.${T ? " Thầy cô có thể giao đề " + ML + " cho học sinh bằng mục \"Lấy câu hỏi từ file đề\" ở Giao bài mới (AI đọc PDF/ảnh đề)." : " Trong lúc chờ, em xem đề thi các trường ở dưới nhé."}</div>${ctx.docsHTML(G)}` : ""}
       <div class="fb info small">Bấm <b>Làm bài</b> để bắt đầu tính giờ như thi thật. Làm ra giấy rồi <b>chụp ảnh nộp cả bài</b> (hoặc gõ nếu muốn), sau đó chọn <b>AI chấm</b> ngay hoặc <b>gửi thầy cô chấm</b>. Trắc nghiệm bấm chọn trên web, chấm tự động. Mỗi đề làm xong được XP.</div><p></p>`;
     if (T && data.queue?.length) html += `<div class="card"><h2>Bài luyện đề chờ thầy cô chấm (${data.queue.length})</h2><table>${data.queue.map((q) => `<tr><td><b>${esc(q.name)}</b></td><td>${esc(allEx.find((e) => e.id === q.examId)?.title || q.examId)}</td><td class="small muted">nộp ${new Date(q.submittedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}${q.pageCount ? `, ${q.pageCount} trang` : ""}${q.aiScore != null ? `, AI chấm ${q.aiScore}${q.total ? "/" + q.total : ""}` : ""}</td><td><a class="btn sm" href="#/exam/${q.examId}/g/${q.studentId}/${q.id}">Chấm bài</a></td></tr>`).join("")}</table></div>`;
     for (const g of groups) {
@@ -107,7 +107,7 @@
         return `<tr><td><b>${esc(r.name)}</b></td><td>${new Set(r.attempts.map((a) => a.examId)).size}</td><td>${avg.toFixed(1)}/10</td><td class="small">${esc(allEx.find((e) => e.id === last.examId)?.title || "")}: <b>${last.score}/${last.total}</b> (${new Date(last.finishedAt).toLocaleDateString("vi-VN")})</td></tr>`;
       }).join("")}</table><p class="small muted">Điểm tự luận do AI chấm, thầy cô chấm hoặc học sinh tự chấm (tuỳ học sinh chọn khi nộp).</p>`}</div>`;
     }
-    if (exams.length) html += `<details class="card"><summary style="cursor:pointer"><b>Thêm đề thi lớp ${G} của TP.HCM, Hà Nội và các tỉnh</b> <span class="small muted">(file PDF, xem và tải ngay)</span></summary><div style="margin-top:10px">${ctx.docsHTML(G).replace('class="card docs"', 'class="docs"')}</div></details>`;
+    if (exams.length) html += `<details class="card"><summary style="cursor:pointer"><b>${M === "khtn" ? `Thêm đề thi, tài liệu ${ML}` : `Thêm đề thi lớp ${G} của TP.HCM, Hà Nội và các tỉnh`}</b> <span class="small muted">(file PDF, xem và tải ngay)</span></summary><div style="margin-top:10px">${ctx.docsHTML(G).replace('class="card docs"', 'class="docs"')}</div></details>`;
     view().innerHTML = html;
     if (document.getElementById("docs")) ctx.bindDocs(G);
   }
@@ -120,6 +120,7 @@
     if (mode === "g" && T) { const h = location.hash.split("/"); return gradePage(ctx, id, h[4], h[5]); }
     const d = await api(`exams/${id}${attId && attId !== "local" ? "?attempt=" + attId : T ? "?full=1" : ""}`);
     const e = d.exam;
+    ctx.workOn(ctx.subjOf(e));
     const P = { md, mdi };
     if (mode === "r" && attId === "local" && state.teacherAttempt) return reviewPage(ctx, d.exam, state.teacherAttempt, state.teacherPages || []);
     if (mode === "r" && d.attempt) return reviewPage(ctx, e, d.attempt, d.pages || []);

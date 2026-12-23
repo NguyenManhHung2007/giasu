@@ -1,4 +1,5 @@
-import { gemini, TUTOR_STYLE } from "./_lib.js";
+import { gemini, tutorStyle, BEST_MODELS } from "./_lib.js";
+import { subjOf } from "./_grades.js";
 
 
 // ---------- Quy tắc chấm tự luận (giáo viên yêu cầu chấm gắt, chấm theo ý) ----------
@@ -13,11 +14,17 @@ const RULES =
   "6. Cách giải khác đúng vẫn cho đủ điểm. Đáp án tham khảo có thể sai do trích tự động: hãy tự giải lại để kiểm tra.\n" +
   "Trả về rubric = danh sách ý [{y: mô tả ngắn ý cần có, max: điểm tối đa của ý, got: điểm học sinh đạt}], score = tổng got / điểm tối đa (0..1), correct = kết quả cuối đúng và lập luận đủ. " +
   "Viết y và feedback bằng tiếng Việt CÓ DẤU. feedback: 2-4 câu, không chào hỏi, không ghi lại tổng điểm, nêu rõ ý nào thiếu/sai, vì sao bị trừ, và gợi ý sửa (LaTeX trong $...$).";
+// Môn KHTN: giữ khung chấm theo ý, thay các lỗi trừ điểm và mục 5 (hình học) bằng quy tắc của Lí, Hoá, Sinh.
+const RULES_KHTN = RULES
+  .replace(/4\. Trừ điểm[\s\S]*?\n(?=5\.)/, "4. Trừ điểm (thường 0,25 mỗi lỗi, đưa vào rubric thành ý riêng hoặc trừ vào ý liên quan) khi: phương trình hoá học chưa cân bằng hoặc sai công thức chất (sai công thức chất thì không được điểm phương trình đó), thiếu điều kiện phản ứng khi đề yêu cầu; không ghi công thức trước khi thay số; không đổi đơn vị, thiếu hoặc sai đơn vị ở kết quả; làm tròn sai yêu cầu. Khi phân vân giữa hai mức điểm thì cho mức thấp hơn.\n")
+  .replace(/5\. Hình học[\s\S]*?\n(?=6\.)/, "5. Câu giải thích, nêu khái niệm: chấm theo ý khoa học, chấp nhận diễn đạt khác SGK miễn đúng bản chất và đúng thuật ngữ; chỉ nêu kết luận mà không nêu nguyên nhân thì không được điểm phần giải thích. Tên chất chấp nhận cả tên IUPAC và tên tiếng Việt quen dùng. Sơ đồ (đường truyền tia sáng, mạch điện, sơ đồ lai) phải đủ kí hiệu, chiều mũi tên, tỉ lệ kiểu gen và kiểu hình mới được đủ điểm.\n");
+const rulesOf = (subj) => (subj === "khtn" ? RULES_KHTN : RULES);
+const subjIn = (questions) => (questions.some((q) => subjOf(q) === "khtn") ? "khtn" : "toan");
 const RUBRIC = { type: "ARRAY", items: { type: "OBJECT", properties: {
   y: { type: "STRING", description: "Ý cần có, viết tiếng Việt có dấu, vd: 'Tìm điều kiện xác định'" },
   max: { type: "NUMBER", description: "Điểm tối đa của ý, bội của 0,25" }, got: { type: "NUMBER", description: "Điểm học sinh đạt ở ý này" } }, required: ["y", "max", "got"] } };
-// Model chấm: ưu tiên Flash (chấm kỹ hơn); hết lượt miễn phí thì tự lùi về Flash Lite.
-const GRADER = "gemini-3.5-flash";
+// Model chấm: ưu tiên model mạnh nhất còn lượt miễn phí (Flash), hết thì tự lùi về Flash Lite.
+const GRADER = BEST_MODELS;
 const fmt = (x) => String(Math.round(x * 100) / 100).replace(".", ",");
 const snap = (x) => Math.round(x * 4) / 4;
 // Tính điểm từ rubric (không tin con số score AI tự cộng), thêm bảng điểm từng ý vào nhận xét.
@@ -62,11 +69,12 @@ export async function gradeAnswers(env, questions, answers) {
     } else free.push(i);
   });
   if (free.length) {
+    const subj = subjIn(questions);
     const parts = [
       {
         text:
           "Chấm các câu tự luận sau của học sinh THCS. Với mỗi câu, so sánh bài làm với đáp án/lời giải tham khảo. " +
-          "Nếu học sinh gửi ảnh bài làm viết tay thì đọc ảnh để chấm. Không bịa nội dung học sinh không viết.\n" + RULES,
+          "Nếu học sinh gửi ảnh bài làm viết tay thì đọc ảnh để chấm. Không bịa nội dung học sinh không viết.\n" + rulesOf(subj),
       },
     ];
     free.forEach((i, k) => {
@@ -81,7 +89,7 @@ export async function gradeAnswers(env, questions, answers) {
     });
     try {
       const out = await gemini(env, {
-        system: TUTOR_STYLE,
+        system: tutorStyle(subj),
         contents: [{ role: "user", parts }],
         prefer: GRADER,
         temperature: 0,
@@ -128,6 +136,7 @@ const toPart = (url) => {
    tách phần bài làm của từng câu (chép lại bằng chữ + LaTeX, ghi trang), và nếu score=true thì chấm luôn.
    Trả về { answers, grading } cùng độ dài với questions. Các câu học sinh đã làm trên web (chọn đáp án / gõ chữ) được giữ nguyên. */
 export async function gradeWhole(env, questions, answers, pages, { score = true } = {}) {
+  const subj = subjIn(questions);
   const list = questions.map((q, i) => {
     const mcq = q.type === "trac_nghiem" && q.choices?.length;
     let s = `\n### index ${i} – Câu ${i + 1}${mcq ? " (trắc nghiệm)" : ` (tự luận, điểm tối đa ${q.points || 1})`}\nĐề: ${q.question}${q.figureNote ? "\nHình vẽ của đề: " + q.figureNote : ""}`;
@@ -140,16 +149,16 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
     "Nhiệm vụ: tách bài làm ra theo từng câu của đề. Học sinh có thể ghi 'Câu 1', 'Bài 1', '1)', 'a)'... hoặc làm không theo thứ tự; hãy đối chiếu nội dung với đề để biết đoạn nào thuộc câu nào. " +
     "Với mỗi câu (theo index): found = có tìm thấy bài làm không; pages = các số trang chứa bài làm câu đó; " +
     "work = chép lại trung thực bài làm của học sinh cho câu đó (giữ nguyên cả chỗ sai, xuống dòng giữa các bước; không tự sửa, không thêm bước học sinh không viết; chữ không đọc được ghi [không đọc được]). " +
-    "Trong work, MỌI công thức, ký hiệu toán (kể cả BC^2, \\frac, \\widehat, \\cdot, ^\\circ, \\sin) phải nằm trong cặp dấu $...$, chữ tiếng Việt để ngoài; " +
+    "Trong work, MỌI công thức, ký hiệu toán (kể cả BC^2, \\frac, \\widehat, \\cdot, ^\\circ, \\sin; công thức hoá học viết \\ce{...}) phải nằm trong cặp dấu $...$, chữ tiếng Việt để ngoài; " +
     "ví dụ đúng: 'Ta có $BC^2 = AB^2 + AC^2 = 169$, suy ra $BC = 13$ (cm). Vì $\\tan \\widehat{ACB} = \\frac{AB}{AC}$ nên…'; ví dụ SAI (không được viết): 'BC^2 = 169, \\tan \\widehat{ACB} = \\frac{AB}{AC}'. " +
     "choice = chữ cái A/B/C/D học sinh chọn nếu là câu trắc nghiệm (để trống nếu không có). " +
     (score
-      ? "Sau đó chấm từng câu tự luận dựa trên đúng phần bài làm đã chép (work).\n" + RULES + "\n"
+      ? "Sau đó chấm từng câu tự luận dựa trên đúng phần bài làm đã chép (work).\n" + rulesOf(subj) + "\n"
       : "KHÔNG chấm điểm (giáo viên sẽ chấm); để rubric = [], score = 0, correct = false, feedback = ''. ") +
     "Trả về đúng một phần tử cho mỗi index.\n\nĐỀ BÀI:" + list;
   const parts = [...pages.map(toPart), { text: prompt }];
   const out = await gemini(env, {
-    system: TUTOR_STYLE,
+    system: tutorStyle(subj),
     contents: [{ role: "user", parts }],
     prefer: score ? GRADER : undefined,
     temperature: 0,

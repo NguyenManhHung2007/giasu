@@ -1,6 +1,12 @@
-# Dạy Tốt – Web gia sư Toán 9
+# Dạy Tốt – Web gia sư Toán và Khoa học tự nhiên 6–9
 
-Web gia sư cho giáo viên và học sinh lớp 9, chạy trên **Cloudflare Pages** (miễn phí), dùng **Gemini** để chấm bài, giải thích, tạo bài tập.
+Web gia sư cho giáo viên và học sinh lớp 6 đến 9, chạy trên **Cloudflare Pages** (miễn phí), dùng **Gemini** để chấm bài, giải thích, tạo bài tập.
+
+## Hai môn: Toán và Khoa học tự nhiên
+
+- Nút đổi môn ở thanh bên (máy tính) và thanh trên (điện thoại). Kho bài, luyện tập, đề, sổ công thức, mô phỏng, thư viện, gia sư AI đều theo môn đang chọn. Dữ liệu cũ không ghi môn được hiểu là Toán.
+- KHTN soạn theo mục lục SGK Kết nối tri thức với cuộc sống: 195 bài có tóm tắt kiến thức và câu tự kiểm tra (`#/khtn/<lớp>/<bài>`), 575 câu trong kho, 16 đề giữa kì, cuối kì, 19 mô phỏng (`khtnsims.js`). Nguồn và cách sửa: `data/khtn/README.md`.
+- Danh sách chương của cả hai môn ở `functions/_grades.js`.
 
 ## Tính năng
 
@@ -16,7 +22,7 @@ Web gia sư cho giáo viên và học sinh lớp 9, chạy trên **Cloudflare Pa
 - Làm bài được giao: trắc nghiệm, tự luận (gõ hoặc chụp ảnh), xin gợi ý, tự lưu nháp; xem kết quả, lời giải, nhờ AI giải thích chỗ sai.
 - Luyện tập không giới hạn theo chủ đề, “bài tương tự” do AI tạo.
 - Gia sư AI trò chuyện (gợi mở kiểu Socrates, gửi được ảnh đề bài).
-- Sổ tay công thức và 37 mô phỏng tương tác lớp 6–9. Mô phỏng thanh trượt (canvas) ở `sims.js`, `sims2.js`; mô phỏng kéo điểm (SVG, có thử thách nhỏ) ở `dragsims.js`, dùng khung `dragfig.js`. Năm hình ở đầu trang chủ chọn trong danh sách `HERO` của `heroplot.js`.
+- Sổ tay công thức và 56 mô phỏng tương tác lớp 6–9 (37 Toán, 19 KHTN). Mô phỏng thanh trượt (canvas) ở `sims.js`, `sims2.js`; mô phỏng kéo điểm (SVG, có thử thách nhỏ) ở `dragsims.js` (Toán) và `khtnsims.js` (KHTN), dùng khung `dragfig.js`. Năm hình ở đầu trang chủ chọn trong danh sách `HERO` của `heroplot.js`.
 - Tạo hứng thú: XP, cấp độ, chuỗi ngày học 🔥, huy hiệu, bảng xếp hạng, pháo hoa khi làm tốt.
 
 ## Tài khoản, đăng ký và quản trị
@@ -40,7 +46,10 @@ Cũng có thể cấu hình bằng biến môi trường Cloudflare: `MAIL_WEBHO
 ```
 public/            giao diện (HTML/CSS/JS thuần, không cần build)
 functions/api/     API chạy trên Cloudflare Pages Functions
-functions/_data/   kho bài tập (bank.js, tự sinh)
+functions/_data/   kho bài tập và đề (tự sinh; all.js gộp hai môn)
+data/khtn/         nguồn môn KHTN: kiến thức, câu hỏi, đề
+public/kt/khtn/    kiến thức từng bài KHTN (tự sinh)
+public/tl/         thư viện PDF (Toán: tl/<lớp>, KHTN: tl/khtn/<lớp>)
 scripts/           công cụ trích bài từ PDF bằng Gemini
 ```
 
@@ -49,7 +58,7 @@ scripts/           công cụ trích bài từ PDF bằng Gemini
 1. Tạo dự án Pages nối với repo này. Build command: *(để trống)*. Build output directory: `public`.
 2. Tạo một **KV namespace** (vd `giasu-db`), rồi vào *Settings → Bindings* thêm KV binding tên **`DB`** trỏ tới namespace đó.
 3. Vào *Settings → Variables and Secrets* thêm secret **`GEMINI_API_KEY`** = key Gemini (lấy ở https://aistudio.google.com/apikey). **Không** ghi key vào code.
-4. (Tuỳ chọn) biến `GEMINI_MODEL` để chọn model ưu tiên. Mặc định dùng `gemini-3.5-flash-lite`, tự chuyển model khác khi quá tải.
+4. (Tuỳ chọn) biến `GEMINI_MODEL` để chọn model ưu tiên. Mặc định việc cần chính xác (chấm bài, giải thích, soạn đề, đọc đề từ ảnh) dùng `gemini-3.5-flash`, việc nhẹ dùng `gemini-3.5-flash-lite`; hết lượt hoặc quá tải thì tự chuyển model khác.
 5. Deploy lại. Lần đầu mở web, bấm **Đăng ký → Giáo viên**: tài khoản đầu tiên là quản trị viên.
 
 ## Chạy trên máy

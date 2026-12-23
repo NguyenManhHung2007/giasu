@@ -1,4 +1,4 @@
-/* Dạy Tốt Học Tốt – web học Toán THCS lớp 6–9. Ứng dụng một trang, không cần build. */
+/* Dạy Tốt Học Tốt – web học Toán và Khoa học tự nhiên THCS lớp 6–9. Ứng dụng một trang, không cần build. */
 "use strict";
 
 let TOPICS = ["Phương trình và hệ phương trình bậc nhất hai ẩn", "Phương trình và bất phương trình bậc nhất một ẩn", "Căn bậc hai và căn bậc ba", "Hệ thức lượng trong tam giác vuông", "Đường tròn", "Hàm số y = ax² và phương trình bậc hai", "Tần số và tần số tương đối", "Xác suất", "Đường tròn ngoại tiếp và nội tiếp", "Đa giác đều và phép quay", "Hình trụ, hình nón, hình cầu", "Khác"];
@@ -145,9 +145,9 @@ const fmtDate = (t) => t ? new Date(t).toLocaleString("vi-VN", { dateStyle: "sho
 const loading = (msg = "Đang tải…") => `<div class="empty"><span class="spin"></span> ${msg}</div>`;
 
 async function getBank(force) {
-  if (!state.bank || force) state.bank = await api("bank");
-  const g = curGrade();
-  return state.bank.filter((q) => (q.grade || 9) === g); // chỉ các câu của khối đang xem
+  const g = curGrade(), s = curSubj();
+  if (!state.bank || force || state.bankSubj !== s) { state.bank = await api("bank?subj=" + s); state.bankSubj = s; }
+  return state.bank.filter((q) => (q.grade || 9) === g && subjOf(q) === s); // chỉ các câu của môn và khối đang xem
 }
 async function getStudents(force) {
   if (!state.students || force) state.students = await api("students");
@@ -156,8 +156,8 @@ async function getStudents(force) {
 
 // ---------- Khung trang ----------
 const NAV = {
-  teacher: [["home", "", "Tổng quan"], ["lop", "", "Các khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"], ["admin", "", "Quản trị"], ["account", "", "Tài khoản"]],
-  student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"], ["account", "", "Tài khoản"]],
+  teacher: [["home", "", "Tổng quan"], ["lop", "", "Môn học, khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["kienthuc", "", "Kiến thức từng bài"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"], ["admin", "", "Quản trị"], ["account", "", "Tài khoản"]],
+  student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["kienthuc", "", "Kiến thức từng bài"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"], ["account", "", "Tài khoản"]],
 };
 const NAV_SEC = {
   teacher: { home: "Quản lý lớp", bank: "Kho học liệu & AI", exams: "Luyện tập & Công cụ", admin: "Quản trị web" },
@@ -179,20 +179,25 @@ const can = (perm) => !state.me?.perms || !!state.me.perms[perm];
 
 function shell(content) {
   const me = state.me;
-  let cur = location.hash.slice(2).split("/")[0] || "home";
+  let [cur, , sub] = location.hash.slice(2).split("/");
+  cur = cur || "home";
   if (cur === "exam") cur = "exams";
+  if (cur === "khtn") cur = sub ? "kienthuc" : "lop"; // trang một khối, trang một bài KHTN
+  const mon = curSubj();
   const secs = NAV_SEC[me.role] || {};
   const logoSvg = `<span class="logo-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3M3 21h18" stroke-width="1.6" opacity=".45"/><path d="M5 4c2.5 14 11.5 14 14 0"/></svg></span>`;
   $("#app").innerHTML = `<div class="layout">
     <div class="mbar no-print">
       <a class="logo" href="#/home" style="padding:0">${logoSvg}<div>Dạy Tốt Học Tốt</div></a>
+      <div class="msw" role="group" aria-label="Môn học">${Object.keys(SUBJ).map((k) => `<button data-sm="${k}" class="${mon === k ? "on" : ""}" aria-pressed="${mon === k}">${SUBJ[k].short}</button>`).join("")}</div>
       <button class="btn white sm hamb" id="hamb" aria-controls="side" aria-expanded="false">Menu</button>
     </div>
     <div class="side-ov" id="side-ov"></div>
     <aside class="side" id="side">
-      <a class="logo" href="#/home">${logoSvg}<div>Dạy Tốt Học Tốt<small>Toán THCS lớp 6–9</small></div></a>
-      ${me.role === "teacher" ? `<div class="gsw"><span>Khối đang dạy</span><div>${GRADE_LIST.map((g) => `<button data-sg="${g}" class="${curGrade() === g ? "on" : ""}">${g}</button>`).join("")}</div></div>` : `<a class="gsw stu" href="#/lop/${curGrade()}">Đang học <b>Lớp ${curGrade()}</b></a>`}
-      <nav class="nav">${(() => { const seen = new Set(); return NAV[me.role].filter(([k]) => canUse(k)).map(([k, i, t]) => { const sec = secs[k] && !seen.has(secs[k]) ? (seen.add(secs[k]), `<div class="nav-sec">${secs[k]}</div>`) : ""; const n = k === "admin" ? (me.pendingTeachers || 0) + (me.pendingStudents || 0) : k === "students" && !me.admin ? me.pendingStudents || 0 : 0; return `${sec}<a href="#/${k}" class="${cur === k ? "on" : ""}"${cur === k ? ' aria-current="page"' : ""}>${t}${n ? ` <span class="cnt-badge" title="Chờ duyệt">${n}</span>` : ""}</a>`; }).join(""); })()}</nav>
+      <a class="logo" href="#/home">${logoSvg}<div>Dạy Tốt Học Tốt<small>Toán và KHTN lớp 6–9</small></div></a>
+      <div class="gsw mon"><span>Môn đang ${me.role === "teacher" ? "dạy" : "học"}</span><div role="group" aria-label="Môn học">${Object.keys(SUBJ).map((k) => `<button data-sm="${k}" class="${mon === k ? "on" : ""}" aria-pressed="${mon === k}" title="${SUBJ[k].name}">${SUBJ[k].short}</button>`).join("")}</div></div>
+      ${me.role === "teacher" ? `<div class="gsw"><span>Khối đang dạy</span><div>${GRADE_LIST.map((g) => `<button data-sg="${g}" class="${curGrade() === g ? "on" : ""}">${g}</button>`).join("")}</div></div>` : `<a class="gsw stu" href="#/${SUBJ[mon].path}/${curGrade()}">Đang học <b>Lớp ${curGrade()}</b></a>`}
+      <nav class="nav">${(() => { const seen = new Set(); return NAV[me.role].filter(([k]) => canUse(k) && (k !== "kienthuc" || mon === "khtn")).map(([k, i, t]) => { const sec = secs[k] && !seen.has(secs[k]) ? (seen.add(secs[k]), `<div class="nav-sec">${secs[k]}</div>`) : ""; const n = k === "admin" ? (me.pendingTeachers || 0) + (me.pendingStudents || 0) : k === "students" && !me.admin ? me.pendingStudents || 0 : 0; return `${sec}<a href="#/${k}" class="${cur === k ? "on" : ""}"${cur === k ? ' aria-current="page"' : ""}>${t}${n ? ` <span class="cnt-badge" title="Chờ duyệt">${n}</span>` : ""}</a>`; }).join(""); })()}</nav>
       <div class="me">
         <div class="me-info">
           <a href="#/account" class="me-link" title="Tài khoản"><span class="me-name">${esc(me.name || (me.role === "teacher" ? "Giáo viên" : "Học sinh"))}</span><span class="me-role">${me.role === "teacher" ? `${me.admin ? "Quản trị viên" : "Giáo viên"}, khối ${curGrade()}` : `Học sinh lớp ${curGrade()}`}</span></a>
@@ -205,6 +210,14 @@ function shell(content) {
   const closeMenu = () => { $("#side").classList.remove("open"); $("#side-ov").classList.remove("open"); };
   $("#logout").onclick = async (e) => { e.preventDefault(); await api("auth", { method: "DELETE" }); state.me = null; state.bank = state.students = null; location.hash = "#/"; boot(); };
   $$("[data-sg]").forEach((b) => (b.onclick = () => { setGrade(+b.dataset.sg); route(); toast(`Đang xem khối ${b.dataset.sg}`); }));
+  $$("[data-sm]").forEach((b) => (b.onclick = () => {
+    if (b.dataset.sm === curSubj()) return;
+    setSubj(b.dataset.sm);
+    // Đang ở trang gắn với môn cũ (một khối, một bài, một mô phỏng, một chủ đề) thì về trang tương ứng của môn mới
+    const to = { lop: `#/${SUBJ[curSubj()].path}/${curGrade()}`, kienthuc: "#/formulas", sims: "#/sims", practice: "#/practice" }[cur];
+    toast(`Đang xem môn ${SUBJ[curSubj()].name}`);
+    if (to && location.hash !== to && !(cur === "lop" && location.hash === "#/lop")) location.hash = to; else route();
+  }));
   $("#hamb").onclick = () => { const o = $("#side").classList.toggle("open"); $("#side-ov").classList.toggle("open", o); $("#hamb").setAttribute("aria-expanded", o); };
   $("#side-ov").onclick = closeMenu;
   $$(".nav a").forEach((a) => (a.onclick = closeMenu));
@@ -309,8 +322,8 @@ function applyFilter(bank) {
 async function bankPage() {
   view().innerHTML = loading("Đang tải kho bài…");
   const bank = await getBank(true);
-  view().innerHTML = `<div class="top"><h1>Kho bài tập lớp ${curGrade()} <span class="tag">${bank.length} câu</span></h1><a class="btn ghost" href="#/generate">Tạo thêm bằng AI</a></div>
-  <div class="card">${bankFilterHTML()}</div>${!bank.length ? `<div class="fb info">Kho lớp ${curGrade()} chưa có câu nào. Bấm <a href="#/generate">Tạo thêm bằng AI</a> rồi lưu vào kho, hoặc dùng "Lấy câu hỏi từ file đề" ở <a href="#/assign">Giao bài mới</a>. Câu AI tạo khi học sinh luyện tập cũng tự lưu vào đây.</div>` : ""}<p class="small muted">Đáp án và lời giải trong kho được Gemini trích và tự giải từ các file PDF, có thể có chỗ sai. Thầy cô bấm "Sửa" để chỉnh; AI chấm bài cũng tự kiểm tra lại chứ không tin tuyệt đối vào đáp án này.</p><div id="cnt" class="muted small"></div><div id="list"></div>`;
+  view().innerHTML = `<div class="top"><h1>Kho bài tập ${monLop()} <span class="tag">${bank.length} câu</span></h1><a class="btn ghost" href="#/generate">Tạo thêm bằng AI</a></div>
+  <div class="card">${bankFilterHTML()}</div>${!bank.length ? `<div class="fb info">Kho ${monLop()} chưa có câu nào. Bấm <a href="#/generate">Tạo thêm bằng AI</a> rồi lưu vào kho, hoặc dùng "Lấy câu hỏi từ file đề" ở <a href="#/assign">Giao bài mới</a>. Câu AI tạo khi học sinh luyện tập cũng tự lưu vào đây.</div>` : ""}<p class="small muted">Đáp án và lời giải trong kho ${curSubj() === "khtn" ? "do mình soạn theo SGK và một phần do AI tạo" : "được Gemini trích và tự giải từ các file PDF"}, có thể có chỗ sai. Thầy cô bấm "Sửa" để chỉnh; AI chấm bài cũng tự kiểm tra lại chứ không tin tuyệt đối vào đáp án này.</p><div id="cnt" class="muted small"></div><div id="list"></div>`;
   let shown = 30;
   const draw = () => {
     const f = applyFilter(bank);
@@ -344,7 +357,7 @@ function editQuestion(q, done) {
   $("#ecl").onclick = () => d.remove();
   $("#eai").onclick = async () => {
     $("#eai").disabled = true; $("#eai").innerHTML = '<span class="spin"></span>';
-    try { const r = await api("ai/explain", { body: { question: $("#eq").value, mode: "solution" } }); $("#es").value = r.text; } catch (e) { toast(e.message); }
+    try { const r = await api("ai/explain", { body: { question: $("#eq").value, mode: "solution", subj: subjOf(q), grade: q.grade } }); $("#es").value = r.text; } catch (e) { toast(e.message); }
     $("#eai").disabled = false; $("#eai").textContent = "Nhờ AI giải lại";
   };
   $("#esv").onclick = async () => {
@@ -365,14 +378,14 @@ function genFormHTML(maxCount) {
 }
 
 async function generatePage() {
-  view().innerHTML = `<div class="top"><h1>Tạo bài tập lớp ${curGrade()} bằng AI</h1></div>
-  <div class="card"><p class="muted">Gemini tạo bài mới theo chủ đề, lấy các bài trong đề cương của các trường làm mẫu. Kiểm tra lại rồi lưu vào kho để giao cho học sinh.</p>${genFormHTML(10)}
-  <label>Yêu cầu thêm (không bắt buộc)</label><input type="text" id="gx" placeholder="vd: bài toán thực tế về mua bán, giảm giá">
+  view().innerHTML = `<div class="top"><h1>Tạo bài tập ${monLop()} bằng AI</h1></div>
+  <div class="card"><p class="muted">Gemini tạo bài mới theo chủ đề, lấy các câu có sẵn trong kho làm mẫu. Kiểm tra lại rồi lưu vào kho để giao cho học sinh.</p>${genFormHTML(10)}
+  <label>Yêu cầu thêm (không bắt buộc)</label><input type="text" id="gx" placeholder="${curSubj() === "khtn" ? "vd: câu hỏi giải thích hiện tượng trong nhà bếp" : "vd: bài toán thực tế về mua bán, giảm giá"}">
   <p></p><button class="btn" id="go">Tạo bài</button></div><div id="out"></div>`;
   $("#go").onclick = async () => {
     const btn = $("#go"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Gemini đang soạn…';
     try {
-      const items = await api("ai/generate", { body: { grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value, extra: $("#gx").value } });
+      const items = await api("ai/generate", { body: { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value, extra: $("#gx").value } });
       const keep = items.map(() => true);
       const draw = () => {
         $("#out").innerHTML = `<div class="card"><div class="row"><h2>${items.length} câu mới</h2><button class="btn ok auto" id="save">Lưu các câu đã chọn vào kho</button></div>
@@ -399,11 +412,11 @@ async function assignPage() {
   const students = allStu.filter((s) => !s.status || s.status === "active"); // không giao bài cho tài khoản chờ duyệt / đã khoá
   const picked = [];
   const libDoc = state.giaoDoc; state.giaoDoc = null; // bấm "Giao đề" ở thư viện đề thi
-  view().innerHTML = `<div class="top"><h1>Giao bài mới</h1></div>
+  view().innerHTML = `<div class="top"><h1>Giao bài mới, ${monLop()}</h1></div>
   ${libDoc ? `<div class="card libdoc" id="ld"></div>` : ""}
   <div class="grid g2" style="align-items:start">
   <div>
-    <div class="card"><label>Tên bài</label><input type="text" id="title" placeholder="vd: Ôn tập hệ phương trình – tuần 1">
+    <div class="card"><label>Tên bài</label><input type="text" id="title" placeholder="${curSubj() === "khtn" ? "vd: Ôn tập phản ứng hoá học, tuần 1" : "vd: Ôn tập hệ phương trình, tuần 1"}">
       <label>Lời dặn</label><textarea id="desc" placeholder="Các em làm cẩn thận, trình bày đầy đủ…"></textarea>
       <label>Hạn nộp</label><input type="datetime-local" id="due">
       <label>Cách chấm <span class="small muted" style="font-weight:400">(tích một hoặc cả hai)</span></label>
@@ -445,13 +458,13 @@ async function assignPage() {
   $("#all") && ($("#all").onchange = (e) => $$(".stu").forEach((c) => (c.checked = e.target.checked && +c.dataset.g === curGrade())));
   $("#gen").onclick = async () => {
     const b = $("#gen"); b.disabled = true; b.innerHTML = '<span class="spin"></span> Đang tạo…';
-    try { const items = await api("ai/generate", { body: { grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value } }); picked.push(...items); drawPicked(); toast(`Đã thêm ${items.length} câu do AI tạo`); } catch (e) { toast(e.message, 5000); }
+    try { const items = await api("ai/generate", { body: { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value } }); picked.push(...items); drawPicked(); toast(`Đã thêm ${items.length} câu do AI tạo`); } catch (e) { toast(e.message, 5000); }
     b.disabled = false; b.innerHTML = "Tạo và thêm vào bài";
   };
   // Giao đề từ tab Luyện đề
   api("exams").then((d) => {
-    const ex = (d.exams || d).filter((e) => (e.grade || 9) === curGrade()), groups = [...new Set(ex.map((e) => e.group))];
-    $("#exsel").innerHTML = (ex.length ? '<option value="">– Chọn đề –</option>' : `<option value="">Chưa có đề lớp ${curGrade()} trong Luyện đề</option>`) + groups.map((g) => `<optgroup label="${esc(g)}">${ex.filter((e) => e.group === g).map((e) => `<option value="${e.id}">${esc(e.title)} (${e.duration} phút, ${e.questionCount} câu)</option>`).join("")}</optgroup>`).join("");
+    const ex = (d.exams || d).filter((e) => (e.grade || 9) === curGrade() && subjOf(e) === curSubj()), groups = [...new Set(ex.map((e) => e.group))];
+    $("#exsel").innerHTML = (ex.length ? '<option value="">– Chọn đề –</option>' : `<option value="">Chưa có đề ${monLop()} trong Luyện đề</option>`) + groups.map((g) => `<optgroup label="${esc(g)}">${ex.filter((e) => e.group === g).map((e) => `<option value="${e.id}">${esc(e.title)} (${e.duration} phút, ${e.questionCount} câu)</option>`).join("")}</optgroup>`).join("");
     $("#exsel").onchange = () => ($("#exadd").disabled = !$("#exsel").value);
   }).catch(() => ($("#exsel").innerHTML = '<option value="">Không tải được danh sách đề</option>'));
   $("#exadd").onclick = async () => {
@@ -485,7 +498,7 @@ async function assignPage() {
   };
   // AI đọc các trang đề (ảnh hoặc PDF), tách câu, cắt hình từ ảnh trang rồi thêm vào bài
   const extractInto = async (pages, name) => {
-    const { items, model } = await api("ai/extract", { body: { grade: curGrade(), pages, name } });
+    const { items, model } = await api("ai/extract", { body: { subj: curSubj(), grade: curGrade(), pages, name } });
     let cut = 0;
     for (const q of items) {
       const src = q.figurePage && pages[q.figurePage - 1];
@@ -521,12 +534,13 @@ async function assignPage() {
 // ---------- Tài liệu, đề thi (giáo viên) và nút "Giao đề" ----------
 async function docsPage() {
   const g = curGrade();
-  view().innerHTML = `<div class="top"><div><h1>Tài liệu, đề thi</h1><div class="top-sub">Toán ${g}, đổi khối ở thanh bên trái. Bấm <b>Giao đề</b> ở một file: AI đọc đề, tách từng câu, lấy đáp án có sẵn trong file (câu nào không có thì AI tự giải), rồi mở trang Giao bài mới để thầy cô xem lại và giao.</div></div></div>${docsHTML(g)}`;
+  view().innerHTML = `<div class="top"><div><h1>Tài liệu, đề thi</h1><div class="top-sub">${monLop(g)}, đổi môn và khối ở thanh bên trái. Bấm <b>Giao đề</b> ở một file: AI đọc đề, tách từng câu, lấy đáp án có sẵn trong file (câu nào không có thì AI tự giải), rồi mở trang Giao bài mới để thầy cô xem lại và giao.</div></div></div>${docsHTML(g)}`;
   bindDocs(g);
 }
 // Bấm "Giao đề" ở một file trong thư viện: chuyển sang trang Giao bài mới, trang đó đọc file
 window.giaoDe = (doc) => {
   state.giaoDoc = doc;
+  if (doc.s) setSubj(doc.s);
   if (curGrade() !== doc.g) { setGrade(doc.g); toast(`Đã chuyển sang khối ${doc.g}`); }
   location.hash = "#/assign";
 };
@@ -561,7 +575,7 @@ async function libDocFlow(doc, { extractInto, ansNote }) {
   const box = $("#ld");
   const set = (html) => {
     if (!document.contains(box)) return false; // thầy cô đã rời trang
-    box.innerHTML = `<div class="ldh"><div><span class="small muted">Đề từ thư viện, Toán ${doc.g}</span><h3>${esc(doc.t)}</h3></div><a class="btn sm white auto" href="#/tailieu">Chọn đề khác</a></div>${html}`;
+    box.innerHTML = `<div class="ldh"><div><span class="small muted">Đề từ thư viện, ${monLop(doc.g, subjOf(doc.s))}</span><h3>${esc(doc.t)}</h3></div><a class="btn sm white auto" href="#/tailieu">Chọn đề khác</a></div>${html}`;
     return true;
   };
   const wait = (msg) => set(`<p class="ldst"><span class="spin"></span> ${msg}</p>`);
@@ -725,7 +739,7 @@ function editPicked(picked, i, done, opts = {}) {
   $("#pcl").onclick = () => d.remove();
   $("#pai").onclick = async () => {
     $("#pai").disabled = true; $("#pai").innerHTML = '<span class="spin"></span>';
-    try { const r = await api("ai/explain", { body: { question: $("#pq").value + (q.figureNote ? "\nHình vẽ: " + q.figureNote : ""), mode: "solution" } }); $("#ps").value = r.text; } catch (e) { toast(e.message); }
+    try { const r = await api("ai/explain", { body: { question: $("#pq").value + (q.figureNote ? "\nHình vẽ: " + q.figureNote : ""), mode: "solution", subj: subjOf(q), grade: q.grade } }); $("#ps").value = r.text; } catch (e) { toast(e.message); }
     $("#pai").disabled = false; $("#pai").textContent = "Nhờ AI giải lại";
   };
   $("#psv").onclick = () => {
@@ -752,7 +766,7 @@ async function assignmentsPage(id) {
   view().innerHTML = `<div class="top"><h1>${id ? "Chi tiết bài giao" : "Bài đã giao"}</h1><a class="btn" href="#/assign">Giao bài mới</a></div>
   ${!items.length ? '<div class="card empty">Chưa có bài nào</div>' : items.map((a) => {
     const done = a.studentIds.filter((s) => a.status[s]).length;
-    return `<div class="card"><div class="row"><div><h2 style="margin:0">${esc(a.title)}</h2><div class="small muted">${GRADING_TAG[gradingOf(a)]} ${a.questionCount} câu, giao ${fmtDate(a.createdAt)}${a.dueAt ? ", hạn " + fmtDate(a.dueAt) : ""}</div></div><div class="auto"><span class="tag ${done === a.studentIds.length ? "ok" : "warn"}">${done}/${a.studentIds.length} đã nộp</span> <button class="btn sm red" data-del="${a.id}">Xoá bài</button></div></div>
+    return `<div class="card"><div class="row"><div><h2 style="margin:0">${esc(a.title)}</h2><div class="small muted">${GRADING_TAG[gradingOf(a)]} ${SUBJ[subjOf(a)].name}, ${a.questionCount} câu, giao ${fmtDate(a.createdAt)}${a.dueAt ? ", hạn " + fmtDate(a.dueAt) : ""}</div></div><div class="auto"><span class="tag ${done === a.studentIds.length ? "ok" : "warn"}">${done}/${a.studentIds.length} đã nộp</span> <button class="btn sm red" data-del="${a.id}">Xoá bài</button></div></div>
     ${a.description ? `<p class="small">${esc(a.description)}</p>` : ""}
     <div class="progress" style="margin:10px 0"><div style="width:${(done / a.studentIds.length) * 100}%"></div></div>
     <table>${a.studentIds.map((sid) => { const s = a.status[sid]; return `<tr><td>${esc(name(sid))}</td><td>${s ? `${s.aiScore != null ? `<span class="tag ${s.reviewed ? "gray" : s.aiScore >= 8 ? "ok" : s.aiScore >= 5 ? "warn" : "bad"}" title="Điểm AI chấm">AI ${s.aiScore}</span> ` : ""}${s.teacherScore != null ? `<span class="tag ${s.teacherScore >= 8 ? "ok" : s.teacherScore >= 5 ? "warn" : "bad"}" title="Điểm giáo viên chấm (chính thức)">GV ${s.teacherScore}</span> ` : ""}<span class="small muted">nộp ${fmtDate(s.submittedAt)}</span> ${s.pages ? `<span class="tag gray">${s.pages} trang</span> ` : ""}${s.pending ? '<span class="tag warn">cần GV chấm</span>' : ""}${s.reviewed && gradingOf(a) === "ai" ? '<span class="tag ok">GV đã xem</span>' : ""}` : '<span class="tag gray">Chưa làm</span>'}</td><td>${s ? `<a class="btn sm ${s.pending ? "" : "ghost"}" href="#/review/${a.id}/${sid}">${s.pending ? "Chấm bài" : "Xem bài làm"}</a>` : ""}</td></tr>`; }).join("")}</table></div>`;
@@ -824,6 +838,8 @@ async function studentHome() {
   const L = LEVEL(st.xp);
   const todo = list.filter((a) => !a.submitted), done = list.filter((a) => a.submitted);
   const weak = Object.entries(st.topics || {}).filter(([, v]) => v.n >= 3).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).slice(0, 3);
+  // Chủ đề thuộc môn nào: tên chương hai môn trong cùng khối không trùng nhau (trừ "Khác")
+  const monOf = (t) => (gInfo(curGrade(), "khtn").topics.includes(t) && !gInfo(curGrade(), "toan").topics.includes(t) ? "khtn" : "toan");
   view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1><div class="row" style="flex:0 0 auto">${can("exams") ? '<a class="btn ghost auto" href="#/exams">Luyện đề</a>' : ""}${can("practice") ? '<a class="btn auto" href="#/practice">Luyện tập</a>' : ""}</div></div>
   <dl class="sumrow">
     <div><dt>Cấp ${L.lv}</dt><dd>${st.xp}<small> XP</small></dd><div class="progress" title="Còn ${L.need - L.cur} XP lên cấp ${L.lv + 1}"><div style="width:${(L.cur / L.need) * 100}%"></div></div></div>
@@ -833,12 +849,12 @@ async function studentHome() {
   </dl>
   <div class="grid g2">
     <div class="card"><h2>Bài thầy cô giao</h2>${!list.length ? '<div class="empty">Chưa có bài nào. Vào Luyện tập để tích XP nhé!</div>' : ""}
-      ${todo.map((a) => { const late = a.dueAt && Date.now() > new Date(a.dueAt); return `<div class="q"><div class="qh"><b>${esc(a.title)}</b><span class="tag ${late ? "bad" : "warn"}">${late ? "Quá hạn" : "Chưa làm"}</span></div><div class="small muted">${a.questionCount} câu${a.dueAt ? ", hạn " + fmtDate(a.dueAt) : ""}</div><a class="btn sm" style="margin-top:8px" href="#/do/${a.id}">Làm bài</a></div>`; }).join("")}
+      ${todo.map((a) => { const late = a.dueAt && Date.now() > new Date(a.dueAt); return `<div class="q"><div class="qh"><b>${esc(a.title)}</b><span class="tag ${late ? "bad" : "warn"}">${late ? "Quá hạn" : "Chưa làm"}</span></div><div class="small muted">${SUBJ[subjOf(a)].name}, ${a.questionCount} câu${a.dueAt ? ", hạn " + fmtDate(a.dueAt) : ""}</div><a class="btn sm" style="margin-top:8px" href="#/do/${a.id}">Làm bài</a></div>`; }).join("")}
       ${done.map((a) => `<div class="q"><div class="qh"><b>${esc(a.title)}</b>${a.submitted.score == null ? '<span class="tag warn">Chờ thầy cô chấm</span>' : `<span>${a.submitted.teacherScore != null ? `<span class="tag ok">${a.submitted.teacherScore} điểm</span>${a.submitted.aiScore != null ? ` <span class="tag gray">AI ${a.submitted.aiScore}</span>` : ""}` : `<span class="tag ok">${a.submitted.score} điểm</span>${a.submitted.waiting ? ' <span class="tag warn">chờ thầy cô chấm lại</span>' : ""}`}</span>`}</div><a class="btn sm ghost" href="#/do/${a.id}">Xem kết quả</a></div>`).join("")}
     </div>
     <div>
       <div class="card"><h2>Huy hiệu</h2><div class="badge-grid">${Object.entries(BADGES).map(([k, [i, n]]) => `<div class="badge-tile ${st.badges?.includes(k) ? "earned" : "locked"}"><div class="bi">${i}</div><div class="small">${n}</div></div>`).join("")}</div></div>
-      ${weak.length ? `<div class="card"><h2>Nên ôn thêm</h2>${weak.map(([t, v]) => `<div style="margin:8px 0"><div class="row"><span>${esc(t)}</span><span class="auto small">${v.c}/${v.n} đúng</span></div><div class="progress"><div style="width:${(v.c / v.n) * 100}%"></div></div></div>`).join("")}<a class="btn sm ghost" href="#/practice/${encodeURIComponent(weak[0][0])}">Luyện chủ đề yếu nhất</a></div>` : ""}
+      ${weak.length ? `<div class="card"><h2>Nên ôn thêm</h2>${weak.map(([t, v]) => `<div style="margin:8px 0"><div class="row"><span>${esc(t)} <small class="muted">${SUBJ[monOf(t)].short}</small></span><span class="auto small">${v.c}/${v.n} đúng</span></div><div class="progress"><div style="width:${(v.c / v.n) * 100}%"></div></div></div>`).join("")}<a class="btn sm ghost" data-mon="${monOf(weak[0][0])}" href="#/practice/${encodeURIComponent(weak[0][0])}">Luyện chủ đề yếu nhất</a></div>` : ""}
       ${can("rank") ? `<div class="card"><h2>Top lớp</h2>${leaderTable(me.leaderboard.slice(0, 5))}</div>` : ""}
     </div>
   </div>`;
@@ -853,6 +869,7 @@ async function rankPage() {
 async function doPage(aid) {
   view().innerHTML = loading();
   const { assignment: a, submission: sub, draft, pages: oldPages } = await api("assignments/" + aid);
+  workOn(subjOf(a));
   if (sub) return showResult(a, sub, oldPages);
   const pages = [];
   const answers = a.questions.map((_, i) => ({ text: draft?.answers?.[i]?.text || "", choice: draft?.answers?.[i]?.choice || "", image: "" }));
@@ -880,7 +897,7 @@ async function doPage(aid) {
   }));
   $$(".hint").forEach((b) => (b.onclick = async () => {
     const i = +b.dataset.i; b.disabled = true;
-    try { const r = await api("ai/explain", { body: { question: a.questions[i].question, mode: "hint" } }); $(`.hintbox[data-i="${i}"]`).innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
+    try { const r = await api("ai/explain", { body: { question: a.questions[i].question, mode: "hint", subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade() } }); $(`.hintbox[data-i="${i}"]`).innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
     b.disabled = false;
   }));
   const drawPages = () => {
@@ -931,24 +948,34 @@ function showResult(a, sub, pages = []) {
     <button class="btn sm ghost explain" data-i="${i}" style="margin-top:8px">Giải thích kỹ hơn</button><div class="exp" data-i="${i}"></div>` }); }).join("")}`;
   $$(".explain").forEach((b) => (b.onclick = async () => {
     const i = +b.dataset.i, ans = sub.answers[i] || {}; b.disabled = true; b.innerHTML = '<span class="spin"></span>';
-    try { const r = await api("ai/explain", { body: { question: a.questions[i].question, studentAnswer: ans.text || ans.choice, mode: ans.text || ans.choice ? "mistake" : "solution" } }); $(`.exp[data-i="${i}"]`).innerHTML = `<div class="fb info md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
+    try { const r = await api("ai/explain", { body: { subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade(), question: a.questions[i].question, studentAnswer: ans.text || ans.choice, mode: ans.text || ans.choice ? "mistake" : "solution" } }); $(`.exp[data-i="${i}"]`).innerHTML = `<div class="fb info md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
     b.disabled = false; b.textContent = "Giải thích kỹ hơn";
   }));
   bindPages(pages);
 }
 
 // ---------- Luyện tập ----------
-async function practicePage(topicArg) {
+async function practicePage(topicArg, baiArg) {
   view().innerHTML = loading("Đang tải kho bài…");
   const bank = await getBank();
   let topic = topicArg ? decodeURIComponent(topicArg) : "", diff = "", cur = null, sel = "", img = "", genBusy = false;
   if (topic && !TOPICS.includes(topic)) topic = "";
+  // KHTN: câu có sẵn gắn với từng bài, chọn chương rồi chọn được bài
+  const K = curSubj() === "khtn", lessons = K ? ktLessons(await loadKT(curGrade())) : [];
+  let bai = topic && lessons.some((l) => l.ch === topic && l.n === +baiArg) ? +baiArg : 0;
   const counts = Object.fromEntries(TOPICS.map((t) => [t, bank.filter((q) => q.topic === t && !q.hasFigure).length]));
-  view().innerHTML = `<div class="top"><h1>Luyện tập Toán ${curGrade()}</h1><span class="muted small">Mỗi câu đúng được XP, câu khó nhiều XP hơn</span></div>
-  <div class="card row"><select id="pt"><option value="">Trộn tất cả chủ đề</option>${TOPICS.filter((t) => counts[t] || t !== "Khác").map((t) => `<option ${t === topic ? "selected" : ""}>${t} (${counts[t] ? counts[t] + " câu" : "AI soạn"})</option>`).join("")}</select>
+  view().innerHTML = `<div class="top"><h1>Luyện tập ${monLop()}</h1><span class="muted small">Mỗi câu đúng được XP, câu khó nhiều XP hơn</span></div>
+  <div class="card row"><select id="pt"><option value="">Trộn tất cả chủ đề</option>${TOPICS.filter((t) => counts[t] || t !== "Khác").map((t) => `<option value="${esc(t)}" ${t === topic ? "selected" : ""}>${t} (${counts[t] ? counts[t] + " câu" : "AI soạn"})</option>`).join("")}</select>
+  ${K ? '<select id="pb" class="auto" aria-label="Bài" hidden></select>' : ""}
   <select id="pd" class="auto"><option value="">Mọi mức độ</option><option value="1">Cơ bản</option><option value="2">Vận dụng</option><option value="3">Nâng cao</option></select>
   <button class="btn ghost auto" id="aiq">Câu mới do AI tạo</button></div><div id="pq"></div>`;
-  const pool = () => bank.filter((q) => !q.hasFigure && (!topic || q.topic === topic) && (!diff || q.difficulty == diff));
+  const pool = () => bank.filter((q) => !q.hasFigure && (!topic || q.topic === topic) && (!bai || q.bai === bai) && (!diff || q.difficulty == diff));
+  const drawBai = () => {
+    const s = $("#pb"); if (!s) return;
+    s.hidden = !topic;
+    s.innerHTML = `<option value="">Cả chương</option>` + lessons.filter((l) => l.ch === topic).map((l) => `<option value="${l.n}" ${l.n === bai ? "selected" : ""}>Bài ${l.n}. ${esc(l.t)}</option>`).join("");
+    s.onchange = () => { bai = +s.value; next(); };
+  };
   const next = (q) => {
     const p = pool();
     cur = q || p[Math.floor(Math.random() * p.length)]; sel = ""; img = "";
@@ -959,7 +986,7 @@ async function practicePage(topicArg) {
     $$(".choice").forEach((b) => (b.onclick = () => { sel = b.dataset.l; $$(".choice").forEach((x) => x.classList.toggle("sel", x === b)); }));
     $("#im") && ($("#im").onchange = async (e) => { img = await resizeImage(e.target.files[0]); $("#ip").innerHTML = `<img class="thumb" src="${img}">`; });
     $("#skip").onclick = () => next();
-    $("#hint").onclick = async () => { $("#hint").disabled = true; try { const r = await api("ai/explain", { body: cur.id.startsWith("g_") ? { question: cur.question, mode: "hint" } : { qid: cur.id, mode: "hint" } }); $("#res").innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); } $("#hint").disabled = false; };
+    $("#hint").onclick = async () => { $("#hint").disabled = true; try { const r = await api("ai/explain", { body: cur.id.startsWith("g_") ? { question: cur.question, mode: "hint", subj: subjOf(cur), grade: cur.grade } : { qid: cur.id, mode: "hint" } }); $("#res").innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); } $("#hint").disabled = false; };
     $("#chk").onclick = async () => {
       const text = $("#ta")?.value || "";
       if (!sel && !text.trim() && !img) return toast("Em chưa trả lời câu này.");
@@ -973,19 +1000,20 @@ async function practicePage(topicArg) {
         if (r.correct) { b.remove(); celebrate(r.newBadges, 0); } else { b.disabled = false; b.textContent = "Kiểm tra lại"; }
         if (r.newBadges?.length && !r.correct) celebrate(r.newBadges);
         $("#nx").onclick = () => next();
-        $("#sim").onclick = async () => { $("#sim").disabled = true; try { const g = await api("ai/generate", { body: { grade: cur.grade || curGrade(), topic: cur.topic, difficulty: cur.difficulty, count: 1, type: cur.type, extra: "Cùng dạng với bài: " + cur.question.slice(0, 600) } }); next(g[0]); } catch (e) { toast(e.message); $("#sim").disabled = false; } };
-        $("#why").onclick = async () => { $("#why").disabled = true; try { const x = await api("ai/explain", { body: { question: cur.question, studentAnswer: text || sel, mode: r.correct ? "solution" : "mistake" } }); $("#more").innerHTML = `<div class="fb info md">${md(x.text)}</div>`; } catch (e) { toast(e.message); } };
+        $("#sim").onclick = async () => { $("#sim").disabled = true; try { const g = await api("ai/generate", { body: { subj: subjOf(cur), grade: cur.grade || curGrade(), topic: cur.topic, difficulty: cur.difficulty, count: 1, type: cur.type, extra: "Cùng dạng với bài: " + cur.question.slice(0, 600) } }); next(g[0]); } catch (e) { toast(e.message); $("#sim").disabled = false; } };
+        $("#why").onclick = async () => { $("#why").disabled = true; try { const x = await api("ai/explain", { body: { subj: subjOf(cur), grade: cur.grade, question: cur.question, studentAnswer: text || sel, mode: r.correct ? "solution" : "mistake" } }); $("#more").innerHTML = `<div class="fb info md">${md(x.text)}</div>`; } catch (e) { toast(e.message); } };
       } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Kiểm tra"; }
     };
   };
-  $("#pt").onchange = (e) => { topic = TOPICS.find((t) => e.target.value.startsWith(t)) || ""; next(); };
+  $("#pt").onchange = (e) => { topic = TOPICS.find((t) => e.target.value === t) || ""; bai = 0; drawBai(); next(); };
   $("#pd").onchange = (e) => { diff = e.target.value; next(); };
   // Chủ đề chưa có câu trong kho: AI soạn 3 câu một lượt và LƯU vào kho chung của khối, lần sau (và bạn khác) dùng lại, đỡ tốn lượt AI.
   const fill = async (show = true) => {
     if (genBusy) return; genBusy = true;
     if (show) $("#pq").innerHTML = `<div class="card empty"><span class="spin"></span> Kho chủ đề này chưa có câu, AI đang soạn câu mới cho em…</div>`;
     try {
-      const g = await api("ai/generate", { body: { grade: curGrade(), topic: topic || TOPICS[Math.floor(Math.random() * (TOPICS.length - 1))], difficulty: diff || 2, count: 3, save: true } });
+      const g = await api("ai/generate", { body: { subj: curSubj(), grade: curGrade(), topic: topic || TOPICS[Math.floor(Math.random() * (TOPICS.length - 1))], difficulty: diff || 2, count: 3, save: true, extra: bai ? `Đúng nội dung bài "${lessons.find((l) => l.n === bai).t}"` : "" } });
+      if (bai) g.forEach((q) => (q.bai = bai));
       bank.push(...g); state.bank?.push(...g); genBusy = false; next(g[0]);
     } catch (e) { genBusy = false; $("#pq").innerHTML = `<div class="card empty">Không có câu nào phù hợp. ${esc(e.message)}</div>`; }
   };
@@ -994,49 +1022,54 @@ async function practicePage(topicArg) {
     await fill(false);
     b.disabled = false; b.textContent = "Câu mới do AI tạo";
   };
+  drawBai();
   next();
 }
 
 // ---------- Chat gia sư AI ----------
-const chatState = { msgs: [] };
+const chatState = { toan: [], khtn: [] }; // mỗi môn một cuộc trò chuyện
 function chatPage() {
+  const mon = curSubj(), K = mon === "khtn";
   const isT = state.me.role === "teacher";
   view().innerHTML = `<div class="chat"><div class="top" style="margin:0"><h1>${isT ? "Trợ lý AI cho giáo viên" : "Gia sư AI"}</h1><button class="btn sm white" id="clr">Cuộc trò chuyện mới</button></div>
   <div class="msgs" id="msgs"></div>
   <div class="row small" id="sug"></div>
-  <div class="chatin"><label class="btn white auto" title="Gửi ảnh bài toán" style="margin:0">Ảnh<input type="file" accept="image/*" hidden id="ci"></label><textarea id="ct" placeholder="${isT ? "vd: Soạn đề 15 phút về hệ thức lượng…" : "Hỏi bất cứ điều gì về Toán ${curGrade()}, hoặc chụp ảnh bài toán…"}"></textarea><button class="btn" id="cs">Gửi</button></div><div id="cip" class="small"></div></div>`;
+  <div class="chatin"><label class="btn white auto" title="Gửi ảnh đề bài" style="margin:0">Ảnh<input type="file" accept="image/*" hidden id="ci"></label><textarea id="ct" placeholder="${isT ? K ? "vd: Soạn đề 15 phút về phản ứng hoá học…" : "vd: Soạn đề 15 phút về hệ thức lượng…" : `Hỏi bất cứ điều gì về ${monLop()}, hoặc chụp ảnh đề bài…`}"></textarea><button class="btn" id="cs">Gửi</button></div><div id="cip" class="small"></div></div>`;
   let img = "";
   const G = curGrade();
-  const sugg = G === 9 ? (isT ? ["Soạn đề kiểm tra 15 phút chương căn bậc hai", "Ma trận đề giữa kì 1 Toán 9", "Cách dạy học sinh yếu giải bài toán bằng cách lập hệ phương trình"] : ["Giải thích định lí Vi-ét dễ hiểu", "Em hay nhầm khi rút gọn căn, chỉ em với", "Cho em 1 bài toán thực tế về hệ phương trình"])
+  const sugg = K ? (isT ? [`Soạn đề kiểm tra 15 phút KHTN ${G} chương ${TOPICS[1]}`, `Ma trận đề giữa kì 1 KHTN ${G}`, `Gợi ý thí nghiệm dễ làm trên lớp cho chương ${TOPICS[2]}`]
+    : { 6: ["Vì sao trời lạnh thì cốc nước đá đọng nước bên ngoài?", "Phân biệt tế bào động vật và tế bào thực vật", "Cách đọc số chỉ của lực kế"], 7: ["Cách viết công thức hoá học khi biết hoá trị", "Đọc đồ thị quãng đường – thời gian thế nào?", "Vì sao ban đêm không nên để nhiều cây trong phòng ngủ?"], 8: ["Các bước cân bằng phương trình hoá học", "Phân biệt acid, base, oxide, muối", "Vì sao tàu sắt nặng mà vẫn nổi?"], 9: ["Vẽ ảnh qua thấu kính hội tụ thế nào?", "Cách làm bài mạch điện nối tiếp, song song", "Viết sơ đồ lai một cặp tính trạng"] }[G])
+    : G === 9 ? (isT ? ["Soạn đề kiểm tra 15 phút chương căn bậc hai", "Ma trận đề giữa kì 1 Toán 9", "Cách dạy học sinh yếu giải bài toán bằng cách lập hệ phương trình"] : ["Giải thích định lí Vi-ét dễ hiểu", "Em hay nhầm khi rút gọn căn, chỉ em với", "Cho em 1 bài toán thực tế về hệ phương trình"])
     : isT ? [`Soạn đề kiểm tra 15 phút Toán ${G} chủ đề ${TOPICS[0]}`, `Ma trận đề giữa kì 1 Toán ${G}`, `Cách dạy học sinh yếu chủ đề ${TOPICS[2]}`] : [`Giải thích ${TOPICS[1]} thật dễ hiểu`, `Em hay sai bài ${TOPICS[0].toLowerCase()}, chỉ em mẹo với`, `Cho em 1 bài toán thực tế lớp ${G}`];
   $("#sug").innerHTML = sugg.map((s) => `<button class="btn sm ghost auto">${s}</button>`).join("");
   $$("#sug button").forEach((b) => (b.onclick = () => { $("#ct").value = b.textContent; send(); }));
   const draw = () => {
-    $("#msgs").innerHTML = chatState.msgs.length ? chatState.msgs.map((m) => `<div class="msg ${m.role}">${m.role === "user" ? esc(m.text).replace(/\n/g, "<br>") : `<div class="md">${md(m.text)}</div>`}${m.image ? `<img src="${m.image}">` : ""}</div>`).join("") : `<div class="empty">${isT ? "Chào thầy cô! Mình có thể soạn đề, giáo án, nhận xét học sinh." : "Chào em! Hỏi mình bài nào cũng được nhé. Mình sẽ gợi ý để em tự làm ra."}</div>`;
+    $("#msgs").innerHTML = chatState[mon].length ? chatState[mon].map((m) => `<div class="msg ${m.role}">${m.role === "user" ? esc(m.text).replace(/\n/g, "<br>") : `<div class="md">${md(m.text)}</div>`}${m.image ? `<img src="${m.image}">` : ""}</div>`).join("") : `<div class="empty">${isT ? "Chào thầy cô! Mình có thể soạn đề, giáo án, nhận xét học sinh." : "Chào em! Hỏi mình bài nào cũng được nhé. Mình sẽ gợi ý để em tự làm ra."}</div>`;
     $("#msgs").scrollTop = 1e9;
   };
   async function send() {
     const text = $("#ct").value.trim();
     if (!text && !img) return;
-    chatState.msgs.push({ role: "user", text, image: img });
+    chatState[mon].push({ role: "user", text, image: img });
     $("#ct").value = ""; img = ""; $("#cip").textContent = "";
     draw();
     $("#msgs").insertAdjacentHTML("beforeend", '<div class="msg model" id="typing"><span class="spin"></span></div>');
     $("#cs").disabled = true;
-    try { const r = await api("ai/chat", { body: { grade: curGrade(), messages: chatState.msgs } }); chatState.msgs.push({ role: "model", text: r.text }); } catch (e) { chatState.msgs.push({ role: "model", text: "" + e.message }); }
+    try { const r = await api("ai/chat", { body: { subj: mon, grade: curGrade(), messages: chatState[mon] } }); chatState[mon].push({ role: "model", text: r.text }); } catch (e) { chatState[mon].push({ role: "model", text: "" + e.message }); }
     $("#cs").disabled = false; draw();
   }
   $("#cs").onclick = send;
   $("#ct").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
   $("#ci").onchange = async (e) => { img = await resizeImage(e.target.files[0]); $("#cip").textContent = "Đã đính kèm ảnh"; };
-  $("#clr").onclick = () => { chatState.msgs = []; draw(); };
+  $("#clr").onclick = () => { chatState[mon] = []; draw(); };
   draw();
+  if (state.chatDraft) { $("#ct").value = state.chatDraft; state.chatDraft = null; $("#ct").focus(); } // từ nút "Hỏi gia sư AI về bài này"
 }
 
 // ---------- Sổ tay công thức & mô phỏng ----------
-function formulasPage() {
-  const F = (window.FORMULAS || []).filter((c) => (c.grade || 9) === curGrade());
-  view().innerHTML = `<div class="top"><h1>Sổ tay công thức Toán ${curGrade()}</h1><input type="text" id="fs" placeholder="Tìm công thức…" style="max-width:260px"></div>
+async function formulasPage() {
+  const F = curSubj() === "khtn" ? await khtnFormulas(curGrade()) : (window.FORMULAS || []).filter((c) => (c.grade || 9) === curGrade());
+  view().innerHTML = `<div class="top"><h1>Sổ tay công thức ${monLop()}</h1><input type="text" id="fs" placeholder="Tìm công thức…" style="max-width:260px"></div>
   <div class="row small" style="margin-bottom:12px">${F.map((c, i) => `<a class="tag" href="#f${i}" style="text-decoration:none;flex:0 0 auto">${mdi(c.title)}</a>`).join("")}</div>
   <div id="fl">${F.map((c, i) => `<div class="card" id="f${i}"><h2>${mdi(c.title)}</h2>${c.items.map(([n, f]) => `<div class="fi"><b>${mdi(n)}</b><div class="formula md">${md(f)}</div></div>`).join("")}${simsFor(curGrade(), c.topic).map((m) => `<a class="btn sm ghost" href="#/sims/${m.id}">${esc(m.title)}</a> `).join("")} <a class="btn sm white" href="#/practice/${encodeURIComponent(c.topic)}">Luyện tập chủ đề này</a></div>`).join("")}</div>`;
   document.querySelectorAll('a[href^="#f"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); }));
@@ -1044,7 +1077,7 @@ function formulasPage() {
 }
 
 const simTopic = (m, g) => (m.topics && m.topics[g]) || m.topic;
-const simsFor = (g, topic) => (window.SIMS || []).filter((m) => m.grades.includes(g) && (!topic || simTopic(m, g) === topic));
+const simsFor = (g, topic, s = curSubj()) => (window.SIMS || []).filter((m) => subjOf(m) === s && m.grades.includes(g) && (!topic || simTopic(m, g) === topic));
 function simsPage(which) {
   const all = window.SIMS || [];
   const pick = all.find((m) => m.id === which);
@@ -1053,23 +1086,26 @@ function simsPage(which) {
   const g = curGrade(), S = simsFor(g);
   const cur = (pick && pick.grades.includes(g) ? pick : null) || S.find((m) => m.drag) || S[0]; // chưa chọn thì mở mô phỏng kéo thả trước
   const topics = (gInfo(g).topics || []).filter((t) => S.some((m) => simTopic(m, g) === t));
-  view().innerHTML = `<div class="top"><h1>Mô phỏng Toán ${g}</h1><span class="small muted">${S.length} mô phỏng theo SGK Kết nối tri thức</span></div>
+  view().innerHTML = `<div class="top"><h1>Mô phỏng ${monLop(g)}</h1><span class="small muted">${S.length} mô phỏng theo SGK Kết nối tri thức</span></div>
   <div class="card simnav">${topics.map((t) => `<div class="simgrp"><div class="small muted">${esc(t)}</div><div class="row">${S.filter((m) => simTopic(m, g) === t).map((m) => `<a class="btn sm ${m === cur ? "" : "ghost"} auto" href="#/sims/${m.id}">${esc(m.title)}</a>`).join("")}</div></div>`).join("")}</div>
   ${cur ? `<div class="card sim"><div class="row" style="margin-bottom:6px"><h2 class="auto" style="flex:1;margin:0">${esc(cur.title)}</h2><span class="tag gray auto">${esc(simTopic(cur, g))}</span></div><div id="simbox"></div>
-    <div class="row" style="margin-top:12px"><a class="btn sm auto" href="#/practice/${encodeURIComponent(simTopic(cur, g))}">Luyện tập chủ đề này</a><a class="btn sm white auto" href="#/formulas">Công thức lớp ${g}</a><a class="btn sm white auto" href="#/lop/${g}">Đề và tài liệu lớp ${g}</a></div></div>` : '<div class="card empty">Chưa có mô phỏng cho khối này.</div>'}`;
+    <div class="row" style="margin-top:12px"><a class="btn sm auto" href="#/practice/${encodeURIComponent(simTopic(cur, g))}">Luyện tập chủ đề này</a>${subjOf(cur) === "khtn" ? (cur.les?.[g] || []).map((n) => `<a class="btn sm white auto" href="${lessonUrl(g, n)}">Kiến thức bài ${n}</a>`).join("") : `<a class="btn sm white auto" href="#/formulas">Công thức lớp ${g}</a>`}<a class="btn sm white auto" href="#/${SUBJ[curSubj()].path}/${g}">Đề và tài liệu lớp ${g}</a></div></div>` : '<div class="card empty">Chưa có mô phỏng cho khối này.</div>'}`;
   if (cur) cur.mount($("#simbox"), { md, mdi });
 }
 
 // ---------- Bàn phím ký hiệu toán cho mọi ô gõ lời giải ----------
 const MATH_KEYS = [["√", "√()", 2], ["x²", "²"], ["x³", "³"], ["a/b", "()/()", 1], ["π", "π"], ["≤", "≤"], ["≥", "≥"], ["≠", "≠"], ["±", "±"], ["Δ", "Δ"], ["°", "°"], ["⇒", "⇒"], ["⇔", "⇔"], ["∈", "∈"], ["∠", "∠"], ["⊥", "⊥"], ["∥", "∥"], ["△", "△"], ["·", "·"], ["≈", "≈"]];
+// Môn KHTN: chỉ số dưới cho công thức hoá học, mũi tên phản ứng, đơn vị
+const KHTN_KEYS = [["x₂", "₂"], ["x₃", "₃"], ["x₄", "₄"], ["→", " → "], ["↑", "↑"], ["↓", "↓"], ["x⁺", "⁺"], ["x⁻", "⁻"], ["x²", "²"], ["x³", "³"], ["a/b", "()/()", 1], ["°C", "°C"], ["Ω", "Ω"], ["Δ", "Δ"], ["ρ", "ρ"], ["λ", "λ"], ["·", "·"], ["≈", "≈"], ["⇒", "⇒"], ["√", "√()", 2]];
 function attachMathKeys(t) {
   if (t.dataset.mk) return; t.dataset.mk = 1;
+  const KEYS = curSubj() === "khtn" ? KHTN_KEYS : MATH_KEYS;
   const bar = document.createElement("div"); bar.className = "mathkeys";
-  bar.innerHTML = MATH_KEYS.map(([l], k) => `<button type="button" data-k="${k}" tabindex="-1">${l}</button>`).join("");
+  bar.innerHTML = KEYS.map(([l], k) => `<button type="button" data-k="${k}" tabindex="-1">${l}</button>`).join("");
   bar.onmousedown = (ev) => ev.preventDefault();
   bar.onclick = (ev) => {
     const b = ev.target.closest("button"); if (!b) return;
-    const [, ins, back = 0] = MATH_KEYS[+b.dataset.k];
+    const [, ins, back = 0] = KEYS[+b.dataset.k];
     const a = t.selectionStart ?? t.value.length, z = t.selectionEnd ?? a;
     t.value = t.value.slice(0, a) + ins + t.value.slice(z);
     const pos = a + (back || ins.length);
@@ -1080,17 +1116,29 @@ function attachMathKeys(t) {
 new MutationObserver(() => document.querySelectorAll("textarea.ans, textarea.ex-ans, textarea#ta").forEach(attachMathKeys)).observe(document.body, { childList: true, subtree: true });
 
 // ---------- Router ----------
-const EXCTX = { curGrade, docsHTML, bindDocs, api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages };
+const EXCTX = { curGrade, curSubj, subjOf, workOn, monLop, docsHTML, bindDocs, api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages };
+// Mở bài giao hoặc đề của môn kia: chuyển hẳn sang môn đó để nút đổi môn, menu, bàn phím ký hiệu khớp với bài
+function workOn(s) {
+  if (s === curSubj()) return;
+  setSubj(s);
+  TOPICS = gInfo(curGrade()).topics;
+  shell("");
+}
+
 async function route() {
   window.syncGuard && syncGuard();
   window.Proctor && Proctor.stop();
   if (!state.me) return publicPage();
-  TOPICS = gInfo(curGrade()).topics;
   const [page, a, b] = location.hash.slice(2).split("/");
+  // Link mở thẳng nội dung của một môn thì chuyển sang môn đó
+  if (page === "khtn") setSubj("khtn");
+  if (page === "lop" && a) setSubj("toan");
+  if (page === "sims" && a) { const m = (window.SIMS || []).find((x) => x.id === a); if (m) setSubj(subjOf(m)); }
+  TOPICS = gInfo(curGrade()).topics;
   const T = state.me.role === "teacher";
   const routes = T
-    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, admin: () => adminPage(a), account: accountPage }
-    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), do: () => doPage(a), practice: () => practicePage(a), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage, account: accountPage };
+    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), khtn: () => (+b ? lessonPage(+a, +b) : gradesPage(a, "khtn")), kienthuc: lessonsPage, tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a, b), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, admin: () => adminPage(a), account: accountPage }
+    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), khtn: () => (+b ? lessonPage(+a, +b) : gradesPage(a || curGrade(), "khtn")), kienthuc: lessonsPage, do: () => doPage(a), practice: () => practicePage(a, b), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, rank: rankPage, account: accountPage };
   shell("");
   if (routes[page] && !canUse(page)) { view().innerHTML = `<div class="card fb warn">${T ? "Tài khoản của thầy cô chưa được cấp quyền dùng mục này. Hãy liên hệ quản trị viên." : "Mục này chưa được mở cho tài khoản của em. Em hỏi thầy cô nhé."}</div>`; return; }
   try { await (routes[page] || routes.home)(); } catch (e) { view().innerHTML = `<div class="card fb bad">${esc(e.message)}</div>`; }

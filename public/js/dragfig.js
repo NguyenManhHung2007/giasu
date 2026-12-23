@@ -5,7 +5,8 @@
      goal(s)            câu thử thách (HTML)
      handles: [{k, label(s)}], pos(s, k) → [x, y], move(s, k, x, y) → true nếu có đổi
      step               bước phím mũi tên
-     ctrls: [{type: "range" | "play" | "seg", ...}]
+     ctrls: [{type: "range" | "play" | "seg" | "act", ...}]   seg có thêm title (nhãn nhìn thấy); act: nút bấm gọi run(s)
+     subj: "khtn" (không ghi là Toán), les: {khối: [số bài]}   để nối với trang Kiến thức từng bài
      draw(s) → {svg, top, note, done, ok}   ok: câu hiện khi làm xong thử thách }
    Toạ độ trong move/pos là toạ độ toán học (y hướng lên), khung vẽ luôn W × H điểm. */
 (function () {
@@ -91,7 +92,9 @@
   const TICK = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   function ctrlHTML(c, s) {
-    if (c.type === "seg") return `<div class="fig-seg" role="group" aria-label="${c.label}">${c.options.map(([v, l]) => `<button type="button" data-seg="${c.id}" data-v="${v}" aria-pressed="${s[c.id] === v}">${l}</button>`).join("")}</div>`;
+    if (c.type === "act") return `<div class="fig-act"><button type="button" class="btn sm white" data-act="${c.id}">${c.label}</button></div>`;
+    if (c.type === "seg" && c.title) return `<div class="fig-segt"><span>${c.title}</span>${ctrlHTML({ ...c, title: "" }, s)}</div>`;
+    if (c.type === "seg") return `<div class="fig-seg${c.options.length === 3 ? " s3" : ""}" role="group" aria-label="${c.label}">${c.options.map(([v, l]) => `<button type="button" data-seg="${c.id}" data-v="${v}" aria-pressed="${s[c.id] === v}">${l}</button>`).join("")}</div>`;
     const range = `<input type="range" data-r="${c.id}" min="${c.min ?? 0}" max="${c.max ?? 1}" step="${c.step ?? 0.005}" value="${s[c.id]}" aria-label="${c.aria || c.label}">`;
     if (c.type === "play") return `<div class="fig-play"><button type="button" class="btn sm white" data-play="${c.id}">${c.label}</button>${range}</div>`;
     return `<label><span${c.words ? ' class="w"' : ""}>${c.label}</span>${range}<output></output></label>`;
@@ -111,7 +114,7 @@
     const fig = root.firstElementChild, $ = (q) => fig.querySelector(q);
     const svg = $("svg"), p = pen(def.view);
 
-    $(".ph").innerHTML = def.handles.map((h) => `<g class="hd" data-k="${h.k}" tabindex="0" role="button"><circle class="hit" r="21"/><circle class="hp" r="7.5"/><circle class="hv" r="7.5"/></g>`).join("");
+    $(".ph").innerHTML = (def.handles || []).map((h) => `<g class="hd" data-k="${h.k}" tabindex="0" role="button"><circle class="hit" r="21"/><circle class="hp" r="7.5"/><circle class="hv" r="7.5"/></g>`).join("");
     const hands = [...fig.querySelectorAll(".hd")];
 
     function draw() {
@@ -130,6 +133,7 @@
         g.setAttribute("aria-label", `${def.handles[i].label(s)}. Dùng phím mũi tên để di chuyển.`);
       });
       ctrls.forEach((c) => {
+        if (c.type === "act") return;
         if (c.type === "seg") return fig.querySelectorAll(`[data-seg="${c.id}"]`).forEach((b) => b.setAttribute("aria-pressed", s[c.id] === b.dataset.v));
         const r = $(`[data-r="${c.id}"]`);
         if (+r.value !== s[c.id]) r.value = s[c.id];
@@ -167,11 +171,12 @@
       cancelAnimationFrame(raf); touched(); s[id] = +e.target.value; draw();
     });
     fig.addEventListener("click", (e) => {
-      const seg = e.target.closest("[data-seg]"), play = e.target.closest("[data-play]");
+      const seg = e.target.closest("[data-seg]"), play = e.target.closest("[data-play]"), act = e.target.closest("[data-act]");
+      if (act) { touched(); ctrls.find((c) => c.id === act.dataset.act).run(s); }
       if (seg) { touched(); s[seg.dataset.seg] = seg.dataset.v; draw(); }
       if (play) {
         cancelAnimationFrame(raf); touched();
-        const id = play.dataset.play, from = s[id] >= 1 ? 1 : s[id], to = from >= 1 ? 0 : 1, ms = 2200 * Math.abs(to - from);
+        const id = play.dataset.play, from = s[id] >= 1 ? 1 : s[id], to = from >= 1 ? 0 : 1, ms = (ctrls.find((c) => c.id === id).ms || 2200) * Math.abs(to - from);
         if (still()) { s[id] = to; return draw(); }
         const t0 = performance.now();
         const tickf = (t) => {
@@ -191,7 +196,7 @@
   // Đăng ký hình; hình có topic thì cũng xuất hiện trong mục Mô phỏng của khối đó.
   function addFig(def) {
     window.FIGS.push(def);
-    if (def.topic && window.SIMS) window.SIMS.push({ id: def.id, title: def.title, grades: [def.grade], topic: def.topic, drag: true, mount(el) { el.innerHTML = '<div class="plot app"></div>'; mountFig(el.firstChild, def); } });
+    if (def.topic && window.SIMS) window.SIMS.push({ id: def.id, title: def.title, grades: [def.grade], topic: def.topic, subj: def.subj, les: def.les, drag: true, mount(el) { el.innerHTML = '<div class="plot app"></div>'; mountFig(el.firstChild, def); } });
   }
   window.FIGKIT = { mountFig, addFig, pen, tex, dec, eqv, plain, clamp, G, W, H };
 })();

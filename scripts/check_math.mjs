@@ -6,10 +6,15 @@ import { readFileSync } from "fs";
 const require = createRequire(import.meta.url);
 const ROOT = new URL("..", import.meta.url).pathname;
 const katex = require(ROOT + "public/vendor/katex/katex.min.js");
+globalThis.katex = katex; // mhchem gắn \\ce{} vào KaTeX (công thức hoá học của môn KHTN)
+new Function("require", "module", "exports", readFileSync(ROOT + "public/vendor/katex/mhchem.min.js", "utf8"))(() => katex, { exports: {} }, {});
 const { marked } = require(ROOT + "public/vendor/marked.min.js");
 const { fixTex } = require(ROOT + "public/js/mathtext.js");
-const bank = (await import(ROOT + "functions/_data/bank.js")).default;
-const exams = (await import(ROOT + "functions/_data/exams.js")).default;
+const load = async (f) => (await import(ROOT + "functions/" + f)).default;
+const khtnBank = await load("_data/bank_khtn.js"), khtnExams = await load("_data/exams_khtn.js");
+const bank = [...(await load("_data/bank.js")), ...khtnBank];
+const exams = [...(await load("_data/exams.js")), ...khtnExams];
+const { KHTN } = await import(ROOT + "functions/_grades.js");
 globalThis.window = {};
 new Function(readFileSync(ROOT + "public/js/formulas.js", "utf8"))();
 const KMACROS = { "\\raiz": "\\sqrt", "\\rox": "\\approx", "\\aprox": "\\approx", "\\can": "\\sqrt" };
@@ -36,7 +41,20 @@ for (const e of exams) e.sections.forEach((s, si) => s.questions.forEach((q, qi)
 }));
 (window.FORMULAS || []).forEach((c, ci) => c.items.forEach(([n, f], k) => { add(`formulas ${ci}.${k} name`, n); add(`formulas ${ci}.${k}`, f); }));
 
-let bad = 0;
+// Kiến thức từng bài môn KHTN; tên chương phải khớp danh sách trong _grades.js
+let wrong = 0;
+for (const g of [6, 7, 8, 9]) {
+  const chs = JSON.parse(readFileSync(ROOT + `public/kt/khtn/${g}.json`, "utf8"));
+  const names = JSON.stringify([...chs.map((c) => c.t), "Khác"]);
+  if (names !== JSON.stringify(KHTN[g].topics)) { wrong++; console.log(`- KHTN ${g}: tên chương không khớp _grades.js`); }
+  for (const c of chs) for (const l of c.ls) {
+    const w = `khtn ${g} bài ${l.n}`;
+    ["k", "e", "w"].forEach((k) => l[k].forEach((s, i) => add(`${w} ${k}${i}`, s)));
+    l.f.forEach(([n, f], i) => { add(`${w} f${i} name`, n); add(`${w} f${i}`, f); });
+  }
+}
+
+let bad = wrong;
 for (const [w, s] of items) {
   const { raw, errs } = check(s);
   if (!raw.length && !errs.length) continue;
