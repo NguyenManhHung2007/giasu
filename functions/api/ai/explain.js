@@ -24,7 +24,7 @@ export async function onRequestPost({ request, env }) {
   const text = await gemini(env, {
     system: tutorStyle(subj, grade) + gradeLine(grade, subj),
     prefer: mode === "hint" ? undefined : BEST_MODELS, // lời giải cần đúng: ưu tiên model mạnh nhất còn lượt
-    ...(thpt ? THPT_THINK : {}),
+    ...(thpt ? { ...THPT_THINK, timeout: 50e3 } : {}),
     prompt: `${task}\n\nĐề bài:\n${question}${opts}${ref}${b.studentAnswer ? `\n\nBài làm của học sinh:\n${String(b.studentAnswer).slice(0, 4000)}` : ""}`,
   }).catch((e) => ({ error: e.message }));
   if (text.error) return bad(text.error, 502);

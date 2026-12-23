@@ -71,6 +71,11 @@ function pdfViewer(f, title) {
 async function bindDocs(g, s = curSubj()) {
   const all = await loadLib(g, s);
   if (!document.getElementById("docs")) return;
+  if (!all.length) { // khối chưa có file nào: một dòng nói rõ, không bày các mục rỗng
+    document.querySelectorAll("#rg, .dfilter, #kf, #dl").forEach((x) => x.remove());
+    $("#dsum").textContent = `Kho PDF lớp ${g} đang được bổ sung. Trong lúc đó, mục Luyện đề đã có đề làm và chấm ngay trên web.`;
+    return;
+  }
   all.forEach((x) => x._q || (x._q = fold(x.t + " " + x.p)));
   const inReg = (x, r) => (r === "tl" ? x.r === "all" : x.r === r);
   let reg = (REGIONS.find(([r]) => all.some((x) => inReg(x, r))) || REGIONS[0])[0], kind = "", q = "", yr = "", prov = "";

@@ -41,10 +41,10 @@ export function autoGrade(q, ans) {
   }
   if (q.type === "tra_loi_ngan") {
     const ok = sameShort(a, q.answer);
-    return { score: ok ? 1 : 0, correct: ok, feedback: !a ? `Chưa trả lời. Đáp số đúng là ${q.answer}.` : ok ? "Chính xác!" : `Chưa đúng. Đáp số đúng là ${q.answer}.` };
+    return { score: ok ? 1 : 0, correct: ok, feedback: !a ? `Chưa trả lời. Đáp số đúng là ${q.answer}.` : ok ? "Chính xác!" : `Đáp số đúng là ${q.answer}.` };
   }
   const ok = !!a && a === normMCQ(q.answer);
-  return { score: ok ? 1 : 0, correct: ok, feedback: a ? (ok ? "Chính xác!" : `Chưa đúng. Đáp án đúng là ${normMCQ(q.answer)}.`) : "Chưa chọn đáp án." };
+  return { score: ok ? 1 : 0, correct: ok, feedback: a ? (ok ? "Chính xác!" : `Đáp án đúng là ${normMCQ(q.answer)}.`) : "Chưa chọn đáp án." };
 }
 // Đáp án có đúng kiểu của dạng câu không (dùng khi AI hoặc giáo viên soạn câu)
 export function badAnswer(q) {

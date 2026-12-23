@@ -1,6 +1,6 @@
-# Dạy Tốt – Web gia sư Toán và Khoa học tự nhiên 6–9
+# Dạy Tốt – Web gia sư Toán 6–12 và Khoa học tự nhiên 6–9
 
-Web gia sư cho giáo viên và học sinh lớp 6 đến 9, chạy trên **Cloudflare Pages** (miễn phí), dùng **Gemini** để chấm bài, giải thích, tạo bài tập.
+Web gia sư cho giáo viên và học sinh lớp 6 đến 12, chạy trên **Cloudflare Pages** (miễn phí), dùng **Gemini** để chấm bài, giải thích, tạo bài tập.
 
 ## Hai môn: Toán và Khoa học tự nhiên
 
@@ -8,6 +8,14 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 9, chạy trên **Clou
 - KHTN soạn theo mục lục SGK Kết nối tri thức với cuộc sống: 195 bài có tóm tắt kiến thức và câu tự kiểm tra (`#/khtn/<lớp>/<bài>`), 575 câu trong kho, 16 đề giữa kì, cuối kì, 19 mô phỏng (`khtnsims.js`). Nguồn và cách sửa: `data/khtn/README.md`.
 - Thư viện KHTN ở `public/tl/khtn/<lớp>/`: file tự soạn (dòng `"w":1` trong `index.json`, sinh bằng `scripts/khtn_pdf.mjs`) và 315 đề giữa kì, cuối kì của các trường, năm học 2023 – 2024 đến 2025 – 2026.
 - Danh sách chương của cả hai môn ở `functions/_grades.js`.
+
+## Toán cấp 3 (lớp 10, 11, 12)
+
+- Chỉ có môn Toán. Ngoài trắc nghiệm và tự luận còn hai dạng của đề tốt nghiệp THPT từ năm 2025: `dung_sai` (đáp án 4 ký tự, vd `DSSD`; đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm) và `tra_loi_ngan` (đáp án là một số, vd `2,5`). Luật chấm ở `functions/_qtype.js`, giao diện ở `public/js/qtypes.js`.
+- Kho câu và đề luyện nằm ở `data/thpt/*.py`. Mỗi câu có đoạn tính lại đáp số bằng sympy, sai một câu là dừng build. Sinh lại dữ liệu: `pip install sympy && python3 scripts/build_thpt.py`.
+- `functions/_mix.js` ghép đề mới từ kho câu theo cấu trúc 12 trắc nghiệm, 4 đúng/sai, 6 trả lời ngắn (id dạng `mix-tn-<seed>`, cùng seed ra cùng đề).
+- 18 mô phỏng ở `public/js/thptsims.js`; hình không gian đặt `orbit: true` để xoay được. Sổ công thức ở `public/js/formulas_thpt.js`.
+- Gemini phải bật `thinkingLevel: "high"` cho toán cấp 3 (`THPT_THINK` trong `functions/_lib.js`). Câu do AI tạo được giải lại độc lập, hai lần khác đáp số thì bỏ câu đó.
 
 ## Tính năng
 
@@ -23,7 +31,7 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 9, chạy trên **Clou
 - Làm bài được giao: trắc nghiệm, tự luận (gõ hoặc chụp ảnh), xin gợi ý, tự lưu nháp; xem kết quả, lời giải, nhờ AI giải thích chỗ sai.
 - Luyện tập không giới hạn theo chủ đề, “bài tương tự” do AI tạo.
 - Gia sư AI trò chuyện (gợi mở kiểu Socrates, gửi được ảnh đề bài).
-- Sổ tay công thức và 56 mô phỏng tương tác lớp 6–9 (37 Toán, 19 KHTN). Mô phỏng thanh trượt (canvas) ở `sims.js`, `sims2.js`; mô phỏng kéo điểm (SVG, có thử thách nhỏ) ở `dragsims.js` (Toán) và `khtnsims.js` (KHTN), dùng khung `dragfig.js`. Năm hình ở đầu trang chủ chọn trong danh sách `HERO` của `heroplot.js`.
+- Sổ tay công thức và 74 mô phỏng tương tác lớp 6–12 (55 Toán, 19 KHTN). Mô phỏng thanh trượt (canvas) ở `sims.js`, `sims2.js`; mô phỏng kéo điểm (SVG, có thử thách nhỏ) ở `dragsims.js` (Toán) và `khtnsims.js` (KHTN), dùng khung `dragfig.js`. Năm hình ở đầu trang chủ chọn trong danh sách `HERO` của `heroplot.js`.
 - Tạo hứng thú: XP, cấp độ, chuỗi ngày học 🔥, huy hiệu, bảng xếp hạng, pháo hoa khi làm tốt.
 
 ## Tài khoản, đăng ký và quản trị

@@ -23,12 +23,14 @@ function fixStr(s) {
     .replace(/^\s*(Chào em|Chào bạn|Xin chào)[,!.]\s*/i, "");
 }
 const badCmd = (s) => [...String(s).matchAll(/\\([a-zA-Z]+)/g)].map((m) => m[1]).find((c) => !OK.has(c));
-const RETHINK = /(Ơ,|từ từ|chờ (chút|đã)|khoan đã|sửa lại|nhầm|tính lại|xem lại|à không|hmm|wait)/i;
+// Phương án chỉ có công thức mà AI quên dấu $ thì thêm vào
+const wrap = (c) => (/\\[a-zA-Z]/.test(c) && !c.includes("$") && !/[À-ỹ]/.test(c) ? "$" + c.trim() + "$" : c);
+const RETHINK =/(Ơ,|từ từ|chờ (chút|đã)|khoan đã|sửa lại|nhầm|tính lại|xem lại|à không|hmm|wait)/i;
 
 export function checkQuestions(items) {
   const good = [], rejected = [];
   for (const q0 of Array.isArray(items) ? items : []) {
-    const q = { ...q0, question: fixStr(q0.question), solution: fixStr(q0.solution), answer: fixStr(q0.answer), choices: (q0.choices || []).map(fixStr) };
+    const q = { ...q0, question: fixStr(q0.question), solution: fixStr(q0.solution), answer: fixStr(q0.answer), choices: (q0.choices || []).map((c) => wrap(fixStr(c))) };
     let why = "";
     const all = [q.question, q.solution, q.answer, ...q.choices].join(" ");
     if (!q.question || !q.solution) why = "thiếu đề hoặc lời giải";

@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
     ? "\nVới học sinh: ưu tiên hỏi gợi mở và gợi ý từng bước để em tự nghĩ (phương pháp Socrates); chỉ đưa lời giải đầy đủ khi em đã thử hoặc xin rõ ràng. Nếu câu hỏi không liên quan học tập, nhẹ nhàng hướng em quay lại bài học."
     : "\nVới giáo viên: trả lời như trợ lý chuyên môn, có thể soạn đề, giáo án, nhận xét, ma trận đề.";
   try {
-    const text = await gemini(env, { system: tutorStyle(subj, grade) + gradeLine(grade, subj) + style, contents, temperature: 0.6, ...(isTHPT(grade) ? THPT_THINK : {}) });
+    const text = await gemini(env, { system: tutorStyle(subj, grade) + gradeLine(grade, subj) + style, contents, temperature: 0.6, ...(isTHPT(grade) ? { ...THPT_THINK, timeout: 50e3 } : {}) });
     return json({ text });
   } catch (e) {
     return bad(e.message, 502);

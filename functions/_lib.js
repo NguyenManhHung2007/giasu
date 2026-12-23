@@ -129,6 +129,8 @@ export const THPT_MODELS = ["gemini-4-helium", "gemini-3-flash-preview", "gemini
 // Mặc định Flash Lite trả lời gần như không suy nghĩ: thử 8 bài lớp 10–12 khó chỉ đúng 2–3 bài, bật mức "high" thì đúng cả 8.
 // Token suy nghĩ tính vào maxOutputTokens nên phải nới giới hạn, nếu không câu trả lời bị cắt.
 export const THPT_THINK = { level: "high", maxTokens: 40960, prefer: THPT_MODELS };
+// Soạn bài cấp 3: 3.5 Flash Lite xong trong 10–25 giây, 3 Flash 30–60 giây, Gemini 4 Helium 1–3 phút. Câu nào cũng được giải lại một lần độc lập để kiểm tra.
+export const THPT_WRITERS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-4-helium"];
 
 // Model Flash miễn phí chỉ có ~20 lượt/ngày: khi báo hết lượt thì nghỉ 10 phút rồi mới thử lại,
 // để mỗi lượt chấm bài không phải chờ một lần gọi hỏng trước khi lùi về Flash Lite.

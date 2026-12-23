@@ -384,7 +384,7 @@
   const RF = (x) => (Math.sqrt(Math.max(0, x)) * (4 - x)) / 2;
   const ramp = (k) => { const a = [233, 240, 253], b = [86, 134, 226], m = a.map((v, i) => Math.round(v + (b[i] - v) * clamp(k, 0, 1))); return `rgb(${m.join(",")})`; };
   addFig({
-    id: "revolve12", tab: "Khối tròn xoay", title: "Khối tròn xoay sinh ra khi quay hình phẳng", grade: 12, topic: "Nguyên hàm và tích phân", orbit: true,
+    id: "revolve12", tab: "Tròn xoay", title: "Khối tròn xoay sinh ra khi quay hình phẳng", grade: 12, topic: "Nguyên hàm và tích phân", orbit: true,
     view: { x0: -3.05, y1: 2.35, u: 61 }, bg: "none", step: 0.2,
     state: () => ({ t: 0.35, c: 3, yaw: 0.45, pit: 0.35 }),
     goal: () => `Quay đủ một vòng, rồi kéo lát cắt đến chỗ to nhất.`,

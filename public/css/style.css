@@ -847,7 +847,7 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
 .plot svg.orbit { cursor: grab; touch-action: pan-y; outline: none; border-radius: 8px; }
 .plot svg.orbit.drag { cursor: grabbing; }
 .plot svg.orbit:focus-visible { box-shadow: 0 0 0 2px var(--link); }
-.fig-hint { margin: 2px 0 6px; font-size: 13.5px; color: var(--muted); }
+.plot .fig p.fig-hint, .fig-hint { margin: 2px 0 6px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 .plot .wide { stroke-width: 3.4; }
 .plot .tg1 { stroke: var(--plot-1); stroke-width: 2; stroke-linejoin: round; }
 .plot .gd { stroke: var(--grid); stroke-width: 1.2; }
@@ -890,3 +890,5 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
 .md th, .md td { padding: 7px 12px; }
 .md th { white-space: nowrap; }
 @media (max-width: 640px) { .md th, .md td { padding: 6px 9px; } }
+.md th:first-child { white-space: normal; min-width: 5.5em; }
+.q .qh > b { flex: none; }
