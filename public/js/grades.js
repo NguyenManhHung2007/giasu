@@ -1,15 +1,28 @@
-/* Dạy Tốt Học Tốt – trang chủ, trang từng khối lớp 6–9 và thư viện đề thi, tài liệu (PDF lưu trên web). */
+/* Dạy Tốt Học Tốt – trang chủ, hai môn Toán và Khoa học tự nhiên, trang từng khối lớp 6–9 và thư viện đề thi, tài liệu (PDF lưu trên web). */
 "use strict";
 
 // Dữ liệu chủ đề lấy từ /api/grades (tĩnh, trình duyệt lưu đệm). Bản dự phòng nếu chưa tải được.
 window.GRADE_DATA = null;
 async function loadGrades() {
   if (window.GRADE_DATA) return window.GRADE_DATA;
-  try { window.GRADE_DATA = await (await fetch("/api/grades")).json(); } catch { window.GRADE_DATA = {}; }
+  try { window.GRADE_DATA = await (await fetch("/api/grades?v=2")).json(); } catch { window.GRADE_DATA = {}; }
   return window.GRADE_DATA;
 }
 const GRADE_LIST = [6, 7, 8, 9];
-const gInfo = (g) => (window.GRADE_DATA || {})[g] || { name: "Lớp " + g, tagline: "", topics: ["Khác"] };
+
+// ---------- Môn học ----------
+// Toán và Khoa học tự nhiên dùng chung mọi tính năng; môn đang xem nhớ trong trình duyệt.
+const SUBJ = {
+  toan: { name: "Toán", short: "Toán", path: "lop" },
+  khtn: { name: "Khoa học tự nhiên", short: "KHTN", path: "khtn" },
+};
+const subjOf = (x) => ((x && typeof x === "object" ? x.subj : x) === "khtn" ? "khtn" : "toan"); // dữ liệu cũ không ghi môn là Toán
+function curSubj() { return subjOf(localStorage.getItem("mon")); }
+function setSubj(s) { localStorage.setItem("mon", subjOf(s)); }
+const monLop = (g = curGrade(), s = curSubj()) => `${SUBJ[s].short} ${g}`; // "Toán 9", "KHTN 9"
+const gInfo = (g, s = curSubj()) => { const d = window.GRADE_DATA || {}; return (s === "khtn" ? d.khtn || {} : d)[g] || { name: "Lớp " + g, tagline: "", topics: ["Khác"] }; };
+// Link có data-mon: chuyển sang môn đó rồi mới mở trang (vd "Nên ôn thêm" một chương KHTN khi đang xem Toán)
+document.addEventListener("click", (e) => { const a = e.target.closest?.("[data-mon]"); if (a) setSubj(a.dataset.mon); }, true);
 
 // Khối đang xem: học sinh theo lớp của em; giáo viên tự chọn (nhớ trong trình duyệt).
 function curGrade() {
@@ -18,8 +31,8 @@ function curGrade() {
 }
 function setGrade(g) { localStorage.setItem("grade", g); }
 
-// ---------- Thư viện đề thi và tài liệu (file PDF lưu ngay trên web, /tl/<lớp>/...) ----------
-// Danh mục mỗi khối ở /tl/<lớp>/index.json, mỗi dòng: g lớp, k loại, r vùng (hcm/hn/tinh/all), p tỉnh, y năm học bắt đầu (0 = không rõ), t tên, f đường dẫn, n số trang, s MB.
+// ---------- Thư viện đề thi và tài liệu (file PDF lưu ngay trên web) ----------
+// Danh mục mỗi khối ở /tl/<lớp>/index.json (Toán) và /tl/khtn/<lớp>/index.json, mỗi dòng: g lớp, k loại, r vùng (hcm/hn/tinh/all), p tỉnh, y năm học bắt đầu (0 = không rõ), t tên, f đường dẫn, n số trang, s MB.
 const REGIONS = [["hcm", "TP.HCM"], ["hn", "Hà Nội"], ["tinh", "Tỉnh khác"], ["tl", "Tài liệu"]];
 const KINDS = {
   gk1: "Giữa học kì 1", ck1: "Cuối học kì 1", gk2: "Giữa học kì 2", ck2: "Cuối học kì 2", dc: "Đề cương ôn tập", ks: "Khảo sát chất lượng",
@@ -27,17 +40,18 @@ const KINDS = {
   sgk: "Sách giáo khoa, sách bài tập Kết nối tri thức", tlk: "Tài liệu theo sách Kết nối tri thức", tl: "Chuyên đề, tài liệu học tập", tl10: "Ôn thi vào lớp 10",
 };
 const LIB = {};
-async function loadLib(g) {
-  if (!LIB[g]) try { LIB[g] = await (await fetch(`/tl/${g}/index.json`)).json(); } catch { LIB[g] = []; }
-  return LIB[g];
+async function loadLib(g, s = curSubj()) {
+  const k = (s === "khtn" ? "khtn/" : "") + g;
+  if (!LIB[k]) try { LIB[k] = await (await fetch(`/tl/${k}/index.json`)).json(); } catch { LIB[k] = []; }
+  return LIB[k];
 }
 // Bỏ dấu để tìm "le quy don" vẫn ra "Lê Quý Đôn"
 const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 const yearLabel = (y) => `${y} – ${y + 1}`;
-function docsHTML(g) {
-  return `<div class="card docs" id="docs"><h2>Đề thi và tài liệu Toán ${g}</h2>
+function docsHTML(g, s = curSubj()) {
+  return `<div class="card docs" id="docs"><h2>Đề thi và tài liệu ${monLop(g, s)}</h2>
     <p class="small muted" style="margin-top:-6px" id="dsum">Bấm Xem để mở đề ngay trên web, hoặc Tải về để in.</p>
-    <div class="tabs" id="rg">${REGIONS.map(([k, t]) => `<button data-r="${k}" class="${k === "hcm" ? "on" : ""}">${t}<small class="cnt"></small></button>`).join("")}</div>
+    <div class="tabs" id="rg">${REGIONS.map(([k, t]) => `<button data-r="${k}" >${t}<small class="cnt"></small></button>`).join("")}</div>
     <div class="dfilter"><input type="search" id="dq" placeholder="Tìm tên trường, xã, phường, tỉnh…" aria-label="Tìm file"><select id="dy" aria-label="Năm học"></select><select id="dp" aria-label="Tỉnh, thành phố" hidden></select></div>
     <div class="chips" id="kf"></div><div id="dl"><div class="muted small">Đang tải…</div></div></div>`;
 }
@@ -50,19 +64,19 @@ function pdfViewer(f, title) {
   d.querySelector("#pdfx").onclick = close;
   d.onclick = (e) => { if (e.target === d) close(); };
 }
-async function bindDocs(g) {
-  const all = await loadLib(g);
+async function bindDocs(g, s = curSubj()) {
+  const all = await loadLib(g, s);
   if (!document.getElementById("docs")) return;
   all.forEach((x) => x._q || (x._q = fold(x.t + " " + x.p)));
   const inReg = (x, r) => (r === "tl" ? x.r === "all" : x.r === r);
-  let reg = "hcm", kind = "", q = "", yr = "", prov = "";
+  let reg = (REGIONS.find(([r]) => all.some((x) => inReg(x, r))) || REGIONS[0])[0], kind = "", q = "", yr = "", prov = "";
   const more = {}; // số file đang hiện ở từng loại
   const STEP = 6;
   const mobile = matchMedia("(max-width: 700px)").matches;
   // Giáo viên đã đăng nhập: thêm nút "Giao đề" (không áp dụng cho sách giáo khoa)
   const canAssign = state.me?.role === "teacher" && typeof window.giaoDe === "function";
   $("#dsum").textContent = `${all.length.toLocaleString("vi-VN")} file PDF. Bấm Xem để mở ngay trên web, hoặc Tải về để in.`;
-  $$("#rg button").forEach((b) => { const n = all.filter((x) => inReg(x, b.dataset.r)).length; b.querySelector(".cnt").textContent = n ? " " + n : ""; });
+  $$("#rg button").forEach((b) => { const n = all.filter((x) => inReg(x, b.dataset.r)).length; b.querySelector(".cnt").textContent = n ? " " + n : ""; b.classList.toggle("on", b.dataset.r === reg); b.hidden = !n && all.length > 0; });
   const fileRow = (x) => `
       <div class="file"><span class="fi">PDF</span><div class="fm"><b>${esc(x.t)}</b><small>${reg === "tinh" && x.p ? esc(x.p) + ", " : ""}${x.n} trang, ${String(x.s).replace(".", ",")} MB</small></div>
       <div class="fa">${canAssign && x.k !== "sgk" ? `<button class="btn sm ghost" data-gd="${x.f}" title="AI đọc đề, tách từng câu rồi mở trang Giao bài mới">Giao đề</button>` : ""}${mobile ? `<a class="btn sm ${canAssign ? "white" : "ghost"}" href="${x.f}" target="_blank" rel="noopener">Xem</a>` : `<button class="btn sm ${canAssign ? "white" : "ghost"}" data-v="${x.f}" data-t="${esc(x.t)}">Xem</button>`}<a class="btn sm white" href="${x.f}" download>Tải về</a></div></div>`;
@@ -95,7 +109,7 @@ async function bindDocs(g) {
       return `<h3 class="dk">${KINDS[k]} <small class="muted">${list.length}</small></h3><div class="files">${list.slice(0, n).map(fileRow).join("")}</div>${rest > 0 ? `<button class="btn sm ghost dmore" data-m="${k}">Xem thêm ${Math.min(rest, 20)} file (còn ${rest})</button>` : ""}`;
     }).join("");
     $$("#dl [data-v]").forEach((b) => (b.onclick = () => pdfViewer(b.dataset.v, b.dataset.t)));
-    $$("#dl [data-gd]").forEach((b) => (b.onclick = () => { const x = all.find((y) => y.f === b.dataset.gd); x && window.giaoDe({ f: x.f, t: x.t, n: x.n, g }); }));
+    $$("#dl [data-gd]").forEach((b) => (b.onclick = () => { const x = all.find((y) => y.f === b.dataset.gd); x && window.giaoDe({ f: x.f, t: x.t, n: x.n, g, s }); }));
     $$("#dl [data-m]").forEach((b) => (b.onclick = () => { const k = b.dataset.m; more[k] = lim(k) + 20; draw(); }));
   };
   const reset = () => { for (const k in more) delete more[k]; };
@@ -112,41 +126,44 @@ async function bindDocs(g) {
 const BRAND_MARK = `<span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3M3 21h18" stroke-width="1.6" opacity=".45"/><path d="M5 4c2.5 14 11.5 14 14 0"/></svg></span>`;
 
 // Bốn khối lớp: chữ số lớn, chia bằng đường kẻ, không dùng thẻ
-function gradeCardsHTML(link = (g) => `#/lop/${g}`) {
-  return `<nav class="gpick" aria-label="Chọn lớp">${GRADE_LIST.map((g) => {
-    const x = gInfo(g);
-    return `<a class="gp" href="${link(g)}"><b aria-hidden="true">${g}</b><strong>Toán lớp ${g}</strong><span>${esc(x.tagline)}</span><small>${x.topics.length - 1} chủ đề</small></a>`;
+function gradeCardsHTML(s = "toan") {
+  return `<nav class="gpick" aria-label="${SUBJ[s].name}, chọn lớp">${GRADE_LIST.map((g) => {
+    const x = gInfo(g, s);
+    return `<a class="gp" href="#/${SUBJ[s].path}/${g}"><b aria-hidden="true">${g}</b><strong>${SUBJ[s].short} lớp ${g}</strong><span>${esc(x.tagline)}</span><small>${x.topics.length - 1} ${s === "khtn" ? "chương" : "chủ đề"}</small></a>`;
   }).join("")}</nav>`;
 }
 
 // Trang một khối. inApp: đang đăng nhập (trong khung có menu).
-function gradePageHTML(g, inApp) {
-  const x = gInfo(g), T = state.me?.role === "teacher";
+function gradePageHTML(g, inApp, s = curSubj()) {
+  const x = gInfo(g, s), K = s === "khtn", T = state.me?.role === "teacher";
   const go = (h) => (inApp ? h : "#/dang-nhap");
-  return `<div class="gtitle"><div class="num" aria-hidden="true">${g}</div><div class="gtext"><h1>Toán lớp ${g}</h1><p>${esc(x.tagline)}</p>
-      <div class="row">${inApp && T && curGrade() !== g ? `<button class="btn ok auto" id="usegrade">Dạy khối ${g}</button>` : ""}<a class="btn auto" href="${go(`#/practice`)}" data-g="${g}">Luyện tập</a><a class="btn white auto" href="${go("#/exams")}" data-g="${g}">Luyện đề</a><a class="btn white auto" href="${go("#/formulas")}" data-g="${g}">Công thức</a><a class="btn white auto" href="#docs" id="todocs">Đề thi các tỉnh</a></div></div></div>
-    <div class="card"><h2>Chủ đề trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự SGK Kết nối tri thức với cuộc sống. Bấm một chủ đề để luyện tập${inApp ? "" : " (cần đăng nhập)"}.</p>
-      <ol class="topics">${x.topics.filter((t) => t !== "Khác").map((t, i) => `<li><a class="topic" href="${go("#/practice/" + encodeURIComponent(t))}" data-g="${g}"><span>${i + 1}</span>${esc(t)}</a></li>`).join("")}</ol></div>
-    ${docsHTML(g)}`;
+  return `<div class="gtitle"><div class="num" aria-hidden="true">${g}</div><div class="gtext"><h1>${SUBJ[s].name} lớp&nbsp;${g}</h1><p>${esc(x.tagline)}</p>
+      <div class="row">${inApp && T && curGrade() !== g ? `<button class="btn ok auto" id="usegrade">Dạy khối ${g}</button>` : ""}<a class="btn auto" href="${go(`#/practice`)}" data-g="${g}">Luyện tập</a><a class="btn white auto" href="${go("#/exams")}" data-g="${g}">Luyện đề</a>${K ? `<a class="btn white auto" href="#bai" id="tobai">Kiến thức từng bài</a>` : `<a class="btn white auto" href="${go("#/formulas")}" data-g="${g}">Công thức</a>`}<a class="btn white auto" href="#docs" id="todocs">${K ? "Đề thi, tài liệu" : "Đề thi các tỉnh"}</a></div></div></div>
+    ${K ? `<div class="card" id="bai"><h2>Các bài trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự SGK Kết nối tri thức với cuộc sống. Bấm một chương để xem các bài, bấm một bài để đọc kiến thức cần nhớ, công thức và ví dụ.</p><div id="ktl"><div class="muted small">Đang tải…</div></div></div>`
+    : `<div class="card"><h2>Chủ đề trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự SGK Kết nối tri thức với cuộc sống. Bấm một chủ đề để luyện tập${inApp ? "" : " (cần đăng nhập)"}.</p>
+      <ol class="topics">${x.topics.filter((t) => t !== "Khác").map((t, i) => `<li><a class="topic" href="${go("#/practice/" + encodeURIComponent(t))}" data-g="${g}"><span>${i + 1}</span>${esc(t)}</a></li>`).join("")}</ol></div>`}
+    ${docsHTML(g, s)}`;
 }
-function bindGradePage(g) {
-  bindDocs(g);
+function bindGradePage(g, s = curSubj()) {
+  bindDocs(g, s);
+  if (s === "khtn") bindLessons($("#ktl"), g);
+  $("#tobai") && ($("#tobai").onclick = (e) => { e.preventDefault(); $("#bai").scrollIntoView({ behavior: "smooth" }); });
   $("#todocs").onclick = (e) => { e.preventDefault(); $("#docs").scrollIntoView({ behavior: "smooth" }); };
   // Giáo viên bấm luyện tập/luyện đề ở khối nào thì chuyển sang khối đó
   $$("[data-g]").forEach((a) => a.addEventListener("click", () => { if (state.me?.role === "teacher") setGrade(g); }));
   $("#usegrade") && ($("#usegrade").onclick = () => { setGrade(g); route(); toast(`Đã chuyển sang khối ${g}`); });
 }
 
-// Trong ứng dụng: #/lop (chọn khối) hoặc #/lop/N
-async function gradesPage(g) {
+// Trong ứng dụng: #/lop (chọn môn, khối), #/lop/N (Toán) hoặc #/khtn/N (Khoa học tự nhiên)
+async function gradesPage(g, s = curSubj()) {
   await loadGrades();
   g = +g;
   if (!GRADE_LIST.includes(g)) {
-    view().innerHTML = `<div class="top"><div><h1>Các khối lớp</h1><div class="top-sub">Khối đang dạy: <b>Lớp ${curGrade()}</b> (có thể đổi nhanh ở thanh bên trái)</div></div></div>${gradeCardsHTML()}`;
+    view().innerHTML = `<div class="top"><div><h1>Môn học và khối lớp</h1><div class="top-sub">Đang dạy: <b>${SUBJ[s].name} lớp ${curGrade()}</b> (đổi nhanh ở thanh bên trái)</div></div></div>${Object.keys(SUBJ).map((k) => `<h2 class="sec-title">${SUBJ[k].name}</h2>${gradeCardsHTML(k)}`).join("")}`;
     return;
   }
-  view().innerHTML = `<div class="top no-print"><a href="#/lop" class="btn white sm">← Các khối lớp</a></div>${gradePageHTML(g, true)}`;
-  bindGradePage(g);
+  view().innerHTML = `<div class="top no-print"><a href="#/lop" class="btn white sm">Môn học và khối lớp</a></div>${gradePageHTML(g, true, s)}`;
+  bindGradePage(g, s);
 }
 
 // ---------- Trang chủ công khai (chưa đăng nhập) ----------
@@ -165,12 +182,18 @@ const TUTOR_CONTACT = `<section class="tutor" id="lien-he" aria-labelledby="tuto
 async function publicPage() {
   await loadGrades();
   const [page, a, b] = location.hash.slice(2).split("/");
+  const mon = page === "khtn" ? "khtn" : "toan", onGrade = (page === "lop" || page === "khtn") && GRADE_LIST.includes(+a);
+  if (onGrade) setSubj(mon);
   const AUTH_PAGES = ["dang-nhap", "dang-ky", "quen-mat-khau"];
-  const header = `<header class="pubtop"><a href="#/" class="brand">${BRAND_MARK}<div>Dạy Tốt Học Tốt<small>Toán THCS lớp 6–9</small></div></a><nav aria-label="Các lớp">${GRADE_LIST.map((g) => `<a href="#/lop/${g}" class="${page === "lop" && +a === g ? "on" : ""}">Lớp ${g}</a>`).join("")}</nav>${AUTH_PAGES.includes(page) ? "" : `<div class="pub-auth"><a class="reg-link" href="#/dang-ky">Đăng ký</a><a class="btn sm login-btn" href="#/dang-nhap">Đăng nhập</a></div>`}</header>`;
-  const foot = `<footer class="pubfoot">Dạy Tốt Học Tốt. Toán THCS theo SGK Kết nối tri thức với cuộc sống.</footer>`;
-  if (page === "lop" && GRADE_LIST.includes(+a)) {
-    $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain">${gradePageHTML(+a, false)}</main>${foot}</div>`;
-    bindGradePage(+a);
+  const header = `<header class="pubtop"><a href="#/" class="brand">${BRAND_MARK}<div>Dạy Tốt Học Tốt<small>Toán và KHTN lớp 6–9</small></div></a>${onGrade
+    ? `<div class="msw" role="group" aria-label="Môn học">${Object.keys(SUBJ).map((k) => `<a href="#/${SUBJ[k].path}/${+a}" class="${k === mon ? "on" : ""}"${k === mon ? ' aria-current="true"' : ""}>${SUBJ[k].short}</a>`).join("")}</div><nav aria-label="Các lớp">${GRADE_LIST.map((g) => `<a href="#/${SUBJ[mon].path}/${g}" class="${+a === g ? "on" : ""}">Lớp ${g}</a>`).join("")}</nav>`
+    : `<nav class="mons" aria-label="Môn học"><a href="#/toan">Toán</a><a href="#/khtn">Khoa học tự nhiên</a></nav>`}${AUTH_PAGES.includes(page) ? "" : `<div class="pub-auth"><a class="reg-link" href="#/dang-ky">Đăng ký</a><a class="btn sm login-btn" href="#/dang-nhap">Đăng nhập</a></div>`}</header>`;
+  const foot = `<footer class="pubfoot">Dạy Tốt Học Tốt. Toán và Khoa học tự nhiên THCS theo SGK Kết nối tri thức với cuộc sống.</footer>`;
+  if (onGrade) {
+    const lesson = mon === "khtn" && +b;
+    $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain">${lesson ? '<div id="les"></div>' : gradePageHTML(+a, false, mon)}</main>${foot}</div>`;
+    if (lesson) await lessonView($("#les"), +a, +b, false);
+    else bindGradePage(+a, mon);
     return scrollTo(0, 0);
   }
   if (AUTH_PAGES.includes(page)) {
@@ -182,20 +205,20 @@ async function publicPage() {
     <main class="pubmain">
     <section class="hero">
       <div>
-        <h1>Học Toán cho hiểu,<br> làm bài cho chắc.</h1>
-        <p>Bài tập theo từng bài trong SGK Kết nối tri thức lớp&nbsp;6 đến lớp&nbsp;9, đề thi thật của nhiều trường, mô phỏng để thấy hình và đồ thị thay đổi. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
-        <div class="hero-cta"><a class="btn" href="#/dang-ky">Tạo tài khoản miễn phí</a><a class="btn white" href="#/dang-nhap">Đăng nhập</a><a href="#/lop/9">Xem Toán 9</a></div>
+        <h1>Công thức từ đâu ra?<br> Kéo hình là thấy.</h1>
+        <p>Web có ${(window.SIMS || []).length} mô phỏng Toán và Khoa học tự nhiên lớp&nbsp;6 đến lớp&nbsp;9, kèm bài tập theo từng bài trong SGK Kết nối tri thức và đề thi thật của nhiều trường. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
+        <div class="hero-cta"><a class="btn" href="#/dang-ky">Tạo tài khoản miễn phí</a><a class="btn white" href="#/dang-nhap">Đăng nhập</a></div>
+        <p class="hero-see">Xem trước <a href="#/lop/9">Toán 9</a> hoặc <a href="#/khtn/9">KHTN 9</a></p>
         <p class="hero-tutor">Cần gia sư Toán, Lý, Tin? <a href="#lien-he" id="tolh">Liên hệ với mình</a></p>
       </div>
       ${window.heroPlotHTML ? heroPlotHTML() : ""}
     </section>
-      <h2 class="sec-title">Chọn lớp</h2>
-      ${gradeCardsHTML()}
+      ${Object.keys(SUBJ).map((k) => `<h2 class="sec-title" id="mon-${k}">${SUBJ[k].name}</h2>${gradeCardsHTML(k)}`).join("")}
       <div class="who">
         <section><h2>Học sinh</h2><ul>
           <li>Luyện tập theo từng chủ đề trong SGK, bí thì xin gợi ý.</li>
           <li>Luyện đề có bấm giờ, làm ra giấy rồi chụp ảnh nộp.</li>
-          <li>Kéo điểm, đổi hệ số trong mô phỏng để thấy đồ thị và hình thay đổi.</li>
+          <li>Xem mô phỏng theo từng chương, từ chuyển thể của nước lớp 6 đến đường tròn, thấu kính lớp 9.</li>
           <li>Hỏi gia sư AI, gửi kèm ảnh đề bài.</li>
         </ul></section>
         <section><h2>Thầy cô</h2><ul>
@@ -209,5 +232,7 @@ async function publicPage() {
     </main>${foot}</div>`;
   window.bindHeroPlot && bindHeroPlot();
   $("#tolh").onclick = (e) => { e.preventDefault(); $("#lien-he").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
-  scrollTo(0, 0);
+  // Mục Toán / Khoa học tự nhiên ở đầu trang: cuộn tới phần chọn lớp của môn đó
+  if (page === "toan" || page === "khtn") $("#mon-" + page).scrollIntoView();
+  else scrollTo(0, 0);
 }

@@ -1,6 +1,8 @@
 # Mỗi lần sửa code hoặc dữ liệu: kiểm tra công thức không bao giờ hiện mã LaTeX thô.
 # - test_mathtext: bộ sửa công thức (public/js/mathtext.js) xử lý đúng các kiểu chữ AI hay viết sai
 # - check_math: rà toàn bộ kho câu, đề Luyện đề, sổ công thức
+# - test_dragsims: mô phỏng kéo thả không ra số hỏng, tính chất toán học luôn đúng
+# - build_khtn: file nguồn KHTN đúng cách viết và đã build lại sau khi sửa
 name: Kiểm tra công thức
 on:
   push:
@@ -15,3 +17,5 @@ jobs:
           node-version: 22
       - run: node scripts/test_mathtext.mjs
       - run: node scripts/check_math.mjs
+      - run: node scripts/test_dragsims.mjs
+      - run: python3 scripts/build_khtn.py && git diff --exit-code -- public/kt functions/_data

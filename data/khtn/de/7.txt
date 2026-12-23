@@ -1,0 +1,507 @@
+%% k7gk1 | 7 | Giữa kì 1: phương pháp học, nguyên tử, bảng tuần hoàn | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Bước đầu tiên trong tiến trình tìm hiểu tự nhiên là
++ đề xuất vấn đề cần tìm hiểu
+- viết báo cáo
+- thực hiện kế hoạch
+- đưa ra dự đoán
+= Quan sát, đặt câu hỏi, đề xuất vấn đề là bước đầu tiên.
+? Kĩ năng "dự báo" là
++ đưa ra điều có thể xảy ra dựa trên căn cứ khoa học
+- đo độ dài vật
+- xếp các vật thành nhóm
+- vẽ biểu đồ
+= Dự báo dựa vào quan sát, tri thức đã có.
+? Trong nguyên tử, hạt mang điện tích âm là
++ electron
+- proton
+- neutron
+- hạt nhân
+= Electron có điện tích −1.
+? Hạt nhân nguyên tử nhôm có 13 proton. Số electron của nguyên tử nhôm là
++ 13
+- 14
+- 27
+- 26
+= Số e bằng số p.
+? Lớp electron thứ nhất chứa tối đa
++ 2 electron
+- 8 electron
+- 18 electron
+- 1 electron
+= Lớp trong cùng tối đa 2 electron.
+? Khối lượng nguyên tử tập trung chủ yếu ở
++ hạt nhân
+- vỏ nguyên tử
+- electron lớp ngoài cùng
+- khoảng trống giữa hạt nhân và vỏ
+= Khối lượng electron rất nhỏ so với proton, neutron.
+? Nguyên tố hoá học là tập hợp các nguyên tử có cùng
++ số proton
+- số neutron
+- khối lượng
+- số lớp electron
+= Số proton đặc trưng cho nguyên tố.
+? Kí hiệu hoá học của nguyên tố iron là
++ Fe
+- I
+- Ir
+- F
+= Iron (sắt) có kí hiệu Fe.
+? Na, K, Ca lần lượt là kí hiệu của
++ sodium, potassium, calcium
+- nitrogen, potassium, carbon
+- sodium, phosphorus, calcium
+- neon, potassium, copper
+= Na: sodium; K: potassium; Ca: calcium.
+? Các nguyên tố trong cùng một chu kì có cùng
++ số lớp electron
+- số electron lớp ngoài cùng
+- số proton
+- tính chất hoá học
+= Chu kì là hàng ngang, cùng số lớp electron.
+? Bảng tuần hoàn hiện nay có bao nhiêu chu kì?
++ 7
+- 8
+- 3
+- 18
+= Có 7 chu kì.
+? Nguyên tử oxygen (8 proton) có số electron lớp ngoài cùng là
++ 6
+- 8
+- 2
+- 4
+= 8 electron xếp 2, 6.
+? Nguyên tố nào là phi kim?
++ Sulfur
+- Magnesium
+- Copper
+- Sodium
+= Sulfur (S) là phi kim; ba nguyên tố còn lại là kim loại.
+? Dụng cụ nào dùng để "nhìn" tín hiệu âm dưới dạng đồ thị?
++ Dao động kí
+- Đồng hồ bấm giây
+- Kính lúp
+- Lực kế
+= Dao động kí hiển thị đồ thị tín hiệu điện theo thời gian.
+? Hai nguyên tử thuộc cùng một nguyên tố khi có
++ 17p, 18n và 17p, 20n
+- 17p, 18n và 18p, 17n
+- 16p, 16n và 17p, 18n
+- 8p, 8n và 7p, 8n
+= Cùng số proton (17) thì cùng nguyên tố chlorine.
+? Nguyên tố ở nhóm VIIIA có đặc điểm
++ là khí hiếm, rất ít phản ứng hoá học
+- là kim loại hoạt động mạnh
+- có 1 electron lớp ngoài cùng
+- luôn tồn tại ở thể rắn
+= Khí hiếm có lớp electron ngoài cùng bền vững.
+% II. Tự luận (6,0 điểm)
+#1.5 Nguyên tử X có tổng số hạt là 34, trong đó số hạt mang điện nhiều hơn số hạt không mang điện là 10.
+a) Tính số proton, neutron, electron. | 1
+= p = e = 11, n = 12
+== $2p + n = 34$ và $2p - n = 10$. Cộng lại: $4p = 44$, $p = 11$.
+Suy ra $n = 34 - 22 = 12$, $e = 11$.
+b) Cho biết tên, kí hiệu của X. | 0.5
+= Sodium, Na
+== Nguyên tố có 11 proton là **sodium**, kí hiệu **Na**.
+#1.5 Nguyên tử của nguyên tố Y có các lớp electron 2, 8, 7.
+a) Xác định vị trí của Y trong bảng tuần hoàn. | 0.75
+= Ô 17, chu kì 3, nhóm VIIA
+== Tổng electron $2 + 8 + 7 = 17$ nên Y ở ô số 17. Có 3 lớp electron nên ở chu kì 3; 7 electron lớp ngoài cùng nên thuộc nhóm VIIA.
+b) Y là kim loại hay phi kim? Kể tên một nguyên tố có tính chất tương tự Y. | 0.75
+= Phi kim (chlorine); tương tự fluorine, bromine
+== Y là chlorine (Cl), một **phi kim**. Các nguyên tố cùng nhóm VIIA có tính chất tương tự: fluorine (F), bromine (Br), iodine (I).
+#1 Tính khối lượng gần đúng (theo amu) của nguyên tử phosphorus có 15 proton và 16 neutron. Nguyên tử này nặng gấp khoảng bao nhiêu lần nguyên tử carbon (12 amu)?
+= 31 amu; khoảng 2,6 lần
+== $m \approx 15 + 16 = 31$ (amu).
+$31 : 12 \approx 2{,}6$ (lần).
+#1 Viết kí hiệu hoá học của các nguyên tố: hydrogen, oxygen, nitrogen, aluminium, silver, copper, zinc, chlorine.
+= H, O, N, Al, Ag, Cu, Zn, Cl
+== Hydrogen: H; oxygen: O; nitrogen: N; aluminium: Al; silver: Ag; copper: Cu; zinc: Zn; chlorine: Cl.
+#1 Bạn Nam cho rằng cây trồng trong nhà cần tưới nước mỗi ngày mới sống được. Em hãy lập kế hoạch kiểm tra ý kiến của Nam.
+= Chuẩn bị các chậu cây giống nhau, tưới với tần suất khác nhau, giữ các điều kiện khác như nhau, theo dõi, so sánh.
+== - Chuẩn bị 3 chậu cây cùng loài, cùng kích thước, cùng loại đất, đặt cùng một chỗ.
+- Chậu 1 tưới mỗi ngày, chậu 2 tưới 3 ngày một lần, chậu 3 tưới 7 ngày một lần, mỗi lần lượng nước như nhau.
+- Theo dõi 3 đến 4 tuần, ghi chiều cao, số lá, tình trạng lá của từng chậu.
+- So sánh kết quả, rút ra kết luận về nhu cầu tưới nước của loài cây đó.
+%% k7ck1 | 7 | Cuối kì 1: phân tử, tốc độ, âm thanh | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Chất nào là đơn chất?
++ Khí hydrogen
+- Nước
+- Khí methane
+- Đường ăn
+= $\ce{H2}$ chỉ gồm một nguyên tố.
+? Khối lượng phân tử của $\ce{NH3}$ (N = 14, H = 1) là
++ 17 amu
+- 15 amu
+- 14 amu
+- 20 amu
+= $14 + 3 = 17$ (amu).
+? Khi tạo liên kết ion, nguyên tử kim loại thường
++ nhường electron
+- nhận electron
+- góp chung electron
+- nhường proton
+= Kim loại nhường electron tạo ion dương.
+? Hợp chất nào có liên kết ion?
++ $\ce{KCl}$
+- $\ce{H2O}$
+- $\ce{CO2}$
+- $\ce{CH4}$
+= K là kim loại, Cl là phi kim nên tạo liên kết ion.
+? Hoá trị của S trong $\ce{SO2}$ là
++ IV
+- II
+- VI
+- III
+= $a \cdot 1 = 2 \cdot 2$ nên $a = 4$.
+? Công thức hợp chất tạo bởi Mg (II) và nhóm OH (I) là
++ $\ce{Mg(OH)2}$
+- $\ce{MgOH}$
+- $\ce{Mg2OH}$
+- $\ce{Mg(OH)3}$
+= $x \cdot 2 = y \cdot 1$ nên $x : y = 1 : 2$.
+? Đổi 20 m/s ra km/h được
++ 72 km/h
+- 5,6 km/h
+- 20 km/h
+- 200 km/h
+= $20 \cdot 3{,}6 = 72$.
+? Một người chạy 400 m trong 80 s. Tốc độ của người đó là
++ 5 m/s
+- 0,2 m/s
+- 32 000 m/s
+- 480 m/s
+= $400 : 80 = 5$ (m/s).
+? Trên đồ thị quãng đường – thời gian, đoạn thẳng dốc hơn cho biết
++ vật chuyển động nhanh hơn
+- vật chuyển động chậm hơn
+- vật đứng yên
+- vật quay lại
+= Cùng thời gian, quãng đường đi được nhiều hơn.
+? Thiết bị bắn tốc độ được dùng để
++ đo tốc độ của phương tiện giao thông trên đường
+- đo khối lượng xe
+- đo độ ồn của xe
+- đo nhiệt độ mặt đường
+= Đây là thiết bị giám sát tốc độ.
+? Âm truyền nhanh nhất trong
++ thép
+- nước
+- không khí
+- chân không
+= Âm truyền trong chất rắn nhanh hơn chất lỏng, chất khí.
+? Đơn vị tần số là
++ Hz
+- dB
+- m/s
+- Pa
+= Héc (Hz) là số dao động trong 1 giây.
+? Âm có độ cao càng lớn khi
++ tần số dao động càng lớn
+- biên độ dao động càng lớn
+- âm truyền càng xa
+- môi trường càng đặc
+= Độ cao phụ thuộc tần số.
+? Vật nào phản xạ âm kém?
++ Tấm thảm len
+- Mặt gương
+- Tường gạch men
+- Tấm thép
+= Vật mềm, xốp hấp thụ âm nhiều.
+? Đơn vị đo độ to của âm là
++ đêxiben (dB)
+- héc (Hz)
+- jun (J)
+- niutơn (N)
+= Độ to tính theo đêxiben.
+? Biện pháp làm giảm ô nhiễm tiếng ồn ở khu dân cư gần đường tàu là
++ trồng nhiều cây xanh, xây tường chắn âm
+- bấm còi liên tục
+- mở hết cửa sổ
+- tăng tốc độ tàu
+= Cây xanh, tường chắn ngăn và hấp thụ âm.
+% II. Tự luận (6,0 điểm)
+#1.5 Lập công thức hoá học và tính khối lượng phân tử của các hợp chất sau (Al = 27, O = 16, Ca = 40, Cl = 35,5):
+a) Al (III) và O (II) | 0.75
+= $\ce{Al2O3}$, 102 amu
+== $x \cdot 3 = y \cdot 2$, $x : y = 2 : 3$: công thức $\ce{Al2O3}$.
+Khối lượng phân tử: $2 \cdot 27 + 3 \cdot 16 = 102$ (amu).
+b) Ca (II) và Cl (I) | 0.75
+= $\ce{CaCl2}$, 111 amu
+== $x \cdot 2 = y \cdot 1$, $x : y = 1 : 2$: công thức $\ce{CaCl2}$.
+Khối lượng phân tử: $40 + 2 \cdot 35{,}5 = 111$ (amu).
+#1 Tính phần trăm khối lượng của mỗi nguyên tố trong khí $\ce{SO3}$ (S = 32, O = 16).
+= S 40%, O 60%
+== $M_{\ce{SO3}} = 32 + 48 = 80$ (amu).
+$\%\text{S} = \dfrac{32}{80} \cdot 100\% = 40\%$; $\%\text{O} = 60\%$.
+#1.5 Một xe buýt xuất phát từ A lúc 6 giờ, đến B cách A 45 km lúc 7 giờ, dừng 30 phút rồi đi tiếp đến C cách B 30 km với tốc độ 40 km/h.
+a) Tính tốc độ của xe trên đoạn AB. | 0.5
+= 45 km/h
+== $v = 45 : 1 = 45$ (km/h).
+b) Xe đến C lúc mấy giờ? | 0.5
+= 8 giờ 15 phút
+== Xe rời B lúc 7 giờ 30 phút. Thời gian đi BC: $30 : 40 = 0{,}75$ (h) = 45 phút. Đến C lúc 8 giờ 15 phút.
+c) Mô tả đồ thị quãng đường – thời gian của xe tính từ A. | 0.5
+= Ba đoạn: nghiêng từ (0; 0) đến (1; 45); nằm ngang đến (1,5; 45); nghiêng đến (2,25; 75)
+== Đồ thị gồm ba đoạn thẳng nối (0; 0), (1; 45), (1,5; 45), (2,25; 75), với trục hoành là thời gian (h) tính từ 6 giờ, trục tung là quãng đường (km).
+#1 Một dây đàn dao động 660 lần trong 3 giây.
+a) Tính tần số dao động của dây đàn. | 0.5
+= 220 Hz
+== $f = 660 : 3 = 220$ (Hz).
+b) Muốn âm phát ra to hơn thì phải làm gì? Muốn âm cao hơn thì phải làm gì? | 0.5
+= To hơn: gảy mạnh hơn; cao hơn: căng dây hơn (hoặc bấm ngắn dây)
+== - Âm to hơn khi biên độ dao động lớn hơn: gảy dây mạnh hơn.
+- Âm cao hơn khi tần số lớn hơn: lên dây căng hơn hoặc bấm phím làm dây ngắn lại.
+#1 Một tàu đo độ sâu đáy biển phát siêu âm thẳng đứng xuống và nhận âm phản xạ sau 1,6 s. Tốc độ âm trong nước biển là 1 500 m/s. Tính độ sâu.
+= 1 200 m
+== Âm đi xuống đáy và quay lại trong 1,6 s: quãng đường $1\,500 \cdot 1{,}6 = 2\,400$ (m).
+Độ sâu: $2\,400 : 2 = 1\,200$ (m).
+%% k7gk2 | 7 | Giữa kì 2: ánh sáng, từ, trao đổi chất ở thực vật | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Góc phản xạ là góc giữa
++ tia phản xạ và pháp tuyến
+- tia phản xạ và mặt gương
+- tia tới và pháp tuyến
+- tia tới và tia phản xạ
+= Góc phản xạ tính từ pháp tuyến.
+? Ảnh ảo của vật qua gương phẳng
++ không hứng được trên màn chắn
+- hứng được trên màn chắn
+- lớn hơn vật
+- nhỏ hơn vật
+= Ảnh ảo chỉ nhìn thấy khi nhìn vào gương.
+? Vật cách gương phẳng 40 cm. Khoảng cách từ ảnh đến vật là
++ 80 cm
+- 40 cm
+- 20 cm
+- 160 cm
+= $2 \cdot 40 = 80$ (cm).
+? Phản xạ khuếch tán xảy ra ở
++ mặt tường nhám
+- gương phẳng
+- mặt nước yên lặng
+- tấm kính phẳng
+= Bề mặt gồ ghề làm tia phản xạ đi theo nhiều hướng.
+? Khi đưa hai cực Bắc của hai nam châm lại gần nhau thì chúng
++ đẩy nhau
+- hút nhau
+- không tương tác
+- vừa hút vừa đẩy
+= Cùng cực thì đẩy nhau.
+? Từ trường tồn tại xung quanh
++ nam châm và dòng điện
+- mọi vật
+- vật nhiễm điện đứng yên
+- chiếc thước gỗ
+= Nam châm, dòng điện đều tạo ra từ trường.
+? Bộ phận chính của la bàn là
++ kim nam châm quay tự do
+- lò xo
+- thấu kính
+- nhiệt kế
+= Kim nam châm chỉ hướng Bắc – Nam.
+? Nam châm điện mất từ tính khi
++ ngắt dòng điện
+- tăng dòng điện
+- tăng số vòng dây
+- đổi chiều dòng điện
+= Lõi sắt non chỉ có từ tính khi có dòng điện chạy qua ống dây.
+? Nguyên liệu của quang hợp là
++ nước và carbon dioxide
+- glucose và oxygen
+- nước và oxygen
+- tinh bột và oxygen
+= Lá dùng nước và $\ce{CO2}$ tạo glucose và $\ce{O2}$.
+? Hô hấp tế bào giải phóng ra
++ năng lượng, carbon dioxide, nước
+- oxygen, glucose
+- tinh bột, oxygen
+- diệp lục
+= Phân giải glucose tạo năng lượng.
+? Bón phân hợp lí cho cây là
++ đúng loại, đúng lúc, đúng cách, đúng lượng
+- càng nhiều phân càng tốt
+- chỉ bón phân đạm
+- bón khi đất khô nứt
+= Bón quá nhiều làm cây mất nước, ô nhiễm đất.
+? Vì sao khi trời nắng nóng đứng dưới bóng cây thấy mát?
++ Lá cây thoát hơi nước làm giảm nhiệt độ
+- Lá cây thải ra khí lạnh
+- Cây hút hết nhiệt của người
+- Cây thải $\ce{CO2}$ làm mát
+= Nước bay hơi thu nhiệt nên không khí xung quanh mát hơn.
+? Thí nghiệm bịt một phần lá bằng giấy đen nhằm chứng minh
++ ánh sáng cần cho quang hợp tạo tinh bột
+- nước cần cho quang hợp
+- lá thoát hơi nước
+- rễ hút nước
+= Phần bịt không có tinh bột, không chuyển màu với iodine.
+? Bảo quản rau quả tươi tại nhà tốt nhất bằng cách
++ để trong ngăn mát tủ lạnh
+- để ngăn đá
+- phơi nắng
+- ngâm trong nước nóng
+= Nhiệt độ thấp làm giảm hô hấp tế bào mà không làm hỏng tế bào.
+? Ở động vật trên cạn như chim, thú, cơ quan trao đổi khí là
++ phổi
+- mang
+- da
+- ống khí
+= Chim, thú, người trao đổi khí qua phổi.
+? Mạch rây vận chuyển
++ chất hữu cơ từ lá đến các bộ phận khác
+- nước từ rễ lên lá
+- chất khoáng từ đất lên lá
+- khí oxygen
+= Mạch gỗ vận chuyển nước, khoáng; mạch rây vận chuyển chất hữu cơ.
+% II. Tự luận (6,0 điểm)
+#1.5 Chiếu một tia sáng tới gương phẳng, tia tới hợp với mặt gương góc $30^\circ$.
+a) Vẽ hình và tính góc phản xạ. | 0.75
+= $60^\circ$
+== Pháp tuyến vuông góc với gương nên $i = 90^\circ - 30^\circ = 60^\circ$, góc phản xạ $i' = 60^\circ$.
+b) Tính góc giữa tia tới và tia phản xạ. | 0.75
+= $120^\circ$
+== Góc giữa hai tia bằng $i + i' = 120^\circ$.
+#1 Một người cao 1,6 m đứng trước gương phẳng treo thẳng đứng, cách gương 2 m. Ảnh của người đó cao bao nhiêu, cách người đó bao xa?
+= Cao 1,6 m; cách 4 m
+== Ảnh qua gương phẳng lớn bằng vật nên cao 1,6 m.
+Ảnh cách gương 2 m về phía sau nên cách người $2 + 2 = 4$ (m).
+#1 Nêu hai cách làm tăng lực từ của nam châm điện và kể hai ứng dụng của nam châm điện.
+= Tăng số vòng dây, tăng dòng điện; cần cẩu điện, chuông điện, loa.
+== - Tăng số vòng dây quấn quanh lõi sắt; tăng cường độ dòng điện chạy qua cuộn dây (thêm pin).
+- Ứng dụng: cần cẩu điện, chuông điện, loa điện, khoá điện từ, rơ le.
+#1.5 Viết phương trình dạng chữ của quang hợp và hô hấp tế bào. Hai quá trình này trái ngược nhau và liên quan với nhau thế nào?
+= Quang hợp: nước + carbon dioxide → glucose + oxygen; hô hấp: glucose + oxygen → carbon dioxide + nước + năng lượng. Sản phẩm quá trình này là nguyên liệu của quá trình kia.
+== - Quang hợp: Nước + Carbon dioxide → Glucose + Oxygen (có ánh sáng, diệp lục).
+- Hô hấp tế bào: Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP, nhiệt).
+- Trái ngược: quang hợp tổng hợp chất hữu cơ, tích trữ năng lượng; hô hấp phân giải chất hữu cơ, giải phóng năng lượng.
+- Liên quan: sản phẩm của quang hợp (glucose, oxygen) là nguyên liệu của hô hấp và ngược lại.
+#1 Vì sao vào buổi trưa hè nắng gắt không nên tưới nước cho cây?
+= Đất nóng, nước bay hơi nhanh tạo hơi nóng làm hại cây; rễ khó hút nước, giọt nước đọng lá dễ gây bỏng lá.
+== - Trưa nắng, mặt đất rất nóng, nước tưới bay hơi nhanh tạo hơi nóng làm cây bị héo, hỏng rễ.
+- Rễ đang hoạt động yếu, tưới lúc này cây hấp thụ ít, lãng phí nước.
+- Nên tưới vào sáng sớm hoặc chiều mát.
+%% k7ck2 | 7 | Cuối kì 2: sinh học cơ thể sinh vật | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Quá trình trao đổi chất ở sinh vật có vai trò
++ cung cấp năng lượng và vật liệu cho cơ thể
+- chỉ thải chất độc
+- chỉ hấp thụ nước
+- làm giảm kích thước cơ thể
+= Trao đổi chất cung cấp năng lượng, vật liệu xây dựng, thải chất cặn bã.
+? Yếu tố nào KHÔNG ảnh hưởng đến quang hợp?
++ Âm thanh
+- Ánh sáng
+- Nhiệt độ
+- Nồng độ $\ce{CO2}$
+= Ánh sáng, nhiệt độ, nước, $\ce{CO2}$ là yếu tố ảnh hưởng chính.
+? Côn trùng (châu chấu) trao đổi khí bằng
++ hệ thống ống khí
+- mang
+- phổi
+- da
+= Ống khí dẫn khí đến từng tế bào.
+? Phân tử nước có tính phân cực nên
++ hoà tan được nhiều chất
+- không hoà tan được chất nào
+- luôn ở thể rắn
+- có màu xanh
+= Nước là dung môi tốt cho nhiều chất trong cơ thể.
+? Cây trinh nữ cụp lá khi chạm vào là hiện tượng
++ cảm ứng
+- sinh trưởng
+- sinh sản
+- quang hợp
+= Đây là phản ứng của cây với kích thích cơ học.
+? Tập tính học được là
++ khỉ dùng gậy lấy chuối
+- ve sầu kêu vào mùa hè
+- nhện giăng tơ
+- chim di cư theo mùa
+= Khỉ học cách dùng dụng cụ; ba tập tính còn lại là bẩm sinh.
+? Mô phân sinh đỉnh giúp cây
++ dài ra
+- to ra theo chiều ngang
+- ra hoa
+- thoát hơi nước
+= Mô phân sinh đỉnh ở chồi và rễ giúp thân, rễ dài ra.
+? Giai đoạn nào trong vòng đời muỗi sống trong nước?
++ Trứng, bọ gậy, nhộng
+- Muỗi trưởng thành
+- Chỉ trứng
+- Chỉ nhộng
+= Ấu trùng và nhộng muỗi sống trong nước đọng.
+? Sinh sản vô tính bằng thân củ có ở
++ khoai tây
+- lúa
+- đậu xanh
+- ngô
+= Củ khoai tây là thân củ, mỗi mắt mọc thành cây mới.
+? Hoa lưỡng tính là hoa có
++ cả nhị và nhuỵ
+- chỉ nhị
+- chỉ nhuỵ
+- không có cánh hoa
+= Hoa bưởi, hoa li có cả nhị và nhuỵ.
+? Sinh vật có thụ tinh trong là
++ gà
+- ếch
+- cá chép
+- lươn
+= Gà thụ tinh trong cơ thể mẹ rồi đẻ trứng.
+? Động vật nào đẻ con, nuôi con bằng sữa?
++ Cá heo
+- Cá chép
+- Rắn hổ mang
+- Rùa
+= Cá heo là thú.
+? Người ta dùng ong mật thả vào vườn vải nhằm
++ tăng tỉ lệ đậu quả nhờ thụ phấn
+- diệt sâu
+- giảm số hoa
+- làm quả không hạt
+= Ong mang phấn hoa giữa các hoa.
+? Hormone trong cơ thể có vai trò
++ điều hoà sinh trưởng, phát triển, sinh sản
+- tạo năng lượng trực tiếp
+- vận chuyển oxygen
+- cấu tạo nên xương
+= Hormone điều hoà nhiều quá trình sống.
+? Bảo quản hạt giống trong thời gian dài tốt nhất là
++ phơi khô, cất nơi khô mát
+- ngâm nước
+- để nơi nóng ẩm
+- chôn trong đất ẩm
+= Hạt khô hô hấp rất yếu, không nảy mầm sớm.
+? Cơ thể thống nhất vì
++ các hoạt động sống liên quan chặt chẽ, ảnh hưởng lẫn nhau
+- mỗi cơ quan hoạt động riêng rẽ
+- tế bào không cần môi trường
+- cơ thể không chịu ảnh hưởng của môi trường
+= Tế bào, cơ thể, môi trường và các quá trình sống liên hệ với nhau.
+% II. Tự luận (6,0 điểm)
+#1.5 Nêu ba biện pháp vận dụng hiện tượng cảm ứng ở thực vật vào trồng trọt, mỗi biện pháp nói rõ dựa vào loại cảm ứng nào.
+= Làm giàn cho cây leo (hướng tiếp xúc); trồng nơi đủ sáng, xoay chậu (hướng sáng); tưới nước, bón phân quanh gốc để rễ lan (hướng nước, hướng hoá).
+== - Làm giàn cho bầu, bí, mướp: dựa vào **tính hướng tiếp xúc**, tua cuốn bám vào giàn.
+- Trồng cây nơi đủ ánh sáng, xoay chậu cây đều các phía: dựa vào **tính hướng sáng** để cây mọc đều, không cong.
+- Tưới nước, bón phân rải quanh gốc, xới đất: dựa vào **tính hướng nước, hướng hoá** để rễ lan rộng và sâu.
+#1.5 So sánh sinh sản vô tính và sinh sản hữu tính ở sinh vật: khái niệm, đặc điểm con sinh ra, ưu điểm.
+= Vô tính: không kết hợp giao tử, con giống mẹ, nhanh; hữu tính: có thụ tinh, con đa dạng, thích nghi tốt.
+== - Vô tính: không có sự kết hợp giữa giao tử đực và cái; con giống nhau và giống mẹ; tạo nhiều cá thể nhanh, thích hợp khi môi trường ổn định.
+- Hữu tính: có sự kết hợp giữa giao tử đực và giao tử cái (thụ tinh) tạo hợp tử; con mang đặc điểm cả bố và mẹ, đa dạng; thích nghi tốt khi môi trường thay đổi.
+#1 Vẽ hoặc mô tả vòng đời của ếch. Vì sao bảo vệ ao, ruộng nước giúp bảo vệ ếch?
+= Trứng → nòng nọc → nòng nọc mọc chân → ếch con → ếch trưởng thành; trứng và nòng nọc cần nước để phát triển.
+== Vòng đời: trứng (trong nước) → nòng nọc (thở bằng mang) → nòng nọc mọc chân, tiêu dần đuôi → ếch con → ếch trưởng thành (thở bằng phổi và da).
+Trứng, nòng nọc phát triển trong nước, nếu ao, ruộng ô nhiễm hoặc cạn nước thì chúng chết, số lượng ếch giảm.
+#1 Vì sao khi ngủ dậy hoặc sau khi vận động nhiều cần uống đủ nước? Một bạn nặng 42 kg cần khoảng bao nhiêu lít nước mỗi ngày (40 mL cho 1 kg)?
+= Bù nước mất qua hơi thở, mồ hôi; khoảng 1,68 L
+== Nước là dung môi vận chuyển chất, điều hoà thân nhiệt. Khi ngủ, cơ thể vẫn mất nước qua hơi thở, da; khi vận động mất nhiều nước qua mồ hôi nên phải uống bù.
+Lượng nước: $40 \cdot 42 = 1\,680$ (mL) $= 1{,}68$ (L).
+#1 Trong chăn nuôi, nêu hai biện pháp giúp vật nuôi sinh trưởng, phát triển tốt và giải thích.
+= Cho ăn đủ chất (đủ nguyên liệu, năng lượng); giữ ấm chuồng mùa đông (ít tốn năng lượng giữ nhiệt); tiêm phòng, chuồng sạch.
+== - Cho ăn đủ chất dinh dưỡng, phù hợp từng giai đoạn: cung cấp nguyên liệu, năng lượng cho cơ thể lớn lên.
+- Giữ chuồng ấm về mùa đông, thoáng mát về mùa hè: vật nuôi không phải tốn nhiều năng lượng để điều hoà thân nhiệt, chất dinh dưỡng dành cho sinh trưởng.
+- (Có thể nêu thêm: vệ sinh chuồng trại, tiêm phòng, cho tắm nắng.)

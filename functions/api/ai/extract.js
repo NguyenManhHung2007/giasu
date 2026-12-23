@@ -1,5 +1,5 @@
-import { json, bad, readBody, getSession, requireRole, gemini, TUTOR_STYLE, BEST_MODELS } from "../../_lib.js";
-import { GRADES, gradeOf } from "../../_grades.js";
+import { json, bad, readBody, getSession, requireRole, gemini, tutorStyle, BEST_MODELS } from "../../_lib.js";
+import { gradeOf, subjOf, topicsOf } from "../../_grades.js";
 
 /* Giáo viên tải lên file đề (PDF hoặc ảnh, nhiều trang) hoặc bấm "Giao đề" ở thư viện đề thi
    (trình duyệt đổi các trang PDF thành ảnh rồi gửi lên). Gemini đọc đề, tách từng câu hỏi
@@ -23,12 +23,13 @@ export async function onRequestPost({ request, env }) {
   const pages = cleanPages(b.pages);
   if (!pages.length) return bad("Chưa có file đề (PDF hoặc ảnh).");
   if (pages.reduce((n, p) => n + p.length, 0) > 20_000_000) return bad("File quá nặng, thầy cô bớt số trang hoặc chụp nhỏ hơn nhé.");
-  const grade = gradeOf(b.grade), TOPICS = GRADES[grade].topics;
+  const grade = gradeOf(b.grade), subj = subjOf(b), khtn = subj === "khtn", TOPICS = topicsOf(subj, grade);
   const name = String(b.name || "").replace(/\s+/g, " ").trim().slice(0, 150); // tên file đề trong thư viện (nếu có)
   const prompt =
-    `Đây là ${pages.length} trang (ảnh hoặc PDF) của một đề bài tập/kiểm tra Toán lớp ${grade}, đánh số trang theo thứ tự gửi, bắt đầu từ 1. ` +
+    `Đây là ${pages.length} trang (ảnh hoặc PDF) của một đề bài tập/kiểm tra ${khtn ? "Khoa học tự nhiên" : "Toán"} lớp ${grade}, đánh số trang theo thứ tự gửi, bắt đầu từ 1. ` +
     "Hãy đọc và tách TỪNG câu hỏi của đề thành một phần tử. Quy tắc:\n" +
     "- question: chép lại đề TRUNG THỰC, đầy đủ số liệu, không tự sửa đề. Mọi công thức viết LaTeX trong $...$ (dùng một dấu \\ trước lệnh, vd \\frac, \\sqrt). " +
+    (khtn ? "Công thức và phương trình hoá học viết $\\ce{...}$ (vd $\\ce{H2SO4}$, $\\ce{Fe + 2HCl -> FeCl2 + H2 ^}$). Câu đúng/sai nhiều ý hoặc câu ghép nối thì để type 'tu_luan', chép đủ các ý. " : "") +
     "Câu có nhiều ý a), b), c) thì giữ chung một câu: question PHẢI gồm cả đoạn dẫn chung đứng trước các ý (mô tả tình huống, số liệu), sau đó mỗi ý xuống một dòng bắt đầu bằng **a)**, **b)**... Không chép số thứ tự câu (\"Câu 1:\", \"Bài 2.\") vào đầu question.\n" +
     "- type: 'trac_nghiem' nếu có các phương án A, B, C, D; khi đó choices là 4 phương án (bỏ chữ 'A.' ở đầu), còn question chỉ là phần hỏi. Ngược lại 'tu_luan' và choices rỗng.\n" +
     "- File có thể kèm phần ĐÁP ÁN / HƯỚNG DẪN CHẤM / LỜI GIẢI (thường ở các trang cuối, hoặc bảng đáp án trắc nghiệm). KHÔNG tách phần đó thành câu hỏi. " +
@@ -45,7 +46,7 @@ export async function onRequestPost({ request, env }) {
     "Bỏ qua phần không phải câu hỏi (tiêu đề trường, ma trận đề, bảng đặc tả, thông tin học sinh, hướng dẫn chung, số điện thoại, quảng cáo). Giữ đúng thứ tự câu trong đề.";
   try {
     const { data: out, model } = await gemini(env, {
-      system: TUTOR_STYLE,
+      system: tutorStyle(subj),
       contents: [{ role: "user", parts: [...pages.map(toPart), { text: prompt }] }],
       temperature: 0.2,
       maxTokens: 32768,
@@ -73,7 +74,7 @@ export async function onRequestPost({ request, env }) {
       return {
         id: "f_" + stamp + i, question: q.question.trim(), type: q.type === "trac_nghiem" && q.choices?.length >= 2 ? "trac_nghiem" : "tu_luan",
         choices: q.type === "trac_nghiem" ? (q.choices || []).slice(0, 4) : [], answer: q.answer || "", solution: q.solution || "",
-        points: Math.max(0.25, Math.min(10, +q.points || 1)), topic: TOPICS.includes(q.topic) ? q.topic : "Khác", grade, difficulty: Math.max(1, Math.min(3, +q.difficulty || 1)),
+        points: Math.max(0.25, Math.min(10, +q.points || 1)), topic: TOPICS.includes(q.topic) ? q.topic : "Khác", grade, subj, difficulty: Math.max(1, Math.min(3, +q.difficulty || 1)),
         hasFigure: !!q.hasFigure, figureNote: q.hasFigure ? q.figureNote || "" : "",
         figurePage: q.hasFigure && q.figurePage >= 1 && q.figurePage <= pages.length ? q.figurePage : null,
         figureBox: q.hasFigure && box && box[2] > box[0] && box[3] > box[1] ? box : null,

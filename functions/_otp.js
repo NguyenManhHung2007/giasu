@@ -33,7 +33,7 @@ export async function startOtp(env, request, { purpose, email, name, data }) {
     purpose, email, name: name || prev?.name || "", data: data ?? prev?.data ?? null,
     code, tries: 0, sends: (live ? prev.sends : 0) + 1, lastSent: now, exp: now + TTL * 1000, createdAt: live ? prev.createdAt : now,
   };
-  const r = await sendMail(env, { to: email, ...otpMail(code, purpose, rec.name) });
+  const r = await sendMail(env, { to: email, make: (sender) => otpMail(code, purpose, rec.name, sender) });
   rec.sent = !!r.ok;
   if (!r.ok) rec.mailError = r.error;
   await env.DB.put(key, JSON.stringify(rec), { expirationTtl: TTL });

@@ -1,0 +1,514 @@
+@@ Mở đầu
+@ 1 | Nhận biết một số dụng cụ, hoá chất. Thuyết trình một vấn đề khoa học
+- Dụng cụ quang: **nguồn sáng**, bản bán trụ và bảng thép (đo góc), lăng kính, thấu kính, màn chắn, khe sáng. Dụng cụ điện từ: cuộn dây có hai đèn LED mắc ngược cực, **điện kế**, đồng hồ đo điện đa năng, dây dẫn. Dụng cụ thí nghiệm hoá học: phễu chiết, bình cầu, ống dẫn khí, lưới tản nhiệt.
+- Dụng cụ sinh học: kính hiển vi quan sát tiêu bản nhiễm sắc thể.
+- **Báo cáo khoa học** gồm: tiêu đề, tóm tắt, giới thiệu (mục đích, câu hỏi, giả thuyết), phương pháp, kết quả, thảo luận, kết luận, tài liệu tham khảo.
+- **Thuyết trình** một vấn đề khoa học: chuẩn bị báo cáo, làm bài trình chiếu hoặc poster, nói rõ ràng, ngắn gọn, trả lời câu hỏi.
+?1 Phễu chiết được dùng để
++ tách hai chất lỏng không hoà tan vào nhau
+- lọc chất rắn không tan khỏi chất lỏng
+- đo thể tích chất lỏng
+- đun nóng chất lỏng
+= Chất lỏng nặng hơn ở dưới được mở khoá cho chảy ra trước.
+?1 Trong bài báo cáo khoa học, phần nêu câu hỏi nghiên cứu và giả thuyết nằm ở
++ phần giới thiệu
+- phần kết luận
+- phần kết quả
+- phần tài liệu tham khảo
+= Phần giới thiệu nêu lí do, mục đích, câu hỏi và giả thuyết nghiên cứu.
+@@ Năng lượng cơ học
+@ 2 | Động năng. Thế năng
+- **Động năng** là năng lượng của vật do **chuyển động**; phụ thuộc khối lượng và tốc độ.
+- **Thế năng trọng trường** là năng lượng của vật ở **một độ cao** so với mốc chọn (thường là mặt đất); phụ thuộc trọng lượng và độ cao.
+- Đơn vị của động năng, thế năng là **jun (J)**.
+* Động năng :: $W_đ = \dfrac{1}{2} m v^2$ ($m$: kg, $v$: m/s)
+* Thế năng trọng trường :: $W_t = P \cdot h = 10\,m\,h$ ($P$: N, $h$: m)
+~ Ô tô 1 000 kg chạy 72 km/h = 20 m/s: $W_đ = \dfrac{1}{2} \cdot 1\,000 \cdot 20^2 = 200\,000$ J.
+! Tốc độ tăng gấp đôi thì động năng tăng gấp **bốn**. Nhớ đổi tốc độ ra m/s.
+?1 Một vật khối lượng 2 kg chuyển động với tốc độ 3 m/s. Động năng của vật là
++ 9 J
+- 6 J
+- 3 J
+- 18 J
+= $W_đ = \dfrac{1}{2} \cdot 2 \cdot 3^2 = 9$ (J).
+?1 Một quả dừa nặng 20 N ở độ cao 5 m so với mặt đất. Thế năng của quả dừa là
++ 100 J
+- 4 J
+- 1 000 J
+- 25 J
+= $W_t = P \cdot h = 20 \cdot 5 = 100$ (J).
+?2 Nếu tốc độ của xe tăng từ 30 km/h lên 60 km/h thì động năng
++ tăng gấp 4 lần
+- tăng gấp 2 lần
+- không đổi
+- tăng gấp 8 lần
+= Động năng tỉ lệ với bình phương tốc độ: $2^2 = 4$.
+#2 Một vận động viên nặng 60 kg chạy với tốc độ 27 km/h. Tính động năng của người đó. Nếu tốc độ giảm một nửa thì động năng còn bao nhiêu?
+= 1 687,5 J; còn 421,875 J
+== Đổi $27$ km/h $= 7{,}5$ m/s.
+$W_đ = \dfrac{1}{2} \cdot 60 \cdot 7{,}5^2 = 1\,687{,}5$ (J).
+Tốc độ giảm một nửa thì động năng giảm 4 lần: $1\,687{,}5 : 4 = 421{,}875$ (J).
+@ 3 | Cơ năng
+- **Cơ năng** của vật bằng tổng **động năng và thế năng** của vật.
+- Khi vật chuyển động trong trọng trường, động năng và thế năng **chuyển hoá qua lại**. Nếu bỏ qua ma sát, lực cản thì **cơ năng không đổi**; có ma sát thì một phần cơ năng biến thành **nhiệt năng**.
+* Cơ năng :: $W = W_đ + W_t = \dfrac{1}{2} m v^2 + P h$
+* Bảo toàn cơ năng (bỏ qua lực cản) :: $W_{đ1} + W_{t1} = W_{đ2} + W_{t2}$
+~ Con lắc: ở vị trí cao nhất thế năng lớn nhất, động năng bằng 0; ở vị trí thấp nhất động năng lớn nhất.
+?1 Khi quả bóng được ném thẳng lên cao, trong lúc đi lên (bỏ qua lực cản)
++ động năng giảm, thế năng tăng
+- động năng tăng, thế năng giảm
+- cả động năng và thế năng đều tăng
+- cả động năng và thế năng đều giảm
+= Tốc độ giảm nên động năng giảm, độ cao tăng nên thế năng tăng, tổng không đổi.
+?2 Một vật nặng 1 kg rơi tự do từ độ cao 5 m. Bỏ qua lực cản, tốc độ của vật ngay khi chạm đất là
++ 10 m/s
+- 5 m/s
+- 50 m/s
+- 7 m/s
+= Thế năng biến thành động năng: $10 \cdot 1 \cdot 5 = \dfrac{1}{2} \cdot 1 \cdot v^2$, suy ra $v^2 = 100$, $v = 10$ m/s.
+#3 Từ độ cao 3 m so với mặt đất, ném một vật khối lượng 0,5 kg với tốc độ 4 m/s. Bỏ qua lực cản. a) Tính cơ năng của vật. b) Tính tốc độ của vật ngay trước khi chạm đất.
+= a) 19 J; b) khoảng 8,7 m/s
+== a) $W_t = 10 \cdot 0{,}5 \cdot 3 = 15$ (J); $W_đ = \dfrac{1}{2} \cdot 0{,}5 \cdot 4^2 = 4$ (J).
+Cơ năng: $W = 15 + 4 = 19$ (J).
+b) Khi chạm đất thế năng bằng 0 nên động năng bằng cơ năng: $\dfrac{1}{2} \cdot 0{,}5 \cdot v^2 = 19$.
+$v^2 = 76$, suy ra $v = \sqrt{76} \approx 8{,}7$ (m/s).
+@ 4 | Công và công suất
+- **Công cơ học** có khi lực tác dụng vào vật và vật **dịch chuyển theo hướng của lực** (hoặc theo hướng có thành phần của lực).
+- **Công suất** cho biết tốc độ thực hiện công, bằng công thực hiện trong một đơn vị thời gian. Đơn vị **oát (W)**: 1 W = 1 J/s; 1 HP $\approx$ 746 W.
+* Công (lực cùng hướng dịch chuyển) :: $A = F \cdot s$
+* Công suất :: $\mathcal{P} = \dfrac{A}{t}$
+* Công suất của lực kéo vật chuyển động đều :: $\mathcal{P} = F \cdot v$
+~ Cần cẩu nâng thùng hàng 5 000 N lên cao 10 m trong 20 s: $A = 50\,000$ J, $\mathcal{P} = 2\,500$ W.
+! Vật đứng yên hoặc lực vuông góc với hướng dịch chuyển thì lực đó **không sinh công** (xách cặp đứng yên, xách cặp đi trên đường nằm ngang thì trọng lực không sinh công).
+?1 Dùng lực 50 N kéo vật đi 4 m theo hướng của lực. Công của lực là
++ 200 J
+- 12,5 J
+- 54 J
+- 800 J
+= $A = F \cdot s = 50 \cdot 4 = 200$ (J).
+?1 Trường hợp nào có công cơ học?
++ Người công nhân đẩy xe goòng chuyển động
+- Học sinh ngồi học bài
+- Quả nặng treo đứng yên trên dây
+- Người đứng yên giữ quả tạ trên cao
+= Có lực đẩy và xe dịch chuyển theo hướng của lực.
+?2 Một máy bơm có công suất 750 W hoạt động trong 10 phút. Công máy thực hiện là
++ 450 000 J
+- 7 500 J
+- 75 J
+- 45 000 J
+= $A = \mathcal{P} \cdot t = 750 \cdot 600 = 450\,000$ (J).
+#2 Hai người kéo gạch lên tầng cao 4 m. Người thứ nhất kéo 10 viên trong 50 s, người thứ hai kéo 15 viên trong 60 s. Mỗi viên gạch nặng 16 N. Ai làm việc khoẻ hơn?
+= Người thứ hai: 16 W > 12,8 W
+== Người thứ nhất: $A_1 = 10 \cdot 16 \cdot 4 = 640$ (J); $\mathcal{P}_1 = \dfrac{640}{50} = 12{,}8$ (W).
+Người thứ hai: $A_2 = 15 \cdot 16 \cdot 4 = 960$ (J); $\mathcal{P}_2 = \dfrac{960}{60} = 16$ (W).
+Công suất người thứ hai lớn hơn nên người thứ hai làm việc khoẻ hơn.
+@@ Ánh sáng
+@ 5 | Khúc xạ ánh sáng
+- **Khúc xạ ánh sáng** là hiện tượng tia sáng bị **gãy khúc** tại mặt phân cách khi truyền từ môi trường trong suốt này sang môi trường trong suốt khác.
+- Tia khúc xạ nằm trong mặt phẳng tới, ở phía bên kia pháp tuyến so với tia tới.
+- Với hai môi trường nhất định, tỉ số $\dfrac{\sin i}{\sin r}$ **không đổi**.
+- **Chiết suất tuyệt đối** cho biết tốc độ ánh sáng trong môi trường nhỏ hơn trong chân không bao nhiêu lần.
+* Định luật khúc xạ :: $\dfrac{\sin i}{\sin r} = n_{21} = \dfrac{n_2}{n_1}$, hay $n_1 \sin i = n_2 \sin r$
+* Chiết suất tuyệt đối :: $n = \dfrac{c}{v}$, với $c = 3 \cdot 10^8$ m/s
+~ Truyền từ không khí vào nước: góc khúc xạ nhỏ hơn góc tới; đáy hồ trông nông hơn thực tế, chiếc đũa cắm trong cốc nước trông như bị gãy.
+! Tia tới vuông góc với mặt phân cách ($i = 0$) thì truyền thẳng, không bị gãy khúc.
+?1 Khi tia sáng truyền từ không khí vào nước thì
++ góc khúc xạ nhỏ hơn góc tới
+- góc khúc xạ lớn hơn góc tới
+- góc khúc xạ bằng góc tới
+- tia sáng luôn truyền thẳng
+= Nước có chiết suất lớn hơn không khí nên $r < i$ (trừ khi $i = 0$).
+?2 Chiết suất của thuỷ tinh là 1,5. Tốc độ ánh sáng trong thuỷ tinh là
++ $2 \cdot 10^8$ m/s
+- $4{,}5 \cdot 10^8$ m/s
+- $3 \cdot 10^8$ m/s
+- $1{,}5 \cdot 10^8$ m/s
+= $v = \dfrac{c}{n} = \dfrac{3 \cdot 10^8}{1{,}5} = 2 \cdot 10^8$ (m/s).
+#2 Chiếu tia sáng từ không khí vào nước ($n = \dfrac{4}{3}$) với góc tới $45^\circ$. Tính góc khúc xạ.
+= $r \approx 32^\circ$
+== Áp dụng $\sin i = n \sin r$: $\sin r = \dfrac{\sin 45^\circ}{4/3} = \dfrac{0{,}707 \cdot 3}{4} \approx 0{,}530$.
+Suy ra $r \approx 32^\circ$.
+@ 6 | Phản xạ toàn phần
+- **Phản xạ toàn phần** là hiện tượng phản xạ **toàn bộ** tia sáng tới tại mặt phân cách giữa hai môi trường trong suốt.
+- Hai điều kiện: ánh sáng truyền từ môi trường **chiết suất lớn** sang môi trường **chiết suất nhỏ hơn** ($n_1 > n_2$) và góc tới $i \ge i_{th}$.
+- Ứng dụng: **sợi quang** (cáp quang, nội soi), kim cương lấp lánh, hiện tượng ảo ảnh trên đường nhựa ngày nắng.
+* Góc tới hạn :: $\sin i_{th} = \dfrac{n_2}{n_1}$ (với $n_1 > n_2$)
+~ Từ nước ($n = 1{,}33$) ra không khí: $\sin i_{th} = \dfrac{1}{1{,}33} \approx 0{,}752$, $i_{th} \approx 48{,}8^\circ$.
+?1 Phản xạ toàn phần có thể xảy ra khi ánh sáng truyền từ
++ thuỷ tinh ra không khí
+- không khí vào nước
+- không khí vào thuỷ tinh
+- nước vào thuỷ tinh
+= Phải truyền từ môi trường chiết suất lớn sang chiết suất nhỏ hơn.
+?2 Tia sáng truyền từ thuỷ tinh ($n = 1{,}5$) ra không khí. Góc tới hạn khoảng
++ $41{,}8^\circ$
+- $48{,}8^\circ$
+- $30^\circ$
+- $60^\circ$
+= $\sin i_{th} = \dfrac{1}{1{,}5} \approx 0{,}667$ nên $i_{th} \approx 41{,}8^\circ$.
+#2 Nêu nguyên tắc truyền ánh sáng trong sợi quang và một ứng dụng của sợi quang.
+= Ánh sáng phản xạ toàn phần liên tiếp trong lõi có chiết suất lớn hơn vỏ; dùng làm cáp quang truyền dữ liệu, nội soi trong y học.
+== - Sợi quang gồm lõi trong suốt có chiết suất lớn, bao quanh là lớp vỏ có chiết suất nhỏ hơn.
+- Ánh sáng đi vào một đầu, gặp mặt tiếp giáp lõi – vỏ với góc tới lớn hơn góc tới hạn nên phản xạ toàn phần nhiều lần, đi đến đầu kia mà ít bị mất mát.
+- Ứng dụng: cáp quang truyền Internet, truyền hình; dây nội soi dạ dày.
+@ 7 | Lăng kính
+- **Lăng kính** là khối trong suốt, đồng chất, thường có dạng lăng trụ tam giác; tia sáng đơn sắc truyền qua thường lệch về phía **đáy**.
+- **Ánh sáng trắng** qua lăng kính bị **tán sắc** thành dải màu: **đỏ, cam, vàng, lục, lam, chàm, tím**. Tia **đỏ lệch ít nhất**, tia **tím lệch nhiều nhất**.
+- Nguyên nhân: chiết suất của lăng kính khác nhau với ánh sáng màu khác nhau. Ứng dụng: giải thích **cầu vồng**, máy quang phổ.
+- **Màu sắc của vật**: vật có màu nào thì phản xạ mạnh ánh sáng màu đó và hấp thụ các màu khác. Vật màu trắng phản xạ mọi màu, vật màu đen hấp thụ hầu hết ánh sáng.
+~ Chiếu ánh sáng đỏ vào chiếc áo màu xanh lam trong phòng tối, áo trông gần như đen.
+?1 Khi chiếu ánh sáng trắng qua lăng kính, tia sáng bị lệch nhiều nhất là
++ tia tím
+- tia đỏ
+- tia vàng
+- tia lục
+= Chiết suất của lăng kính với ánh sáng tím lớn nhất nên tia tím lệch nhiều nhất.
+?2 Nhìn chiếc lá xanh dưới ánh sáng trắng thấy màu lục vì lá
++ phản xạ mạnh ánh sáng màu lục, hấp thụ các màu khác
+- hấp thụ ánh sáng màu lục
+- tự phát ra ánh sáng màu lục
+- phản xạ tất cả các màu
+= Vật có màu nào thì phản xạ mạnh ánh sáng màu đó.
+@ 8 | Thấu kính
+- **Thấu kính hội tụ** (phần rìa mỏng): biến chùm tia tới song song với trục chính thành chùm **hội tụ** tại tiêu điểm ảnh $F'$. **Thấu kính phân kì** (rìa dày): biến chùm tia song song thành chùm **phân kì**, đường kéo dài đi qua tiêu điểm.
+- Ba yếu tố: **quang tâm** $O$, **trục chính**, **tiêu điểm** $F$, $F'$; **tiêu cự** $f = OF = OF'$.
+- Ba tia đặc biệt qua thấu kính hội tụ: qua quang tâm $O$ thì truyền thẳng; song song trục chính thì ló ra qua $F'$; đi qua $F$ thì ló ra song song với trục chính.
+- Ảnh qua **hội tụ**: vật ngoài khoảng tiêu cự ($d > f$) cho **ảnh thật, ngược chiều**; vật trong khoảng tiêu cự ($d < f$) cho **ảnh ảo, cùng chiều, lớn hơn vật**. Qua **phân kì**: luôn cho **ảnh ảo, cùng chiều, nhỏ hơn vật**.
+* Công thức thấu kính (dùng để kiểm tra nhanh, ảnh thật) :: $\dfrac{1}{f} = \dfrac{1}{d} + \dfrac{1}{d'}$
+* Tỉ số độ cao :: $\dfrac{h'}{h} = \dfrac{d'}{d}$
+~ Vật cách thấu kính hội tụ 30 cm, $f = 20$ cm: ảnh thật cách thấu kính 60 cm, cao gấp đôi vật.
+! Trong bài trình bày lời giải nên dùng **tam giác đồng dạng** để tính, công thức chỉ để kiểm tra lại.
+?1 Vật đặt trong khoảng tiêu cự của thấu kính hội tụ cho ảnh
++ ảo, cùng chiều, lớn hơn vật
+- thật, ngược chiều, lớn hơn vật
+- ảo, cùng chiều, nhỏ hơn vật
+- thật, cùng chiều, bằng vật
+= $d < f$: ảnh ảo, lớn hơn vật, cùng chiều. Đây là cách dùng kính lúp.
+?1 Tia sáng song song với trục chính của thấu kính hội tụ cho tia ló
++ đi qua tiêu điểm $F'$
+- song song với trục chính
+- đi qua quang tâm
+- có đường kéo dài đi qua $F$
+= Đây là tia đặc biệt thứ hai.
+?2 Vật đặt cách thấu kính hội tụ 40 cm, tiêu cự 20 cm. Ảnh cách thấu kính
++ 40 cm
+- 20 cm
+- 60 cm
+- 80 cm
+= $\dfrac{1}{d'} = \dfrac{1}{20} - \dfrac{1}{40} = \dfrac{1}{40}$ nên $d' = 40$ cm. Vật ở $2f$ cho ảnh thật bằng vật, ở $2f$.
+#3 Vật sáng AB cao 2 cm đặt vuông góc với trục chính của thấu kính hội tụ tiêu cự 12 cm, cách thấu kính 18 cm. Dùng tam giác đồng dạng, tính khoảng cách từ ảnh đến thấu kính và chiều cao ảnh.
+= $d' = 36$ cm, $A'B' = 4$ cm (ảnh thật, ngược chiều)
+== Vì $d = 18 > f = 12$ nên ảnh A'B' là ảnh thật, ngược chiều.
+Hai tam giác OAB và OA'B' đồng dạng (góc nhọn chung tại O): $\dfrac{A'B'}{AB} = \dfrac{OA'}{OA} = \dfrac{d'}{18}$ (1)
+Tia tới song song với trục chính gặp thấu kính tại I, tia ló qua F'. Hai tam giác F'OI và F'A'B' đồng dạng: $\dfrac{A'B'}{OI} = \dfrac{F'A'}{F'O} = \dfrac{d' - 12}{12}$ (2), trong đó $OI = AB$.
+Từ (1) và (2): $\dfrac{d'}{18} = \dfrac{d' - 12}{12}$, suy ra $12d' = 18d' - 216$, $d' = 36$ (cm).
+Chiều cao ảnh: $A'B' = 2 \cdot \dfrac{36}{18} = 4$ (cm).
+@ 9 | Thực hành: Đo tiêu cự của thấu kính hội tụ
+- Phương pháp **Silbermann**: đặt vật và màn cách đều thấu kính, dịch chuyển đồng thời vật và màn cho đến khi ảnh **rõ nét, cao bằng vật**; khi đó $d = d' = 2f$.
+- Dụng cụ: nguồn sáng, khe hình chữ F, thấu kính hội tụ, màn chắn, giá quang học.
+* Tiêu cự đo được :: $f = \dfrac{d + d'}{4} = \dfrac{L}{4}$ ($L$: khoảng cách vật – màn khi ảnh bằng vật)
+?2 Khi ảnh rõ nét, cao bằng vật, khoảng cách từ vật đến màn là 48 cm. Tiêu cự thấu kính là
++ 12 cm
+- 24 cm
+- 48 cm
+- 16 cm
+= $f = 48 : 4 = 12$ (cm).
+@ 10 | Kính lúp. Bài tập thấu kính
+- **Kính lúp** là thấu kính hội tụ có **tiêu cự ngắn** (cỡ vài cm), dùng để quan sát vật nhỏ.
+- **Số bội giác** ghi trên vành kính, ví dụ 5x, cho biết ảnh lớn gấp bao nhiêu lần so với khi nhìn trực tiếp ở khoảng cách 25 cm.
+- Cách dùng: đặt vật **trong khoảng tiêu cự** của kính, điều chỉnh để thấy ảnh ảo rõ nét, lớn hơn vật.
+* Số bội giác của kính lúp :: $G = \dfrac{25}{f}$ ($f$ tính bằng cm)
+~ Kính lúp 5x có tiêu cự $25 : 5 = 5$ cm.
+?1 Kính lúp là
++ thấu kính hội tụ có tiêu cự ngắn
+- thấu kính phân kì có tiêu cự ngắn
+- thấu kính hội tụ có tiêu cự dài
+- gương phẳng
+= Kính lúp tạo ảnh ảo lớn hơn vật khi vật ở trong khoảng tiêu cự.
+?2 Kính lúp có số bội giác 2,5x thì tiêu cự là
++ 10 cm
+- 2,5 cm
+- 62,5 cm
+- 5 cm
+= $f = \dfrac{25}{2{,}5} = 10$ (cm).
+@@ Điện
+@ 11 | Điện trở. Định luật Ohm
+- **Điện trở** $R$ của đoạn dây dẫn cho biết mức độ **cản trở dòng điện**; đơn vị **ôm (Ω)**.
+- **Định luật Ohm**: cường độ dòng điện chạy qua đoạn dây dẫn **tỉ lệ thuận** với hiệu điện thế giữa hai đầu dây và **tỉ lệ nghịch** với điện trở của dây.
+- Điện trở của dây dẫn tỉ lệ thuận với chiều dài, tỉ lệ nghịch với tiết diện, phụ thuộc vật liệu (**điện trở suất** $\rho$).
+* Định luật Ohm :: $I = \dfrac{U}{R}$, suy ra $U = I R$, $R = \dfrac{U}{I}$
+* Điện trở của đoạn dây dẫn :: $R = \rho \dfrac{l}{S}$ ($l$: m, $S$: m², $\rho$: Ω·m)
+~ Dây đồng ($\rho = 1{,}7 \cdot 10^{-8}$ Ω·m) dài 100 m, tiết diện 1 mm²: $R = 1{,}7 \cdot 10^{-8} \cdot \dfrac{100}{10^{-6}} = 1{,}7$ Ω.
+! Đổi tiết diện: 1 mm² $= 10^{-6}$ m².
+?1 Hiệu điện thế 12 V đặt vào hai đầu điện trở 6 Ω. Cường độ dòng điện qua điện trở là
++ 2 A
+- 72 A
+- 0,5 A
+- 18 A
+= $I = \dfrac{12}{6} = 2$ (A).
+?2 Khi tăng chiều dài dây dẫn lên 3 lần và giữ nguyên tiết diện, vật liệu thì điện trở
++ tăng 3 lần
+- giảm 3 lần
+- tăng 9 lần
+- không đổi
+= Điện trở tỉ lệ thuận với chiều dài dây.
+?2 Đặt vào hai đầu dây dẫn hiệu điện thế 6 V thì dòng điện là 0,3 A. Nếu tăng hiệu điện thế thêm 4 V thì dòng điện là
++ 0,5 A
+- 0,7 A
+- 0,2 A
+- 1,2 A
+= $R = \dfrac{6}{0{,}3} = 20$ Ω; $I = \dfrac{10}{20} = 0{,}5$ (A).
+#2 Một dây nikelin có điện trở suất $0{,}4 \cdot 10^{-6}$ Ω·m, dài 5 m, tiết diện 0,2 mm². Tính điện trở của dây và cường độ dòng điện khi mắc dây vào hiệu điện thế 12 V.
+= 10 Ω; 1,2 A
+== Đổi $S = 0{,}2$ mm² $= 0{,}2 \cdot 10^{-6}$ m².
+$R = \rho \dfrac{l}{S} = 0{,}4 \cdot 10^{-6} \cdot \dfrac{5}{0{,}2 \cdot 10^{-6}} = 10$ (Ω).
+$I = \dfrac{U}{R} = \dfrac{12}{10} = 1{,}2$ (A).
+@ 12 | Đoạn mạch nối tiếp, song song
+- **Nối tiếp**: dòng điện có giá trị như nhau tại mọi điểm; hiệu điện thế hai đầu đoạn mạch bằng tổng hiệu điện thế trên từng điện trở.
+- **Song song**: hiệu điện thế hai đầu mỗi nhánh bằng nhau; cường độ dòng điện mạch chính bằng tổng cường độ dòng điện các nhánh.
+- Thiết bị điện trong nhà mắc **song song** để hoạt động độc lập, đúng hiệu điện thế định mức 220 V.
+* Nối tiếp :: $I = I_1 = I_2$; $\ U = U_1 + U_2$; $\ R_{tđ} = R_1 + R_2$
+* Song song :: $I = I_1 + I_2$; $\ U = U_1 = U_2$; $\ \dfrac{1}{R_{tđ}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$
+* Hai điện trở song song :: $R_{tđ} = \dfrac{R_1 R_2}{R_1 + R_2}$
+~ $R_1 = 6$ Ω, $R_2 = 12$ Ω: nối tiếp 18 Ω, song song 4 Ω.
+! Điện trở tương đương của mạch song song luôn **nhỏ hơn** mỗi điện trở thành phần.
+?1 Hai điện trở 10 Ω và 15 Ω mắc nối tiếp có điện trở tương đương
++ 25 Ω
+- 6 Ω
+- 5 Ω
+- 150 Ω
+= $R_{tđ} = 10 + 15 = 25$ (Ω).
+?2 Hai điện trở 10 Ω và 15 Ω mắc song song có điện trở tương đương
++ 6 Ω
+- 25 Ω
+- 12,5 Ω
+- 5 Ω
+= $R_{tđ} = \dfrac{10 \cdot 15}{10 + 15} = 6$ (Ω).
+?2 Vì sao các đèn trong nhà được mắc song song?
++ Mỗi đèn hoạt động độc lập và đúng hiệu điện thế 220 V
+- Để dòng điện qua các đèn bằng nhau
+- Để tiết kiệm dây dẫn
+- Để điện trở toàn mạch lớn hơn
+= Mắc song song thì một đèn hỏng, tắt không ảnh hưởng đèn khác, hiệu điện thế mỗi đèn đều bằng hiệu điện thế nguồn.
+#3 Cho mạch gồm $R_1 = 4$ Ω mắc nối tiếp với đoạn mạch gồm $R_2 = 6$ Ω và $R_3 = 12$ Ω mắc song song. Hiệu điện thế hai đầu mạch là 24 V. Tính điện trở tương đương và cường độ dòng điện qua mỗi điện trở.
+= $R_{tđ} = 8$ Ω; $I_1 = 3$ A, $I_2 = 2$ A, $I_3 = 1$ A
+== $R_{23} = \dfrac{6 \cdot 12}{6 + 12} = 4$ (Ω).
+$R_{tđ} = R_1 + R_{23} = 4 + 4 = 8$ (Ω).
+Cường độ dòng điện mạch chính: $I_1 = I = \dfrac{24}{8} = 3$ (A).
+Hiệu điện thế đoạn song song: $U_{23} = I \cdot R_{23} = 3 \cdot 4 = 12$ (V).
+$I_2 = \dfrac{12}{6} = 2$ (A); $I_3 = \dfrac{12}{12} = 1$ (A). Kiểm tra: $2 + 1 = 3$ (A).
+@ 13 | Năng lượng của dòng điện và công suất điện
+- Dòng điện có mang **năng lượng**: có thể chuyển hoá thành nhiệt năng, quang năng, cơ năng...
+- **Công suất điện** là năng lượng điện tiêu thụ trong một đơn vị thời gian. **Công suất định mức** ghi trên thiết bị là công suất khi thiết bị hoạt động đúng hiệu điện thế định mức.
+- Điện năng sử dụng đo bằng **công tơ điện**, đơn vị **kW·h**; 1 kW·h = 3 600 000 J (1 "số" điện).
+* Năng lượng điện :: $W = U I t$
+* Công suất điện :: $\mathcal{P} = \dfrac{W}{t} = U I = I^2 R = \dfrac{U^2}{R}$
+* Nhiệt lượng toả ra trên dây dẫn :: $Q = I^2 R t$ (J)
+~ Bóng đèn LED 220 V – 10 W dùng 8 giờ/ngày trong 30 ngày tiêu thụ $0{,}01 \cdot 240 = 2{,}4$ kW·h.
+?1 Trên bóng đèn ghi 220 V – 40 W. Số 40 W cho biết
++ công suất định mức của đèn khi mắc vào 220 V
+- hiệu điện thế định mức của đèn
+- cường độ dòng điện qua đèn
+- điện năng đèn tiêu thụ mỗi giờ là 40 kW·h
+= Số vôn là hiệu điện thế định mức, số oát là công suất định mức.
+?2 Một ấm điện 220 V – 1 100 W hoạt động đúng định mức. Cường độ dòng điện qua ấm là
++ 5 A
+- 0,2 A
+- 242 A
+- 2 A
+= $I = \dfrac{\mathcal{P}}{U} = \dfrac{1\,100}{220} = 5$ (A).
+?2 Một quạt điện 50 W dùng mỗi ngày 10 giờ. Điện năng tiêu thụ trong 30 ngày là
++ 15 kW·h
+- 1,5 kW·h
+- 150 kW·h
+- 500 kW·h
+= $0{,}05 \cdot 10 \cdot 30 = 15$ (kW·h).
+#3 Một bếp điện 220 V – 1 000 W dùng đúng định mức để đun 2 lít nước từ 25 °C đến sôi. Biết hiệu suất của bếp là 80%, nhiệt dung riêng của nước 4 200 J/(kg·K). Tính thời gian đun và điện năng tiêu thụ theo kW·h.
+= 787,5 s (khoảng 13 phút); khoảng 0,22 kW·h
+== Nhiệt lượng nước cần: $Q_i = m c \Delta t = 2 \cdot 4\,200 \cdot 75 = 630\,000$ (J).
+Nhiệt lượng bếp toả ra: $Q = \dfrac{Q_i}{H} = \dfrac{630\,000}{0{,}8} = 787\,500$ (J).
+Thời gian đun: $t = \dfrac{Q}{\mathcal{P}} = \dfrac{787\,500}{1\,000} = 787{,}5$ (s), khoảng 13 phút.
+Điện năng: $787\,500 : 3\,600\,000 \approx 0{,}22$ (kW·h).
+@@ Điện từ
+@ 14 | Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều
+- **Cảm ứng điện từ**: khi **số đường sức từ xuyên qua tiết diện cuộn dây dẫn kín biến thiên** (tăng hoặc giảm) thì trong cuộn dây xuất hiện **dòng điện cảm ứng**.
+- Cách tạo: di chuyển nam châm lại gần, ra xa cuộn dây; quay nam châm trước cuộn dây; quay cuộn dây trong từ trường; đóng, ngắt mạch nam châm điện.
+- Số đường sức từ xuyên qua đang **tăng** mà chuyển sang **giảm** (hoặc ngược lại) thì dòng điện cảm ứng **đổi chiều**. Dòng điện luân phiên đổi chiều là **dòng điện xoay chiều**.
+- **Máy phát điện xoay chiều** gồm **stator** (đứng yên) và **rotor** (quay): cho cuộn dây quay trong từ trường của nam châm hoặc ngược lại.
+! Nam châm đặt đứng yên trong cuộn dây thì **không** có dòng điện cảm ứng, dù từ trường rất mạnh.
+?1 Trường hợp nào có dòng điện cảm ứng trong cuộn dây kín?
++ Đưa nam châm lại gần cuộn dây
+- Đặt nam châm đứng yên trong cuộn dây
+- Đặt nam châm đứng yên cạnh cuộn dây
+- Cho cả nam châm và cuộn dây chuyển động cùng chiều, cùng tốc độ
+= Số đường sức từ xuyên qua cuộn dây phải biến thiên thì mới có dòng điện cảm ứng.
+?2 Dòng điện xoay chiều được tạo ra trong cuộn dây dẫn kín khi số đường sức từ xuyên qua cuộn dây
++ luân phiên tăng, giảm
+- luôn luôn tăng
+- luôn luôn giảm
+- không đổi
+= Tăng rồi giảm luân phiên làm dòng điện cảm ứng đổi chiều luân phiên.
+@ 15 | Tác dụng của dòng điện xoay chiều
+- Dòng điện xoay chiều có **tác dụng nhiệt, phát sáng, từ, sinh lí** như dòng điện một chiều.
+- **Tác dụng nhiệt**: bếp điện, ấm điện. **Phát sáng**: đèn sợi đốt, đèn LED (cần bộ chỉnh lưu). **Từ**: nam châm điện, loa, động cơ. **Sinh lí**: gây điện giật nguy hiểm.
+- Lưới điện Việt Nam: 220 V, tần số **50 Hz**.
+- An toàn điện: không chạm tay ướt vào thiết bị điện, ngắt nguồn trước khi sửa, dùng aptomat chống giật, tránh xa dây điện đứt.
+?1 Khi cho dòng điện xoay chiều chạy qua nam châm điện, thanh nam châm vĩnh cửu đặt gần nó sẽ
++ bị hút đẩy luân phiên nên dao động
+- luôn bị hút
+- luôn bị đẩy
+- đứng yên
+= Dòng điện đổi chiều liên tục nên cực của nam châm điện đổi liên tục.
+?2 Khi thấy người bị điện giật, việc cần làm đầu tiên là
++ ngắt nguồn điện hoặc dùng vật cách điện khô tách nạn nhân khỏi nguồn điện
+- chạm tay kéo nạn nhân ra ngay
+- dội nước lên nạn nhân
+- chạy đi gọi người rồi quay lại
+= Nếu chạm trực tiếp, người cứu cũng bị điện giật. Sau khi tách ra thì sơ cứu và gọi 115.
+@@ Năng lượng với cuộc sống
+@ 16 | Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch
+- Năng lượng của Trái Đất đến từ Mặt Trời (nguồn chính), địa nhiệt và lực hấp dẫn của Mặt Trăng, Mặt Trời (thuỷ triều). Năng lượng Mặt Trời làm không khí, nước chuyển động (gió, vòng tuần hoàn nước) và nuôi sống sinh vật (quang hợp).
+- **Năng lượng hoá thạch** (than đá, dầu mỏ, khí tự nhiên) hình thành từ xác sinh vật qua hàng triệu năm, thực chất là năng lượng Mặt Trời tích trữ.
+- Ưu điểm: tiện dùng, năng lượng lớn. Nhược điểm: **sẽ cạn kiệt**, khi cháy thải $\ce{CO2}$, $\ce{SO2}$, $\ce{NO_x}$, bụi gây ô nhiễm, hiệu ứng nhà kính, mưa acid.
+?1 Nguồn gốc chính của năng lượng trên Trái Đất là
++ Mặt Trời
+- Mặt Trăng
+- các ngôi sao xa
+- lực ma sát
+= Ánh sáng Mặt Trời nuôi sống sinh vật, tạo gió, mưa và cả năng lượng hoá thạch.
+?1 Nhược điểm lớn của nhiên liệu hoá thạch là
++ khi cháy thải ra khí nhà kính, gây ô nhiễm
+- không cháy được
+- không sử dụng được cho nhà máy điện
+- luôn có sẵn vô tận
+= Đốt nhiên liệu hoá thạch thải nhiều $\ce{CO2}$, góp phần làm Trái Đất nóng lên.
+@ 17 | Một số dạng năng lượng tái tạo
+- **Năng lượng mặt trời**: pin quang điện, bình nước nóng năng lượng mặt trời. **Năng lượng gió**: tuabin gió. **Năng lượng từ sóng biển, dòng sông (thuỷ điện)**, thuỷ triều.
+- Ưu điểm: không bị cạn kiệt, ít phát thải. Nhược điểm: phụ thuộc thời tiết, địa điểm, chi phí đầu tư ban đầu cao; thuỷ điện lớn ảnh hưởng hệ sinh thái.
+- Công suất điện mặt trời phụ thuộc cường độ bức xạ, diện tích tấm pin và hiệu suất.
+* Công suất điện của tấm pin :: $\mathcal{P} = H \cdot E \cdot S$ ($E$: công suất bức xạ trên 1 m²)
+~ Tấm pin 2 m², hiệu suất 20%, bức xạ 1 000 W/m² cho công suất $0{,}2 \cdot 1\,000 \cdot 2 = 400$ W.
+?2 Tấm pin mặt trời diện tích 5 m², hiệu suất 18%, nhận bức xạ 800 W/m². Công suất điện là
++ 720 W
+- 4 000 W
+- 144 W
+- 7 200 W
+= $\mathcal{P} = 0{,}18 \cdot 800 \cdot 5 = 720$ (W).
+?1 Dạng năng lượng nào là năng lượng tái tạo?
++ Năng lượng gió
+- Than đá
+- Dầu mỏ
+- Khí thiên nhiên
+= Gió luôn được bổ sung liên tục.
+@@ Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại
+@ 18 | Tính chất chung của kim loại
+- **Tính chất vật lí**: có **ánh kim**, **dẻo** (dát mỏng, kéo sợi; dẻo nhất là vàng), **dẫn điện** (tốt nhất là bạc, sau đó đồng, vàng, nhôm), **dẫn nhiệt**.
+- **Tính chất hoá học**: tác dụng với **oxygen** tạo oxide (trừ Ag, Au, Pt); tác dụng với phi kim khác (chlorine, sulfur) tạo muối; kim loại hoạt động mạnh (Na, K, Ca) tác dụng với **nước** ở nhiệt độ thường; tác dụng với **dung dịch acid** tạo muối và $\ce{H2}$; tác dụng với **dung dịch muối** của kim loại yếu hơn.
+- Một số ứng dụng: nhôm làm vỏ máy bay, dây cao thế; sắt thép trong xây dựng; vàng làm trang sức, vi mạch.
+* Tác dụng với oxygen :: $\ce{3Fe + 2O2 ->[t^o] Fe3O4}$; $\ce{4Al + 3O2 ->[t^o] 2Al2O3}$
+* Tác dụng với chlorine :: $\ce{2Fe + 3Cl2 ->[t^o] 2FeCl3}$
+* Tác dụng với nước :: $\ce{2Na + 2H2O -> 2NaOH + H2 ^}$
+* Tác dụng với acid :: $\ce{Zn + H2SO4 -> ZnSO4 + H2 ^}$
+* Tác dụng với muối :: $\ce{Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag v}$
+! Fe tác dụng với $\ce{HCl}$, $\ce{H2SO4}$ loãng tạo muối **iron(II)**, tác dụng với $\ce{Cl2}$ tạo **iron(III) chloride**.
+?1 Kim loại dẫn điện tốt nhất là
++ bạc (Ag)
+- đồng (Cu)
+- vàng (Au)
+- nhôm (Al)
+= Thứ tự dẫn điện giảm dần: Ag, Cu, Au, Al, Fe.
+?2 Đốt sắt trong khí chlorine thu được chất nào?
++ $\ce{FeCl3}$
+- $\ce{FeCl2}$
+- $\ce{Fe3O4}$
+- $\ce{FeCl}$
+= $\ce{2Fe + 3Cl2 ->[t^o] 2FeCl3}$.
+?2 Kim loại nào tác dụng với nước ngay ở nhiệt độ thường?
++ Na
+- Cu
+- Fe
+- Ag
+= Na, K, Ca phản ứng mạnh với nước ở nhiệt độ thường.
+#2 Hoà tan hoàn toàn 5,4 g Al trong dung dịch $\ce{HCl}$ dư. Viết PTHH và tính thể tích $\ce{H2}$ ở đkc (Al = 27).
+= 7,437 L
+== $\ce{2Al + 6HCl -> 2AlCl3 + 3H2 ^}$
+$n_{\ce{Al}} = \dfrac{5{,}4}{27} = 0{,}2$ (mol).
+Theo PTHH: $n_{\ce{H2}} = \dfrac{3}{2} n_{\ce{Al}} = 0{,}3$ (mol).
+$V_{\ce{H2}} = 0{,}3 \cdot 24{,}79 = 7{,}437$ (L).
+@ 19 | Dãy hoạt động hoá học
+- **Dãy hoạt động hoá học** (giảm dần): K, Na, Ca, Mg, Al, Zn, Fe, Pb, **H**, Cu, Ag, Au.
+- Ý nghĩa: (1) mức độ hoạt động giảm dần từ trái sang phải; (2) kim loại đứng trước Mg (K, Na, Ca) tác dụng với nước ở điều kiện thường; (3) kim loại đứng **trước H** tác dụng với dung dịch acid ($\ce{HCl}$, $\ce{H2SO4}$ loãng) giải phóng $\ce{H2}$; (4) kim loại đứng trước (từ Mg) **đẩy** kim loại đứng sau ra khỏi dung dịch muối.
+~ Mẹo nhớ: "Khi Nào Cần May Áo Záp Sắt Phải Hỏi Cửa Hàng Á Phi Âu".
+! Kim loại kiềm (K, Na) khi cho vào dung dịch muối thì phản ứng với **nước** trước, không đẩy kim loại khác ra.
+?1 Dãy kim loại sắp xếp theo mức độ hoạt động hoá học giảm dần là
++ K, Mg, Zn, Cu
+- Cu, Zn, Mg, K
+- Mg, K, Zn, Cu
+- Zn, K, Cu, Mg
+= Theo dãy: K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.
+?2 Kim loại nào đẩy được Cu ra khỏi dung dịch $\ce{CuSO4}$?
++ Zn
+- Ag
+- Au
+- Pt
+= Zn đứng trước Cu: $\ce{Zn + CuSO4 -> ZnSO4 + Cu}$.
+?2 Có ba kim loại Mg, Fe, Cu. Chỉ dùng dung dịch $\ce{HCl}$ có thể nhận ra kim loại nào ngay?
++ Cu vì không có hiện tượng
+- Fe vì không có hiện tượng
+- Mg vì không có hiện tượng
+- không nhận ra được kim loại nào
+= Cu không phản ứng với $\ce{HCl}$; Mg và Fe đều sủi bọt khí (Mg phản ứng mạnh hơn).
+#3 Nhúng một lá kẽm vào dung dịch chứa 0,02 mol $\ce{CuSO4}$ cho đến khi phản ứng xảy ra hoàn toàn. Khối lượng lá kẽm tăng hay giảm bao nhiêu gam? (Zn = 65, Cu = 64)
+= Giảm 0,02 g
+== $\ce{Zn + CuSO4 -> ZnSO4 + Cu}$
+Phản ứng hết 0,02 mol $\ce{CuSO4}$: Zn tan 0,02 mol, Cu sinh ra 0,02 mol bám vào lá kẽm.
+Khối lượng Zn tan: $0{,}02 \cdot 65 = 1{,}3$ (g). Khối lượng Cu bám: $0{,}02 \cdot 64 = 1{,}28$ (g).
+Khối lượng lá kẽm giảm $1{,}3 - 1{,}28 = 0{,}02$ (g).
+@ 20 | Tách kim loại và việc sử dụng hợp kim
+- **Tách kim loại** khỏi hợp chất (quặng): **điện phân nóng chảy** cho kim loại hoạt động mạnh (Na, Mg, Al); **nhiệt luyện** (dùng C, CO, $\ce{H2}$...) cho kim loại trung bình (Zn, Fe, Pb).
+- **Hợp kim** là hỗn hợp của một kim loại cơ bản với kim loại hoặc phi kim khác, thường **cứng và bền hơn** kim loại nguyên chất.
+- **Gang**: hợp kim của sắt với carbon (2 đến 5%) và một số nguyên tố, cứng, giòn. **Thép**: hàm lượng carbon dưới 2%, dẻo, cứng. **Inox**: thép chứa Cr, Ni, không gỉ. **Duralumin**: nhôm với Cu, Mg, Mn, nhẹ và bền.
+- **Luyện gang** trong lò cao: khử oxide sắt bằng CO ở nhiệt độ cao. **Luyện thép**: oxi hoá bớt C và tạp chất trong gang.
+* Điện phân nóng chảy aluminium oxide :: $\ce{2Al2O3 ->[\text{điện phân nóng chảy}][\text{cryolite}] 4Al + 3O2 ^}$
+* Phản ứng chính trong lò cao :: $\ce{Fe2O3 + 3CO ->[t^o] 2Fe + 3CO2}$
+?1 Phương pháp tách nhôm từ $\ce{Al2O3}$ trong công nghiệp là
++ điện phân nóng chảy
+- khử bằng CO
+- nhiệt phân
+- cho tác dụng với acid
+= Nhôm hoạt động mạnh, không khử được bằng CO nên phải điện phân nóng chảy.
+?1 Hàm lượng carbon trong thép là
++ dưới 2%
+- từ 2% đến 5%
+- trên 5%
+- bằng 0%
+= Gang chứa 2 đến 5% carbon, thép dưới 2%.
+#3 Từ 1 tấn quặng hematite chứa 80% $\ce{Fe2O3}$ có thể sản xuất được bao nhiêu kilôgam sắt nếu hiệu suất quá trình là 90%? (Fe = 56, O = 16)
+= 504 kg
+== Khối lượng $\ce{Fe2O3}$: $1\,000 \cdot 80\% = 800$ (kg).
+$\ce{Fe2O3 + 3CO ->[t^o] 2Fe + 3CO2}$. Cứ 160 kg $\ce{Fe2O3}$ tạo ra 112 kg Fe.
+Khối lượng Fe theo lí thuyết: $800 \cdot \dfrac{112}{160} = 560$ (kg).
+Thực tế: $560 \cdot 90\% = 504$ (kg).
+@ 21 | Sự khác nhau cơ bản giữa phi kim và kim loại
+- **Vật lí**: kim loại có ánh kim, dẫn điện, dẫn nhiệt tốt, thường có nhiệt độ nóng chảy cao; phi kim thường không có ánh kim, dẫn điện kém (trừ than chì), nhiều phi kim ở thể khí.
+- **Hoá học**: kim loại có xu hướng **nhường electron** tạo ion dương; phi kim có xu hướng **nhận electron** tạo ion âm. Oxide của kim loại thường là **oxide base**, oxide của phi kim thường là **oxide acid**.
+- Ứng dụng phi kim: carbon (than chì làm điện cực, than hoạt tính khử mùi, than cốc luyện kim), sulfur (lưu hoá cao su, sản xuất $\ce{H2SO4}$), chlorine (khử trùng nước, sản xuất nhựa PVC).
+?1 Tính chất nào là của phi kim?
++ Nhận electron khi phản ứng với kim loại
+- Dẻo, dễ dát mỏng
+- Dẫn điện tốt
+- Có ánh kim
+= Phi kim có xu hướng nhận electron; ba tính chất còn lại thường là của kim loại.
+?2 Đốt nguyên tố X trong oxygen thu được oxide, cho oxide này vào nước được dung dịch làm quỳ tím hoá đỏ. X có thể là
++ sulfur
+- calcium
+- sodium
+- magnesium
+= $\ce{SO2}$ tan trong nước tạo acid $\ce{H2SO3}$ làm quỳ tím hoá đỏ. Oxide của Ca, Na tạo base.
+?1 Phi kim được dùng để khử trùng nước sinh hoạt là
++ chlorine
+- carbon
+- sulfur
+- nitrogen
+= Chlorine tác dụng với nước tạo chất có tính oxi hoá mạnh, diệt vi khuẩn.

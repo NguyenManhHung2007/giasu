@@ -42,7 +42,7 @@ function otpStep(box, opts) {
   let left = 60, timer;
   const render = (sent) => {
     box.innerHTML = `<h2>${esc(opts.title || "Nhập mã xác nhận")}</h2>
-      ${sent ? `<p class="otp-note">Mã gồm 6 chữ số vừa được gửi tới <b>${esc(opts.email)}</b>. Mở hộp thư (xem cả mục Thư rác hoặc Quảng cáo) rồi nhập mã vào đây.</p>`
+      ${sent ? `<p class="otp-note">Mã gồm 6 chữ số vừa được gửi tới <b>${esc(opts.email)}</b>. Mở hộp thư rồi nhập mã vào đây.</p><p class="small muted" style="margin:4px 0 0">Không thấy thư thì xem mục <b>Thư rác</b> (Spam) hoặc Quảng cáo. Nếu thư nằm ở Thư rác, bấm “Báo cáo không phải là thư rác” để những thư sau vào hộp thư đến.</p>`
         : `<div class="fb warn" style="margin:0 0 6px">Web chưa gửi được email tới <b>${esc(opts.email)}</b> lúc này. Hãy nhắn thầy cô qua Zalo hoặc Facebook để lấy mã xác nhận (thầy cô xem mã trong trang Quản trị).</div>`}
       <form id="otpf" autocomplete="off">
         <label for="otp-in">Mã xác nhận</label>

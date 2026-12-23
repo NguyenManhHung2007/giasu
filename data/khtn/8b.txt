@@ -1,0 +1,532 @@
+@@ Điện
+@ 20 | Hiện tượng nhiễm điện do cọ xát
+- Nhiều vật khi **cọ xát** với nhau trở thành **vật nhiễm điện** (mang điện tích), có khả năng hút vật nhẹ (vụn giấy) hoặc phóng tia lửa điện.
+- Có hai loại điện tích: **dương (+)** và **âm (−)**. Quy ước: thanh thuỷ tinh cọ xát vào lụa nhiễm điện dương; thanh nhựa cọ xát vào vải khô (len) nhiễm điện âm.
+- Vật nhiễm điện **cùng loại đẩy nhau**, **khác loại hút nhau**.
+- Giải thích: khi cọ xát, **electron** dịch chuyển từ vật này sang vật khác. Vật **nhận thêm electron** nhiễm điện **âm**, vật **mất bớt electron** nhiễm điện **dương**.
+~ Mùa hanh khô, chải tóc bằng lược nhựa, tóc bị lược hút kéo thẳng ra vì cả hai nhiễm điện khác loại.
+! Khi cọ xát, chỉ có electron di chuyển, hạt nhân (điện tích dương) không dịch chuyển.
+?1 Hai vật nhiễm điện cùng loại đặt gần nhau thì
++ đẩy nhau
+- hút nhau
+- không tác dụng lên nhau
+- lúc đầu hút, sau đó đẩy
+= Cùng loại điện tích thì đẩy nhau, khác loại thì hút nhau.
+?2 Cọ xát thanh nhựa vào mảnh len, thanh nhựa nhiễm điện âm. Điều đó xảy ra vì
++ electron dịch chuyển từ mảnh len sang thanh nhựa
+- electron dịch chuyển từ thanh nhựa sang mảnh len
+- hạt nhân dịch chuyển từ mảnh len sang thanh nhựa
+- điện tích dương sinh ra ở mảnh len
+= Thanh nhựa nhận thêm electron nên nhiễm điện âm, mảnh len mất electron nên nhiễm điện dương.
+#2 Vì sao xe bồn chở xăng thường có dây xích sắt thả chạm đất?
+= Để truyền điện tích do cọ xát xuống đất, tránh phóng tia lửa điện gây cháy nổ.
+== - Khi xe chạy, xăng cọ xát với bồn chứa, bồn xe cọ xát với không khí nên bị nhiễm điện.
+- Nếu điện tích tích tụ nhiều, có thể phóng tia lửa điện làm cháy nổ hơi xăng.
+- Dây xích sắt dẫn điện, truyền điện tích xuống đất nên tránh được nguy hiểm.
+@ 21 | Dòng điện, nguồn điện
+- **Dòng điện** là dòng **các hạt mang điện dịch chuyển có hướng**. Trong kim loại, dòng điện là dòng các **electron tự do** dịch chuyển có hướng.
+- **Vật dẫn điện** cho dòng điện đi qua (kim loại, dung dịch muối, acid, than chì). **Vật cách điện** không cho dòng điện đi qua (nhựa, sứ, cao su, gỗ khô).
+- **Nguồn điện** (pin, acquy, máy phát) cung cấp dòng điện lâu dài, có hai cực: **cực dương (+)** và **cực âm (−)**.
+~ Lõi dây điện bằng đồng (dẫn điện), vỏ dây bằng nhựa (cách điện).
+?1 Vật nào là vật cách điện?
++ Thước nhựa
+- Dây đồng
+- Lõi bút chì (than chì)
+- Dung dịch muối ăn
+= Nhựa không có electron tự do nên không dẫn điện.
+?1 Dòng điện trong dây đồng là dòng dịch chuyển có hướng của
++ các electron tự do
+- các ion dương
+- các hạt nhân
+- các nguyên tử đồng
+= Kim loại có nhiều electron tự do, chúng dịch chuyển có hướng tạo thành dòng điện.
+@ 22 | Mạch điện đơn giản
+- **Mạch điện** gồm nguồn điện, dây nối, công tắc, thiết bị tiêu thụ điện. **Sơ đồ mạch điện** dùng kí hiệu quy ước để vẽ mạch.
+- **Chiều dòng điện** quy ước: từ **cực dương** của nguồn, qua dây dẫn và các thiết bị điện, tới **cực âm** của nguồn.
+- Thiết bị bảo vệ: **cầu chì** (dây chì nóng chảy ngắt mạch), **cầu dao tự động (aptomat)**, rơ le; chuông điện.
+- Mạch kín thì có dòng điện chạy, mạch hở (ngắt công tắc) thì không có dòng điện.
+! Chiều dòng điện quy ước ngược với chiều dịch chuyển thật của electron trong dây kim loại.
+?1 Chiều dòng điện trong mạch được quy ước là
++ từ cực dương qua dây dẫn, thiết bị tới cực âm của nguồn
+- từ cực âm qua dây dẫn, thiết bị tới cực dương của nguồn
+- cùng chiều chuyển động của electron
+- tuỳ người vẽ
+= Đây là quy ước dùng khi vẽ và phân tích mạch điện.
+?2 Thiết bị nào tự động ngắt mạch khi dòng điện quá lớn bằng cách nóng chảy dây dẫn?
++ Cầu chì
+- Công tắc
+- Chuông điện
+- Biến trở
+= Dây chì có nhiệt độ nóng chảy thấp, dòng quá lớn làm dây chảy và đứt, mạch bị ngắt.
+@ 23 | Tác dụng của dòng điện
+- **Tác dụng nhiệt**: làm vật dẫn nóng lên (bàn là, bếp điện). **Tác dụng phát sáng**: đèn LED, đèn huỳnh quang.
+- **Tác dụng hoá học**: dòng điện qua dung dịch muối copper làm lớp đồng bám vào điện cực âm (mạ điện). **Tác dụng sinh lí**: làm co cơ, có thể gây nguy hiểm tính mạng nhưng cũng dùng để chữa bệnh.
+~ Mạ vàng cho đồng hồ: nối vỏ đồng hồ với cực âm của nguồn, nhúng trong dung dịch muối vàng.
+?1 Bàn là hoạt động dựa trên tác dụng nào của dòng điện?
++ Tác dụng nhiệt
+- Tác dụng hoá học
+- Tác dụng sinh lí
+- Tác dụng phát sáng
+= Dòng điện làm dây nung nóng lên, truyền nhiệt cho mặt bàn là.
+?2 Muốn mạ đồng cho một chiếc thìa, ta nối thìa với
++ cực âm của nguồn và nhúng trong dung dịch muối copper
+- cực dương của nguồn và nhúng trong nước cất
+- cực âm của nguồn và nhúng trong dầu ăn
+- cả hai cực của nguồn
+= Khi có dòng điện, lớp đồng bám vào vật nối với cực âm.
+@ 24 | Cường độ dòng điện và hiệu điện thế
+- **Cường độ dòng điện** $I$ cho biết mức độ mạnh, yếu của dòng điện; đơn vị **ampe (A)**; đo bằng **ampe kế** mắc **nối tiếp** với thiết bị.
+- **Hiệu điện thế** (điện áp) $U$ giữa hai cực của nguồn cho biết khả năng sinh ra dòng điện; đơn vị **vôn (V)**; đo bằng **vôn kế** mắc **song song** với thiết bị.
+- Mắc đồng hồ: chốt (+) của ampe kế, vôn kế nối về phía cực dương của nguồn; chọn thang đo phù hợp.
+* Đổi đơn vị :: $1\ \text{A} = 1\,000\ \text{mA}$; $1\ \text{kV} = 1\,000\ \text{V}$
+~ Pin con thỏ 1,5 V, acquy xe máy 12 V, ổ điện gia đình 220 V.
+! Không nối trực tiếp hai đầu ampe kế với hai cực nguồn điện vì sẽ làm hỏng ampe kế.
+?1 Dụng cụ đo hiệu điện thế là
++ vôn kế
+- ampe kế
+- lực kế
+- nhiệt kế
+= Vôn kế đo hiệu điện thế, đơn vị vôn (V).
+?1 0,35 A bằng
++ 350 mA
+- 35 mA
+- 3,5 mA
+- 3 500 mA
+= $0{,}35 \cdot 1\,000 = 350$ (mA).
+?2 Để đo cường độ dòng điện qua một bóng đèn, ampe kế phải được mắc
++ nối tiếp với bóng đèn
+- song song với bóng đèn
+- vào hai cực của nguồn
+- ở ngoài mạch điện
+= Mắc nối tiếp để toàn bộ dòng điện qua đèn cũng qua ampe kế.
+@ 25 | Thực hành: Đo cường độ dòng điện và hiệu điện thế
+- Mắc mạch gồm nguồn, công tắc, biến trở, bóng đèn, ampe kế (nối tiếp), vôn kế (song song với đèn).
+- Đọc số chỉ khi kim đã ổn định, mắt nhìn vuông góc với mặt số; ngắt công tắc khi thay đổi mạch.
+- Kết quả: hiệu điện thế giữa hai đầu đèn càng lớn thì cường độ dòng điện qua đèn càng lớn.
+?2 Trong mạch có bóng đèn, khi tăng hiệu điện thế giữa hai đầu đèn thì cường độ dòng điện qua đèn
++ tăng
+- giảm
+- không đổi
+- bằng 0
+= Hiệu điện thế càng lớn khả năng sinh ra dòng điện càng mạnh nên $I$ tăng, đèn sáng hơn.
+@@ Nhiệt
+@ 26 | Năng lượng nhiệt và nội năng
+- Các chất cấu tạo từ **phân tử, nguyên tử** luôn chuyển động hỗn loạn không ngừng; nhiệt độ càng cao chuyển động càng nhanh.
+- **Nội năng** của vật là tổng **động năng phân tử và thế năng phân tử** của các phân tử cấu tạo nên vật.
+- **Năng lượng nhiệt (nhiệt năng)** là năng lượng vật có được nhờ chuyển động nhiệt. Khi vật được làm nóng, các phân tử chuyển động nhanh hơn, **nội năng tăng**.
+- **Nhiệt lượng** là phần năng lượng nhiệt truyền từ vật nóng hơn sang vật lạnh hơn.
+~ Cọ xát hai bàn tay vào nhau thấy nóng: động năng biến thành nội năng.
+?1 Khi vật được làm nóng lên thì
++ các phân tử chuyển động nhanh hơn, nội năng tăng
+- khối lượng của vật tăng
+- các phân tử ngừng chuyển động
+- nội năng giảm
+= Nhiệt độ tăng thì chuyển động nhiệt của phân tử nhanh lên, nội năng tăng.
+?2 Có thể làm tăng nội năng của một miếng kim loại bằng cách
++ cọ xát hoặc hơ nóng
+- chỉ hơ nóng
+- chỉ cọ xát
+- làm lạnh
+= Nội năng tăng khi thực hiện công (cọ xát) hoặc truyền nhiệt (hơ nóng).
+@ 27 | Thực hành: Đo năng lượng nhiệt bằng joulemeter
+- **Joulemeter** (Jun kế) đo năng lượng điện mà dây nung nhận được, cũng là năng lượng nhiệt truyền cho nước (bỏ qua hao phí).
+- Kết quả cho thấy: năng lượng nhiệt nước nhận tỉ lệ thuận với **độ tăng nhiệt độ** và **khối lượng nước**.
+* Nhiệt lượng thu vào (đọc thêm) :: $Q = m \cdot c \cdot \Delta t$; với nước $c = 4\,200$ J/(kg·K)
+~ Đun 0,5 kg nước tăng thêm 10 °C cần $0{,}5 \cdot 4\,200 \cdot 10 = 21\,000$ J.
+?2 Để làm 2 kg nước tăng thêm 10 °C cần nhiệt lượng bao nhiêu ($c$ = 4 200 J/(kg·K))?
++ 84 000 J
+- 42 000 J
+- 8 400 J
+- 21 000 J
+= $Q = 2 \cdot 4\,200 \cdot 10 = 84\,000$ (J).
+@ 28 | Sự truyền nhiệt
+- **Dẫn nhiệt**: năng lượng nhiệt truyền trực tiếp từ hạt này sang hạt khác. **Kim loại** dẫn nhiệt tốt; nước, không khí, gỗ, nhựa, len dẫn nhiệt kém (**vật cách nhiệt**).
+- **Đối lưu**: truyền nhiệt nhờ dòng **chất lỏng hoặc chất khí** di chuyển (phần nóng đi lên, phần lạnh đi xuống).
+- **Bức xạ nhiệt**: truyền nhiệt bằng **tia nhiệt**, xảy ra được cả trong **chân không**. Vật màu tối, bề mặt sần sùi hấp thụ tốt; vật sáng, nhẵn bóng phản xạ tốt.
+- **Hiệu ứng nhà kính khí quyển**: khí $\ce{CO2}$, hơi nước, methane giữ lại bức xạ nhiệt làm Trái Đất ấm lên.
+~ Phích nước có hai lớp thuỷ tinh hút chân không (ngăn dẫn nhiệt, đối lưu), tráng bạc (ngăn bức xạ nhiệt).
+?1 Năng lượng Mặt Trời truyền đến Trái Đất chủ yếu bằng
++ bức xạ nhiệt
+- dẫn nhiệt
+- đối lưu
+- dẫn nhiệt và đối lưu
+= Giữa Mặt Trời và Trái Đất là chân không, chỉ bức xạ nhiệt truyền qua được.
+?1 Vì sao xoong nồi làm bằng kim loại còn cán thường bọc nhựa, gỗ?
++ Kim loại dẫn nhiệt tốt, nhựa và gỗ dẫn nhiệt kém
+- Kim loại dẫn nhiệt kém, nhựa và gỗ dẫn nhiệt tốt
+- Kim loại rẻ hơn nhựa và gỗ
+- Để nồi nặng hơn
+= Thân nồi cần dẫn nhiệt nhanh cho thức ăn chín; tay cầm cần cách nhiệt để khỏi bỏng.
+?2 Vì sao nên đặt máy điều hoà ở vị trí cao trong phòng?
++ Khí lạnh nặng hơn đi xuống, tạo dòng đối lưu làm mát cả phòng
+- Khí lạnh nhẹ hơn đi lên
+- Để máy dẫn nhiệt tốt hơn
+- Để tránh bức xạ nhiệt
+= Không khí lạnh có khối lượng riêng lớn hơn nên đi xuống, khí nóng đi lên, tạo thành đối lưu.
+#2 Vì sao về mùa đông mặc nhiều áo mỏng ấm hơn mặc một áo dày (cùng tổng bề dày)?
+= Vì giữa các lớp áo mỏng có không khí, không khí dẫn nhiệt kém nên giữ nhiệt cho cơ thể.
+== - Giữa các lớp áo mỏng có những lớp không khí mỏng bị giữ lại.
+- Không khí dẫn nhiệt rất kém và khó tạo đối lưu trong lớp mỏng, nên nhiệt từ cơ thể khó truyền ra ngoài.
+- Vì vậy mặc nhiều áo mỏng giữ ấm tốt hơn một áo dày.
+@ 29 | Sự nở vì nhiệt
+- Hầu hết các chất **nở ra khi nóng lên, co lại khi lạnh đi**.
+- Các chất **rắn** khác nhau nở vì nhiệt khác nhau; các chất **lỏng** khác nhau nở khác nhau; các chất **khí** khác nhau nở vì nhiệt **như nhau**.
+- Mức độ nở: **khí > lỏng > rắn**.
+- Ứng dụng: nhiệt kế, **băng kép** (đóng ngắt mạch tự động), khinh khí cầu. Đề phòng: để khe hở giữa các thanh ray, gối đỡ ở đầu cầu, không đổ nước đầy ấm khi đun.
+! Nước đặc biệt: từ 0 °C đến 4 °C nước **co lại** khi nóng lên; ở 4 °C nước có khối lượng riêng lớn nhất, nhờ đó cá sống được dưới lớp băng.
+?1 Chất nào nở vì nhiệt nhiều nhất (cùng thể tích, cùng độ tăng nhiệt độ)?
++ Không khí
+- Nước
+- Rượu
+- Sắt
+= Chất khí nở vì nhiệt nhiều hơn chất lỏng, chất lỏng nhiều hơn chất rắn.
+?2 Giữa hai thanh ray đường sắt có khe hở là để
++ thanh ray nở ra khi trời nóng mà không bị cong vênh
+- tiết kiệm thép
+- tàu chạy êm hơn
+- thoát nước mưa
+= Khi nóng lên thanh ray dài ra, nếu không có khe hở sẽ bị cong.
+?2 Băng kép gồm thanh đồng và thanh thép ghép chặt. Khi hơ nóng, băng kép cong về phía thanh thép vì
++ đồng nở vì nhiệt nhiều hơn thép
+- thép nở vì nhiệt nhiều hơn đồng
+- thép nặng hơn đồng
+- đồng dẫn điện tốt hơn
+= Thanh đồng dài hơn nằm ở phía ngoài cung, băng cong về phía thanh thép.
+@@ Sinh học cơ thể người
+@ 30 | Khái quát về cơ thể người
+- Cơ thể người gồm các phần: **đầu, cổ, thân, hai tay, hai chân**; được bao bọc bởi da, dưới da là lớp mỡ, cơ, xương.
+- Các hệ cơ quan: vận động, tuần hoàn, hô hấp, tiêu hoá, bài tiết, thần kinh và các giác quan, nội tiết, sinh dục.
+- Các hệ cơ quan phối hợp hoạt động dưới sự điều khiển của **hệ thần kinh và hệ nội tiết**.
+?1 Hệ cơ quan nào vận chuyển chất dinh dưỡng, oxygen đến tế bào?
++ Hệ tuần hoàn
+- Hệ tiêu hoá
+- Hệ hô hấp
+- Hệ bài tiết
+= Tim và mạch máu đưa máu mang oxygen, chất dinh dưỡng đến mọi tế bào.
+?1 Hai hệ cơ quan điều khiển hoạt động của các hệ khác là
++ hệ thần kinh và hệ nội tiết
+- hệ vận động và hệ hô hấp
+- hệ tiêu hoá và hệ bài tiết
+- hệ tuần hoàn và hệ sinh dục
+= Hệ thần kinh điều khiển nhanh bằng xung thần kinh, hệ nội tiết điều hoà bằng hormone.
+@ 31 | Hệ vận động ở người
+- Hệ vận động gồm **bộ xương** và **hệ cơ**. Người trưởng thành có khoảng 206 xương, chia thành xương đầu, xương thân, xương chi.
+- Xương có chất hữu cơ (mềm dẻo) và chất vô cơ, chủ yếu muối calcium (cứng chắc). **Khớp**: khớp động (khuỷu tay, đầu gối), bán động (đốt sống), bất động (hộp sọ).
+- Cơ bám vào xương, khi co kéo xương làm cơ thể cử động (xương – khớp – cơ hoạt động như **đòn bẩy**).
+- Bệnh, tật: **loãng xương**, **cong vẹo cột sống**, bong gân, trật khớp, gãy xương. Phòng: ngồi đúng tư thế, đủ calcium và vitamin D, tập thể dục, không mang vác nặng một bên.
+~ Người già xương ít chất hữu cơ, dễ gãy và chậm liền; trẻ em xương nhiều chất hữu cơ nên dẻo, dễ biến dạng.
+?1 Khớp khuỷu tay thuộc loại khớp nào?
++ Khớp động
+- Khớp bán động
+- Khớp bất động
+- Không phải khớp
+= Khớp động cử động được nhiều, có sụn đầu khớp và dịch khớp.
+?2 Chất nào làm xương cứng chắc?
++ Muối calcium
+- Protein collagen
+- Nước
+- Lipid
+= Chất vô cơ (chủ yếu muối calcium) làm xương rắn chắc, chất hữu cơ làm xương dẻo dai.
+#2 Học sinh cần làm gì để phòng tránh cong vẹo cột sống?
+= Ngồi học đúng tư thế, bàn ghế vừa tầm, đeo cặp hai vai, không mang vác nặng một bên, tập thể dục, ăn đủ calcium, vitamin D.
+== - Ngồi thẳng lưng, bàn ghế phù hợp chiều cao, không cúi gằm khi viết.
+- Đeo cặp bằng hai vai, không mang vác nặng lệch một bên.
+- Tập thể dục, thể thao thường xuyên, xen kẽ giờ học với vận động.
+- Ăn đủ chất, chú ý calcium và vitamin D, tắm nắng hợp lí.
+@ 32 | Dinh dưỡng và tiêu hoá ở người
+- **Dinh dưỡng** là quá trình thu nhận, biến đổi, sử dụng **chất dinh dưỡng** để duy trì sự sống.
+- **Hệ tiêu hoá**: ống tiêu hoá (miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn) và tuyến tiêu hoá (tuyến nước bọt, tuyến vị, gan, tuỵ, tuyến ruột).
+- Miệng: nghiền, enzyme amylase biến đổi một phần **tinh bột chín** thành đường maltose. Dạ dày: co bóp, enzyme pepsin biến đổi **protein**. **Ruột non**: tiêu hoá hoàn toàn và **hấp thụ** chất dinh dưỡng. Ruột già: hấp thụ thêm nước, thải phân.
+- **Chế độ dinh dưỡng** hợp lí: đủ năng lượng, cân đối các chất, phù hợp lứa tuổi, giới, mức độ lao động.
+- Bệnh thường gặp: sâu răng, viêm loét dạ dày – tá tràng. **An toàn vệ sinh thực phẩm**: chọn thực phẩm rõ nguồn gốc, ăn chín uống sôi, bảo quản đúng cách.
+~ Nhai kĩ cơm thấy ngọt vì amylase trong nước bọt biến đổi một phần tinh bột thành đường.
+?1 Quá trình hấp thụ chất dinh dưỡng diễn ra chủ yếu ở
++ ruột non
+- dạ dày
+- ruột già
+- miệng
+= Ruột non dài, có nhiều nếp gấp, lông ruột làm diện tích hấp thụ rất lớn.
+?2 Enzyme trong nước bọt biến đổi chất nào?
++ Tinh bột chín
+- Protein
+- Lipid
+- Vitamin
+= Amylase nước bọt biến đổi một phần tinh bột chín thành đường maltose.
+?2 Gan tiết dịch mật có vai trò chủ yếu trong tiêu hoá
++ lipid
+- tinh bột
+- vitamin C
+- muối khoáng
+= Dịch mật nhũ tương hoá lipid, giúp enzyme lipase phân giải lipid.
+@ 33 | Máu và hệ tuần hoàn của cơ thể người
+- **Máu** gồm **huyết tương** (khoảng 55%) và **tế bào máu**: **hồng cầu** (vận chuyển $\ce{O2}$, $\ce{CO2}$), **bạch cầu** (bảo vệ cơ thể), **tiểu cầu** (đông máu).
+- **Miễn dịch**: khả năng cơ thể nhận diện, ngăn cản và tiêu diệt mầm bệnh. **Kháng nguyên** là chất lạ kích thích tạo **kháng thể**. **Vaccine** tạo miễn dịch chủ động nhân tạo.
+- **Nhóm máu ABO**: A, B, AB, O. **Truyền máu**: nhóm O cho được các nhóm khác (hồng cầu), nhóm AB nhận được các nhóm khác. Phải xét nghiệm trước khi truyền.
+- **Hệ tuần hoàn**: tim 4 ngăn, động mạch, mao mạch, tĩnh mạch; hai vòng tuần hoàn (nhỏ qua phổi, lớn đi khắp cơ thể).
+- Bệnh: thiếu máu, huyết áp cao, xơ vữa động mạch. Phòng: ăn ít muối, ít mỡ, không thuốc lá, tập thể dục.
+* Nhịp tim, lưu lượng tim :: Lưu lượng tim = thể tích máu mỗi lần co $\times$ số nhịp/phút
+~ Mỗi lần tim đập đẩy 70 mL máu, 75 nhịp/phút: mỗi phút tim bơm 5,25 L máu.
+?1 Loại tế bào máu nào vận chuyển oxygen?
++ Hồng cầu
+- Bạch cầu
+- Tiểu cầu
+- Huyết tương
+= Hồng cầu chứa hemoglobin kết hợp với oxygen. Huyết tương không phải tế bào máu.
+?2 Người có nhóm máu B có thể nhận hồng cầu từ người có nhóm máu
++ B hoặc O
+- A hoặc O
+- AB hoặc B
+- bất kì nhóm nào
+= Trong huyết tương người nhóm B có kháng thể chống A nên không nhận được máu có kháng nguyên A (nhóm A, AB).
+?2 Tiêm vaccine giúp cơ thể
++ tạo miễn dịch chủ động nhân tạo với bệnh
+- chữa khỏi ngay bệnh đang mắc
+- tăng số hồng cầu
+- hạ sốt nhanh
+= Vaccine chứa kháng nguyên đã làm yếu hoặc chết, kích thích cơ thể tạo kháng thể trước khi mắc bệnh.
+#2 Ở tuổi trưởng thành, tim đập trung bình 75 nhịp/phút, mỗi nhịp đẩy 70 mL máu. Trong một ngày tim bơm bao nhiêu lít máu?
+= 7 560 L
+== Lượng máu mỗi phút: $75 \cdot 70 = 5\,250$ (mL) $= 5{,}25$ (L).
+Một ngày có $24 \cdot 60 = 1\,440$ phút.
+Lượng máu mỗi ngày: $5{,}25 \cdot 1\,440 = 7\,560$ (L).
+@ 34 | Hệ hô hấp ở người
+- **Hệ hô hấp**: đường dẫn khí (mũi, họng, thanh quản, khí quản, phế quản) và **phổi** gồm hàng trăm triệu **phế nang**.
+- Đường dẫn khí làm **sạch, ẩm, ấm** không khí. **Trao đổi khí** ở phế nang (phổi) và ở tế bào theo cơ chế khuếch tán.
+- Hít vào: cơ hoành co hạ xuống, lồng ngực nở rộng; thở ra: cơ hoành dãn, lồng ngực thu nhỏ.
+- Bệnh: viêm họng, viêm phổi, hen, ung thư phổi. **Khói thuốc lá** chứa CO, nicotine và nhiều chất gây ung thư.
+- Hô hấp nhân tạo cho người đuối nước, điện giật: khai thông đường thở, thổi ngạt, ép tim ngoài lồng ngực, gọi cấp cứu 115.
+?1 Ở người, trao đổi khí với máu diễn ra tại
++ phế nang
+- khí quản
+- thanh quản
+- mũi
+= Phế nang có thành mỏng, bao quanh bởi mao mạch nên khí khuếch tán dễ dàng.
+?2 Vì sao nên thở bằng mũi, không thở bằng miệng?
++ Mũi có lông và niêm mạc làm sạch, ấm, ẩm không khí
+- Mũi lấy được nhiều oxygen hơn
+- Miệng không thông với phổi
+- Thở bằng miệng không lấy được oxygen
+= Lông mũi giữ bụi, chất nhầy và mạch máu làm ẩm, ấm không khí trước khi vào phổi.
+@ 35 | Hệ bài tiết ở người
+- **Bài tiết** là quá trình cơ thể loại bỏ chất thải do trao đổi chất tạo ra và chất dư thừa: da thải mồ hôi, phổi thải $\ce{CO2}$, **thận thải nước tiểu**.
+- **Hệ bài tiết nước tiểu**: hai thận, ống dẫn nước tiểu, bóng đái, ống đái. Mỗi thận có khoảng 1 triệu **đơn vị chức năng (nephron)**.
+- Nước tiểu tạo thành qua hai quá trình: **lọc máu** ở cầu thận, **tái hấp thụ và bài tiết tiếp** ở ống thận.
+- Bệnh: **sỏi thận**, **viêm cầu thận**, suy thận. Phòng: uống đủ nước, không nhịn tiểu, ăn vừa muối, giữ vệ sinh. Suy thận nặng: chạy thận nhân tạo, ghép thận.
+?1 Cơ quan quan trọng nhất của hệ bài tiết nước tiểu là
++ thận
+- bóng đái
+- ống dẫn nước tiểu
+- ống đái
+= Thận lọc máu, tạo thành nước tiểu.
+?2 Thói quen nào dễ gây sỏi thận?
++ Uống ít nước, ăn quá mặn
+- Uống đủ nước mỗi ngày
+- Đi tiểu khi có nhu cầu
+- Tập thể dục đều đặn
+= Ít nước, nhiều muối làm chất khoáng trong nước tiểu đậm đặc, kết tinh thành sỏi.
+@ 36 | Điều hoà môi trường trong của cơ thể người
+- **Môi trường trong** gồm **máu, dịch mô, bạch huyết**, giúp tế bào trao đổi chất với môi trường ngoài.
+- **Cân bằng môi trường trong**: duy trì ổn định các chỉ số (nhiệt độ, pH, nồng độ glucose, uric acid...), giúp cơ thể hoạt động bình thường.
+- Chỉ số bình thường (khi đói): glucose máu khoảng 3,9 đến 6,4 mmol/L; thân nhiệt khoảng 37 °C; pH máu 7,35 đến 7,45.
+~ Uric acid trong máu cao kéo dài có thể gây bệnh gout.
+?1 Môi trường trong của cơ thể gồm
++ máu, dịch mô, bạch huyết
+- máu, nước tiểu, mồ hôi
+- dịch vị, dịch ruột, dịch mật
+- máu, nước mắt, nước bọt
+= Ba thành phần này liên hệ với nhau, là nơi tế bào trao đổi chất.
+?2 Kết quả xét nghiệm khi đói cho thấy nồng độ glucose trong máu của một người là 9,5 mmol/L nhiều lần. Người đó có nguy cơ mắc bệnh
++ đái tháo đường
+- hạ đường huyết
+- thiếu máu
+- loãng xương
+= Glucose máu khi đói cao hơn khoảng bình thường (3,9 đến 6,4 mmol/L), cần đi khám.
+@ 37 | Hệ thần kinh và các giác quan ở người
+- **Hệ thần kinh**: bộ phận **trung ương** (não, tuỷ sống), bộ phận **ngoại biên** (dây thần kinh, hạch thần kinh). Điều khiển, phối hợp mọi hoạt động của cơ thể.
+- **Thị giác**: ánh sáng qua giác mạc, thuỷ tinh thể đến **màng lưới**, tế bào cảm thụ chuyển thành xung thần kinh theo dây thần kinh thị giác về não. Tật: **cận thị** (ảnh ở trước màng lưới, đeo kính phân kì), **viễn thị** (ảnh ở sau màng lưới, đeo kính hội tụ), loạn thị.
+- **Thính giác**: âm làm rung màng nhĩ, qua chuỗi xương tai đến ốc tai, thành xung thần kinh về não.
+- **Chất gây nghiện** (rượu, thuốc lá, ma tuý) làm rối loạn hệ thần kinh. Bệnh: Parkinson, động kinh, Alzheimer.
+~ Đọc sách ở nơi đủ sáng, giữ khoảng cách 30 đến 35 cm, nghỉ mắt sau mỗi 20 phút nhìn gần để phòng cận thị.
+?1 Bộ phận trung ương của hệ thần kinh gồm
++ não và tuỷ sống
+- dây thần kinh và hạch thần kinh
+- não và dây thần kinh
+- tuỷ sống và hạch thần kinh
+= Dây thần kinh và hạch thần kinh thuộc bộ phận ngoại biên.
+?2 Người cận thị cần đeo kính nào để nhìn rõ vật ở xa?
++ Kính phân kì
+- Kính hội tụ
+- Kính lúp
+- Kính râm
+= Ảnh của vật ở xa nằm trước màng lưới, kính phân kì giúp đưa ảnh về đúng màng lưới.
+#2 Vì sao phải đội mũ bảo hiểm khi đi xe máy, xe đạp điện?
+= Mũ bảo hiểm bảo vệ não (bộ phận trung ương thần kinh), giảm nguy cơ chấn thương sọ não khi va chạm.
+== - Não nằm trong hộp sọ, điều khiển mọi hoạt động của cơ thể; tổn thương não rất nặng, khó hồi phục, dễ tử vong.
+- Mũ có lớp vỏ cứng phân tán lực va chạm, lớp xốp bên trong hấp thụ lực, làm giảm chấn thương.
+- Đội mũ đạt chuẩn, cài quai đúng cách là quy định bắt buộc của luật giao thông.
+@ 38 | Hệ nội tiết ở người
+- **Tuyến nội tiết** tiết **hormone** ngấm thẳng vào máu, điều hoà hoạt động của cơ thể.
+- Các tuyến chính: **tuyến yên** (GH điều khiển tăng trưởng, điều khiển nhiều tuyến khác), **tuyến giáp** (T3, T4 điều hoà trao đổi chất), **tuyến tuỵ** (insulin làm giảm, glucagon làm tăng đường huyết), **tuyến trên thận** (adrenalin), **tuyến sinh dục** (testosterone, estrogen).
+- Bệnh: **bướu cổ do thiếu iodine**, **đái tháo đường** (thiếu insulin hoặc rối loạn), lùn, khổng lồ. Phòng: dùng muối iodine, ăn hợp lí, vận động.
+~ Sau bữa ăn, đường huyết tăng, tuỵ tiết insulin đưa glucose vào tế bào, đường huyết trở về bình thường.
+?1 Hormone làm giảm đường huyết là
++ insulin
+- glucagon
+- adrenalin
+- testosterone
+= Insulin giúp tế bào sử dụng glucose và chuyển glucose thành glycogen dự trữ.
+?1 Thiếu iodine trong khẩu phần ăn lâu ngày dễ mắc bệnh
++ bướu cổ
+- đái tháo đường
+- loãng xương
+- sâu răng
+= Thiếu iodine tuyến giáp không tạo đủ hormone nên phình to gây bướu cổ.
+@ 39 | Da và điều hoà thân nhiệt ở người
+- **Da** gồm ba lớp: **biểu bì** (lớp ngoài, có tế bào chết và sắc tố), **trung bì** (tuyến mồ hôi, tuyến nhờn, thụ quan, mạch máu), **hạ bì** (mô mỡ giữ nhiệt).
+- Chức năng: bảo vệ, cảm giác, bài tiết mồ hôi, điều hoà thân nhiệt.
+- **Thân nhiệt** ổn định khoảng 37 °C. Trời nóng: mạch dưới da dãn, toát mồ hôi; trời lạnh: mạch co, sởn gai ốc, run.
+- Bệnh: hắc lào, lang ben, mụn trứng cá, ghẻ. Chăm sóc da: vệ sinh sạch, chống nắng, uống đủ nước, không nặn mụn.
+- Sơ cứu **cảm nóng**: đưa vào nơi mát, nới quần áo, chườm mát, uống nước. **Cảm lạnh**: giữ ấm, uống nước ấm.
+?1 Khi trời lạnh, cơ thể giữ nhiệt bằng cách
++ co mạch máu dưới da, run
+- dãn mạch máu dưới da, toát mồ hôi
+- tăng tiết mồ hôi
+- thở nhanh hơn
+= Mạch co làm giảm toả nhiệt, run cơ làm tăng sinh nhiệt.
+?2 Vì sao khi bị sốt cao không nên đắp nhiều chăn kín?
++ Vì cản trở toả nhiệt, thân nhiệt có thể tăng cao nguy hiểm
+- Vì làm tăng số bạch cầu
+- Vì làm giảm trao đổi chất
+- Vì làm da khô
+= Cơ thể cần toả bớt nhiệt; đắp chăn kín giữ nhiệt lại làm sốt cao hơn.
+@ 40 | Sinh sản ở người
+- **Cơ quan sinh dục nam**: tinh hoàn (tạo tinh trùng, tiết testosterone), mào tinh, ống dẫn tinh, tuyến tiền liệt, dương vật. **Nữ**: buồng trứng (tạo trứng, tiết estrogen), ống dẫn trứng, tử cung, âm đạo.
+- **Thụ tinh**: tinh trùng kết hợp với trứng ở ống dẫn trứng tạo thành hợp tử. **Thụ thai**: phôi bám vào niêm mạc tử cung, phát triển thành thai trong khoảng 38 đến 40 tuần.
+- **Kinh nguyệt**: nếu trứng không thụ tinh, lớp niêm mạc tử cung bong ra gây chảy máu, chu kì trung bình 28 đến 32 ngày.
+- Bệnh lây qua đường sinh dục: HIV/AIDS, lậu, giang mai, viêm gan B. Bảo vệ sức khoẻ sinh sản vị thành niên: vệ sinh đúng cách, tìm hiểu kiến thức đúng, không quan hệ tình dục sớm.
+?1 Trứng được thụ tinh ở
++ ống dẫn trứng
+- buồng trứng
+- tử cung
+- âm đạo
+= Tinh trùng gặp trứng ở khoảng 1/3 phía ngoài ống dẫn trứng, sau đó hợp tử di chuyển về tử cung.
+?2 HIV KHÔNG lây qua con đường nào?
++ Bắt tay, ăn chung mâm
+- Đường máu
+- Từ mẹ sang con
+- Quan hệ tình dục không an toàn
+= HIV lây qua máu, quan hệ tình dục và từ mẹ sang con, không lây qua tiếp xúc thông thường.
+@@ Sinh vật và môi trường
+@ 41 | Môi trường và các nhân tố sinh thái
+- **Môi trường sống** gồm các nhân tố xung quanh sinh vật, ảnh hưởng trực tiếp hoặc gián tiếp đến sinh vật: môi trường **trên cạn, dưới nước, trong đất, sinh vật**.
+- **Nhân tố sinh thái**: **vô sinh** (ánh sáng, nhiệt độ, nước, đất, không khí) và **hữu sinh** (con người, sinh vật khác).
+- **Giới hạn sinh thái**: khoảng giá trị của một nhân tố vô sinh mà trong đó sinh vật tồn tại và phát triển được.
+~ Cá rô phi ở Việt Nam sống được từ 5,6 °C đến 42 °C, phát triển tốt nhất khoảng 30 °C.
+?1 Nhân tố nào là nhân tố hữu sinh?
++ Con sâu ăn lá cây
+- Ánh sáng
+- Nhiệt độ
+- Độ ẩm
+= Sâu là sinh vật nên là nhân tố hữu sinh; các nhân tố còn lại là vô sinh.
+?2 Cá rô phi có giới hạn chịu nhiệt từ 5,6 °C đến 42 °C. Cá sẽ chết ở nhiệt độ
++ 4 °C
+- 10 °C
+- 30 °C
+- 40 °C
+= 4 °C nằm ngoài giới hạn sinh thái về nhiệt độ của cá rô phi.
+@ 42 | Quần thể sinh vật
+- **Quần thể** là tập hợp các cá thể **cùng loài**, cùng sống trong một khoảng không gian, thời gian xác định, có khả năng sinh sản tạo thế hệ mới.
+- Đặc trưng: **kích thước** (số lượng cá thể), **mật độ** (số cá thể trên một đơn vị diện tích hoặc thể tích), **tỉ lệ giới tính**, **nhóm tuổi** (trước sinh sản, sinh sản, sau sinh sản), **kiểu phân bố** (đều, ngẫu nhiên, theo nhóm).
+- Tháp tuổi dạng **phát triển** (đáy rộng), **ổn định**, **suy giảm** (đáy hẹp).
+* Mật độ quần thể :: Mật độ $= \dfrac{\text{số cá thể}}{\text{diện tích (hoặc thể tích)}}$
+?1 Tập hợp nào là quần thể sinh vật?
++ Các cây thông trên một đồi thông
+- Các con cá trong một cái hồ
+- Các cây trong một khu vườn
+- Các con chim trong một khu rừng
+= Các cây thông cùng loài, cùng sống một nơi. Ba trường hợp còn lại gồm nhiều loài.
+?2 Trên khu đất 2 000 m² đếm được 4 000 cây lim. Mật độ quần thể lim là
++ 2 cây/m²
+- 0,5 cây/m²
+- 4 000 cây/m²
+- 8 cây/m²
+= $4\,000 : 2\,000 = 2$ (cây/m²).
+@ 43 | Quần xã sinh vật
+- **Quần xã** là tập hợp nhiều **quần thể thuộc các loài khác nhau** cùng sống trong một không gian, thời gian nhất định, có quan hệ gắn bó với nhau.
+- Đặc trưng: **độ đa dạng** (số lượng loài và số cá thể mỗi loài), **loài ưu thế** (số lượng nhiều, vai trò quan trọng), **loài đặc trưng** (chỉ có hoặc nhiều hơn hẳn ở quần xã đó).
+- Bảo vệ đa dạng sinh học trong quần xã: bảo vệ môi trường sống, cấm khai thác quá mức, trồng rừng, phục hồi hệ sinh thái.
+~ Rừng tràm U Minh: cây tràm là loài ưu thế và cũng là loài đặc trưng.
+?1 Tập hợp nào là quần xã sinh vật?
++ Tất cả sinh vật sống trong một cái ao
+- Đàn trâu trên cánh đồng
+- Đàn chim sẻ trong vườn
+- Các con cá chép trong ao
+= Quần xã gồm nhiều loài; ba trường hợp còn lại chỉ gồm một loài.
+?2 Loài ưu thế trong quần xã là loài
++ có số lượng nhiều, hoạt động mạnh, đóng vai trò quan trọng
+- chỉ có ở quần xã đó
+- có kích thước lớn nhất
+- có số lượng ít nhất
+= Loài chỉ có ở quần xã đó hoặc nhiều hơn hẳn là loài đặc trưng.
+@ 44 | Hệ sinh thái
+- **Hệ sinh thái** gồm **quần xã sinh vật** và **môi trường sống** của chúng.
+- Thành phần: vô sinh (ánh sáng, đất, nước, khí hậu); hữu sinh gồm **sinh vật sản xuất** (cây xanh, tảo), **sinh vật tiêu thụ** (động vật), **sinh vật phân giải** (vi khuẩn, nấm).
+- **Chuỗi thức ăn**: dãy các loài có quan hệ dinh dưỡng, mỗi loài là một mắt xích, loài đứng trước là thức ăn của loài đứng sau. **Lưới thức ăn**: các chuỗi thức ăn có mắt xích chung.
+- **Tháp sinh thái** biểu thị số lượng, sinh khối hoặc năng lượng ở mỗi bậc dinh dưỡng. **Trao đổi chất** trong hệ sinh thái theo vòng tuần hoàn, **năng lượng** truyền một chiều và giảm dần qua các bậc.
+* Hiệu suất truyền năng lượng giữa hai bậc :: khoảng $10\%$ (phần lớn mất qua hô hấp, chất thải)
+~ Lúa → chuột → rắn → đại bàng: lúa là sinh vật sản xuất, đại bàng là sinh vật tiêu thụ bậc 3.
+?1 Trong chuỗi thức ăn "Cỏ → Châu chấu → Ếch → Rắn", sinh vật tiêu thụ bậc 2 là
++ ếch
+- châu chấu
+- cỏ
+- rắn
+= Châu chấu là sinh vật tiêu thụ bậc 1, ếch là bậc 2, rắn là bậc 3.
+?1 Sinh vật phân giải trong hệ sinh thái gồm
++ vi khuẩn, nấm
+- cây xanh, tảo
+- hổ, báo
+- trâu, bò
+= Chúng phân giải xác sinh vật, chất thải thành chất vô cơ trả lại môi trường.
+#2 Vẽ lưới thức ăn đơn giản gồm: cỏ, thỏ, chuột, cú mèo, rắn, đại bàng, vi khuẩn. Chỉ ra một chuỗi có bốn mắt xích.
+= Ví dụ chuỗi: cỏ → chuột → rắn → đại bàng → vi khuẩn (5 mắt xích), chuỗi 4 mắt xích: cỏ → thỏ → đại bàng → vi khuẩn.
+== Các quan hệ ăn: cỏ → thỏ; cỏ → chuột; thỏ → đại bàng; chuột → cú mèo; chuột → rắn; rắn → đại bàng; mọi sinh vật chết → vi khuẩn.
+Một chuỗi có bốn mắt xích: cỏ → thỏ → đại bàng → vi khuẩn.
+Chuột là mắt xích chung của nhiều chuỗi (cú mèo, rắn).
+@ 45 | Sinh quyển
+- **Sinh quyển** là toàn bộ sinh vật cùng môi trường vô sinh trên Trái Đất: lớp đất, lớp không khí, lớp nước.
+- **Khu sinh học trên cạn**: đồng rêu, rừng lá kim, rừng ôn đới, thảo nguyên, sa mạc, savanna, rừng nhiệt đới. **Khu sinh học dưới nước**: nước ngọt, nước mặn.
+~ Nước ta có khu sinh học rừng mưa nhiệt đới với đa dạng sinh học rất cao.
+?1 Sinh quyển gồm
++ sinh vật và môi trường vô sinh trên Trái Đất
+- chỉ các loài động vật
+- chỉ lớp không khí bao quanh Trái Đất
+- chỉ các đại dương
+= Đó là vùng có sự sống trên Trái Đất.
+@ 46 | Cân bằng tự nhiên
+- **Cân bằng tự nhiên** là trạng thái ổn định của các cấp độ tổ chức sống, hướng tới sự thích nghi cao nhất với môi trường.
+- **Quần thể** tự điều chỉnh số lượng cá thể về mức cân bằng với khả năng cung cấp của môi trường. **Quần xã**: hiện tượng **khống chế sinh học** (số lượng loài này bị loài khác kìm hãm).
+- Nguyên nhân mất cân bằng: phá rừng, săn bắt quá mức, ô nhiễm, du nhập loài ngoại lai, thiên tai. Biện pháp bảo vệ: khai thác hợp lí, trồng rừng, kiểm soát loài ngoại lai.
+~ Bắt nhiều rắn, mèo ở nông thôn làm chuột phát triển mạnh, phá hoại mùa màng.
+?2 Hiện tượng số lượng thỏ rừng tăng kéo theo số lượng linh miêu tăng, sau đó thỏ giảm rồi linh miêu cũng giảm là ví dụ về
++ khống chế sinh học
+- mất cân bằng tự nhiên do con người
+- cạnh tranh cùng loài
+- giới hạn sinh thái
+= Số lượng cá thể loài này bị loài kia kìm hãm, giữ quần xã ở trạng thái cân bằng.
+@ 47 | Bảo vệ môi trường
+- **Ô nhiễm môi trường**: môi trường bị nhiễm bẩn, thay đổi tính chất, gây hại cho người và sinh vật. Nguyên nhân: chất thải sinh hoạt, công nghiệp; hoá chất bảo vệ thực vật; phóng xạ; vi sinh vật gây bệnh.
+- **Biến đổi khí hậu**: trái đất nóng lên, băng tan, nước biển dâng, thời tiết cực đoan, chủ yếu do phát thải khí nhà kính.
+- Biện pháp: xử lí chất thải, trồng rừng, dùng năng lượng sạch, tái chế, hạn chế rác thải nhựa, ứng phó biến đổi khí hậu.
+~ Phân loại rác: hữu cơ, tái chế, nguy hại (pin, bóng đèn), rác còn lại.
+?1 Biện pháp giảm khí nhà kính hiệu quả là
++ dùng năng lượng tái tạo, trồng rừng
+- đốt nhiều than đá hơn
+- phá rừng làm nương
+- tăng chăn thả gia súc không kiểm soát
+= Giảm đốt nhiên liệu hoá thạch và tăng cây xanh làm giảm $\ce{CO2}$ trong khí quyển.
+#2 Lớp em phát động "Tuần lễ không rác thải nhựa". Nêu bốn việc cụ thể lớp có thể làm.
+= Mang bình nước cá nhân; dùng túi vải; không dùng ống hút, cốc nhựa một lần; thu gom, phân loại chai nhựa để tái chế, tuyên truyền.
+== - Mang bình nước, hộp cơm cá nhân, không dùng cốc, ống hút, hộp xốp dùng một lần.
+- Dùng túi vải hoặc giỏ khi đi mua đồ thay cho túi nylon.
+- Đặt thùng thu gom chai nhựa, giấy ở lớp để bán tái chế, gây quỹ lớp.
+- Làm bảng tin, video ngắn tuyên truyền về tác hại của rác thải nhựa tới sinh vật biển.
