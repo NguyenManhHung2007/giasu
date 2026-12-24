@@ -15,6 +15,9 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 12, chạy trên **Clo
 - Kho câu và đề luyện nằm ở `data/thpt/*.py`. Mỗi câu có đoạn tính lại đáp số bằng sympy, sai một câu là dừng build. Sinh lại dữ liệu: `pip install sympy && python3 scripts/build_thpt.py`.
 - `functions/_mix.js` ghép đề mới từ kho câu theo cấu trúc 12 trắc nghiệm, 4 đúng/sai, 6 trả lời ngắn (id dạng `mix-tn-<seed>`, cùng seed ra cùng đề). Câu thêm sau có `v` (đợt kho câu): thêm câu mới thì tăng `v` và chữ số đầu của seed ở `public/js/exams.js` để đề đã giao trước đó không đổi.
 - Đề thi tốt nghiệp của Bộ (tham khảo 2025, mã 0123 năm 2025, mã 0101 và 0102 năm 2026) gõ lại kèm lời giải ở `data/thpt/debo.py`.
+- Đề khảo sát, thi thử của các sở (Hà Nội 2025 và 2026, Quảng Ninh, Tuyên Quang, Vĩnh Long, liên trường Nghệ An 2026) ở `data/thpt/deso.py`, cùng cách kiểm tra đáp số.
+- Sổ lỗi sai (mọi khối, mọi môn): câu làm chưa đúng khi luyện tập, luyện đề, làm bài được giao tự vào sổ, xem `functions/_wrong.js`; lưu chung trong `stats:<id>` nên không tốn thêm lượt ghi KV. Kiểm tra: `node scripts/test_wrong.mjs`.
+- Đếm ngược ngày thi tốt nghiệp THPT: `EXAM_DAY` trong `public/js/grades.js`. Bộ mới dự kiến 11–12/6/2027, có lịch chính thức khác thì sửa ở đó.
 - Thư viện `public/tl/10`, `11`, `12`: file tự soạn (dòng `"w":1`, sinh bằng `scripts/thpt_pdf.mjs`: sổ công thức, chuyên đề từng chương, đề cương, đề giữa kì, cuối kì, luyện thi, đều có lời giải) và đề thi thử, khảo sát của các sở, các trường.
 - 18 mô phỏng ở `public/js/thptsims.js`; hình không gian đặt `orbit: true` để xoay được. Sổ công thức ở `public/js/formulas_thpt.js`.
 - Gemini phải bật `thinkingLevel: "high"` cho toán cấp 3 (`THPT_THINK` trong `functions/_lib.js`). Câu do AI tạo được giải lại độc lập, hai lần khác đáp số thì bỏ câu đó.

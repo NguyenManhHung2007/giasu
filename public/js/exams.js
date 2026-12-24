@@ -103,7 +103,8 @@
     const allEx = T ? data.exams : data, exams = allEx.filter((e) => (e.grade || 9) === G && ctx.subjOf(e) === M);
     const groups = [...new Set(exams.map((e) => e.group))];
     const MIX = { 12: [["tn", "Thi tốt nghiệp THPT"], ["12c", "Giữa kì 1"], ["12a", "Cuối kì 1"], ["12d", "Giữa kì 2"], ["12b", "Cuối kì 2"]], 11: [["11c", "Giữa kì 1"], ["11a", "Cuối kì 1"], ["11d", "Giữa kì 2"], ["11b", "Cuối kì 2"]], 10: [["10c", "Giữa kì 1"], ["10a", "Cuối kì 1"], ["10d", "Giữa kì 2"], ["10b", "Cuối kì 2"]] }[G];
-    let html = `<div class="top"><h1>Luyện đề ${ML}</h1><span class="muted small">${exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
+    const ed = M === "toan" && ctx.examDay(G);
+    let html = `<div class="top"><h1>Luyện đề ${ML}</h1><span class="muted small">${ed ? (ed.left ? `Còn <b>${ed.left} ngày</b> đến kì thi tốt nghiệp THPT, dự kiến ${ed.days}` : "Đang trong kì thi tốt nghiệp THPT") : exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
       ${!exams.length ? `<div class="card empty">Luyện đề ${ML} chưa có đề gõ sẵn.${T ? " Thầy cô có thể giao đề " + ML + " cho học sinh bằng mục \"Lấy câu hỏi từ file đề\" ở Giao bài mới (AI đọc PDF/ảnh đề)." : " Trong lúc chờ, em xem đề thi các trường ở dưới nhé."}</div>${ctx.docsHTML(G)}` : ""}
       ${G === 9 && M !== "khtn" && window.DANG_BAI ? `<a class="card db-cta" href="#/dangbai"><span><b>Công thức làm bài & các dạng bài</b><br><span class="small muted">21 đề (15 đề Sở TP.HCM + 6 đề Đăng Phong) cùng khuôn 6 câu: mỗi câu là dạng gì, công thức, các bước làm, bẫy hay gặp. Trong đề, mỗi câu có nút Công thức làm bài.</span></span></a>` : ""}
       <div class="fb info small">Bấm <b>Làm bài</b> ${ctx.isTHPT(G) ? "để bắt đầu tính giờ như thi thật. Đề theo cấu trúc thi tốt nghiệp THPT có ba phần: trắc nghiệm, đúng/sai và trả lời ngắn, chọn và điền đáp án ngay trên web, nộp xong có điểm và lời giải. Điểm câu đúng/sai tính như thi thật: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.</div><p></p>" : `để bắt đầu tính giờ như thi thật. Làm ra giấy rồi <b>chụp ảnh nộp cả bài</b> (hoặc gõ nếu muốn), sau đó chọn <b>AI chấm</b> ngay hoặc <b>gửi thầy cô chấm</b>. Trắc nghiệm bấm chọn trên web, chấm tự động. Mỗi đề làm xong được XP.</div><p></p>`}`;
@@ -250,7 +251,7 @@
   }
 
   // Bảng điểm từng phần và các câu cần xem lại của đề chấm tự động
-  function scoreBySection(e, att) {
+  function scoreBySection(e, att, book) {
     const num = (x) => pts(x).replace(" điểm", "");
     const rows = e.sections.map((s, si) => {
       const got = s.questions.reduce((a, q, qi) => a + (att.auto?.[`${si}.${qi}`] || 0), 0), max = s.questions.reduce((a, q) => a + q.points, 0);
@@ -258,7 +259,7 @@
       return `<tr><td>${esc(s.title)}</td><td class="r"><b>${num(got)}</b> / ${num(max)}</td><td class="small">${miss.length ? `<span class="muted">Xem lại câu</span> ${miss.join(", ")}` : '<span class="tag ok">Đúng hết</span>'}</td></tr>`;
     });
     const n = Object.keys(att.answers || {}).filter((k) => att.answers[k]).length;
-    return `<div class="card"><h2>Điểm từng phần</h2><table class="secpts">${rows.join("")}</table><p class="small muted" style="margin:10px 0 0">Đã trả lời ${n} câu trong ${mmss(att.timeUsed || 0)}.</p></div>`;
+    return `<div class="card"><h2>Điểm từng phần</h2><table class="secpts">${rows.join("")}</table><p class="small muted" style="margin:10px 0 0">Đã trả lời ${n} câu trong ${mmss(att.timeUsed || 0)}.${book && att.noted ? ` ${att.noted} câu chưa đúng đã ghi vào <a href="#/loisai">Sổ lỗi sai</a> để em làm lại.` : ""}</p></div>`;
   }
 
   function reviewPage(ctx, e, att, pages = []) {
@@ -273,7 +274,7 @@
     else if (!done) note = `<div class="fb warn">${att.aiError ? `AI chưa chấm được (${esc(att.aiError)}). Em có thể <b>gửi thầy cô chấm</b> hoặc tự chấm theo lời giải. ` : aiPart ? "AI đã chấm phần lớn bài, còn vài ý AI chưa chấm được, em tự chấm nốt nhé. " : "Đối chiếu bài làm với lời giải rồi <b>tự chấm</b> từng ý tự luận (trung thực nhé!). "}${Object.keys(att.auto || {}).length ? `Trắc nghiệm đã chấm tự động: <b>${pts(auto)}</b>.` : ""} Thời gian làm: ${mmss(att.timeUsed || 0)}.</div><p></p>`;
     else if (att.gradedBy === "teacher") note = `<div class="fb ok">Thầy cô đã chấm bài này: <b>${att.score}/${att.total}</b> (điểm chính thức).${att.ai ? ` AI đã chấm: ${att.ai.score}/${att.total}.` : ""}${att.comment ? `<div class="md">${md(att.comment)}</div>` : ""}</div><p></p>`;
     else if (att.teacherPending) note = `<div class="fb info small">Đây là <b>điểm AI chấm</b> (tạm thời). Em đã gửi thầy cô chấm lại; khi thầy cô chấm xong, điểm thầy cô là điểm chính thức và em vẫn xem được cả hai điểm.</div><p></p>`;
-    else if (allAuto(e)) note = scoreBySection(e, att);
+    else if (allAuto(e)) note = scoreBySection(e, att, ctx.canUse("loisai"));
     else if (att.gradedBy === "ai") note = `<div class="fb info small">Phần tự luận do AI chấm, có thể chưa hoàn toàn chính xác. Thấy chưa hợp lý thì hỏi lại thầy cô nhé.</div><p></p>`;
     view().innerHTML = `<div class="top"><a href="#/exams" class="btn white sm">← Danh sách đề</a>${done ? `<span>${att.gradedBy === "teacher" && att.ai ? `<span class="tag gray">AI: ${att.ai.score}</span> ` : ""}${att.teacherPending ? '<span class="tag warn">chờ thầy cô</span> ' : ""}<span class="tag ${att.score / att.total >= 0.8 ? "ok" : att.score / att.total >= 0.5 ? "warn" : "bad"}" style="font-size:20px;padding:6px 14px">${att.gradedBy === "teacher" ? "" : att.gradedBy === "ai" ? "" : ""}${so(att.score)} / ${so(att.total)}</span></span>` : waiting ? '<span class="tag warn" style="font-size:16px;padding:6px 14px">Chờ thầy cô chấm</span>' : ""}</div>
       ${note}
