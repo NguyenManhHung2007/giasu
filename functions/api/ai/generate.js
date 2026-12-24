@@ -1,4 +1,4 @@
-import { json, bad, readBody, getSession, gemini, tutorStyle, gradeLine, BEST_MODELS, THPT_THINK, THPT_WRITERS, getJSON, putJSON } from "../../_lib.js";
+import { json, bad, readBody, getSession, gemini, tutorStyle, gradeLine, STRONG_MODELS, streamReply, meter, getJSON, putJSON } from "../../_lib.js";
 import { GRADES, gradeOf, subjOf, topicsOf, isTHPT } from "../../_grades.js";
 import { QTYPES } from "../../_qtype.js";
 import { allQuestions } from "../bank.js";
@@ -7,7 +7,9 @@ import { checkQuestions, doubleCheck } from "../../_aicheck.js";
 export const TOPICS = GRADES[9].topics; // giữ cho mã cũ
 
 // Tạo bài tập mới bằng Gemini, bám theo các bài trong kho làm mẫu.
-export async function onRequestPost({ request, env }) {
+// Học sinh luyện tập: model nhanh rồi cho AI giải lại độc lập để loại câu sai (khoảng 10 giây). Thầy cô soạn bài lớp 6–9: model mạnh, câu phong phú hơn.
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   const sess = await getSession(request, env);
   if (!sess) return bad("Cần đăng nhập.", 401);
   const b = await readBody(request);
@@ -35,31 +37,36 @@ export async function onRequestPost({ request, env }) {
     `MỌI công thức (kể cả trong choices) phải đặt trong $...$; chỉ dùng lệnh LaTeX chuẩn (\\sqrt cho căn, \\approx cho xấp xỉ, \\frac, \\cdot, \\begin{cases}${khtn ? ", \\ce{...} cho công thức và phương trình hoá học" : ""}), dùng đúng một dấu \\ trước lệnh, xuống dòng trong hệ dùng \\\\.\n\n` +
     (samples.length ? `Một vài bài mẫu ${thpt ? "đã kiểm tra đáp án (học cách ra đề và cách trình bày, không chép lại số liệu)" : "từ đề cương của các trường"}:\n${samples.map((q, i) => `${i + 1}. ${q.question}` +
       (thpt ? `${q.choices?.length ? "\n" + q.choices.map((c, k) => (q.type === "dung_sai" ? "abcd"[k] + ") " : "ABCD"[k] + ". ") + c).join("\n") : ""}\nĐáp án: ${q.answer}\nLời giải: ${q.solution}` : "")).join("\n")}` : ""); };
+  const strong = sess.role === "teacher" && !thpt && !b.save;
+  let watch = {}; // báo dần số câu đã soạn (khi thầy cô chờ model mạnh)
   const ask = (n, kinds, part) => gemini(env, {
-    system: tutorStyle(subj, grade) + gradeLine(grade, subj), prefer: BEST_MODELS, prompt: promptOf(n, kinds, part), temperature: 0.5, maxTokens: 8192, ...(thpt ? { ...THPT_THINK, prefer: THPT_WRITERS, timeout: 60e3 } : {}),
+    system: tutorStyle(subj, grade) + gradeLine(grade, subj), prompt: promptOf(n, kinds, part), maxTokens: 32768,
+    ...(strong ? { prefer: STRONG_MODELS, hedge: 25e3, timeout: 90e3 } : { hedge: 10e3, timeout: 45e3 }), ...(strong ? watch : {}),
     schema: { type: "ARRAY", items: { type: "OBJECT", properties: {
       question: { type: "STRING" }, type: { type: "STRING", enum: TYPES }, choices: { type: "ARRAY", items: { type: "STRING" } },
       solution: { type: "STRING" }, answer: { type: "STRING" } }, required: ["question", "type", "choices", "solution", "answer"],
       propertyOrdering: ["question", "type", "choices", "solution", "answer"] } },
   });
-  // Toán cấp 3: AI giải lại độc lập từng câu (mức suy nghĩ cao); chỉ giữ câu hai lần giải khớp nhau
-  const verify = (items) => (thpt ? doubleCheck(items, (p, schema) => gemini(env, { system: tutorStyle(subj, grade), prompt: p, schema, temperature: 0.2, ...THPT_THINK, prefer: ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], timeout: 35e3 })) : items);
+  // AI giải lại độc lập từng câu (mức suy nghĩ cao); chỉ giữ câu hai lần giải khớp nhau
+  const verify = (items) => doubleCheck(items, (p, schema) => gemini(env, { system: tutorStyle(subj, grade), prompt: p, schema, level: "high", hedge: 10e3, timeout: 35e3 }));
   const one = async (n, kinds, part) => verify(checkQuestions(await ask(n, kinds, part)).good);
   // Cấp 3 AI phải nghĩ lâu: chia nhóm 2 câu, soạn và kiểm tra song song để cả lượt chỉ lâu bằng nhóm chậm nhất
   let part = 0;
   const make = async (n) => {
-    if (!thpt) return one(n);
+    if (strong) return checkQuestions(await ask(n)).good; // thầy cô xem lại từng câu trước khi giao
+    if (!thpt) return (await one(n + 1)).slice(0, n); // soạn dư một câu, phòng khi có câu bị loại
     const kinds = type === "tron" ? QTYPES.filter((t) => t !== "tu_luan").sort(() => Math.random() - 0.5) : null, jobs = [];
     for (let i = 0; i < n; i += 2) { const m = Math.min(2, n - i); jobs.push(one(m, kinds && Array.from({ length: m }, (_, k) => kinds[(i + k) % kinds.length]), part++)); }
     const done = await Promise.allSettled(jobs), ok = done.filter((x) => x.status === "fulfilled");
     if (!ok.length) throw done[0].reason;
     return ok.flatMap((x) => x.value);
   };
-  try {
+  const work = async () => {
     // Lọc câu lỗi (LaTeX lạ, lời giải tự sửa, đáp án mâu thuẫn); thiếu thì hỏi thêm đúng 1 lần.
+    // Học sinh luyện tập làm từng câu một nên có từ 1 câu là đưa ra ngay, không bắt em chờ soạn bù cho đủ.
     let items = await make(count);
-    if (items.length < count) items = items.concat(await make(count - items.length).catch(() => [])).slice(0, count);
-    if (!items.length) return bad("AI tạo câu chưa đạt (đáp án không khớp lời giải). Bấm tạo lại nhé.", 502);
+    if (items.length < (sess.role === "student" ? 1 : count)) items = items.concat(await make(count - items.length).catch(() => [])).slice(0, count);
+    if (!items.length) throw new Error("AI tạo câu chưa đạt (đáp án không khớp lời giải). Bấm tạo lại nhé.");
     const out = items.map((q, i) => ({ ...q, id: "g_" + Date.now().toString(36) + i, topic, difficulty, grade, subj, hasFigure: false, source: "Gemini tạo" }));
     // Luyện tập: lưu câu AI vừa tạo vào kho chung của khối để lần sau dùng lại, đỡ tốn lượt gọi Gemini.
     if (b.save) {
@@ -67,7 +74,11 @@ export async function onRequestPost({ request, env }) {
       const custom = await getJSON(env, "bank:custom", []);
       await putJSON(env, "bank:custom", [...custom, ...out].slice(-2000));
     }
-    return json(out);
+    return out;
+  };
+  if (b.stream) return streamReply(ctx, async (send) => { watch = meter(send, "answer"); return { items: await work() }; });
+  try {
+    return json(await work());
   } catch (e) {
     return bad(e.message, 502);
   }

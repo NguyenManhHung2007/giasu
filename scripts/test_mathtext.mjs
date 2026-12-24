@@ -80,5 +80,18 @@ const P = [[R`\frac{AB}{AC}`, "AB/AC"], [R`\widehat{ACB} \approx 23^\circ`, "∠
   [R`\begin{cases} x + y = 5 \\ 2x - y = 1 \end{cases}`, "{ x + y = 5 ; 2x - y = 1 }"]];
 for (const [a, b] of P) t("toPlain " + a, M.toPlain(a) === b, M.toPlain(a) + " ≠ " + b);
 
+// 11. Chữ AI đang viết dở (trả lời dần): cắt ở bất kì chỗ nào cũng không lộ mã, không thấy dấu $ hay ** lẻ
+const FULL = [R`**Bước 1.** Điều kiện $x \ne 1$ và $x > 0$.
+$$A = \frac{x+1}{\sqrt{x}} - \dfrac{2}{3}$$
+Vậy **đáp số** là \(x = 2\) và \[y^2 = 4\] nhé.
+- Ý một: $\ce{2H2 + O2 -> 2H2O}$`, R`Ta có góc \widehat{A} = 30^\circ nên BC^2 = 25 rồi suy ra BC = 5.
+Kết luận: $BC = 5$ cm.`];
+for (const [k, s] of FULL.entries()) {
+  const bad = [];
+  for (let i = 1; i <= s.length; i++) { const p = M.partial(s.slice(0, i)), r = render(p); if (RAW.test(r.text) || /\$|\*\*|\\/.test(r.text) || r.plain.length) bad.push(s.slice(Math.max(0, i - 25), i) + " → " + r.text.slice(-40)); }
+  t(`viết dở đoạn ${k + 1}`, !bad.length, bad.slice(0, 3).join(" || "));
+  t(`viết dở đoạn ${k + 1} vẫn hiện gần đủ`, M.partial(s.slice(0, s.indexOf("\n") + 1)).length >= s.indexOf("\n") - 2);
+}
+
 console.log(fail ? `${fail} ca sai.` : "Tất cả ca kiểm thử công thức đều đạt.");
 process.exit(fail ? 1 : 0);

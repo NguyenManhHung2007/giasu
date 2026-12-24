@@ -24,6 +24,60 @@ async function api(path, opts = {}) {
   return d;
 }
 
+/* Gọi API AI kiểu trả lời dần (máy chủ gửi từng dòng JSON, xem streamReply trong functions/_lib.js).
+   onText(chữ đã có): gọi khi có thêm chữ, tối đa khoảng 10 lần mỗi giây; onCount(n): số câu AI đã viết xong. Trả về kết quả cuối. */
+const askedAI = new Set(); // bấm lại đúng yêu cầu cũ thì AI viết câu trả lời mới thay vì lấy câu đã nhớ
+async function apiStream(path, body, { onText, onCount } = {}) {
+  const id = path === "ai/explain" ? JSON.stringify(body) : "";
+  const r = await fetch("/api/" + path, { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ ...body, stream: true, fresh: id && askedAI.has(id) ? true : undefined }) });
+  if (!r.ok || !r.body || !/ndjson/.test(r.headers.get("content-type") || "")) {
+    const d = await r.json().catch(() => ({ error: "Lỗi máy chủ (" + r.status + ")" }));
+    if (!r.ok || d.error) throw new Error(d.error || "Lỗi " + r.status);
+    return d;
+  }
+  const rd = r.body.getReader(), dec = new TextDecoder();
+  let buf = "", text = "", timer = 0, out = null;
+  const show = () => { timer = 0; onText(text); };
+  const line = (ln) => {
+    if (!ln.trim()) return;
+    const o = JSON.parse(ln);
+    if (o.error) throw new Error(o.error);
+    if (o.done) out = o;
+    if (o.reset) text = "";
+    if (o.t) text += o.t;
+    if ((o.t || o.reset) && onText && !timer) timer = setTimeout(show, 90);
+    if (o.n !== undefined && onCount) onCount(o.n);
+  };
+  try {
+    for (;;) {
+      const { value, done } = await rd.read();
+      buf += done ? dec.decode() : dec.decode(value, { stream: true });
+      const rows = buf.split("\n"); buf = done ? "" : rows.pop();
+      rows.forEach(line);
+      if (done) break;
+    }
+  } catch (e) {
+    throw e.name === "TypeError" ? new Error("Mất kết nối khi AI đang trả lời, em thử lại nhé.") : e;
+  } finally { clearTimeout(timer); }
+  if (!out) throw new Error("AI trả lời bị ngắt giữa chừng, thử lại nhé.");
+  if (id) askedAI.add(id);
+  return out;
+}
+// Hỏi AI giải thích rồi hiện chữ dần vào ô box (class của khung: "fb warn", "fb info")
+async function explainInto(box, cls, body) {
+  const put = (html) => { if (box && document.contains(box)) box.innerHTML = html; };
+  put(`<div class="${cls} md aiw"><span class="spin"></span> AI đang nghĩ…</div>`);
+  try {
+    const r = await apiStream("ai/explain", body, { onText: (t) => put(`<div class="${cls} md aiw">${mdPart(t) || '<span class="spin"></span>'}</div>`) });
+    put(`<div class="${cls} md">${md(r.text)}</div>`);
+  } catch (e) { put(""); toast(e.message); }
+}
+// Hỏi AI rồi điền dần vào ô nhập (lời giải, nhận xét để thầy cô sửa)
+async function aiFill(area, path, body) {
+  const old = area.value;
+  try { area.value = (await apiStream(path, body, { onText: (t) => { area.value = t; area.scrollTop = 1e9; } })).text; } catch (e) { area.value = old; toast(e.message); }
+}
+
 function toast(msg, ms = 2600) {
   const t = document.createElement("div");
   t.className = "toast";
@@ -82,6 +136,8 @@ function md(text) {
     } catch { return plain(); }
   });
 }
+// Phần chữ AI đang viết dở: công thức chưa xong thì chờ, không để lộ mã
+const mdPart = (t) => md(window.MathText?.partial ? MathText.partial(t) : t);
 const mdi = (t) => md(t).replace(/^<p>([\s\S]*)<\/p>\s*$/, "$1");
 
 function qHTML(q, i, opts = {}) {
@@ -376,7 +432,7 @@ function editQuestion(q, done) {
   $("#ecl").onclick = () => d.remove();
   $("#eai").onclick = async () => {
     $("#eai").disabled = true; $("#eai").innerHTML = '<span class="spin"></span>';
-    try { const r = await api("ai/explain", { body: { question: $("#eq").value, mode: "solution", subj: subjOf(q), grade: q.grade } }); $("#es").value = r.text; } catch (e) { toast(e.message); }
+    await aiFill($("#es"), "ai/explain", { question: $("#eq").value, mode: "solution", subj: subjOf(q), grade: q.grade });
     $("#eai").disabled = false; $("#eai").textContent = "Nhờ AI giải lại";
   };
   $("#esv").onclick = async () => {
@@ -398,13 +454,13 @@ function genFormHTML(maxCount) {
 
 async function generatePage() {
   view().innerHTML = `<div class="top"><h1>Tạo bài tập ${monLop()} bằng AI</h1></div>
-  <div class="card"><p class="muted">Gemini tạo bài mới theo chủ đề, lấy các câu có sẵn trong kho làm mẫu.${isTHPT() ? " Với Toán cấp 3, AI giải lại từng câu lần thứ hai và bỏ câu nào hai lần ra đáp số khác nhau, nên mỗi lượt mất khoảng một phút." : ""} Kiểm tra lại rồi lưu vào kho để giao cho học sinh.</p>${genFormHTML(10)}
+  <div class="card"><p class="muted">Gemini tạo bài mới theo chủ đề, lấy các câu có sẵn trong kho làm mẫu.${isTHPT() ? " Với Toán cấp 3, AI giải lại từng câu lần thứ hai và bỏ câu nào hai lần ra đáp số khác nhau." : ""} Kiểm tra lại rồi lưu vào kho để giao cho học sinh.</p>${genFormHTML(10)}
   <label>Yêu cầu thêm (không bắt buộc)</label><input type="text" id="gx" placeholder="${curSubj() === "khtn" ? "vd: câu hỏi giải thích hiện tượng trong nhà bếp" : isTHPT() ? "vd: bài toán tối ưu chi phí, có bảng biến thiên" : "vd: bài toán thực tế về mua bán, giảm giá"}">
   <p></p><button class="btn" id="go">Tạo bài</button></div><div id="out"></div>`;
   $("#go").onclick = async () => {
     const btn = $("#go"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Gemini đang soạn…';
     try {
-      const items = await api("ai/generate", { body: { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value, extra: $("#gx").value } });
+      const { items } = await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value, extra: $("#gx").value }, { onCount: (n) => { btn.innerHTML = `<span class="spin"></span> Đã soạn ${n} câu…`; } });
       const keep = items.map(() => true);
       const draw = () => {
         $("#out").innerHTML = `<div class="card"><div class="row"><h2>${items.length} câu mới</h2><button class="btn ok auto" id="save">Lưu các câu đã chọn vào kho</button></div>
@@ -482,7 +538,7 @@ async function assignPage() {
   $("#all") && ($("#all").onchange = (e) => $$(".stu").forEach((c) => (c.checked = e.target.checked && +c.dataset.g === curGrade())));
   $("#gen").onclick = async () => {
     const b = $("#gen"); b.disabled = true; b.innerHTML = '<span class="spin"></span> Đang tạo…';
-    try { const items = await api("ai/generate", { body: { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value } }); picked.push(...items); drawPicked(); toast(`Đã thêm ${items.length} câu do AI tạo`); } catch (e) { toast(e.message, 5000); }
+    try { const { items } = await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value }, { onCount: (n) => { b.innerHTML = `<span class="spin"></span> Đã soạn ${n} câu…`; } }); picked.push(...items); drawPicked(); toast(`Đã thêm ${items.length} câu do AI tạo`); } catch (e) { toast(e.message, 5000); }
     b.disabled = false; b.innerHTML = "Tạo và thêm vào bài";
   };
   // Giao đề từ tab Luyện đề
@@ -521,8 +577,8 @@ async function assignPage() {
     ev.target.value = ""; drawX();
   };
   // AI đọc các trang đề (ảnh hoặc PDF), tách câu, cắt hình từ ảnh trang rồi thêm vào bài
-  const extractInto = async (pages, name) => {
-    const { items, model } = await api("ai/extract", { body: { subj: curSubj(), grade: curGrade(), pages, name } });
+  const extractInto = async (pages, name, onCount) => {
+    const { items, model } = await apiStream("ai/extract", { subj: curSubj(), grade: curGrade(), pages, name }, { onCount });
     let cut = 0;
     for (const q of items) {
       const src = q.figurePage && pages[q.figurePage - 1];
@@ -535,9 +591,9 @@ async function assignPage() {
   };
   const ansNote = (r) => r.fromKey === r.items.length ? "Đáp án lấy theo file đề." : r.fromKey ? `${r.fromKey} câu lấy đáp án theo file đề, ${r.items.length - r.fromKey} câu AI tự giải (${r.model}).` : `File không có đáp án, AI tự giải (${r.model}).`;
   $("#xgo").onclick = async () => {
-    const b = $("#xgo"); b.disabled = true; b.innerHTML = '<span class="spin"></span> AI đang đọc đề (có thể mất 1 phút)…';
+    const b = $("#xgo"); b.disabled = true; b.innerHTML = '<span class="spin"></span> AI đang đọc đề (có thể mất 1–2 phút)…';
     try {
-      const r = await extractInto(xpages);
+      const r = await extractInto(xpages, undefined, (n) => { b.innerHTML = `<span class="spin"></span> Đã tách được ${n} câu…`; });
       toast(`Đã thêm ${r.items.length} câu từ file${r.cut ? `, cắt được ${r.cut} hình` : ""}. ${ansNote(r)} ${r.noFig ? `${r.noFig} câu có hình cần thầy cô thêm ảnh hình (bấm Sửa). ` : ""}Thầy cô xem lại đáp án trước khi giao nhé.`, 9000);
     } catch (e) { toast(e.message, 6000); }
     b.disabled = !xpages.length; b.textContent = "AI đọc đề và thêm câu";
@@ -619,7 +675,7 @@ async function libDocFlow(doc, { extractInto, ansNote }) {
       const pages = [];
       for (const [i, k] of nums.entries()) { if (!wait(`Đang chuẩn bị trang ${i + 1}/${nums.length}…`)) return; pages.push(await pdfPageImage(pdf, k, 2000)); }
       if (!wait(`AI đang đọc ${nums.length} trang, tách từng câu và lấy đáp án (có thể mất 1–2 phút)…`)) return;
-      const r = await extractInto(pages, doc.t);
+      const r = await extractInto(pages, doc.t, (n) => wait(`AI đang đọc ${nums.length} trang, đã tách được <b>${n} câu</b>…`));
       set(`<div class="fb ok">Đã thêm <b>${r.items.length} câu</b> vào bài${r.cut ? `, cắt được ${r.cut} hình` : ""}. ${esc(ansNote(r))}${r.noFig ? ` ${r.noFig} câu có hình chưa cắt được, thầy cô bấm Sửa để thêm ảnh hình.` : ""}</div>
         <div class="row" style="margin-top:10px"><span class="small muted">Xem lại từng câu ở mục <a href="#picked" id="ldsee">Đã chọn</a>, chọn học sinh, hạn nộp rồi bấm Giao bài.</span>${n > MAX_X_PAGES ? `<button class="btn sm white auto" id="ldmore">Đọc thêm trang khác</button>` : ""}</div>`);
       $("#ldsee").onclick = (e) => { e.preventDefault(); $("#picked").scrollIntoView({ behavior: "smooth", block: "start" }); };
@@ -766,7 +822,7 @@ function editPicked(picked, i, done, opts = {}) {
   $("#pcl").onclick = () => d.remove();
   $("#pai").onclick = async () => {
     $("#pai").disabled = true; $("#pai").innerHTML = '<span class="spin"></span>';
-    try { const r = await api("ai/explain", { body: { question: $("#pq").value + (q.figureNote ? "\nHình vẽ: " + q.figureNote : ""), mode: "solution", subj: subjOf(q), grade: q.grade } }); $("#ps").value = r.text; } catch (e) { toast(e.message); }
+    await aiFill($("#ps"), "ai/explain", { question: $("#pq").value + (q.figureNote ? "\nHình vẽ: " + q.figureNote : ""), mode: "solution", subj: subjOf(q), grade: q.grade });
     $("#pai").disabled = false; $("#pai").textContent = "Nhờ AI giải lại";
   };
   $("#psv").onclick = () => {
@@ -850,8 +906,7 @@ async function reviewPage(aid, sid) {
     $("#ai").disabled = true;
     try {
       const sum = a.questions.map((q, i) => `Câu ${i + 1} (${q.topic}): điểm ${sub.grading[i]?.score}, nhận xét: ${sub.grading[i]?.feedback}`).join("\n");
-      const r = await api("ai/chat", { body: { messages: [{ role: "user", text: `Viết nhận xét chung ngắn gọn (3-5 câu), động viên, cho học sinh ${stu?.name} sau bài "${a.title}". Nêu điểm mạnh, phần cần ôn lại và gợi ý luyện tập. Kết quả từng câu:\n${sum}` }] } });
-      $("#cm").value = r.text;
+      await aiFill($("#cm"), "ai/chat", { messages: [{ role: "user", text: `Viết nhận xét chung ngắn gọn (3-5 câu), động viên, cho học sinh ${stu?.name} sau bài "${a.title}". Nêu điểm mạnh, phần cần ôn lại và gợi ý luyện tập. Kết quả từng câu:\n${sum}` }] });
     } catch (e) { toast(e.message); }
     $("#ai").disabled = false;
   };
@@ -929,7 +984,7 @@ async function doPage(aid) {
   }));
   $$(".hint").forEach((b) => (b.onclick = async () => {
     const i = +b.dataset.i; b.disabled = true;
-    try { const r = await api("ai/explain", { body: { question: withOpts(a.questions[i]), mode: "hint", subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade() } }); $(`.hintbox[data-i="${i}"]`).innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
+    await explainInto($(`.hintbox[data-i="${i}"]`), "fb warn", { question: withOpts(a.questions[i]), mode: "hint", subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade() });
     b.disabled = false;
   }));
   const drawPages = () => {
@@ -981,7 +1036,7 @@ function showResult(a, sub, pages = []) {
     <button class="btn sm ghost explain" data-i="${i}" style="margin-top:8px">Giải thích kỹ hơn</button><div class="exp" data-i="${i}"></div>` }); }).join("")}`;
   $$(".explain").forEach((b) => (b.onclick = async () => {
     const i = +b.dataset.i, ans = sub.answers[i] || {}; b.disabled = true; b.innerHTML = '<span class="spin"></span>';
-    try { const r = await api("ai/explain", { body: { subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade(), question: withOpts(a.questions[i]), studentAnswer: ans.text || ans.choice, mode: ans.text || ans.choice ? "mistake" : "solution" } }); $(`.exp[data-i="${i}"]`).innerHTML = `<div class="fb info md">${md(r.text)}</div>`; } catch (e) { toast(e.message); }
+    await explainInto($(`.exp[data-i="${i}"]`), "fb info", { subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade(), question: withOpts(a.questions[i]), studentAnswer: ans.text || ans.choice, mode: ans.text || ans.choice ? "mistake" : "solution" });
     b.disabled = false; b.textContent = "Giải thích kỹ hơn";
   }));
   bindPages(pages);
@@ -1022,7 +1077,7 @@ async function practicePage(topicArg, baiArg, book) {
     QT.bind($("#pq"), (_, v) => { sel = v; });
     $("#im") && ($("#im").onchange = async (e) => { img = await resizeImage(e.target.files[0]); $("#ip").innerHTML = `<img class="thumb" src="${img}">`; });
     $("#skip").onclick = () => next();
-    $("#hint").onclick = async () => { $("#hint").disabled = true; try { const r = await api("ai/explain", { body: /^(g_|x:)/.test(cur.id) ? { question: withOpts(cur), mode: "hint", subj: subjOf(cur), grade: cur.grade } : { qid: cur.id, mode: "hint" } }); $("#res").innerHTML = `<div class="fb warn md">${md(r.text)}</div>`; } catch (e) { toast(e.message); } $("#hint").disabled = false; };
+    $("#hint").onclick = async () => { const h = $("#hint"); h.disabled = true; await explainInto($("#res"), "fb warn", /^(g_|x:)/.test(cur.id) ? { question: withOpts(cur), mode: "hint", subj: subjOf(cur), grade: cur.grade } : { qid: cur.id, mode: "hint" }); h.disabled = false; };
     $("#chk").onclick = async () => {
       const text = $("#ta")?.value || "";
       if (!sel && !text.trim() && !img) return toast("Em chưa trả lời câu này.");
@@ -1038,8 +1093,8 @@ async function practicePage(topicArg, baiArg, book) {
         if (r.newBadges?.length && !r.correct) celebrate(r.newBadges);
         if (r.correct && book?.includes(cur)) right++;
         $("#nx").onclick = () => next();
-        $("#sim").onclick = async () => { $("#sim").disabled = true; try { const g = await api("ai/generate", { body: { subj: subjOf(cur), grade: cur.grade || curGrade(), topic: cur.topic, difficulty: cur.difficulty, count: 1, type: cur.type, extra: "Cùng dạng với bài: " + cur.question.slice(0, 600) } }); next(g[0]); } catch (e) { toast(e.message); $("#sim").disabled = false; } };
-        $("#why").onclick = async () => { $("#why").disabled = true; try { const x = await api("ai/explain", { body: { subj: subjOf(cur), grade: cur.grade, question: withOpts(cur), studentAnswer: text || sel, mode: r.correct ? "solution" : "mistake" } }); $("#more").innerHTML = `<div class="fb info md">${md(x.text)}</div>`; } catch (e) { toast(e.message); } };
+        $("#sim").onclick = async () => { $("#sim").disabled = true; $("#sim").innerHTML = '<span class="spin"></span> AI đang soạn…'; try { const g = (await apiStream("ai/generate", { subj: subjOf(cur), grade: cur.grade || curGrade(), topic: cur.topic, difficulty: cur.difficulty, count: 1, type: cur.type, extra: "Cùng dạng với bài: " + cur.question.slice(0, 600) })).items; next(g[0]); } catch (e) { toast(e.message); const s = $("#sim"); if (s) { s.disabled = false; s.textContent = "Bài tương tự"; } } };
+        $("#why").onclick = async () => { const w = $("#why"); w.disabled = true; await explainInto($("#more"), "fb info", { subj: subjOf(cur), grade: cur.grade, question: withOpts(cur), studentAnswer: text || sel, mode: r.correct ? "solution" : "mistake" }); w.disabled = false; };
       } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Kiểm tra"; }
     };
   };
@@ -1051,7 +1106,7 @@ async function practicePage(topicArg, baiArg, book) {
     if (genBusy) return; genBusy = true;
     if (show) $("#pq").innerHTML = `<div class="card empty"><span class="spin"></span> Kho chủ đề này chưa có câu, AI đang soạn câu mới cho em…</div>`;
     try {
-      const g = await api("ai/generate", { body: { subj: curSubj(), grade: curGrade(), topic: topic || TOPICS[Math.floor(Math.random() * (TOPICS.length - 1))], difficulty: diff || 2, count: 3, save: true, extra: bai ? `Đúng nội dung bài "${lessons.find((l) => l.n === bai).t}"` : "" } });
+      const g = (await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: topic || TOPICS[Math.floor(Math.random() * (TOPICS.length - 1))], difficulty: diff || 2, count: 3, save: true, extra: bai ? `Đúng nội dung bài "${lessons.find((l) => l.n === bai).t}"` : "" })).items;
       if (bai) g.forEach((q) => (q.bai = bai));
       bank.push(...g); state.bank?.push(...g); genBusy = false; next(g[0]);
     } catch (e) { genBusy = false; $("#pq").innerHTML = `<div class="card empty">Không có câu nào phù hợp. ${esc(e.message)}</div>`; }
@@ -1135,8 +1190,20 @@ function chatPage() {
     draw();
     $("#msgs").insertAdjacentHTML("beforeend", '<div class="msg model" id="typing"><span class="spin"></span></div>');
     $("#cs").disabled = true;
-    try { const r = await api("ai/chat", { body: { subj: mon, grade: curGrade(), messages: chatState[mon] } }); chatState[mon].push({ role: "model", text: r.text }); } catch (e) { chatState[mon].push({ role: "model", text: "" + e.message }); }
-    $("#cs").disabled = false; draw();
+    const hist = chatState[mon], box = $("#msgs"), bub = $("#typing"), near = () => box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+    const typing = (t) => {
+      if (!document.contains(bub)) return;
+      const stick = near(); // đang xem ở cuối thì cuộn theo chữ mới; em kéo lên đọc lại thì để yên
+      bub.innerHTML = `<div class="md aiw">${mdPart(t) || '<span class="spin"></span>'}</div>`;
+      if (stick) box.scrollTop = 1e9;
+    };
+    let last = "";
+    try { last = (await apiStream("ai/chat", { subj: mon, grade: curGrade(), messages: hist }, { onText: typing })).text; } catch (e) { last = "" + e.message; }
+    hist.push({ role: "model", text: last });
+    if (!document.contains(box)) return; // đã sang trang khác: câu trả lời vẫn nằm trong cuộc trò chuyện
+    $("#cs").disabled = false;
+    const stick = near(), top = box.scrollTop;
+    draw(); if (!stick) box.scrollTop = top;
   }
   $("#cs").onclick = send;
   $("#ct").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
