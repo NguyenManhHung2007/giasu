@@ -24,8 +24,35 @@ async function api(path, opts = {}) {
   return d;
 }
 
+/* Hiện chữ đều tay như đang viết, dù chữ về từng đợt hay về cả một lượt (mạng, cổng trung gian gom chữ lại, câu trả lời đã nhớ).
+   Tốc độ: ít nhất 320 chữ cái mỗi giây, càng nhiều chữ đang chờ thì càng nhanh, nên không chậm hơn AI bao nhiêu.
+   put(chữ đã có) thêm chữ, end() chờ hiện hết. Đang mở tab khác thì hiện ngay. */
+function typist(show) {
+  let text = "", at = 0, last = 0, timer = 0, wake = null;
+  const now = () => performance.now();
+  const step = () => {
+    timer = 0;
+    const t = now(), wait = text.length - at;
+    at = document.hidden ? text.length : Math.min(text.length, at + (Math.max(320, wait / 1.5) * (t - last)) / 1000);
+    last = t;
+    let k = Math.floor(at);
+    while (k < text.length && !/\s/.test(text[k])) k++; // hiện trọn từ
+    show(text.slice(0, k));
+    if (at < text.length) timer = setTimeout(step, Math.max(40, 2 * (now() - t))); // máy yếu vẽ công thức lâu thì giãn nhịp
+    else if (wake) wake();
+  };
+  const go = () => { if (!timer && at < text.length) { last = now() - 40; timer = setTimeout(step, 0); } };
+  const flush = () => { if (document.hidden && timer) { clearTimeout(timer); step(); } };
+  document.addEventListener("visibilitychange", flush);
+  const stop = () => { clearTimeout(timer); timer = 0; document.removeEventListener("visibilitychange", flush); };
+  return {
+    put(t) { if (t.length < at) { at = 0; show(""); } text = t; go(); },
+    async end() { if (at < text.length) await new Promise((ok) => { wake = ok; go(); }); stop(); },
+    stop,
+  };
+}
 /* Gọi API AI kiểu trả lời dần (máy chủ gửi từng dòng JSON, xem streamReply trong functions/_lib.js).
-   onText(chữ đã có): gọi khi có thêm chữ, tối đa khoảng 10 lần mỗi giây; onCount(n): số câu AI đã viết xong. Trả về kết quả cuối. */
+   onText(chữ đã hiện): gọi mỗi khi hiện thêm chữ; onCount(n): số câu AI đã viết xong. Trả về kết quả cuối khi đã hiện hết chữ. */
 const askedAI = new Set(); // bấm lại đúng yêu cầu cũ thì AI viết câu trả lời mới thay vì lấy câu đã nhớ
 async function apiStream(path, body, { onText, onCount } = {}) {
   const id = path === "ai/explain" ? JSON.stringify(body) : "";
@@ -36,8 +63,8 @@ async function apiStream(path, body, { onText, onCount } = {}) {
     return d;
   }
   const rd = r.body.getReader(), dec = new TextDecoder();
-  let buf = "", text = "", timer = 0, out = null;
-  const show = () => { timer = 0; onText(text); };
+  let buf = "", text = "", out = null;
+  const pen = onText && typist(onText);
   const line = (ln) => {
     if (!ln.trim()) return;
     const o = JSON.parse(ln);
@@ -45,7 +72,7 @@ async function apiStream(path, body, { onText, onCount } = {}) {
     if (o.done) out = o;
     if (o.reset) text = "";
     if (o.t) text += o.t;
-    if ((o.t || o.reset) && onText && !timer) timer = setTimeout(show, 90);
+    if ((o.t || o.reset) && pen) pen.put(text);
     if (o.n !== undefined && onCount) onCount(o.n);
   };
   try {
@@ -56,9 +83,10 @@ async function apiStream(path, body, { onText, onCount } = {}) {
       rows.forEach(line);
       if (done) break;
     }
+    if (out) await pen?.end();
   } catch (e) {
     throw e.name === "TypeError" ? new Error("Mất kết nối khi AI đang trả lời, em thử lại nhé.") : e;
-  } finally { clearTimeout(timer); }
+  } finally { pen?.stop(); }
   if (!out) throw new Error("AI trả lời bị ngắt giữa chừng, thử lại nhé.");
   if (id) askedAI.add(id);
   return out;

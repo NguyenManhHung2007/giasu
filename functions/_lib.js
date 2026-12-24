@@ -276,7 +276,7 @@ export async function gemini(env, opts) {
 }
 
 /* Trả lời dần cho trình duyệt: mỗi dòng là một JSON {t: chữ} | {reset: 1} | {n: số câu đã xong} | {wait: 1} | {error} | {done: 1, ...kết quả}.
-   Vài giây lại gửi một dòng {wait} để điện thoại, mạng trường không ngắt kết nối khi AI đang nghĩ. */
+   no-transform: Cloudflare không nén, không gom chữ lại. Vài giây lại gửi một dòng {wait} để điện thoại, mạng trường không ngắt kết nối khi AI đang nghĩ. */
 export function streamReply(ctx, work) {
   const { readable, writable } = new TransformStream(), w = writable.getWriter(), te = new TextEncoder();
   const send = (o) => w.write(te.encode(JSON.stringify(o) + "\n")).catch(() => {});
@@ -288,7 +288,7 @@ export function streamReply(ctx, work) {
     await w.close().catch(() => {});
   })();
   ctx.waitUntil?.(job);
-  return new Response(readable, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" } });
+  return new Response(readable, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store, no-transform", "x-accel-buffering": "no" } });
 }
 
 // Đếm số câu AI đã viết xong từ JSON đang chảy về (đếm khoá key), báo cho trình duyệt bằng {n}
