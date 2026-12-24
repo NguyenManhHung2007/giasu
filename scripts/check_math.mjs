@@ -1,4 +1,4 @@
-// Kiểm tra kho câu hỏi, đề Luyện đề và sổ công thức: chỗ nào hiển thị ra mã LaTeX thô hoặc KaTeX báo lỗi.
+// Kiểm tra kho câu hỏi, đề Luyện đề (cả gợi ý Công thức làm bài), trang Các dạng bài và sổ công thức: chỗ nào hiển thị ra mã LaTeX thô hoặc KaTeX báo lỗi.
 // Dùng đúng bộ sửa công thức của web (public/js/mathtext.js) và cách md() trong app.js vẽ chữ.
 // Chạy: node scripts/check_math.mjs   (thoát mã 1 nếu còn lỗi)
 import { createRequire } from "module";
@@ -37,6 +37,19 @@ for (const e of exams) e.sections.forEach((s, si) => s.questions.forEach((q, qi)
   (q.parts || []).forEach((p, pi) => { add(`${w}.${p.label || pi} text`, p.text); add(`${w}.${p.label || pi} answer`, p.answer); add(`${w}.${p.label || pi} solution`, p.solution); });
 }));
 (window.FORMULAS || []).forEach((c, ci) => c.items.forEach(([n, f], k) => { add(`formulas ${ci}.${k} name`, n); add(`formulas ${ci}.${k}`, f); }));
+
+// Gợi ý "Công thức làm bài" (trường method) và trang Các dạng bài (public/js/dangbai.js)
+for (const e of exams) e.sections.forEach((s) => s.questions.forEach((q) => [q, ...(q.parts || [])].forEach((x) => {
+  const m = x.method; if (!m) return;
+  const w = `method ${e.id} ${q.num}${x.label || ""}`;
+  (m.ct || []).forEach((t, k) => add(w + " ct" + k, t)); (m.b || []).forEach((t, k) => add(w + " b" + k, t)); add(w + " l", m.l);
+})));
+new Function(readFileSync(ROOT + "public/js/dangbai.js", "utf8"))();
+if (window.DANG_BAI) {
+  const D = window.DANG_BAI;
+  D.groups.forEach((g) => { add(`dangbai ${g.id} nhan`, g.nhan); add(`dangbai ${g.id} meo`, g.meo); g.buoc.forEach((t, k) => add(`dangbai ${g.id} buoc${k}`, t)); });
+  Object.entries(D.kt).forEach(([k, t]) => { add(`dangbai ${k} nhan`, t.nhan); ["ct", "cach", "bay"].forEach((f) => (t[f] || []).forEach((x, i) => add(`dangbai ${k} ${f}${i}`, x))); });
+}
 
 // Kiến thức từng bài môn KHTN; tên chương phải khớp danh sách trong _grades.js
 let wrong = 0;

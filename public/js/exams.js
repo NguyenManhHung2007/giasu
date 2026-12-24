@@ -11,6 +11,20 @@
   const QT = window.QT;
   const allAuto = (e) => e.sections.every((s) => s.questions.every((q) => QT.isAuto(q))); // đề kiểu tốt nghiệp THPT: chấm được hết trên web
 
+  // "Công thức làm bài" của một câu/ý (trường method, sinh từ data/exams/methods): dạng bài, công thức cần dùng, các bước làm.
+  // Không chứa đáp số nên học sinh xem được cả khi đang làm bài. Lúc làm bài tên dạng chỉ là nhãn (không mở tab mới,
+  // vì rời trang bị ghi lại là gian lận).
+  function hintHTML(m, id, mode, mdi) {
+    if (!m || mode === "grade") return "";
+    const K = window.DANG_BAI?.kt || {};
+    return `<details class="ex-hint no-print" id="hint-${id}"><summary>Công thức làm bài</summary><div class="hint-body">
+      <div class="hint-tags"><span class="small muted">Dạng bài:</span> ${m.d.map((k) => mode === "take" ? `<span class="tag">${esc(K[k]?.name || k)}</span>` : `<a class="tag" href="#/dangbai/${k}">${esc(K[k]?.name || k)}</a>`).join("")}</div>
+      ${m.ct?.length ? `<div class="hint-ct"><b>Công thức cần dùng</b><ul>${m.ct.map((x) => `<li>${mdi(x)}</li>`).join("")}</ul></div>` : ""}
+      ${m.b?.length ? `<div class="hint-b"><b>Cách làm</b><ol>${m.b.map((x) => `<li>${mdi(x)}</li>`).join("")}</ol></div>` : ""}
+      ${m.l ? `<div class="hint-l"><b>Lưu ý:</b> ${mdi(m.l)}</div>` : ""}
+    </div></details>`;
+  }
+
   function slots(e) {
     const out = [];
     e.sections.forEach((s, si) => s.questions.forEach((q, qi) => {
@@ -67,9 +81,9 @@
       const head = `<b class="ex-num">Câu ${q.num}.</b> <i class="muted">(${pts(q.points)})</i> `;
       // Hình minh hoạ lời giải (vd Câu 6 hình học): chỉ hiện khi đã được xem lời giải
       const sfig = q.solFigure && ["review", "teacher", "grade"].includes(mode) ? `<details class="ex-sol ex-solfig"${mode === "review" ? " open" : ""}><summary>Hình vẽ cho lời giải</summary><div class="ex-fig">${window.renderFigure(q.solFigure)}</div></details>` : "";
-      let body = `<div class="ex-q" id="q-${si}-${qi}"><div class="md">${md(head + (q.stem || ""))}</div>${fig}${sfig}`;
+      let body = `<div class="ex-q" id="q-${si}-${qi}"><div class="md">${md(head + (q.stem || ""))}</div>${fig}${sfig}${q.parts?.length ? "" : hintHTML(q.method, q.num, mode, mdi)}`;
       if (q.parts?.length) {
-        body += q.parts.map((p, pi) => `<div class="ex-part"><div class="md">${md(`**${p.label})** ${p.text}${p.points ? ` *(${pts(p.points)})*` : ""}`)}</div>${slotBody(`${si}.${qi}.${pi}`, q, p, p.points || q.points / q.parts.length)}</div>`).join("");
+        body += q.parts.map((p, pi) => `<div class="ex-part"><div class="md">${md(`**${p.label})** ${p.text}${p.points ? ` *(${pts(p.points)})*` : ""}`)}</div>${hintHTML(p.method, q.num + p.label, mode, mdi)}${slotBody(`${si}.${qi}.${pi}`, q, p, p.points || q.points / q.parts.length)}</div>`).join("");
       } else body += mcqReview || slotBody(key, q, null, q.points);
       if (q.figureNote && (mode === "review" || mode === "teacher")) body += `<div class="small muted">Hình cần vẽ: ${esc(q.figureNote)}</div>`;
       return body + "</div>";
@@ -92,6 +106,7 @@
     const ed = M === "toan" && ctx.examDay(G);
     let html = `<div class="top"><h1>Luyện đề ${ML}</h1><span class="muted small">${ed ? (ed.left ? `Còn <b>${ed.left} ngày</b> đến kì thi tốt nghiệp THPT, dự kiến ${ed.days}` : "Đang trong kì thi tốt nghiệp THPT") : exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
       ${!exams.length ? `<div class="card empty">Luyện đề ${ML} chưa có đề gõ sẵn.${T ? " Thầy cô có thể giao đề " + ML + " cho học sinh bằng mục \"Lấy câu hỏi từ file đề\" ở Giao bài mới (AI đọc PDF/ảnh đề)." : " Trong lúc chờ, em xem đề thi các trường ở dưới nhé."}</div>${ctx.docsHTML(G)}` : ""}
+      ${G === 9 && M !== "khtn" && window.DANG_BAI ? `<a class="card db-cta" href="#/dangbai"><span><b>Công thức làm bài & các dạng bài</b><br><span class="small muted">21 đề (15 đề Sở TP.HCM + 6 đề Đăng Phong) cùng khuôn 6 câu: mỗi câu là dạng gì, công thức, các bước làm, bẫy hay gặp. Trong đề, mỗi câu có nút Công thức làm bài.</span></span></a>` : ""}
       <div class="fb info small">Bấm <b>Làm bài</b> ${ctx.isTHPT(G) ? "để bắt đầu tính giờ như thi thật. Đề theo cấu trúc thi tốt nghiệp THPT có ba phần: trắc nghiệm, đúng/sai và trả lời ngắn, chọn và điền đáp án ngay trên web, nộp xong có điểm và lời giải. Điểm câu đúng/sai tính như thi thật: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.</div><p></p>" : `để bắt đầu tính giờ như thi thật. Làm ra giấy rồi <b>chụp ảnh nộp cả bài</b> (hoặc gõ nếu muốn), sau đó chọn <b>AI chấm</b> ngay hoặc <b>gửi thầy cô chấm</b>. Trắc nghiệm bấm chọn trên web, chấm tự động. Mỗi đề làm xong được XP.</div><p></p>`}`;
     if (MIX && M === "toan") html += `<div class="card mixcard"><div><h2>Tạo đề mới theo đúng cấu trúc thi</h2><p class="muted">Máy ghép 12 câu trắc nghiệm, 4 câu đúng/sai và 6 câu trả lời ngắn từ kho câu ${ML}, rải đều các chương. Mỗi lần bấm là một đề khác, mọi câu đều có lời giải.</p></div><div class="row">${MIX.map(([k, n], i) => `<button class="btn${i ? " ghost" : ""}" data-mix="${k}">${n}</button>`).join("")}</div></div>`;
     if (T && data.queue?.length) html += `<div class="card"><h2>Bài luyện đề chờ thầy cô chấm (${data.queue.length})</h2><table class="tcards que-t">${data.queue.map((q) => `<tr><td><b>${esc(q.name)}</b></td><td>${esc(allEx.find((e) => e.id === q.examId)?.title || q.examId)}</td><td class="small muted">nộp ${new Date(q.submittedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}${q.pageCount ? `, ${q.pageCount} trang` : ""}${q.aiScore != null ? `, AI chấm ${q.aiScore}${q.total ? "/" + q.total : ""}` : ""}</td><td><a class="btn sm" href="#/exam/${q.examId}/g/${q.studentId}/${q.id}">Chấm bài</a></td></tr>`).join("")}</table></div>`;
@@ -127,10 +142,13 @@
     const P = { md, mdi };
     if (mode === "r" && attId === "local" && state.teacherAttempt) return reviewPage(ctx, d.exam, state.teacherAttempt, state.teacherPages || []);
     if (mode === "r" && d.attempt) return reviewPage(ctx, e, d.attempt, d.pages || []);
+    const hasHint = e.sections.some((s) => s.questions.some((q) => q.method || q.parts?.some((p) => p.method)));
     if (mode !== "take") {
-      view().innerHTML = `<div class="top no-print"><a href="#/exams" class="btn white sm">← Danh sách đề</a><div class="row" style="flex:0 0 auto"><button class="btn sm white auto" onclick="print()">In đề</button><a class="btn sm auto" href="#/exam/${id}/take">Làm bài</a></div></div>
+      view().innerHTML = `<div class="top no-print"><a href="#/exams" class="btn white sm">← Danh sách đề</a><div class="row" style="flex:0 0 auto">${hasHint ? '<a class="btn sm white auto" href="#/dangbai">Các dạng bài</a>' : ""}<button class="btn sm white auto" onclick="print()">In đề</button><a class="btn sm auto" href="#/exam/${id}/take">Làm bài</a></div></div>
+        ${hasHint ? '<div class="fb info small no-print">Dưới mỗi câu, mỗi ý có nút <b>Công thức làm bài</b>: dạng bài, công thức cần dùng và các bước làm (không lộ đáp số). Bấm vào tên dạng để xem đầy đủ cách làm dạng đó.</div>' : ""}
         ${paper(e, T ? "teacher" : "view", P)}
         ${!T && d.history?.length ? `<div class="card no-print"><h3>Các lần đã làm</h3>${d.history.map((h) => `<a class="tag ${h.score / h.total >= 0.8 ? "ok" : h.score / h.total >= 0.5 ? "warn" : "bad"}" href="#/exam/${id}/r/${h.id}">${so(h.score)}/${so(h.total)}, ${new Date(h.finishedAt).toLocaleDateString("vi-VN")}</a>`).join(" ")}</div>` : ""}`;
+      if (mode === "q" && attId) setTimeout(() => { const h = document.getElementById("hint-" + attId); if (h) { h.open = true; h.classList.add("flash"); h.closest(".ex-part, .ex-q")?.scrollIntoView({ behavior: "smooth", block: "start" }); } }, 60);
       return;
     }
     // Làm bài
@@ -148,7 +166,8 @@
         <label class="btn auto" style="margin:0">Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
         <div class="pages" id="wp"></div>
       </div>`}
-      ${paper(e, "take", { ...P, answers })}
+      ${hasHint ? `<label class="hint-sw no-print small"><input type="checkbox" id="hsw"${localStorage.getItem("exhint") ? " checked" : ""}> Hiện nút <b>Công thức làm bài</b> dưới mỗi câu <span class="muted">(gợi ý dạng bài và cách làm, không có đáp số; để trống nếu muốn làm như thi thật)</span></label>` : ""}
+      <div id="takepaper"${localStorage.getItem("exhint") ? "" : ' class="nohint"'}>${paper(e, "take", { ...P, answers })}</div>
       <div class="card">
         <h3>Nộp bài và chấm điểm</h3>
         ${AUTO ? `<p class="small muted" style="margin:0">Đề này chấm tự động, nộp xong em thấy điểm từng phần và lời giải ngay.</p>` : `<p class="small muted" style="margin:0 0 6px">Tích một hoặc cả hai. Tích cả hai thì em có điểm AI ngay, sau đó thầy cô chấm lại; hai điểm được lưu riêng, <b>điểm thầy cô là điểm chính thức</b>.</p>
@@ -176,6 +195,7 @@
       }
       ev.target.value = ""; drawPages(); count();
     });
+    $("#hsw") && ($("#hsw").onchange = (ev) => { ev.target.checked ? localStorage.setItem("exhint", "1") : localStorage.removeItem("exhint"); $("#takepaper").classList.toggle("nohint", !ev.target.checked); });
     const save = () => localStorage.setItem(draftKey, JSON.stringify({ answers, startedAt }));
     save();
     const did = (s) => (QT.isAuto(s.q) ? QT.filled(s.q, answers[s.key]) : !!String(answers[s.key] || "").trim());
@@ -348,5 +368,53 @@
     };
   }
 
-  window.EXAMS_UI = { listPage, examPage };
+  // Trang "Công thức làm bài & các dạng bài" (#/dangbai[/<mã dạng hoặc câu>]): dữ liệu ở public/js/dangbai.js
+  function dangbaiPage(ctx, focus) {
+    const { view, mdi } = ctx;
+    const D = window.DANG_BAI;
+    if (!D) { view().innerHTML = '<div class="card empty">Chưa tải được dữ liệu dạng bài, em tải lại trang nhé.</div>'; return; }
+    const examName = (e) => (e.startsWith("dp") ? "ĐP " + e.slice(2).padStart(2, "0") : "Đề " + e.slice(3));
+    const li = (xs, tag = "ul") => `<${tag}>${xs.map((x) => `<li>${mdi(x)}</li>`).join("")}</${tag}>`;
+    const uses = (k) => {
+      const u = D.uses[k] || [];
+      if (!u.length) return "";
+      return `<div class="db-uses"><b class="small">Gặp trong đề</b> <span class="small muted">(bấm để mở đúng câu đó)</span>${D.sets.map((st) => {
+        const xs = u.filter(([e]) => e.startsWith(st.prefix));
+        return xs.length ? `<div class="small"><span class="muted">${esc(st.title)}:</span> ${xs.map(([e, q]) => `<a class="tag gray" href="#/exam/${e}/q/${q}">${examName(e)} · Câu ${q}</a>`).join("")}</div>` : "";
+      }).join("")}</div>`;
+    };
+    const ktHTML = (k) => {
+      const t = D.kt[k];
+      return `<div class="db-kt" id="kt-${k}">
+        <h3>${esc(t.name)}</h3>
+        <div class="small"><b>Khi nào dùng:</b> ${mdi(t.nhan)}</div>
+        <div class="db-box ct"><b>Công thức</b>${li(t.ct)}</div>
+        <div class="db-box st"><b>Cách làm</b>${li(t.cach, "ol")}</div>
+        ${t.bay?.length ? `<div class="db-box bay"><b>Bẫy hay gặp</b>${li(t.bay)}</div>` : ""}
+        ${uses(k)}</div>`;
+    };
+    view().innerHTML = `<div class="top no-print"><a href="#/exams" class="btn white sm">← Luyện đề</a><div class="row" style="flex:0 0 auto"><input type="text" id="dbs" placeholder="Tìm dạng, công thức…" style="max-width:220px"><button class="btn sm white auto" onclick="print()">In</button></div></div>
+      <div class="card db-head"><h1 style="margin:0 0 6px">Công thức làm bài – các dạng bài Toán 9 cuối học kì 1</h1>
+        <p class="small muted" style="margin:0">Rút ra từ ${D.sets.map((x) => esc(x.title)).join(" và ")}. Cả 21 đề cùng khuôn 6 câu, nên nắm chắc các dạng dưới đây là làm được hầu hết các câu. Mỗi dạng có: <b>khi nào dùng</b>, <b>công thức</b>, <b>các bước làm</b>, <b>bẫy hay gặp</b> và danh sách câu trong đề thuộc dạng đó.</p>
+        <table class="db-map"><tr><th>Câu</th><th>Dạng bài</th><th>Điểm</th><th class="no-print">Các dạng con</th></tr>${D.groups.map((g) => `<tr><td><b>${g.cau.replace("Câu ", "")}</b></td><td><a href="#/dangbai/${g.id}" data-go="g-${g.id}">${esc(g.title)}</a></td><td class="small">${esc(g.diem)}</td><td class="no-print">${g.kt.map((k) => `<a class="tag" href="#/dangbai/${k}" data-go="kt-${k}">${esc(D.kt[k].name)}</a>`).join("")}</td></tr>`).join("")}</table></div>
+      ${D.groups.map((g) => `<div class="card db-group" id="g-${g.id}">
+        <h2><span class="db-cau">${esc(g.cau)}</span> ${esc(g.title)} <span class="small muted">· ${esc(g.diem)}</span></h2>
+        <div class="db-box id"><b>Nhận dạng</b><div>${mdi(g.nhan)}</div></div>
+        <div class="db-box st"><b>Các bước chung</b>${li(g.buoc, "ol")}</div>
+        <div class="db-box tip"><b>Mẹo:</b> ${mdi(g.meo)}</div>
+        ${g.kt.map(ktHTML).join("")}</div>`).join("")}`;
+    const go = (id, smooth = true) => {
+      const el = document.getElementById(id); if (!el) return;
+      el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    };
+    $$("[data-go]").forEach((a) => (a.onclick = (ev) => { ev.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); go(a.dataset.go); }));
+    $("#dbs").oninput = (ev) => {
+      const q = ev.target.value.trim().toLowerCase();
+      $$(".db-kt").forEach((x) => (x.style.display = !q || x.textContent.toLowerCase().includes(q) ? "" : "none"));
+    };
+    if (focus) setTimeout(() => go(D.kt[focus] ? "kt-" + focus : "g-" + focus, false), 60);
+  }
+
+  window.EXAMS_UI = { listPage, examPage, dangbaiPage };
 })();

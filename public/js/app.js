@@ -1150,6 +1150,7 @@ function chatPage() {
 async function formulasPage() {
   const F = curSubj() === "khtn" ? await khtnFormulas(curGrade()) : (window.FORMULAS || []).filter((c) => (c.grade || 9) === curGrade());
   view().innerHTML = `<div class="top"><h1>Sổ tay công thức ${monLop()}</h1><input type="text" id="fs" class="topfind" placeholder="Tìm công thức…"></div>
+  ${curSubj() !== "khtn" && curGrade() === 9 && window.DANG_BAI ? '<a class="card db-cta" href="#/dangbai"><span><b>Công thức làm bài theo dạng (đề cuối học kì 1)</b><br><span class="small muted">Mỗi câu trong đề thi là dạng gì, dùng công thức nào, làm theo mấy bước, bẫy hay gặp.</span></span></a>' : ""}
   <div class="row small strip ftoc">${F.map((c, i) => `<a class="tag" href="#f${i}">${mdi(c.title)}</a>`).join("")}</div>
   <div id="fl">${F.map((c, i) => `<div class="card" id="f${i}"><h2>${mdi(c.title)}</h2>${c.items.map(([n, f]) => `<div class="fi"><b>${mdi(n)}</b><div class="formula md">${md(f)}</div></div>`).join("")}${simsFor(curGrade(), c.topic).map((m) => `<a class="btn sm ghost" href="#/sims/${m.id}">${esc(m.title)}</a> `).join("")} <a class="btn sm white" href="#/practice/${encodeURIComponent(c.topic)}">Luyện tập chủ đề này</a></div>`).join("")}</div>`;
   document.querySelectorAll('a[href^="#f"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); }));
@@ -1223,6 +1224,7 @@ async function route() {
   const routes = T
     ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), khtn: () => (+b ? lessonPage(+a, +b) : gradesPage(a, "khtn")), kienthuc: lessonsPage, tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a, b), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, admin: () => adminPage(a), account: accountPage }
     : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), khtn: () => (+b ? lessonPage(+a, +b) : gradesPage(a || curGrade(), "khtn")), kienthuc: lessonsPage, do: () => doPage(a), practice: () => practicePage(a, b), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, loisai: () => (a === "lam" ? redoPage(b) : mistakesPage()), rank: rankPage, account: accountPage };
+  routes.dangbai = () => window.EXAMS_UI.dangbaiPage(EXCTX, a); // Công thức làm bài & các dạng bài (Toán 9), dòng riêng để dễ gộp
   shell("");
   if (routes[page] && !canUse(page)) { view().innerHTML = `<div class="card fb warn">${T ? "Tài khoản của thầy cô chưa được cấp quyền dùng mục này. Hãy liên hệ quản trị viên." : "Mục này chưa được mở cho tài khoản của em. Em hỏi thầy cô nhé."}</div>`; return; }
   try { await (routes[page] || routes.home)(); } catch (e) { view().innerHTML = `<div class="card fb bad">${esc(e.message)}</div>`; }
