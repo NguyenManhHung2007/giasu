@@ -49,12 +49,12 @@ function examDay(g, now = Date.now()) {
 // ---------- Thư viện đề thi và tài liệu (file PDF lưu ngay trên web) ----------
 // Danh mục mỗi khối ở /tl/<lớp>/index.json (Toán) và /tl/khtn/<lớp>/index.json, mỗi dòng: g lớp, k loại, r vùng (hcm/hn/tinh/all), p tỉnh, y năm học bắt đầu (0 = không rõ), t tên, f đường dẫn, n số trang, s MB.
 const REGIONS = [["hcm", "TP.HCM"], ["hn", "Hà Nội"], ["tinh", "Tỉnh khác"], ["tl", "Tài liệu"]];
-// Cấp 3 thi tốt nghiệp chung cả nước nên không tách theo vùng: một mục đề của Bộ và tài liệu ôn, một mục đề các sở, các trường
-const regionsOf = (g) => (isTHPT(g) ? [["tl", +g === 12 ? "Đề của Bộ, đề ôn, chuyên đề" : "Đề ôn, đề cương, chuyên đề"], ["so", "Đề các sở, các trường"]] : REGIONS);
+// Cấp 3 thi tốt nghiệp chung cả nước nên không tách theo vùng: mục đề các sở, các trường (nhiều file nhất, mở sẵn) và mục đề của Bộ, tài liệu ôn
+const regionsOf = (g) => (isTHPT(g) ? [["so", "Đề các sở, các trường"], ["tl", +g === 12 ? "Đề của Bộ, đề ôn, chuyên đề" : "Đề ôn, đề cương, chuyên đề"]] : REGIONS);
 const KINDS = {
   tn: "Đề thi tốt nghiệp THPT của Bộ", tnt: "Luyện thi, thi thử tốt nghiệp THPT",
   gk1: "Giữa học kì 1", ck1: "Cuối học kì 1", gk2: "Giữa học kì 2", ck2: "Cuối học kì 2", dc: "Đề cương ôn tập", ks: "Khảo sát chất lượng",
-  hsgt: "Học sinh giỏi cấp tỉnh, thành phố", hsg: "Học sinh giỏi cấp trường, xã, phường", v10: "Đề tuyển sinh vào lớp 10", v10c: "Tuyển sinh vào lớp 10 chuyên", v10t: "Thi thử vào lớp 10",
+  hsgt: "Học sinh giỏi cấp tỉnh, thành phố", hsg: "Học sinh giỏi cấp trường, xã, huyện", hsgs: "Đề học sinh giỏi tự soạn", v10: "Đề tuyển sinh vào lớp 10", v10c: "Tuyển sinh vào lớp 10 chuyên", v10t: "Thi thử vào lớp 10",
   sgk: "Sách giáo khoa, sách bài tập Kết nối tri thức", tlk: "Tài liệu theo sách Kết nối tri thức", tl: "Chuyên đề, tài liệu học tập", tl10: "Ôn thi vào lớp 10",
 };
 const LIB = {};
