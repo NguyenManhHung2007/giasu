@@ -932,7 +932,7 @@ a.db-cta:hover{border-color:var(--pri)}
   .mode input { margin-top: 2px; }
   label.chk input { margin-top: 1px; }
   input[type=range] { height: 36px; touch-action: pan-y; }
-  .msw a, .msw button { min-height: 38px; }
+  .msw a, .msw button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; }
   .chip { min-height: 38px; padding: 6px 13px; }
   .tabs button { min-height: 44px; }
   .fig-seg button { min-height: 40px; }
@@ -1064,23 +1064,26 @@ a.db-cta:hover{border-color:var(--pri)}
   .simnav { display: none; }
   .simsel { display: block; margin-bottom: 14px; font-weight: 500; }
   .plot { padding: 6px 12px 12px; }
-  .fig-tabs { margin: 0 -4px 10px; }
-  .fig-tabs button { padding: 6px 3px 8px; font-size: clamp(12.5px, 3.55vw, 14.5px); letter-spacing: -0.01em; }
+  .fig-tabs { margin: 0 -4px 10px; gap: 0; }
+  .fig-tabs button { padding: 6px clamp(1px, 0.7vw, 3px) 8px; font-size: clamp(12px, 3.4vw, 14.5px); letter-spacing: -0.015em; }
   .plot-note { min-height: calc(6.8em + 9px); }
   .fig-seg { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
 
   /* Trang công khai, trang một khối lớp */
   .pubhead { position: static; }
   .pubtop { padding: 8px var(--edge); gap: 8px 12px; }
+  /* Hàng đầu luôn là logo bên trái, Đăng ký và Đăng nhập bên phải, chữ co theo bề rộng để không rớt hàng (máy 360–385px) */
+  .pubtop .brand { gap: 8px; font-size: clamp(14.5px, 4.25vw, 18px); white-space: nowrap; }
   .pubtop .brand small { display: none; }
   .pubtop nav a { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 4px 8px; }
-  .pubtop .mons { order: 3; width: 100%; gap: 10px; margin: 0 -8px -4px; }
+  .pubtop .mons { display: none; } /* trang chủ có sẵn hai mục Toán, Khoa học tự nhiên ngay bên dưới */
   .pubtop .msw { order: 3; }
-  .pubtop .gnav { order: 4; flex: 1 1 200px; gap: 0; }
+  .pubtop .gnav { order: 4; flex: 1 1 180px; gap: 0; }
   .pubtop .gnav a { flex: 1; padding: 4px 0; }
   .pubtop .gnav span { display: none; }
-  .pub-auth { gap: 12px; }
-  .pub-auth .reg-link { padding: 8px 0; }
+  .pub-auth { gap: clamp(8px, 2.8vw, 14px); flex: none; }
+  .pub-auth .reg-link { padding: 8px 0; font-size: clamp(14px, 4vw, 15px); }
+  .pub-auth .login-btn { padding-left: 12px; padding-right: 12px; font-size: clamp(14px, 4vw, 15px); }
   .pubmain { padding: 20px var(--edge) 40px; }
   .pubfoot { padding: 20px var(--edge) calc(20px + env(safe-area-inset-bottom, 0px)); }
   .auth-wrap { margin: 4px auto 0; }
@@ -1128,6 +1131,9 @@ a.db-cta:hover{border-color:var(--pri)}
   .linkrow span { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
+  .pubtop .brand { flex: 1 1 0; min-width: 0; }
+  .pubtop:has(.gnav) { row-gap: 4px; }
+  .pubtop:has(.gnav)::after { content: ""; order: 2; flex: 0 0 100%; } /* ngắt hàng: môn và lớp luôn ở hàng hai */
   .tag { white-space: normal; max-width: 100%; }
   /* Thư viện đề: tên file bên trái, nút Xem và mũi tên tải về bên phải; giáo viên có thêm nút Giao đề nên nút xuống hàng dưới */
   .file { gap: 8px 10px; padding: 11px 0; }
