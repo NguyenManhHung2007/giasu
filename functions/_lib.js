@@ -202,7 +202,8 @@ function httpError(status, detail) {
    - Không đặt temperature: dòng Gemini 3 để thấp hơn mặc định thì hay nghĩ lòng vòng tới hết 30.000 token (gần một phút) rồi mới trả lời (đo 24/12/2026).
    - schema: trả về JSON; onText(đoạn chữ), onReset(): nhận chữ dần khi AI đang viết (onReset: model đang viết bị ngắt, bỏ phần đã hiện để viết lại)
    - timeout: tối đa cho một model; hedge: sau bao lâu chưa có kết quả thì chạy thêm model dự phòng */
-export async function gemini(env, { system, contents, prompt, schema, maxTokens = 16384, prefer = FAST_MODELS, withModel, level = "medium", timeout = 60e3, onText, hedge = onText ? 8e3 : 12e3, onReset, pause = 3000 }) {
+export async function gemini(env, opts) {
+  const { system, contents, prompt, schema, maxTokens = 16384, prefer = FAST_MODELS, withModel, level = "medium", timeout = 60e3, onText, hedge = onText ? 8e3 : 12e3, onReset, pause = 3000 } = opts;
   // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
   const key = cleanToken(env.GEMINI_API_KEY);
   if (!key) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
@@ -243,7 +244,7 @@ export async function gemini(env, { system, contents, prompt, schema, maxTokens 
         finish = cand?.finishReason;
       }
       // Dừng giữa chừng (mất kết nối, bị chặn) thì coi như lỗi, không đưa câu trả lời cụt cho học sinh
-      if (!text || !["STOP", "MAX_TOKENS"].includes(finish)) throw fail(text ? "AI trả lời bị ngắt giữa chừng, thử lại giúp mình nhé." : "Gemini không trả lời (có thể bị chặn nội dung).");
+      if (!text || !["STOP", "MAX_TOKENS"].includes(finish)) throw fail(text ? "AI trả lời bị ngắt giữa chừng, thử lại giúp mình nhé." : "Gemini không trả lời (có thể bị chặn nội dung).", { empty: !text });
       if (!schema) return { data: text, model };
       try { return { data: JSON.parse(text), model }; } catch {
         throw fail(finish === "MAX_TOKENS" ? "Câu trả lời của AI quá dài nên bị cắt. Thầy cô bớt số trang rồi thử lại nhé." : "AI trả về dữ liệu lỗi, thầy cô thử lại nhé.");
@@ -262,6 +263,12 @@ export async function gemini(env, { system, contents, prompt, schema, maxTokens 
       const out = await race(models, run, hedge);
       return withModel ? out : out.data;
     } catch (e) {
+      // Cổng trung gian (AI Gateway) không cho trả lời dần: gọi kiểu thường, có chữ một lượt
+      if (onText && (e.empty || [400, 404, 405, 501].includes(e.status))) {
+        const out = await gemini(env, { ...opts, onText: undefined, hedge, withModel: true });
+        onText(schema ? JSON.stringify(out.data) : out.data);
+        return withModel ? out : out.data;
+      }
       if (round || !e.busy) throw e;
       await new Promise((res) => setTimeout(res, pause)); // cả loạt đều bận: chờ một chút rồi thử lại đúng một lần
     }

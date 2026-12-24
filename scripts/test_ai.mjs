@@ -99,6 +99,13 @@ await test("không gửi temperature (Gemini 3 để thấp thì hay nghĩ lòng
   await gemini(env, { prompt: "x" });
   assert.ok(!("temperature" in calls[0].body.generationConfig));
 });
+await test("cổng trung gian không cho trả lời dần thì tự gọi kiểu thường", async () => {
+  for (const no of [() => err(404, "no route"), () => new Response("{}", { status: 200 })]) {
+    let got = "";
+    globalThis.fetch = async (u) => (/stream/.test(String(u)) ? no() : reply(ans("đủ câu")));
+    assert.equal(await gemini(env, { prompt: "x", prefer: ["g1", "g2"], onText: (t) => (got += t) }), "đủ câu"); assert.equal(got, "đủ câu");
+  }
+});
 await test("race: hết model thì báo lỗi cuối", async () => {
   await assert.rejects(race(["a", "b"], async (m) => { throw new Error("lỗi " + m); }), /lỗi b/);
 });
