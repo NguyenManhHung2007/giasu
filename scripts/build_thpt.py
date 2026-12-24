@@ -6,14 +6,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "data/thpt")); sys.dont_write_bytecode = True
 import lib
 import l10a, l10b, l11a, l11b, l12a, l12b, bienthe  # noqa: F401  (nạp vào là soạn và kiểm tra luôn)
-import de12
+V1 = len(lib.Q)
+import bienthe2  # noqa: E402,F401
+for q in lib.Q[V1:]: q["v"] = 2  # đợt kho câu, xem functions/_mix.js
+import de12, debo
+DE = debo.EB + de12.E12
 OUT = ROOT / "functions/_data"
 HEAD = "// File do scripts/build_thpt.py tạo ra từ data/thpt. Đừng sửa tay.\nexport default "
 def dump(name, data): (OUT / name).write_text(HEAD + "[\n" + ",\n".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) for d in data) + "\n];\n", encoding="utf-8")
 
 # Bảng Markdown phải có dòng trống phía sau, nếu không câu văn kế tiếp bị nuốt vào bảng
 TB = lambda s: re.sub(r"(?m)^(\|.*)\n(?=[^|\s])", r"\1\n\n", s)
-for q in lib.Q + [q for d in de12.E12 for q in d["qs"]]: q["question"], q["solution"] = TB(q["question"]), TB(q["solution"])
+for q in lib.Q + [q for d in DE for q in d["qs"]]: q["question"], q["solution"] = TB(q["question"]), TB(q["solution"])
 
 bank, ids = [], set()
 for q in lib.Q:
@@ -29,7 +33,7 @@ PARTS = [("trac_nghiem", "Phần I. Trắc nghiệm nhiều phương án lựa c
          ("tra_loi_ngan", "Phần III. Trả lời ngắn", "Điền đáp số là một số. Mỗi câu đúng được 0,5 điểm.")]
 PTS = {"trac_nghiem": .25, "dung_sai": 1, "tra_loi_ngan": .5}
 exams = []
-for d in de12.E12:
+for d in DE:
     secs = [{"title": t, "note": note, "questions": [{"num": k + 1, "points": PTS[ty], "type": ty, "stem": q["question"], "choices": q["choices"], "answer": q["answer"], "solution": q["solution"], "topic": q["topic"], "parts": [],
              "figure": q.get("figure"), "solFigure": None, "figureNote": q.get("figureNote")} for k, q in enumerate([q for q in d["qs"] if q["type"] == ty])]} for ty, t, note in PARTS]
     tot = sum(q["points"] for s in secs for q in s["questions"]); assert tot == 10, (d["id"], tot)

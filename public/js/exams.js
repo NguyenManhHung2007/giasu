@@ -44,7 +44,7 @@
       if (mode === "view") return "";
       const a = ans[key] ?? att?.answers?.[key] ?? "";
       if (QT.isAuto(q)) return mode === "take" ? QT.inputHTML(q, a, key, mdi) : "";
-      if (mode === "take") return `<textarea class="ex-ans" data-key="${key}" placeholder="Gõ lời giải${p ? " ý " + p.label + ")" : ""} nếu muốn (không cần gõ nếu em nộp ảnh bài làm ở trên)">${esc(a)}</textarea>`;
+      if (mode === "take") return `<textarea class="ex-ans" data-key="${key}" placeholder="Gõ lời giải${p ? " ý " + p.label + ")" : ""} nếu muốn">${esc(a)}</textarea>`;
       if (mode === "review" || mode === "grade") {
         const sol = p || q;
         const got = att.scores?.[key];
@@ -102,13 +102,13 @@
     const G = ctx.curGrade(), M = ctx.curSubj(), ML = ctx.monLop(G, M);
     const allEx = T ? data.exams : data, exams = allEx.filter((e) => (e.grade || 9) === G && ctx.subjOf(e) === M);
     const groups = [...new Set(exams.map((e) => e.group))];
-    const MIX = { 12: [["tn", "Thi tốt nghiệp THPT"], ["12a", "Cuối kì 1"], ["12b", "Cuối kì 2"]], 11: [["11a", "Cuối kì 1"], ["11b", "Cuối kì 2"]], 10: [["10a", "Cuối kì 1"], ["10b", "Cuối kì 2"]] }[G];
+    const MIX = { 12: [["tn", "Thi tốt nghiệp THPT"], ["12c", "Giữa kì 1"], ["12a", "Cuối kì 1"], ["12d", "Giữa kì 2"], ["12b", "Cuối kì 2"]], 11: [["11c", "Giữa kì 1"], ["11a", "Cuối kì 1"], ["11d", "Giữa kì 2"], ["11b", "Cuối kì 2"]], 10: [["10c", "Giữa kì 1"], ["10a", "Cuối kì 1"], ["10d", "Giữa kì 2"], ["10b", "Cuối kì 2"]] }[G];
     let html = `<div class="top"><h1>Luyện đề ${ML}</h1><span class="muted small">${exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
       ${!exams.length ? `<div class="card empty">Luyện đề ${ML} chưa có đề gõ sẵn.${T ? " Thầy cô có thể giao đề " + ML + " cho học sinh bằng mục \"Lấy câu hỏi từ file đề\" ở Giao bài mới (AI đọc PDF/ảnh đề)." : " Trong lúc chờ, em xem đề thi các trường ở dưới nhé."}</div>${ctx.docsHTML(G)}` : ""}
       ${G === 9 && M !== "khtn" && window.DANG_BAI ? `<a class="card db-cta" href="#/dangbai"><span><b>Công thức làm bài & các dạng bài</b><br><span class="small muted">21 đề (15 đề Sở TP.HCM + 6 đề Đăng Phong) cùng khuôn 6 câu: mỗi câu là dạng gì, công thức, các bước làm, bẫy hay gặp. Trong đề, mỗi câu có nút Công thức làm bài.</span></span></a>` : ""}
       <div class="fb info small">Bấm <b>Làm bài</b> ${ctx.isTHPT(G) ? "để bắt đầu tính giờ như thi thật. Đề theo cấu trúc thi tốt nghiệp THPT có ba phần: trắc nghiệm, đúng/sai và trả lời ngắn, chọn và điền đáp án ngay trên web, nộp xong có điểm và lời giải. Điểm câu đúng/sai tính như thi thật: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.</div><p></p>" : `để bắt đầu tính giờ như thi thật. Làm ra giấy rồi <b>chụp ảnh nộp cả bài</b> (hoặc gõ nếu muốn), sau đó chọn <b>AI chấm</b> ngay hoặc <b>gửi thầy cô chấm</b>. Trắc nghiệm bấm chọn trên web, chấm tự động. Mỗi đề làm xong được XP.</div><p></p>`}`;
     if (MIX && M === "toan") html += `<div class="card mixcard"><div><h2>Tạo đề mới theo đúng cấu trúc thi</h2><p class="muted">Máy ghép 12 câu trắc nghiệm, 4 câu đúng/sai và 6 câu trả lời ngắn từ kho câu ${ML}, rải đều các chương. Mỗi lần bấm là một đề khác, mọi câu đều có lời giải.</p></div><div class="row">${MIX.map(([k, n], i) => `<button class="btn${i ? " ghost" : ""}" data-mix="${k}">${n}</button>`).join("")}</div></div>`;
-    if (T && data.queue?.length) html += `<div class="card"><h2>Bài luyện đề chờ thầy cô chấm (${data.queue.length})</h2><table>${data.queue.map((q) => `<tr><td><b>${esc(q.name)}</b></td><td>${esc(allEx.find((e) => e.id === q.examId)?.title || q.examId)}</td><td class="small muted">nộp ${new Date(q.submittedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}${q.pageCount ? `, ${q.pageCount} trang` : ""}${q.aiScore != null ? `, AI chấm ${q.aiScore}${q.total ? "/" + q.total : ""}` : ""}</td><td><a class="btn sm" href="#/exam/${q.examId}/g/${q.studentId}/${q.id}">Chấm bài</a></td></tr>`).join("")}</table></div>`;
+    if (T && data.queue?.length) html += `<div class="card"><h2>Bài luyện đề chờ thầy cô chấm (${data.queue.length})</h2><table class="tcards que-t">${data.queue.map((q) => `<tr><td><b>${esc(q.name)}</b></td><td>${esc(allEx.find((e) => e.id === q.examId)?.title || q.examId)}</td><td class="small muted">nộp ${new Date(q.submittedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}${q.pageCount ? `, ${q.pageCount} trang` : ""}${q.aiScore != null ? `, AI chấm ${q.aiScore}${q.total ? "/" + q.total : ""}` : ""}</td><td><a class="btn sm" href="#/exam/${q.examId}/g/${q.studentId}/${q.id}">Chấm bài</a></td></tr>`).join("")}</table></div>`;
     for (const g of groups) {
       html += `<h2 class="exgroup">${esc(g)}</h2><div class="exlist">${exams.filter((e) => e.group === g).map((e) => `<div class="exrow">
         <div><h3>${esc(e.title)}</h3><div class="small muted">${e.duration} phút, ${e.questionCount} câu, ${pts(e.totalPoints)}${e.auto ? ", chấm ngay trên web" : e.hasMcq ? ", có trắc nghiệm" : ""}</div></div>
@@ -125,7 +125,7 @@
     }
     if (exams.length) html += `<details class="card"><summary style="cursor:pointer"><b>${M === "khtn" ? `Thêm đề thi, tài liệu ${ML}` : ctx.isTHPT(G) ? `Đề thi thử, đề các trường và tài liệu Toán ${G}` : `Thêm đề thi lớp ${G} của TP.HCM, Hà Nội và các tỉnh`}</b> <span class="small muted">(file PDF, xem và tải ngay)</span></summary><div style="margin-top:10px">${ctx.docsHTML(G).replace('class="card docs"', 'class="docs"')}</div></details>`;
     view().innerHTML = html;
-    view().querySelectorAll("[data-mix]").forEach((b) => (b.onclick = () => { location.hash = `#/exam/mix-${b.dataset.mix}-${Math.random().toString(36).slice(2, 8).padEnd(6, "0")}`; }));
+    view().querySelectorAll("[data-mix]").forEach((b) => (b.onclick = () => { location.hash = `#/exam/mix-${b.dataset.mix}-2${Math.random().toString(36).slice(2, 8).padEnd(6, "0")}`; }));
     if (document.getElementById("docs")) ctx.bindDocs(G);
   }
 
@@ -151,6 +151,7 @@
       return;
     }
     // Làm bài
+    ctx.focusMode(true);
     const S = slots(e), AUTO = allAuto(e);
     const draftKey = `examdraft:${state.me.id || "gv"}:${id}`;
     const draft = JSON.parse(localStorage.getItem(draftKey) || "null");
@@ -160,7 +161,7 @@
     view().innerHTML = `<div class="ex-bar"><a href="#/exams" class="btn white sm" aria-label="Về danh sách đề">←</a><b class="ex-title">${esc(e.title)}</b><span class="ex-timer" id="tm">--:--</span><span class="tag bad" id="lv" hidden></span><span class="small muted" id="done"></span><button class="btn ok sm" id="sub">Nộp bài</button></div>
       ${T ? "" : `<p class="fb warn small proctor-note">Trong lúc làm bài, mỗi lần em rời khỏi trang (chuyển tab, mở ứng dụng khác) đều được ghi lại và gửi kèm bài nộp cho thầy cô.${AUTO ? "" : " Bấm “Thêm trang” để chụp ảnh bài làm thì không tính."}</p>`}
       ${AUTO ? `<nav class="qnav no-print" aria-label="Các câu trong đề">${e.sections.map((s, si) => `<div><span class="small muted">${esc(s.title.split(".")[0])}</span>${s.questions.map((q, qi) => `<a href="#q-${si}-${qi}" data-q="${si}.${qi}">${q.num}</a>`).join("")}</div>`).join("")}</nav>` : `<div class="card whole no-print">
-        <div class="row"><div><h3 style="margin:0">Nộp bài làm trên giấy</h3><div class="small muted">Làm bài ra giấy như thi thật, ghi rõ “Câu 1, Câu 2a…”, rồi chụp tất cả các trang (tối đa 12 trang, ảnh hoặc PDF). Không cần gõ công thức trên máy. Trắc nghiệm thì bấm chọn ngay trên đề.</div></div>
+        <div class="row"><div><h3 style="margin:0">Nộp bài làm trên giấy</h3><div class="small muted">Làm bài ra giấy như thi thật, ghi rõ “Câu 1, Câu 2a…”, rồi chụp tất cả các trang (tối đa 12 trang, ảnh hoặc PDF). Không cần gõ lời giải trên máy. Trắc nghiệm thì bấm chọn ngay trên đề.</div></div>
         <label class="btn auto" style="margin:0">Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
         <div class="pages" id="wp"></div>
       </div>`}
@@ -174,7 +175,7 @@
           ${T ? "" : `<label class="mode"><input type="checkbox" id="g-tc"><b>Gửi thầy cô chấm</b><span class="small muted">Thầy cô xem ảnh bài làm và cho điểm; em sẽ thấy điểm khi thầy cô chấm xong.</span></label>`}
         </div>
         <p class="small muted" style="margin:6px 0 0">Bỏ tích cả hai thì em tự chấm theo lời giải.</p>`}
-        <div class="row" style="margin-top:10px"><span class="muted small" id="done2"></span><button class="btn ok auto" id="sub2">Nộp bài</button></div>
+        <div class="row" style="margin-top:10px"><span class="muted small" id="done2"></span>${AUTO ? "" : `<label class="btn white auto" for="wf" style="margin:0">Thêm trang bài làm</label>`}<button class="btn ok auto" id="sub2">Nộp bài</button></div>
       </div>`;
     const pages = [];
     const drawPages = () => {
@@ -199,9 +200,20 @@
     const did = (s) => (QT.isAuto(s.q) ? QT.filled(s.q, answers[s.key]) : !!String(answers[s.key] || "").trim());
     const count = () => {
       $$(".qnav a").forEach((x) => { const s = S.find((y) => y.key === x.dataset.q); x.classList.toggle("ok", did(s)); x.classList.toggle("half", !did(s) && !!answers[s.key]); });
-      const t = pages.length ? `${pages.length} trang ảnh` : `${S.filter(did).length}/${S.length} ${AUTO ? "câu đã làm" : "ý đã gõ/chọn"}`; $("#done").textContent = t; $("#done2") && ($("#done2").textContent = t); };
+      const t = pages.length ? `${pages.length} trang ảnh` : `${S.filter(did).length}/${S.length} ${AUTO ? "câu" : "ý"}<span class="wide"> ${AUTO ? "đã làm" : "đã gõ/chọn"}</span>`; $("#done").innerHTML = t; $("#done2") && ($("#done2").innerHTML = t); };
     QT.bind(view(), (k, v) => { answers[k] = v; save(); count(); });
     $$(".qnav a").forEach((x) => (x.onclick = (ev) => { ev.preventDefault(); document.getElementById(x.getAttribute("href").slice(1)).scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    // Điện thoại: dãy số câu nằm một hàng dưới đồng hồ, tự trượt theo câu đang đọc
+    const nav = $(".qnav");
+    if (nav) {
+      const io = new IntersectionObserver((es) => es.forEach((x) => {
+        if (!x.isIntersecting) return;
+        const a = $(`[href="#${x.target.id}"]`, nav);
+        $$(".cur", nav).forEach((y) => y.classList.remove("cur")); a.classList.add("cur");
+        nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2 });
+      }), { rootMargin: "-25% 0px -70% 0px" });
+      $$(".ex-q").forEach((x) => io.observe(x));
+    }
     $$(".ex-ans").forEach((t) => (t.oninput = () => { answers[t.dataset.key] = t.value; save(); count(); }));
     count();
     const proc = T || !window.Proctor ? null : Proctor.start(`exam:${state.me.id}:${id}`, view().firstElementChild, { badge: $("#lv") });
@@ -209,7 +221,7 @@
     const tick = () => {
       if (!$("#tm")) return clearInterval(timer);
       const left = Math.max(0, (end - Date.now()) / 1000);
-      $("#tm").textContent = "Còn " + mmss(left);
+      $("#tm").innerHTML = `<span class="wide">Còn </span>${mmss(left)}`;
       $("#tm").classList.toggle("late", left < 300);
       if (left <= 0 && !submitted) { toast("Hết giờ! Bài được nộp tự động."); submit(true); }
     };
@@ -251,6 +263,7 @@
 
   function reviewPage(ctx, e, att, pages = []) {
     const { api, view, md, mdi, toast, celebrate, confetti, state } = ctx;
+    ctx.focusMode(false);
     const S = slots(e);
     const done = att.status === "done", waiting = att.status === "teacher";
     const auto = Object.values(att.auto || {}).reduce((a, x) => a + x, 0);
@@ -266,7 +279,7 @@
       ${note}
       ${ctx.pagesHTML(pages, "Bài làm đã nộp")}
       ${paper(e, "review", { md, mdi, attempt: att })}
-      ${done || waiting ? `<div class="card row"><a class="btn auto" href="#/exam/${e.id}/take">Làm lại đề này</a><a class="btn ghost auto" href="#/exams">Chọn đề khác</a></div>` : `<div class="card row" style="position:sticky;bottom:0"><span id="sum" class="muted"></span>${state.me.role === "student" ? '<button class="btn white auto" id="tot">Gửi thầy cô chấm</button>' : ""}<button class="btn ok auto" id="fin">Hoàn tất chấm điểm</button></div>`}`;
+      ${done || waiting ? `<div class="card row"><a class="btn auto" href="#/exam/${e.id}/take">Làm lại đề này</a><a class="btn ghost auto" href="#/exams">Chọn đề khác</a></div>` : `<div class="card row stickbar"><span id="sum" class="muted"></span>${state.me.role === "student" ? '<button class="btn white auto" id="tot">Gửi thầy cô chấm</button>' : ""}<button class="btn ok auto" id="fin">Hoàn tất chấm điểm</button></div>`}`;
     ctx.bindPages(pages);
     $$("[data-goq]").forEach((x) => (x.onclick = (ev) => { ev.preventDefault(); document.getElementById(x.dataset.goq).scrollIntoView({ behavior: "smooth" }); }));
     if (done || waiting) return;

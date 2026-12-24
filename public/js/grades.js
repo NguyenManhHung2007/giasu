@@ -37,9 +37,11 @@ function setGrade(g) { localStorage.setItem("grade", g); }
 // ---------- Thư viện đề thi và tài liệu (file PDF lưu ngay trên web) ----------
 // Danh mục mỗi khối ở /tl/<lớp>/index.json (Toán) và /tl/khtn/<lớp>/index.json, mỗi dòng: g lớp, k loại, r vùng (hcm/hn/tinh/all), p tỉnh, y năm học bắt đầu (0 = không rõ), t tên, f đường dẫn, n số trang, s MB.
 const REGIONS = [["hcm", "TP.HCM"], ["hn", "Hà Nội"], ["tinh", "Tỉnh khác"], ["tl", "Tài liệu"]];
+// Cấp 3 thi tốt nghiệp chung cả nước nên không tách theo vùng: một mục đề của Bộ và tài liệu ôn, một mục đề các sở, các trường
+const regionsOf = (g) => (isTHPT(g) ? [["tl", +g === 12 ? "Đề của Bộ, đề ôn, chuyên đề" : "Đề ôn, đề cương, chuyên đề"], ["so", "Đề các sở, các trường"]] : REGIONS);
 const KINDS = {
+  tn: "Đề thi tốt nghiệp THPT của Bộ", tnt: "Luyện thi, thi thử tốt nghiệp THPT",
   gk1: "Giữa học kì 1", ck1: "Cuối học kì 1", gk2: "Giữa học kì 2", ck2: "Cuối học kì 2", dc: "Đề cương ôn tập", ks: "Khảo sát chất lượng",
-  tn: "Đề thi tốt nghiệp THPT của Bộ", tnt: "Thi thử tốt nghiệp THPT",
   hsgt: "Học sinh giỏi cấp tỉnh, thành phố", hsg: "Học sinh giỏi cấp trường, xã, phường", v10: "Đề tuyển sinh vào lớp 10", v10c: "Tuyển sinh vào lớp 10 chuyên", v10t: "Thi thử vào lớp 10",
   sgk: "Sách giáo khoa, sách bài tập Kết nối tri thức", tlk: "Tài liệu theo sách Kết nối tri thức", tl: "Chuyên đề, tài liệu học tập", tl10: "Ôn thi vào lớp 10",
 };
@@ -51,11 +53,12 @@ async function loadLib(g, s = curSubj()) {
 }
 // Bỏ dấu để tìm "le quy don" vẫn ra "Lê Quý Đôn"
 const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+const DOWN = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>`;
 const yearLabel = (y) => `${y} – ${y + 1}`;
 function docsHTML(g, s = curSubj()) {
   return `<div class="card docs" id="docs"><h2>Đề thi và tài liệu ${monLop(g, s)}</h2>
     <p class="small muted" style="margin-top:-6px" id="dsum">Bấm Xem để mở đề ngay trên web, hoặc Tải về để in.</p>
-    <div class="tabs" id="rg">${REGIONS.map(([k, t]) => `<button data-r="${k}" >${t}<small class="cnt"></small></button>`).join("")}</div>
+    <div class="tabs" id="rg">${regionsOf(g).map(([k, t]) => `<button data-r="${k}" >${t}<small class="cnt"></small></button>`).join("")}</div>
     <div class="dfilter"><input type="search" id="dq" placeholder="Tìm tên trường, xã, phường, tỉnh…" aria-label="Tìm file"><select id="dy" aria-label="Năm học"></select><select id="dp" aria-label="Tỉnh, thành phố" hidden></select></div>
     <div class="chips" id="kf"></div><div id="dl"><div class="muted small">Đang tải…</div></div></div>`;
 }
@@ -77,18 +80,18 @@ async function bindDocs(g, s = curSubj()) {
     return;
   }
   all.forEach((x) => x._q || (x._q = fold(x.t + " " + x.p)));
-  const inReg = (x, r) => (r === "tl" ? x.r === "all" : x.r === r);
-  let reg = (REGIONS.find(([r]) => all.some((x) => inReg(x, r))) || REGIONS[0])[0], kind = "", q = "", yr = "", prov = "";
+  const inReg = (x, r) => (r === "tl" ? x.r === "all" : r === "so" ? x.r !== "all" : x.r === r);
+  let reg = (regionsOf(g).find(([r]) => all.some((x) => inReg(x, r))) || regionsOf(g)[0])[0], kind = "", q = "", yr = "", prov = "";
   const more = {}; // số file đang hiện ở từng loại
-  const STEP = 6;
   const mobile = matchMedia("(max-width: 700px)").matches;
+  const STEP = mobile ? 3 : 6;
   // Giáo viên đã đăng nhập: thêm nút "Giao đề" (không áp dụng cho sách giáo khoa)
   const canAssign = state.me?.role === "teacher" && typeof window.giaoDe === "function";
-  $("#dsum").textContent = `${all.length.toLocaleString("vi-VN")} file PDF. Bấm Xem để mở ngay trên web, hoặc Tải về để in.`;
+  $("#dsum").textContent = `${all.length.toLocaleString("vi-VN")} file PDF. Bấm Xem để mở ngay trên web, ${mobile ? "bấm mũi tên để tải về máy" : "hoặc Tải về để in"}.`;
   $$("#rg button").forEach((b) => { const n = all.filter((x) => inReg(x, b.dataset.r)).length; b.querySelector(".cnt").textContent = n ? " " + n : ""; b.classList.toggle("on", b.dataset.r === reg); b.hidden = !n && all.length > 0; });
   const fileRow = (x) => `
-      <div class="file"><span class="fi">PDF</span><div class="fm"><b>${esc(x.t)}</b><small>${reg === "tinh" && x.p ? esc(x.p) + ", " : ""}${x.n} trang, ${String(x.s).replace(".", ",")} MB</small></div>
-      <div class="fa">${canAssign && x.k !== "sgk" ? `<button class="btn sm ghost" data-gd="${x.f}" title="AI đọc đề, tách từng câu rồi mở trang Giao bài mới">Giao đề</button>` : ""}${mobile ? `<a class="btn sm ${canAssign ? "white" : "ghost"}" href="${x.f}" target="_blank" rel="noopener">Xem</a>` : `<button class="btn sm ${canAssign ? "white" : "ghost"}" data-v="${x.f}" data-t="${esc(x.t)}">Xem</button>`}<a class="btn sm white" href="${x.f}" download>Tải về</a></div></div>`;
+      <div class="file${canAssign ? " ga" : ""}"><span class="fi">PDF</span><div class="fm"><b>${esc(x.t)}</b><small>${(reg === "tinh" || reg === "so") && x.p ? esc(x.p) + ", " : ""}${x.n} trang, ${String(x.s).replace(".", ",")} MB</small></div>
+      <div class="fa">${canAssign && x.k !== "sgk" ? `<button class="btn sm ghost" data-gd="${x.f}" title="AI đọc đề, tách từng câu rồi mở trang Giao bài mới">Giao đề</button>` : ""}${mobile ? `<a class="btn sm ${canAssign ? "white" : "ghost"}" href="${x.f}" target="_blank" rel="noopener">Xem</a>` : `<button class="btn sm ${canAssign ? "white" : "ghost"}" data-v="${x.f}" data-t="${esc(x.t)}">Xem</button>`}<a class="btn sm white" href="${x.f}" download${mobile ? ` aria-label="Tải về ${esc(x.t)}">${DOWN}` : ">Tải về"}</a></div></div>`;
   const fillSelects = () => {
     const pool = all.filter((x) => inReg(x, reg));
     const ys = [...new Set(pool.map((x) => x.y).filter(Boolean))].sort((a, b) => b - a);
@@ -100,7 +103,7 @@ async function bindDocs(g, s = curSubj()) {
     const names = Object.keys(ps).sort((a, b) => a.localeCompare(b, "vi"));
     if (prov && !ps[prov]) prov = "";
     $("#dp").innerHTML = `<option value="">Mọi tỉnh, thành phố</option>` + names.map((p) => `<option value="${esc(p)}" ${p === prov ? "selected" : ""}>${esc(p)} (${ps[p]})</option>`).join("");
-    $("#dp").hidden = reg !== "tinh";
+    $("#dp").hidden = reg !== "tinh" && reg !== "so";
   };
   const draw = () => {
     const fq = fold(q).trim().split(/\s+/).filter(Boolean);
@@ -171,7 +174,7 @@ async function gradesPage(g, s = curSubj()) {
   await loadGrades();
   g = +g;
   if (!gradesOf(s).includes(g)) {
-    view().innerHTML = `<div class="top"><div><h1>Môn học và khối lớp</h1><div class="top-sub">Đang dạy: <b>${SUBJ[s].name} lớp ${curGrade()}</b> (đổi nhanh ở thanh bên trái)</div></div></div>${Object.keys(SUBJ).map((k) => `<h2 class="sec-title">${SUBJ[k].name}</h2>${gradeCardsHTML(k)}`).join("")}`;
+    view().innerHTML = `<div class="top"><div><h1>Môn học và khối lớp</h1><div class="top-sub">Đang dạy: <b>${SUBJ[s].name} lớp ${curGrade()}</b> (đổi nhanh ở ${isPhone() ? "đầu trang" : "thanh bên trái"})</div></div></div>${Object.keys(SUBJ).map((k) => `<h2 class="sec-title">${SUBJ[k].name}</h2>${gradeCardsHTML(k)}`).join("")}`;
     return;
   }
   view().innerHTML = `<div class="top no-print"><a href="#/lop" class="btn white sm">Môn học và khối lớp</a></div>${gradePageHTML(g, true, s)}`;
