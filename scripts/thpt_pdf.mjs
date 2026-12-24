@@ -19,13 +19,13 @@ const CSS = `
   p { margin: 0 0 4pt; } ul, ol { margin: 0; padding-left: 15pt; } li { margin: 2pt 0; } li::marker { color: #f26b3a; }
   .hd { display: flex; justify-content: space-between; gap: 14pt; border-bottom: 1.4pt solid #14213d; padding-bottom: 6pt; margin-bottom: 10pt; } .hd small { color: #5d697d; font-size: 10pt; } .hd > div:last-child { text-align: right; white-space: nowrap; }
   .ten { margin: 0 0 8pt; color: #5d697d; } .note { color: #5d697d; font-size: 10.5pt; margin: 0 0 6pt; break-after: avoid; }
-  .pq { margin: 0 0 8pt; break-inside: avoid; } .pq.long { break-inside: auto; }
+  .pq { margin: 0 0 4pt; padding-top: 4pt; break-inside: avoid; } .pq.long { break-inside: auto; }
   .ch { display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: 3pt 12pt; margin-top: 2.5pt; padding-left: 12pt; align-items: baseline; } .yy { padding-left: 12pt; } .yy > div { margin: 0 0 2pt; }
-  .md p { margin: 0; display: inline; } .md p + p { display: block; margin-top: 2pt; } .md table + p, .md p + table { margin-top: 5pt; } .blk p { display: block; margin: 0 0 3pt; } .pq > .blk > b { display: block; break-after: avoid; }
+  .md p { margin: 0; display: inline; } .md p + p { display: block; margin-top: 2pt; } .md table + p, .md p + table { margin-top: 5pt; } .blk p { display: block; margin: 0; padding: 2pt 0 1pt; } .pq > .blk > b { display: block; break-after: avoid; }
   .fm { margin: 0 0 6pt; padding: 3pt 9pt; border-left: 2.4pt solid #f26b3a; background: #f7f8fb; break-inside: avoid; } .fm b { font-weight: 600; } .fm p { margin: 0 0 2pt; } .fm > b { display: block; }
   .fg { text-align: center; margin: 4pt 0; } .fg svg { max-width: 100%; max-height: 62mm; height: auto; }
   .pb { break-before: page; padding-top: 3pt; } table { border-collapse: collapse; width: calc(100% - 2px); overflow: visible; border-radius: 0; margin: 4pt 0 8pt; display: table; break-inside: avoid; } td, th { border: .8pt solid #c8d0dc !important; padding: 3pt 5pt; text-align: center; font-size: 10.5pt; }
-  .sub { color: #5d697d; font-weight: 400; } .end { text-align: center; margin-top: 10pt; }`;
+  .sub { color: #5d697d; font-weight: 400; } .end { text-align: center; margin-top: 6pt; break-before: avoid; }`;
 
 const br = await chromium.launch();
 const made = {}, jobs = []; // lớp -> các dòng index.json, theo thứ tự soạn
@@ -41,14 +41,17 @@ async function worker() {
       document.head.querySelectorAll("style.p").forEach((x) => x.remove());
       const st = document.createElement("style"); st.className = "p"; st.textContent = css; document.head.append(st);
       document.body.innerHTML = new Function("d", "md", "mdi", "esc", lib + ";return (" + fn + ")(d)")(data, md, mdi, esc);
+    }, { fn: j.fn.toString(), data: j.data, css: CSS, lib: LIB });
+    // phông chữ công thức tải xong mới đo bề rộng
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => {
       // số cột phương án: nhiều nhất mà mỗi phương án vẫn nằm trên một dòng (khổ giấy trừ lề rộng 680px)
       document.body.style.width = "680px";
       document.querySelectorAll(".ch").forEach((c) => { const w = Math.max(...[...c.children].map((x) => { x.style.width = "max-content"; const v = x.getBoundingClientRect().width; x.style.width = ""; return v; })); c.style.setProperty("--c", w <= 154 ? 4 : w <= 324 ? 2 : 1); });
       document.body.style.width = "";
       // dấu câu ngay sau công thức không được rớt xuống đầu dòng dưới
       document.querySelectorAll(".katex").forEach((k) => { const n = k.nextSibling, m = !k.closest(".katex-display") && n?.nodeType === 3 && n.data.match(/^[.,;:?!)”%°]+/); if (m) { const w = document.createElement("span"); w.style.whiteSpace = "nowrap"; k.before(w); w.append(k, m[0]); n.data = n.data.slice(m[0].length); } });
-    }, { fn: j.fn.toString(), data: j.data, css: CSS, lib: LIB });
-    await page.evaluate(() => document.fonts.ready);
+    });
     const err = await page.evaluate(() => document.querySelectorAll(".katex-error").length); if (err) throw new Error(j.row.f + ": công thức lỗi " + err);
     const path = ROOT + "public" + j.row.f; mkdirSync(path.replace(/[^/]+$/, ""), { recursive: true });
     const buf = await page.pdf({ path, preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true, headerTemplate: "<span></span>",
@@ -108,13 +111,23 @@ function sets(kind, n) {
   return out;
 }
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// Đề của các sở đã gõ lại (data/thpt/deso.py): loại, vùng, tỉnh, năm học bắt đầu, tên trong thư viện
+const SO = {
+  "so-2026-ha-noi": ["ks", "hn", "Hà Nội", 2025, "Đề khảo sát chất lượng Toán 12 năm 2025 – 2026 sở GD&ĐT Hà Nội"],
+  "so-2025-ha-noi": ["ks", "hn", "Hà Nội", 2024, "Đề khảo sát chất lượng Toán 12 năm 2024 – 2025 sở GD&ĐT Hà Nội"],
+  "so-2026-quang-ninh": ["ks", "tinh", "Quảng Ninh", 2025, "Đề khảo sát trực tuyến Toán 12 năm 2025 – 2026 sở GD&ĐT Quảng Ninh"],
+  "so-2026-tuyen-quang": ["tnt", "tinh", "Tuyên Quang", 2025, "Đề thi thử tốt nghiệp THPT môn Toán lần 1 năm 2026 sở GD&ĐT Tuyên Quang"],
+  "so-2026-vinh-long": ["tnt", "tinh", "Vĩnh Long", 2025, "Đề thi thử tốt nghiệp THPT môn Toán năm 2026 sở GD&ĐT Vĩnh Long"],
+  "so-2026-nghe-an": ["tnt", "tinh", "Nghệ An", 2025, "Đề thi thử tốt nghiệp THPT môn Toán lần 1 năm 2026 liên trường THPT Nghệ An"],
+};
 const TERM = { gk1: ["c", "giữa học kì 1"], ck1: ["a", "cuối học kì 1"], gk2: ["d", "giữa học kì 2"], ck2: ["b", "cuối học kì 2"] };
 for (const g of [10, 11, 12]) {
   const F = FM.filter((c) => c.grade === g), T = GRADES[g].topics, byT = (t) => F.filter((c) => c.topic === t);
   pdf(g, `cong-thuc-toan-${g}.pdf`, `Sổ tay công thức Toán ${g}`, "tlk", ctHTML, { t: `Sổ tay công thức Toán ${g}`, chs: F });
   if (g === 12) {
     for (const e of EXAMS.filter((e) => e.id.startsWith("bo-"))) pdf(g, `${e.id}-loi-giai.pdf`, `${e.title}, có lời giải chi tiết`, "tn", examHTML, { e, t: e.title, sub: "Môn Toán, có đáp án và lời giải chi tiết" });
-    const L = [...EXAMS.filter((e) => !e.id.startsWith("bo-")), ...sets("tn", 6)];
+    for (const e of EXAMS.filter((e) => SO[e.id])) { const [k, r, p, y, t] = SO[e.id]; pdf(g, `${e.id}-loi-giai.pdf`, `${t}, có lời giải chi tiết`, k, examHTML, { e, t: e.title, sub: "Môn Toán, có đáp án và lời giải chi tiết" }); Object.assign(made[g].at(-1), { r, p, y }); }
+    const L = [...EXAMS.filter((e) => !e.id.startsWith("bo-") && !SO[e.id]), ...sets("tn", 6)];
     L.forEach((e, i) => pdf(g, `luyen-thi-tot-nghiep-de-${i + 1}.pdf`, `Đề luyện thi tốt nghiệp THPT số ${i + 1}, có lời giải chi tiết`, "tnt", examHTML, { e, t: `Đề luyện thi tốt nghiệp THPT số ${i + 1}`, sub: "Môn Toán, theo cấu trúc đề thi từ năm 2025" }));
   }
   for (const [k, [c, n]] of Object.entries(TERM)) {

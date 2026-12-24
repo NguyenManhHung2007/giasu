@@ -2,6 +2,12 @@ import { json, bad, readBody, getJSON, putJSON, getSession, requireRole, addXP, 
 import { strip } from "../bank.js";
 import { gradeAnswers, gradeLocalOnly, gradeWhole } from "../../_grade.js";
 import { canSeeAssignment } from "../../_accounts.js";
+import { subjOf } from "../../_grades.js";
+import { BANK } from "../../_data/all.js";
+import { noteAll } from "../../_wrong.js";
+
+let bankIds = null;
+const inBank = (q) => !q.image && !q.hasFigure && (String(q.id).startsWith("c_") || (bankIds ||= new Set(BANK.map((x) => x.id))).has(q.id)); // chỉ ghi sổ lỗi sai những câu lấy lại được đủ đề bài từ kho
 
 const findA = async (env, id) => (await getJSON(env, "assignments", [])).find((a) => a.id === id);
 const total = (a, grading) => {
@@ -84,6 +90,7 @@ export async function onRequestPost({ request, env, params }) {
   const st = await addXP(env, sess.id, xp, `Nộp bài: ${a.title}`);
   st.submitted = (st.submitted || 0) + 1;
   if (!teacherMode && score >= 10) st.perfect = true;
+  noteAll(st, a.questions.map((q, i) => ({ id: inBank(q) ? q.id : "", s: subjOf(q), q, ans: finalAnswers[i]?.choice })));
   const newBadges = awardBadges(st);
   await putJSON(env, `stats:${sess.id}`, st);
   return json({ submission: forStudent(a, sub), assignment: { ...a, studentIds: undefined }, newBadges, xp, pages });

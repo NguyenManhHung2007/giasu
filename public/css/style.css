@@ -156,6 +156,7 @@ b, strong { font-weight: 600; }
 .g4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 
 .sumrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 18px; padding: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-box); }
+.sumrow.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sumrow > div { padding: 14px 20px 16px; border-left: 1px solid var(--rule); }
 .sumrow > div:first-child { border-left: 0; }
 .sumrow dt { font-size: 14px; color: var(--muted); }
@@ -415,6 +416,20 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .exrow .act .btn:not(.white) { background: var(--pri-soft); color: var(--pri-ink); border-color: transparent; }
 .exrow .act .btn:not(.white):hover { background: var(--pri); color: var(--on-pri); }
 .exgroup { margin: 8px 0 10px; font-size: 18px; }
+.exgroup small { font-weight: 400; font-size: 14px; }
+
+/* Sổ lỗi sai: mỗi câu một dòng, bấm vào mở cả đề bài */
+.wq { border-top: 1px solid var(--rule); }
+.wq:first-child { border-top: 0; }
+.wq summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 13px 18px; cursor: pointer; list-style: none; }
+.wq summary::-webkit-details-marker { display: none; }
+.wq summary:hover { background: var(--pri-soft); }
+.wqt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.wq[open]:not(.all) .wqt { -webkit-line-clamp: 1; opacity: 0.55; }
+.wq.all[open] .wqt { display: block; }
+.wq[open] summary { background: none; }
+.wqb { padding: 0 18px 16px; }
+.wqb .row { margin-top: 12px; }
 
 /* ---------- Nộp ảnh bài làm, chế độ chấm, bàn phím ký hiệu ---------- */
 .modes { display: grid; gap: 8px; }
@@ -906,10 +921,14 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
   .ftoc { gap: 6px; }
 
   /* Số liệu, bảng */
-  .sumrow { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; }
+  .sumrow, .sumrow.five { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; }
   .sumrow > div { padding: 10px 16px 12px; }
   .sumrow > div:nth-child(3) { border-left: 0; }
   .sumrow > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .sumrow.five > div:first-child { grid-column: 1 / -1; }
+  .sumrow.five > div:nth-child(2) { border-top: 1px solid var(--rule); }
+  .sumrow.five > div:nth-child(2n) { border-left: 0; }
+  .sumrow.five > div:nth-child(2n+3) { border-left: 1px solid var(--rule); }
   .sumrow dd { font-size: 28px; }
   th, td { padding: 10px 6px; }
   td .tag { white-space: nowrap; }
@@ -984,6 +1003,8 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
   .dsb button { min-width: 84px; min-height: 44px; }
   .mixcard .row > * { flex: 1 1 auto; }
   .exlist { margin-bottom: 20px; }
+  .wq summary { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
+  .wqb { padding: 0 16px 14px; }
   .exrow { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 16px; }
   .exrow .st:empty { display: none; }
   .exrow .act { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: wrap; }

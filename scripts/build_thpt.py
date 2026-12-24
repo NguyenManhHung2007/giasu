@@ -9,8 +9,8 @@ import l10a, l10b, l11a, l11b, l12a, l12b, bienthe  # noqa: F401  (nạp vào l�
 V1 = len(lib.Q)
 import bienthe2  # noqa: E402,F401
 for q in lib.Q[V1:]: q["v"] = 2  # đợt kho câu, xem functions/_mix.js
-import de12, debo
-DE = debo.EB + de12.E12
+import de12, debo, deso
+DE = debo.EB + deso.SO + de12.E12
 OUT = ROOT / "functions/_data"
 HEAD = "// File do scripts/build_thpt.py tạo ra từ data/thpt. Đừng sửa tay.\nexport default "
 def dump(name, data): (OUT / name).write_text(HEAD + "[\n" + ",\n".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) for d in data) + "\n];\n", encoding="utf-8")
