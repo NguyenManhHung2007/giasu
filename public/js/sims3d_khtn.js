@@ -246,7 +246,7 @@
     const H = (Ps) => Ps.map((P) => ["H", P]), o = {};
     o.H2 = { a: [["H", [-0.45, 0, 0]], ["H", [0.45, 0, 0]]], b: [[0, 1, 1]] }; o.O2 = { a: [["O", [-0.66, 0, 0]], ["O", [0.66, 0, 0]]], b: [[0, 1, 2]] }; o.N2 = { a: [["N", [-0.62, 0, 0]], ["N", [0.62, 0, 0]]], b: [[0, 1, 3]] };
     o.H2O = { a: [["O", [0, 0.3, 0]], ["H", add([0, 0.3, 0], pol(1.02, -37.75))], ["H", add([0, 0.3, 0], pol(1.02, 217.75))]], b: [[0, 1, 1], [0, 2, 1]] }; o.CO2 = { a: [["C", O], ["O", [-1.25, 0, 0]], ["O", [1.25, 0, 0]]], b: [[0, 1, 2], [0, 2, 2]] };
-    const t4 = [5, 125, 245].map((k) => [1.056 * Math.cos(rad(k)), 1.056 * Math.sin(rad(k)), -0.373]); o.CH4 = { a: [["C", O], ["H", [0, 0, 1.12]], ...H(t4)], b: [1, 2, 3, 4].map((i) => [0, i, 1]) }; o.NH3 = { a: [["N", [0, 0, 0.2]], ...H([0, 120, 240].map((k) => [0.98 * Math.cos(rad(k)), 0.98 * Math.sin(rad(k)), -0.2]))], b: [1, 2, 3].map((i) => [0, i, 1]) };
+    const t4 = [-35, 85, 205].map((k) => [1.056 * Math.cos(rad(k)), 1.056 * Math.sin(rad(k)), -0.373]); o.CH4 = { a: [["C", O], ["H", [0, 0, 1.12]], ...H(t4)], b: [1, 2, 3, 4].map((i) => [0, i, 1]) }; o.NH3 = { a: [["N", [0, 0, 0.2]], ...H([-40, 80, 200].map((k) => [0.98 * Math.cos(rad(k)), 0.98 * Math.sin(rad(k)), -0.2]))], b: [1, 2, 3].map((i) => [0, i, 1]) };
     const na = []; for (let i = 0; i < 27; i++) { const x = i % 3, y = Math.floor(i / 3) % 3, z = Math.floor(i / 9); na.push([(x + y + z) % 2 ? "Na" : "Cl", [(x - 1) * 1.25, (y - 1) * 1.25, (z - 1) * 1.25]]); } const nb = []; na.forEach((p, i) => na.forEach((q, j) => { if (j > i && near(len(sub(p[1], q[1])), 1.25, 0.01)) nb.push([i, j, 0]); })); o.NaCl = { a: na, b: nb };
     // Chất hữu cơ
     const E1 = [-0.77, 0, 0], E2 = [0.77, 0, 0]; o.C2H6 = { a: [["C", E1], ["C", E2], ...H(sp3(E1, [1, 0, 0], 1.12)), ...H(sp3(E2, [-1, 0, 0], 1.12, 270))], b: [[0, 1, 1], ...[2, 3, 4].map((i) => [0, i, 1]), ...[5, 6, 7].map((i) => [1, i, 1])] };
@@ -255,26 +255,29 @@
     o.C3H8 = { a: [["C", p1], ["C", p2], ["C", p3], ...H(sp3(p1, sub(p2, p1), 1.12, 60)), ...H(h2(p2, p1, p3, 1.12)), ...H(sp3(p3, sub(p2, p3), 1.12, 60))], b: [[0, 1, 1], [1, 2, 1], [0, 3, 1], [0, 4, 1], [0, 5, 1], [1, 6, 1], [1, 7, 1], [2, 8, 1], [2, 9, 1], [2, 10, 1]] };
     const q3 = add(p2, pol(1.43, -34)); o.C2H5OH = { a: [["C", p1], ["C", p2], ["O", q3], ...H(sp3(p1, sub(p2, p1), 1.12, 60)), ...H(h2(p2, p1, q3, 1.12)), ["H", add(q3, pol(0.98, 38))]], b: [[0, 1, 1], [1, 2, 1], [0, 3, 1], [0, 4, 1], [0, 5, 1], [1, 6, 1], [1, 7, 1], [2, 8, 1]], g: [2, 8] };
     const c2 = [0.2, 0, 0], c1 = [-1.32, 0, 0], oa = add(c2, pol(1.24, 58)), ob = add(c2, pol(1.36, -58)); o.CH3COOH = { a: [["C", c1], ["C", c2], ["O", oa], ["O", ob], ...H(sp3(c1, [1, 0, 0], 1.12)), ["H", add(ob, pol(0.98, 14))]], b: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [0, 4, 1], [0, 5, 1], [0, 6, 1], [3, 7, 1]], g: [1, 2, 3, 7] };
+    // Các phân tử trên dựng trong mặt phẳng nằm ngang: dựng đứng lên cho quay mặt về phía người xem, liên kết đôi thấy rõ hai que
+    ["H2", "O2", "N2", "H2O", "CO2", "C2H6", "C2H4", "C3H8", "C2H5OH", "CH3COOH"].forEach((k) => o[k].a.forEach((q) => { const [x, y, z] = q[1]; q[1] = [x, -z, y]; }));
     return o;
   })();
   function molecule(K, m, full, hi) {
     const v = m.b.some((b) => b[2] === 0); // tinh thể ion
-    if (!full) m.b.forEach(([i, j, n]) => { const [s1, A] = m.a[i], [s2, B] = m.a[j]; if (!n) return K.segs([[A, B]], C.gray, 1.6); const u = unit(sub(B, A)), w = unit(cross(u, Math.abs(u[2]) > 0.8 ? [1, 0, 0] : [0, 0, 1])), r1 = AT[s1][1], r2 = AT[s2][1], M = lerp(A, B, (r1 + (len(sub(B, A)) - r1 - r2) / 2) / len(sub(B, A))); (n === 1 ? [0] : n === 2 ? [-1, 1] : [-1, 0, 1]).forEach((k) => { const d = mul(w, k * (n === 2 ? 0.11 : 0.15)), r = n === 1 ? 0.095 : 0.06; K.rod(add(A, d), add(M, d), r, AT[s1][0] === "#f4f6fa" ? "#dfe4ee" : AT[s1][0], { rough: 0.45 }); K.rod(add(M, d), add(B, d), r, AT[s2][0] === "#f4f6fa" ? "#dfe4ee" : AT[s2][0], { rough: 0.45 }); }); });
+    if (!full) m.b.forEach(([i, j, n]) => { const [s1, A] = m.a[i], [s2, B] = m.a[j]; if (!n) return K.segs([[A, B]], C.gray, 1.6); const u = unit(sub(B, A)), w = unit(cross(u, Math.abs(u[1]) > 0.8 ? [1, 0, 0] : [0, 1, 0])), r1 = AT[s1][1], r2 = AT[s2][1], M = lerp(A, B, (r1 + (len(sub(B, A)) - r1 - r2) / 2) / len(sub(B, A))); (n === 1 ? [0] : n === 2 ? [-1, 1] : [-1, 0, 1]).forEach((k) => { const d = mul(w, k * (n === 2 ? 0.11 : 0.15)), r = n === 1 ? 0.095 : 0.06; K.rod(add(A, d), add(M, d), r, AT[s1][0] === "#f4f6fa" ? "#dfe4ee" : AT[s1][0], { rough: 0.45 }); K.rod(add(M, d), add(B, d), r, AT[s2][0] === "#f4f6fa" ? "#dfe4ee" : AT[s2][0], { rough: 0.45 }); }); });
     m.a.forEach(([s, P], i) => { const r = full ? AT[s][2] * (v ? 0.62 : 0.78) : AT[s][1]; K.ball(P, r, AT[s][0], { n: 40, rough: 0.35 }); if (!v || (P[0] === 1.25 && P[1] === -1.25)) K.text(P, v ? (s === "Na" ? "Na⁺" : "Cl⁻") : s, { c: "at", occ: v ? null : m.a.filter((q) => q[1] !== P).map(([t, Q]) => [Q, full ? AT[t][2] * 0.78 : AT[t][1]]) }); if (hi && m.g && m.g.includes(i)) K.mesh(new K.X.SphereGeometry(r + 0.13, 28, 18), K.glass(C.yellow, { op: 0.3, rim: 0.75 }), P); });
   }
   const molFit = (m) => Math.max(...m.a.map(([s, P]) => len(P) + AT[s][1])) * 1.12;
+  const san = (m) => Math.min(-1.3, Math.min(...m.a.map(([, P]) => P[2])) - 0.75); // mặt sàn luôn ở dưới phân tử
   const mass = (m) => m.a.reduce((t, [s]) => t + MASS[s], 0);
   const PT = { H2: ["hydrogen", "đơn chất"], O2: ["oxygen", "đơn chất"], N2: ["nitrogen", "đơn chất"], H2O: ["nước", "hợp chất"], CO2: ["carbon dioxide", "hợp chất"], NH3: ["ammonia", "hợp chất"], CH4: ["methane", "hợp chất"], NaCl: ["sodium chloride, muối ăn", "hợp chất"] }, sb = (t) => t.replace(/(\d+)/g, "<sub>$1</sub>"), CAP = ["", "một", "hai", "ba"];
   add3D({
     id: "phantu7", tab: "Phân tử", title: "Phân tử trông như thế nào? Liên kết giữa các nguyên tử", grade: 7, topic: "Phân tử. Liên kết hoá học", les: { 7: [5, 6] },
-    cam: { yaw: -PI / 2 + 0.35, pit: 0.5, r: 2.1 },
+    cam: { yaw: -PI / 2 + 0.35, pit: 0.32, r: 2.1 },
     state: () => ({ m: "H2O", d: "0" }), fit: (s) => ({ at: O, r: Math.max(1.55, molFit(MOL[s.m])) }),
     ctrls: [{ type: "seg", id: "m", label: "Chọn chất", options: Object.keys(PT).map((k) => [k, sb(k)]) }, { type: "seg", id: "d", label: "Kiểu mô hình", options: [["0", "Que và cầu"], ["1", "Mô hình đặc"]] }],
     tasks: [
       { q: "Chọn hợp chất có ba nguyên tử nằm trên một đường thẳng.", ok: (s) => s.m === "CO2", win: "Carbon dioxide thẳng hàng, còn nước thì gấp khúc khoảng $104{,}5^\\circ$. Cùng ba nguyên tử nhưng hình dạng khác nhau." },
       { q: "Chọn đơn chất mà hai nguyên tử góp chung ba cặp electron.", ok: (s) => s.m === "N2", win: "Nitrogen có liên kết ba, rất bền nên khí nitrogen khó phản ứng ở nhiệt độ thường." },
       { q: "Chọn chất được tạo nên từ các **ion**.", ok: (s) => s.m === "NaCl", win: "Trong muối ăn, ion $\\ce{Na+}$ và ion $\\ce{Cl-}$ hút nhau, xếp xen kẽ thành mạng tinh thể." }],
-    draw(K, s) { molecule(K, MOL[s.m], s.d === "1"); if (s.m !== "NaCl") K.floor(-1.5, 5); },
+    draw(K, s) { molecule(K, MOL[s.m], s.d === "1"); if (s.m !== "NaCl") K.floor(san(MOL[s.m]), 5); },
     info(s) {
       const m = MOL[s.m], [n, k] = PT[s.m], ion = s.m === "NaCl", b = m.b[0][2];
       const lk = ion ? "Nguyên tử Na nhường 1 electron cho nguyên tử Cl, thành hai ion trái dấu hút nhau: **liên kết ion**. Muối ăn không có từng phân tử riêng lẻ, mỗi ion bị bao quanh bởi các ion trái dấu." : `Hai nguyên tử cạnh nhau góp chung ${CAP[b]} cặp electron (mỗi que là một cặp): **liên kết cộng hoá trị**.${s.m === "H2O" ? " O góp chung electron với cả hai H nên lớp ngoài cùng của O đủ 8." : s.m === "CO2" ? " Mỗi O có liên kết đôi với C." : ""}`;
@@ -376,7 +379,7 @@
       const F = [[...PR].reverse().map((p) => P3(p, -H)), PR.map((p) => P3(p, H)), ...PR.map((p, i) => { const q = PR[(i + 1) % 3]; return [P3(p, -H), P3(q, -H), P3(q, H), P3(p, H)]; })]; F.forEach((f) => K.face(f, "#7fb0ee", 0.2)); K.segs(F.flatMap((f) => f.map((p, i) => [p, f[(i + 1) % f.length]])), C.blue, 1.6);
       const sc = K.mesh(new X.BoxGeometry(0.06, 4.6, 2), K.paint("#ffffff", { rough: 1 }), [XS, -1.0, 0]); K.path([[XS - 0.04, -3.3, -1], [XS - 0.04, 1.3, -1], [XS - 0.04, 1.3, 1], [XS - 0.04, -3.3, 1]], C.ink2, 1.6, { close: true }); K.text([XS, 1.3, 1], "màn", { c: "sm", dy: -10 });
       const w = s.c === "7", L = w ? SPEC : [SPEC[+s.c]], b0 = prism(s.i, 1.5), beam = (A, B, c, r) => K.rod(A, B, r, c, { n: 10, glow: c });
-      const inC = w ? "#ffffff" : L[0][1]; beam(P3(b0.S), P3(b0.L), w ? "#b7c2d6" : inC, 0.04); K.rod(P3([b0.S[0] - b0.d[0] * 0.9, b0.S[1] - b0.d[1] * 0.9]), P3(b0.S), 0.17, "#3c465c", { rough: 0.4 }); K.text(P3(b0.S), "đèn", { c: "sm", dy: -20 });
+      const inC = w ? "#ffffff" : L[0][1]; beam(P3(b0.S), P3(b0.L), w ? "#7f8ba3" : inC, 0.04); K.rod(P3([b0.S[0] - b0.d[0] * 0.9, b0.S[1] - b0.d[1] * 0.9]), P3(b0.S), 0.17, "#3c465c", { rough: 0.4 }); K.text(P3(b0.S), "đèn", { c: "sm", dy: -20 });
       L.forEach(([n, c, nr], k) => { const o = prism(s.i, nr); beam(P3(o.L), P3(o.P), c, 0.02); if (!o.out || o.out[0] <= 0) return; const t = (XS - 0.04 - o.P[0]) / o.out[0], Q = [XS - 0.04, o.P[1] + o.out[1] * t]; beam(P3(o.P), P3(Q), c, 0.024); if (Q[1] > -3.3 && Q[1] < 1.3) K.face([[Q[0] - 0.01, Q[1] - 0.09, -0.7], [Q[0] - 0.01, Q[1] + 0.09, -0.7], [Q[0] - 0.01, Q[1] + 0.09, 0.7], [Q[0] - 0.01, Q[1] - 0.09, 0.7]], c, 0.85, { ro: 4 }); if (k === 0 || k === L.length - 1) K.text(P3(Q, 0.7), n, { c: "sm", dy: -10, dx: k ? 0 : 0 }); });
       const N = [-Math.cos(PI / 6), Math.sin(PI / 6)]; K.segs([[P3([b0.L[0] + N[0] * 0.9, b0.L[1] + N[1] * 0.9]), P3([b0.L[0] - N[0] * 0.4, b0.L[1] - N[1] * 0.4])]], C.ink2, 1.3, { dash: 0.08 }); K.wedge(P3([b0.L[0] + N[0], b0.L[1] + N[1]]), P3(b0.L), P3(b0.S), 0.5); 
     },
@@ -471,14 +474,14 @@
   };
   add3D({
     id: "huuco9", tab: "Chất hữu cơ", title: "Phân tử chất hữu cơ trong không gian", grade: 9, topic: "Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu", les: { 9: [22, 23, 24] },
-    cam: { yaw: -PI / 2 + 0.55, pit: 0.34, r: 2.4 },
+    cam: { yaw: -PI / 2 + 0.35, pit: 0.28, r: 2.4 },
     state: () => ({ m: "CH4", d: "0" }), fit: (s) => ({ at: O, r: Math.max(1.75, molFit(MOL[s.m])) }),
     ctrls: [{ type: "seg", id: "m", label: "Chọn chất", options: Object.entries(HC).map(([k, v]) => [k, v[0]]) }, { type: "seg", id: "d", label: "Kiểu mô hình", options: [["0", "Que và cầu"], ["1", "Mô hình đặc"]] }],
     tasks: [
       { q: "Chọn hydrocarbon làm mất màu nước bromine.", ok: (s) => s.m === "C2H4", win: "Ethylene, nhờ liên kết đôi C=C: $\\ce{CH2=CH2 + Br2 -> CH2Br-CH2Br}$." },
       { q: "Chọn chất làm quỳ tím chuyển đỏ.", ok: (s) => s.m === "CH3COOH", win: "Acetic acid, nhờ nhóm $\\ce{-COOH}$." },
       { q: "Chọn chất có nhóm $\\ce{-OH}$ gắn vào carbon chỉ có liên kết đơn, dùng làm nước sát khuẩn.", ok: (s) => s.m === "C2H5OH", win: "Ethylic alcohol, công thức $\\ce{C2H5OH}$." }],
-    draw(K, s) { molecule(K, MOL[s.m], s.d === "1", true); K.floor(-1.75, 5); },
+    draw(K, s) { molecule(K, MOL[s.m], s.d === "1", true); K.floor(san(MOL[s.m]), 5); },
     info(s) { const h = HC[s.m], m = MOL[s.m]; return { top: row([ce(s.m), "fA"], [`${h[0]}, ${h[1]}$\\,$`], [`$${mass(m)}$ amu`]), note: T(`Công thức cấu tạo thu gọn: $${ce(h[3])}$. ${h[2]} Trong mọi chất này, mỗi nguyên tử C luôn có đủ bốn liên kết.`) }; },
   });
 

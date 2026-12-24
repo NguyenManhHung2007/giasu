@@ -247,7 +247,7 @@ const view = () => $("#view");
 
 // ---------- Trang chủ giáo viên ----------
 async function teacherHome() {
-  view().innerHTML = loading();
+  const v = view(); v.innerHTML = loading(); // giữ đúng khung của lần mở này: tải xong muộn thì không đè lên trang vừa chuyển sang
   const [allStu, assigns] = await Promise.all([getStudents(true), can("assign") ? api("assignments") : []]);
   const students = allStu.filter((s) => s.status !== "pending");
   const pendT = state.me.pendingTeachers || 0, pendS = state.me.pendingStudents || 0;
@@ -257,7 +257,7 @@ async function teacherHome() {
   const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
   const activeToday = students.filter((s) => s.stats?.lastDay === today).length;
   const recent = assigns.slice(0, 6);
-  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1>${can("assign") ? '<a class="btn" href="#/assign">Giao bài mới</a>' : ""}</div>${pendNote}
+  v.innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1>${can("assign") ? '<a class="btn" href="#/assign">Giao bài mới</a>' : ""}</div>${pendNote}
   <dl class="sumrow">
     <div><dt>Học sinh</dt><dd>${students.length}</dd></div>
     <div><dt>Bài đã nộp</dt><dd>${subCount}<small> / ${expected}</small></dd></div>
@@ -859,7 +859,7 @@ async function reviewPage(aid, sid) {
 
 // ---------- Trang học sinh ----------
 async function studentHome() {
-  view().innerHTML = loading();
+  const v = view(); v.innerHTML = loading(); // giữ đúng khung của lần mở này: tải xong muộn thì không đè lên trang vừa chuyển sang
   const [me, list] = await Promise.all([api("me"), api("assignments")]);
   const st = me.stats || { xp: 0, streak: 0, badges: [] };
   const L = LEVEL(st.xp);
@@ -869,7 +869,7 @@ async function studentHome() {
   const monOf = (t) => (gInfo(curGrade(), "khtn").topics.includes(t) && !gInfo(curGrade(), "toan").topics.includes(t) ? "khtn" : "toan");
   const book = (st.wrong || []).filter((w) => subjOf(w.s) === curSubj()), due = book.filter((w) => w.d <= Date.now()).length;
   const ed = examDay(curGrade());
-  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1><div class="row hq">${can("exams") ? '<a class="btn ghost auto" href="#/exams">Luyện đề</a>' : ""}${can("practice") ? '<a class="btn auto" href="#/practice">Luyện tập</a>' : ""}</div></div>
+  v.innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1><div class="row hq">${can("exams") ? '<a class="btn ghost auto" href="#/exams">Luyện đề</a>' : ""}${can("practice") ? '<a class="btn auto" href="#/practice">Luyện tập</a>' : ""}</div></div>
   <dl class="sumrow${ed ? " five" : ""}">
     ${ed ? `<div><dt>${ed.name}</dt><dd>${ed.left ? `${ed.left}<small> ngày nữa</small>` : "Đang thi"}</dd><div class="small muted">Dự kiến ${ed.days}</div></div>` : ""}
     <div><dt>Cấp ${L.lv}</dt><dd>${st.xp}<small> XP</small></dd><div class="progress" title="Còn ${L.need - L.cur} XP lên cấp ${L.lv + 1}"><div style="width:${(L.cur / L.need) * 100}%"></div></div></div>
