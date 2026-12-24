@@ -1,4 +1,4 @@
-// Kiểm tra mô phỏng kéo thả (public/js/sims69.js, dragsims.js, thptsims.js, khtnsims.js, heroplot.js): kéo ngẫu nhiên hàng nghìn lần,
+// Kiểm tra mô phỏng kéo thả (public/js/sims69.js, dragsims.js, thptsims.js, khtnsims.js, thuthach.js, heroplot.js): kéo ngẫu nhiên hàng nghìn lần,
 // không được ra NaN, không lỗi KaTeX, và các tính chất toán học luôn đúng.
 // Chạy: node scripts/test_dragsims.mjs   (thoát mã 1 nếu có lỗi)
 import { createRequire } from "module";
@@ -13,7 +13,7 @@ const errs = new Set(), seen = new Set();
 console.warn = () => {};
 globalThis.window = { katex: true, SIMS: [] };
 globalThis.katex = { renderToString: (s) => { if (!seen.has(s)) { seen.add(s); try { real.renderToString(s, { strict: false, throwOnError: true }); } catch (e) { errs.add(`KaTeX: ${s} (${e.message})`); } } return ""; } };
-for (const f of ["dragfig", "sims69", "dragsims", "thptsims", "khtnsims", "heroplot"]) vm.runInThisContext(readFileSync(`${ROOT}public/js/${f}.js`, "utf8"), { filename: f });
+for (const f of ["dragfig", "sims69", "dragsims", "thptsims", "khtnsims", "thuthach", "heroplot"]) vm.runInThisContext(readFileSync(`${ROOT}public/js/${f}.js`, "utf8"), { filename: f });
 const { pen, G, W, H } = window.FIGKIT;
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, near = (a, b) => Math.abs(a - b) < 1e-6;
 
@@ -24,7 +24,12 @@ const SOL = {
   ident: [[0, { k: "p", a: 10, b: 3 }], [1, { k: "m", a: 10, b: 1 }]], freq9: [[2, { w: "q", f: [4, 8, 12, 9, 3] }]], poly7: [[1, { a: 1, b: -1, c: -6, x: 3, hit: { "-2": 1 } }]], tri7: [[1, { a: 9, b: 7, c: 3 }]], circle: [[0, { w: "q", n: 120 }]], angle6: [[0, { x: 0, y: 120 }], [3, { x: 0, y: 60, lx: 5, ly: 5 }]],
   bag: [[3, { st: { r: 420, b: 480, y: 130 } }]], sqrt: [[0, { taps: [[137, -200]] }], [1, { taps: [[137, -200], [71, -200], [236, -200]] }]],
   rotate: [[0, { n: 6, al: 60 }], [1, { n: 5, al: 72 }], [2, { n: 8, al: 45 }]], thales: [[0, { k: "s", m: 1 / 3 }], [2, { k: "t", m: 0.25, n: 0.25 }]], inscribed: [[1, { A: 200, B: 20, M: 100 }]],
+  tile: [[0, { d: 6 }], [1, { a: 16, d: 4 }]], corners: [[2, { A: [5, 4.5] }]], centers: [[1, { kind: "bis", A: [0, 6] }], [0, { A: [4, 6] }], [3, { kind: "alt", A: [0, 6] }]], tangent: [[2, { R: 1.5, M: [1.5, 2] }]],
+  cyclic: [[1, { A: onC(180), C: onC(0), D: onC(-70) }]], cos10: [[2, { a: 60, b: 5 }]], dot10: [[1, { b: [-2, -0.5] }], [2, { b: [1.5, 2.5] }]], sec11: [[1, { m: -2, n: -2 }]], explog11: [[1, { a: 2, x: 2 }]],
+  deriv12: [[1, { p: 0, q: 3 }], [2, { a: "-", p: -2, q: 1 }]], bayes12: [[1, { fp: 1 }], [2, { p: 10, se: 100, fp: 10 }]], dothist: [[0, { A: [1, 40], B: [2, 40], C: [3, 100] }], [1, { B: [2, 80], C: [3.5, 140] }], [2, { A: [2, 40], B: [3, 80], C: [4, 160] }]],
+  phanxa: [[0, { i: 60 }], [1, { i: 45 }], [2, { i: 25 }]], guongphang: [[2, { A: [-5, 1], B: [-2, 1] }]], donbay: [[2, { a: 4, l: 3, b: 3, r: 4 }]], khucxa: [[1, { m: "nkk", i: 49 }], [2, { i: 0 }]], thaukinh: [[1, { d: 1.5 }], [2, { d: 4.5 }]],
 };
+function onC(a) { return [3 * Math.cos((a * Math.PI) / 180), 3 * Math.sin((a * Math.PI) / 180)]; }
 function cells(t) { return Object.fromEntries(t.split(" ").map((c) => [c, 1])); }
 const spoil = (o) => /NaN|Infinity|undefined|\[object/.test(`${o.svg}${o.top}${o.note}${o.done ? o.ok : ""}`);
 const { T } = window.FIGKIT, val = (v, s, o) => (typeof v === "function" ? v(s, o) : v);
@@ -54,7 +59,7 @@ for (const def of window.FIGS.filter((d) => !only.length || only.includes(d.id))
     }
     if (def.tap && rnd() < 0.8) def.tap(s, def.view.x0 + (rnd() * W) / def.view.u, def.view.y1 - (rnd() * H) / def.view.u, true);
     if (def.orbit) { s.yaw = rnd() * 6.3 - 3; s.pit = 0.02 + rnd() * 1.48; }
-    const o = def.draw(s, p); if (def.goal) def.goal(s); else check(s, o);
+    const o = def.draw(s, p); if (tk.length) check(s, o); else def.goal(s);
     if (o.done) done++;
     // Chữ sáng màu nằm trên nền tối phải ở trong <g class="onk"> (viền chữ tối), nếu không viền trắng mặc định làm nhoè chữ
     for (const [t, c] of o.svg.replace(/<g class="onk">.*?<\/g>/gs, "").matchAll(/<text[^>]*fill:(#[\da-f]{3,6})[^>]*>[^<]*/gi)) {

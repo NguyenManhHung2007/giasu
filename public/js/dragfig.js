@@ -166,7 +166,7 @@
       paint(`<span class="ok">${TICK}<span>${T(won)}${i < n - 1 ? ` <button type="button" class="btn sm white fig-next">Câu ${i + 2}</button>` : n > 1 ? ` <button type="button" class="btn sm white fig-next">Làm lại từ câu 1</button>` : ""}</span></span>`);
     };
     el.addEventListener("click", (e) => { if (!e.target.closest(".fig-next")) return; i = (i + 1) % list.length; won = false; dirty = false; show(out); });
-    return { show, touch: () => (dirty = true), get won() { return !!won || !!(out && out.done); } };
+    return { show, touch: () => (dirty = true), get won() { return !!won || (!list && !!(out && out.done)); } };
   }
 
   // ----- Thanh trượt, nút bấm: đổi s rồi gọi draw() -----
@@ -305,5 +305,7 @@
     window.FIGS.push(def);
     if (def.topic && window.SIMS) window.SIMS.push({ id: def.id, title: def.title, grades: def.grades || [def.grade], topic: def.topic, topics: def.topics, subj: def.subj, les: def.les, drag: true, mount(el) { el.innerHTML = '<div class="plot app"></div>'; mountFig(el.firstChild, def); } });
   }
-  window.FIGKIT = { mountFig, addFig, T, ctrlsHTML, goals, wire, put, handleSVG, still, cam, V3, pen, tex, dec, eqv, plain, clamp, G, W, H };
+  // Thêm nhiều câu thử thách cho hình đã có (thuthach.js): { id: [{q, ok, win}] }
+  const moreTasks = (map) => Object.entries(map).forEach(([id, tasks]) => window.FIGS.forEach((d) => { if (d.id === id && !d.tasks) d.tasks = tasks; }));
+  window.FIGKIT = { mountFig, addFig, moreTasks, T, ctrlsHTML, goals, wire, put, handleSVG, still, cam, V3, pen, tex, dec, eqv, plain, clamp, G, W, H };
 })();
