@@ -124,6 +124,29 @@
     },
   });
 
+  /* ---------- Lập phương của một tổng ---------- */
+  add3D({
+    id: "cube8", tab: "(a + b)³", title: "Lập phương của một tổng: tám khối trong một hình lập phương", grade: 8, topic: "Hằng đẳng thức đáng nhớ và ứng dụng",
+    cam: { yaw: -1.05, pit: 0.42, r: 4.2 }, state: () => ({ a: 3, b: 1.5, t: 0, k: "0" }),
+    ctrls: [{ type: "play", id: "t", label: "Tách rời", back: "Ghép lại", aria: "Tách tám khối", ms: 1800 }, { type: "range", id: "a", label: "a", min: 1, max: 4, step: 0.5, show: (v) => `${plain(v)} cm` }, { type: "range", id: "b", label: "b", min: 0.5, max: 3, step: 0.5, show: (v) => `${plain(v)} cm` }, { type: "seg", id: "k", label: "Tô nổi", options: [["0", "Tất cả"], ["1", "a²b"], ["2", "ab²"]] }],
+    fit: (s) => ({ at: [0, 0, 0], r: ((s.a + s.b) * 0.87 + 1.35 * ease(s.t)) * 1.1 }),
+    tasks: [
+      { q: "Tách rời hình lập phương rồi tô nổi $a^2b$. Có mấy khối như thế?", ok: (s) => s.t === 1 && s.k === "1", win: "Ba khối, mỗi khối là một tấm hai cạnh $a$, dày $b$. Vì vậy trong công thức có $3a^2b$." },
+      { q: "Chỉnh $a$, $b$ để tám khối **bằng nhau**.", ok: (s) => s.a === s.b, win: "Khi $a = b$ thì $(2a)^3 = 8a^3$: gấp đôi cạnh thì thể tích gấp 8 lần." },
+      { q: "Chỉnh để tính $3{,}5^3$ với $a = 3$ cm.", ok: (s) => s.a === 3 && s.b === 0.5, win: "$3{,}5^3 = 27 + 13{,}5 + 2{,}25 + 0{,}125 = 42{,}875$." }],
+    draw(K, s) {
+      const { a, b } = s, e = ease(s.t), g = 1.5 * e, L = a + b, X = K.X, col = ["#7ea6ef", "#ffa980", "#f5cf6b", "#5fbd8a"]; K.floor(-L / 2 - g / 2 - 0.02, 8);
+      for (let i = 0; i < 8; i++) {
+        const q = [i & 1, (i >> 1) & 1, (i >> 2) & 1], n = q[0] + q[1] + q[2], d = q.map((v) => (v ? b : a)), c = q.map((v) => -L / 2 + (v ? a + b / 2 : a / 2) + (v ? g / 2 : -g / 2)), dim = s.k !== "0" && +s.k !== n;
+        if (!dim) K.mesh(new X.BoxGeometry(...d), K.paint(col[n], { rough: 0.55 }), c); const lo = c.map((v, k) => v - d[k] / 2), hi = c.map((v, k) => v + d[k] / 2), P = (x, y, z) => [x ? hi[0] : lo[0], y ? hi[1] : lo[1], z ? hi[2] : lo[2]];
+        K.segs([[0, 0, 0, 1, 0, 0], [0, 1, 0, 1, 1, 0], [0, 0, 1, 1, 0, 1], [0, 1, 1, 1, 1, 1], [0, 0, 0, 0, 1, 0], [1, 0, 0, 1, 1, 0], [0, 0, 1, 0, 1, 1], [1, 0, 1, 1, 1, 1], [0, 0, 0, 0, 0, 1], [1, 0, 0, 1, 0, 1], [0, 1, 0, 0, 1, 1], [1, 1, 0, 1, 1, 1]].map((v) => [P(...v.slice(0, 3)), P(...v.slice(3))]), dim ? "#aeb9cd" : C.ink, dim ? 1.1 : 1.7);
+        if (!dim && e > 0.6) K.text(c, ["a³", "a²b", "ab²", "b³"][n], { c: "hl", h: "#fff" });
+      }
+      if (e < 0.05) { const y = -L / 2, z = -L / 2; K.text([-L / 2 + a / 2, y, z], "a", { c: "nm", dy: 16 }); K.text([L / 2 - b / 2, y, z], "b", { c: "nm", dy: 16, fill: C.blue }); K.text([L / 2, y, z + a / 2], "a", { c: "nm", dx: 14 }); K.text([L / 2, y, L / 2 - b / 2], "b", { c: "nm", dx: 14, fill: C.blue }); }
+    },
+    info(s) { const { a, b } = s; return { top: row([`(${dec(a)} + ${dec(b)})^3 ${eqv((a + b) ** 3, 3)}\\ \\mathrm{cm}^3`, "fA"]), note: T(`$(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$. Ở đây: $a^3 = ${dec(a ** 3, 3)}$, $3a^2b = ${dec(3 * a * a * b, 3)}$, $3ab^2 = ${dec(3 * a * b * b, 3)}$, $b^3 = ${dec(b ** 3, 3)}$. Khối $a^3$ xanh dương, ba tấm $a^2b$ cam, ba thanh $ab^2$ vàng, khối nhỏ $b^3$ xanh lá.`) }; },
+  });
+
   /* ================= LỚP 9: trụ, nón, cầu ================= */
   const SPIN = { cn: ["Hình chữ nhật", "hình trụ"], tg: ["Tam giác vuông", "hình nón"], nt: ["Nửa hình tròn", "hình cầu"] };
   add3D({

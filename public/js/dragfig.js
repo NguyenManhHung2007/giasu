@@ -294,7 +294,7 @@
       });
     }
     draw();
-    return { state: s, draw };
+    return (fig.api = { state: s, draw }); // fig.api: để kiểm tra bằng trình duyệt tự động
   }
   const handleSVG = (k) => `<g class="hd" data-k="${k}" tabindex="0" role="button"><circle class="hit" r="21"/><circle class="hp" r="7.5"/><circle class="hv" r="7.5"/></g>`;
 
