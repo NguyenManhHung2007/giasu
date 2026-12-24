@@ -214,7 +214,7 @@
     draw(K, s) {
       const f = uro(s), tru = s.k === "tru", N = 72;
       if (s.t < 0.02) K.floor(-0.01, 8);
-      K.skin(tru ? f.side : (u, v) => f.side(1 - u, v), N, tru ? 1 : 12, C.blueS, "#eef3fd"); f.disc.forEach(([d], i) => { const g = (u, v) => d(u * 2 * PI, v); K.skin(i || !tru ? (u, v) => g(1 - u, v) : g, 56, 4, C.priS, C.priS); K.path(Array.from({ length: 73 }, (_, j) => d((j * PI) / 36, 1)), C.ink, 2); });
+      K.skin(tru ? f.side : (u, v) => f.side(1 - u, v), N, tru ? 1 : 12, C.blueS, "#eef3fd"); f.disc.forEach(([d], i) => { const g = (u, v) => d(u * 2 * PI, v); K.skin(i || !tru ? (u, v) => g(1 - u, v) : g, 56, 4, C.priS, C.priS); if (s.t > 0.01) K.path(Array.from({ length: 73 }, (_, j) => d((j * PI) / 36, 1)), C.ink, 2); });
       const edge = (v) => Array.from({ length: N + 1 }, (_, i) => f.side(i / N, v)); K.path(edge(1), C.pri, 3); if (tru) K.path(edge(0), C.pri, 3); K.segs([[f.side(0, 0), f.side(0, 1)], [f.side(1, 0), f.side(1, 1)]], C.ink, 2.2);
       if (s.t === 1) {
         const c0 = f.disc[0][0](0, 0); K.dot(c0); K.segs([[c0, f.disc[0][0](PI / 2, 1)]], C.ink2, 1.8); K.text(mid(c0, f.disc[0][0](PI / 2, 1)), "r", { dy: -9 });
@@ -246,7 +246,7 @@
       { q: "Múc nước bằng hình nón rồi đổ vào hình trụ cùng đáy, cùng chiều cao. Mấy lần thì đầy?", ok: (s) => s.k === "non" && s.t === 1, win: "Ba lần. Vậy thể tích hình nón là $V = \\tfrac{1}{3}\\pi r^2 h$." },
       { q: "Nhấn chìm quả cầu vào cốc đầy nước vừa khít nó, rồi nhấc ra. Nước còn lại mấy phần cốc?", ok: (s) => s.k === "cau" && s.t === 1, win: "Còn $\\tfrac{1}{3}$ cốc, tức quả cầu chiếm $\\tfrac{2}{3}$ hình trụ: $V = \\tfrac{2}{3} \\cdot \\pi R^2 \\cdot 2R = \\tfrac{4}{3}\\pi R^3$." },
       { q: "Chỉnh hình nón để thể tích của nó bằng $12\\pi$ cm³.", ok: (s) => s.k === "non" && near(s.r * s.r * s.h, 36), win: (s) => `$\\tfrac{1}{3}\\pi \\cdot ${dec(s.r)}^2 \\cdot ${dec(s.h)} = 12\\pi$.` }],
-    fit(s) { const h = s.k === "cau" ? 2 * s.r : s.h, H = s.k === "cau" ? h * 2.25 : h * 2.18; return { at: [s.r * (s.k === "cau" ? 0.75 : 0.12), 0, H / 2], r: Math.hypot(s.r * (s.k === "cau" ? 2.75 : 1.35), H / 2) * 1.03 }; },
+    fit(s) { const h = s.k === "cau" ? 2 * s.r : s.h, H = s.k === "cau" ? h * 2.25 : h * 2.18; return { at: [s.r * (s.k === "cau" ? 0.75 : 0.12), 0, H / 2], r: Math.hypot(s.r * (s.k === "cau" ? 3.35 : 1.35), H / 2) * 1.03 }; },
     draw(K, s) {
       const { r } = s, O = [0, 0, 0], cau = s.k === "cau", h = cau ? 2 * r : s.h; K.floor(-0.01, 12);
       const water = (P, r0, r1, H) => { if (H < 0.002) return; K.lathe(P, [[r0, 0], [r1, H]], K.glass(C.blue, { op: 0.34, rim: 0.5 })); K.face(K.circle([P[0], P[1], P[2] + H], r1), C.blue, 0.5); };

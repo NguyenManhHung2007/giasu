@@ -237,7 +237,7 @@
         if (l.hide || (l.occ && l.occ.some(([c, r]) => blocked(l.P, c, r)))) continue;
         let [x, y, z] = px(typeof l.P === "function" ? l.P() : l.P); if (z > 1) continue;
         if (l.from) { const c = px(l.from), dx = x - c[0], dy = y - c[1], d = Math.hypot(dx, dy) || 1; x += (dx / d) * l.r; y += (dy / d) * l.r; }
-        const q = Math.min(W1 / 2 - 6, l.n * 3.6), [e0, e1] = l.a === "middle" ? [q, q] : l.a === "end" ? [2 * q, 0] : [0, 2 * q], tx = clamp(x + l.dx, 6 + e0, W1 - 6 - e1), ty = clamp(y + l.dy + 5, 14, H1 - 6);
+        const q = Math.min(W1 / 2 - 6, l.n * (l.c === "hl" ? 4.6 : 3.6)), [e0, e1] = l.a === "middle" ? [q, q] : l.a === "end" ? [2 * q, 0] : [0, 2 * q], tx = clamp(x + l.dx, 6 + e0, W1 - 6 - e1), ty = clamp(y + l.dy + 5, 14, H1 - 6);
         o += `<text class="${l.c}" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${l.a}"${l.fill || l.halo ? ` style="${l.fill ? `fill:${l.fill};` : ""}${l.halo ? `--halo:${l.halo}` : ""}"` : ""}>${l.t}</text>`;
       }
       $(".lb").innerHTML = o;

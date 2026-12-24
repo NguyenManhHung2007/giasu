@@ -1,7 +1,7 @@
 /* Mô phỏng 3D môn Toán lớp 10, 11, 12 (khung ở fig3d.js). Hình trùng id với hình SVG ở thptsims.js thì thay hình đó,
    bản SVG chỉ còn dùng khi máy không chạy được WebGL. */
 (function () {
-  const { dec, eqv, plain, clamp, T, V3 } = window.FIGKIT, { add3D, C, H: { row, snap, near, hut, ease, unit, mid, deg, rad, facing, gcd } } = window.FIG3KIT;
+  const { dec, eqv, plain, clamp, T, V3 } = window.FIGKIT, { add3D, C, H: { row, snap, near, hut, ease, unit, mid, deg, rad, facing, gcd, bbox } } = window.FIG3KIT;
   const { add, sub, mul, dot, cross, len, lerp } = V3, R = String.raw, PI = Math.PI, O = [0, 0, 0], hat = (x) => R`\widehat{${x}}`;
   const HH = "Quan hệ vuông góc trong không gian", SS = "Quan hệ song song trong không gian", OX = "Phương pháp tọa độ trong không gian";
 
@@ -142,7 +142,7 @@
   const apart = (A, B) => [A, B].some((P) => P.some((U, i) => { const V = P[(i + 1) % P.length], n = [V[1] - U[1], U[0] - V[0]], f = (Q) => Q.map((M) => M[0] * n[0] + M[1] * n[1]), a = f(A), b = f(B); return Math.max(...a) < Math.min(...b) - 1e-6 || Math.max(...b) < Math.min(...a) - 1e-6; }));
   add3D({
     id: "shadow11", tab: "Phép chiếu", title: "Phép chiếu song song: bóng nắng giữ lại điều gì?", grade: 11, topic: SS,
-    cam: { yaw: -1.1, pit: 0.36, r: 4.3, at: [0, 0, 1.6] },
+    cam: { yaw: -1.1, pit: 0.36, r: 3.8, at: [0, 0, 1.5] },
     state: () => ({ k: "v", f: 25, e: 60, a: 30 }),
     ctrls: [
       { type: "seg", id: "k", label: "Vật", options: Object.entries(SHP) },
@@ -154,6 +154,7 @@
       { q: "Chỉnh để bóng của hình vuông chỉ còn là một đoạn thẳng.", ok: (s, o) => s.k === "v" && o.flat, win: "Khi mặt phẳng của hình vuông song song với tia nắng thì cả hình vuông chiếu thành một đoạn thẳng." },
       { q: "Tạo hình biểu diễn của hình lập phương mà bóng của mặt trên và mặt dưới rời hẳn nhau.", ok: (s, o) => s.k === "k" && apart(o.S.slice(0, 4), o.S.slice(4)), win: "Bóng của 12 cạnh gồm ba nhóm, mỗi nhóm bốn đoạn song song và bằng nhau. Đó là quy tắc vẽ hình không gian trong vở." }],
     views: [["Nhìn theo tia nắng", (s) => rad(s.a), (s) => Math.min(1.5, rad(s.e))], ["Nhìn thẳng xuống bóng", -PI / 2, 1.5]],
+    fit(s) { const o = shade(s); return bbox([...o.P, ...o.S, add(o.ct, mul(o.ray, -3.1))], 1.02); },
     draw(K, s) {
       const o = shade(s), { P, S } = o, N = P.length; K.floor(0, 6, { shadow: false });
       const edges = s.k === "k" ? [0, 1, 2, 3].flatMap((i) => [[i, (i + 1) % 4], [i + 4, ((i + 1) % 4) + 4], [i, i + 4]]) : P.map((_, i) => [i, (i + 1) % N]);
@@ -161,7 +162,7 @@
       edges.forEach(([i, j]) => { K.rod(P[i], P[j], 0.035, C.pri); }); K.segs(edges.map(([i, j]) => [add(S[i], [0, 0, 0.012]), add(S[j], [0, 0, 0.012])]), C.ink, 2.6);
       const pick = s.k === "c" ? [0, 12, 24, 36] : P.map((_, i) => i); K.segs(pick.map((i) => [sub(P[i], mul(o.ray, 1.5)), S[i]]), C.yellow, 1.8);
       if (s.k !== "k") { const M = s.k === "t" ? [mid(P[0], P[1]), P[2]] : s.k === "c" ? [P[0], P[24]] : [P[0], P[2]], m = s.k === "t" ? M[0] : mid(...M); K.segs([M], C.blue, 2); K.segs([M.map((Q) => add(o.sh(Q), [0, 0, 0.012]))], C.blue, 2); K.ball(m, 0.07, C.blue); K.ball(add(o.sh(m), [0, 0, 0.03]), 0.07, C.blue); K.text(m, "M", { dx: 13, c: "nm" }); K.text(o.sh(m), "M′", { dx: 15, dy: 4, c: "nm" }); }
-      const Z = add(o.ct, mul(o.ray, -3.1)); K.ball(Z, 0.2, C.yellow, { glow: "#d99a1c" }); K.text(Z, "hướng nắng", { c: "sm", dx: 14, a: "start" }); K.text(S[0], "bóng", { c: "sm", from: S.reduce(add, O).map((v) => v / N), r: 18, dy: 4 });
+      const Z = add(o.ct, mul(o.ray, -3.1)); K.ball(Z, 0.2, C.yellow, { glow: "#d99a1c" }); K.text(Z, "hướng nắng", { c: "sm", dy: 22 }); K.text(S[0], "bóng", { c: "sm", from: S.reduce(add, O).map((v) => v / N), r: 18, dy: 4 });
     },
     info(s) {
       const o = shade(s), note = { v: "Các tia nắng song song với nhau. Hai cạnh đối của hình vuông song song và bằng nhau, bóng của chúng cũng vậy, nên bóng là **hình bình hành**. Góc vuông và độ dài thì không giữ được.", t: "Bóng của tam giác đều có thể là tam giác bất kì, nhưng $M$ là trung điểm của cạnh thì $M'$ vẫn là trung điểm của bóng cạnh đó. Vì vậy trọng tâm chiếu thành trọng tâm.", c: "Bóng của hình tròn là **elip**. Đường kính chiếu thành đường kính, tâm $M$ chiếu thành tâm $M'$ của elip.", k: "Đây chính là cách vẽ hình lập phương trong vở: cạnh song song vẽ song song, cạnh bằng nhau và song song vẽ bằng nhau, trung điểm vẽ ở giữa." }[s.k];
@@ -261,8 +262,8 @@
       K.axes([q * 1.5, q * 1.5, Math.max(q, d) + 0.8], { O: false }); K.orb(O, q); K.path(K.circle(O, q), C.blue, 1.5);
       const pl = [[E, E, d], [-E, E, d], [-E, -E, d], [E, -E, d]]; K.face(pl, C.green, 0.13); K.path(pl, C.green, 1.6, { close: true, hidden: false }); K.text(pl[1], "P", { dx: -12, dy: -4, fill: C.green });
       if (r > 0) { K.face(K.circle(H, r), C.pri, 0.3); K.path(K.circle(H, r), C.pri, 3.2, { hc: C.pri }); }
-      K.segs([[O, H]], C.pri, 2.8, { hc: C.pri }); if (r > 0.3) { K.segs([[H, M], [O, M]], C.ink, 2); if (d > 0.3) K.right(O, H, M); K.text(mid(H, M), "r", { dy: -9 }); K.text(mid(O, M), "R", { dy: 13, dx: 5 }); }
-      K.dot(O); K.text(O, "I", { dx: -11, dy: 6 }); K.text(H, "H", { c: "nm", dx: -17, dy: -10 }); if (r > 0.3) K.dot(M);
+      K.segs([[O, H]], C.pri, 2.8, { hc: C.pri }); if (r > 0.3) { K.segs([[H, M], [O, M]], C.ink, 2); if (d > 0.3) K.right(O, H, M); K.text(mid(H, M), "r", { dy: -9 }); K.text(mid(O, M), "R", { dy: 13, dx: -4 }); }
+      K.dot(O); K.text(O, "I", { dx: 11, dy: 9 }); K.text(H, "H", { c: "nm", dx: 19, dy: -12 }); if (r > 0.3) K.dot(M);
     },
     info(s) {
       const { d, R: q } = s, r = Math.sqrt(Math.max(0, q * q - d * d));
