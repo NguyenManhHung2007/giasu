@@ -250,6 +250,8 @@
     },
   });
 
+  window.CUBEKIT = { CU, CF, CN, CE, SE, onEdge, section }; // dùng lại ở bản 3D (sims3d_toan.js)
+
   /* ---------- Hai đường thẳng chéo nhau ---------- */
   const L1 = [CU.A, CU.F], L2 = [CU.B, CU.G]; // AB' và BC'
   addFig({

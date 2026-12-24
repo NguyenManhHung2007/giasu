@@ -546,6 +546,7 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .fig-seg { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 1px; border: 1px solid var(--rule-2); border-radius: var(--r-ctl); overflow: hidden; background: var(--rule-2); }
 .fig-seg button { padding: 6px 8px; cursor: pointer; border: 0; background: var(--paper); color: var(--ink-2); font: 500 14px/1.4 var(--sans); }
 .fig-seg.s3, .plot.app .fig-seg.s3 { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fig-seg.s4, .plot.app .fig-seg.s4 { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fig-segt { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 10px; align-items: center; margin: 3px 0; font-size: 15px; }
 .fig-act { margin: 6px 0 2px; }
 .fig-seg button:hover { background: var(--bg); }
@@ -553,7 +554,7 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .fig-seg button:focus-visible { outline-offset: -3px; }
 .plot-note { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule-2); font-size: 15px; line-height: 1.7; color: var(--ink-2); min-height: calc(5.1em + 9px); }
 .plot-note .katex { font-size: 1.08em; color: var(--ink); }
-.plot-note .eq { white-space: nowrap; }
+.plot-note .eq, .fig-goal .eq, .plot-f .eq { white-space: nowrap; }
 /* Trong mục Mô phỏng: hình bên trái, lời giải bên phải khi đủ rộng */
 .plot.app { padding: 4px 0 0; border: 0; box-shadow: none; border-radius: 0; }
 @media (min-width: 1080px) {
@@ -854,6 +855,55 @@ a.db-cta:hover{border-color:var(--pri)}
   .plot.app .fig:has(.fig-hint) { grid-template-rows: auto auto auto auto 1fr; }
   .plot.app .fig:has(.fig-hint) > svg { grid-row: 1 / 6; }
 }
+/* Khung hình 3D (js/fig3d.js): canvas WebGL ở dưới, chữ và chấm kéo là SVG phủ lên trên */
+.f3 { margin: 6px 0 10px; border-radius: var(--r-ctl); outline: 1px solid var(--rule); background: #fcfdff; overflow: hidden; }
+.f3-stage { position: relative; aspect-ratio: 1.12; cursor: grab; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.f3-stage.drag { cursor: grabbing; }
+.f3-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--link); }
+.sim .f3-stage canvas, .f3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: none; touch-action: inherit; }
+.f3-ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.f3-ov .hd { pointer-events: auto; }
+.plot .hd.vong .hv, .plot .hd.vong:hover .hv, .plot .hd.vong.drag .hv, .plot .hd.vong:focus-visible .hv { fill: transparent; stroke: var(--pri); r: 22px; }
+.f3-ov text { paint-order: stroke; stroke: var(--halo, #fcfdff); stroke-width: 3.6px; stroke-linejoin: round; }
+.plot .f3-ov text.sm { font-size: 13.5px; fill: var(--ink-2); }
+.plot .f3-ov text.hl { font-size: 14.5px; font-weight: 600; fill: var(--ink); }
+.plot .f3-ov text.at { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.f3-wait { position: absolute; inset: 0; display: grid; place-content: center; grid-auto-flow: column; gap: 8px; margin: 0; padding: 20px; text-align: center; color: var(--muted); font-size: 15px; }
+.f3-bar { display: flex; align-items: flex-start; gap: 4px; padding: 6px; border-top: 1px solid var(--rule); background: var(--paper); }
+.f3-btns { display: flex; gap: 4px; margin-left: auto; }
+.f3-btns button { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; cursor: pointer; border: 1px solid var(--rule); border-radius: 9px; background: none; color: var(--ink-2); }
+.f3-btns button:hover, .f3-views button:hover { color: var(--ink); border-color: var(--rule-2); background: var(--bg); }
+.f3-views { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.f3-views button { min-height: 36px; padding: 4px 11px; cursor: pointer; border: 1px solid var(--rule); border-radius: 9px; background: none; color: var(--ink-2); font: 500 13.5px/1.3 var(--sans); }
+@media (pointer: coarse) { .f3-btns [data-b="in"], .f3-btns [data-b="out"] { display: none; } .f3-btns button, .f3-views button { min-height: 40px; height: auto; min-width: 40px; } }
+.f3-side { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+.f3-side[hidden] { display: none; }
+.f3.dark { background: #0c1428; }
+.f3.dark .f3-stage { --halo: #0c1428; }
+.plot .f3.dark .f3-ov text, .plot .f3.dark .f3-ov text.sm, .plot .f3.dark .f3-ov text.hl, .plot .f3.dark .f3-ov text.it { fill: #f3f6ff; }
+.f3.dark .f3-wait { color: #cfd8ee; }
+.f3.dark .f3-bar { background: #111c36; border-color: #22335c; }
+.f3.dark .f3-btns button, .f3.dark .f3-views button { border-color: #3a4a70; color: #e6ecfb; }
+.f3.dark .f3-btns button:hover, .f3.dark .f3-views button:hover { background: #22335c; color: #fff; }
+.fig-n { display: inline-block; margin-right: 4px; padding: 0 8px; border-radius: 7px; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.7; font-weight: 600; vertical-align: 1px; }
+.fig-next { margin-left: 6px; vertical-align: 1px; }
+.fig-text { display: grid; grid-template-columns: auto minmax(0, 1fr) !important; }
+.fig-act.row { display: flex; flex-wrap: wrap; gap: 6px; }
+.fig > svg.tap { cursor: pointer; }
+.plot-ctrl input[type=range] { margin-inline: 0; }
+.f3-lock, .f3-lock body { overflow: hidden; }
+.plot.app .fig.full, .fig.full { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--paper); overflow: auto; }
+.fig.full .f3 { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 260px; margin: 4px 0; }
+.fig.full .f3-stage { flex: 1 1 auto; aspect-ratio: auto; touch-action: none; }
+.fig.full .f3-side { flex: 0 0 auto; max-height: 26vh; }
+.fig.full .plot-note, .fig.full .fig-hint { display: none; }
+@media (min-width: 1080px) {
+  .plot.app .fig.is3d:not(.full) { grid-template-columns: minmax(0, 1fr) minmax(250px, 32%); grid-template-rows: auto auto auto auto 1fr; column-gap: 24px; }
+  .plot.app .fig.is3d:not(.full) > .f3 { grid-column: 1; grid-row: 1 / 6; margin: 0; align-self: start; }
+  .plot.app .fig.is3d:not(.full) .f3-stage { aspect-ratio: 1.16; max-height: 76vh; }
+  .fig.full .plot-ctrl { max-width: 720px; width: 100%; margin: 0 auto; }
+}
+
 /* Viền chữ cho dễ đọc khi đè lên nét vẽ; chữ sáng trên nền tối màu mực thì bọc trong <g class="onk"> để viền cũng tối */
 .plot svg.orbit text, .plot .pv text.sm { paint-order: stroke; stroke: var(--halo, var(--paper)); stroke-width: 3.5px; stroke-linejoin: round; }
 .plot .onk { --halo: var(--ink); }
