@@ -191,7 +191,7 @@ async function bindRegister(a, b) {
     bindPw(box);
     $$("#rt button").forEach((x) => (x.onclick = () => { role = x.dataset.r; render(); }));
     // Lớp ghi "8A2" thì tự chọn lớp 8
-    $("#f-c") && ($("#f-c").oninput = (e) => { const m = e.target.value.match(/^\s*([6-9])/); if (m) $("#f-g").value = m[1]; });
+    $("#f-c") && ($("#f-c").oninput = (e) => { const m = e.target.value.match(/^\s*(1[0-2]|[6-9])/); if (m) $("#f-g").value = m[1]; });
     $("#f-name").focus();
     $("#rf").onsubmit = async (e) => {
       e.preventDefault();

@@ -1,5 +1,6 @@
-import { json, bad, readBody, getSession, requireRole, gemini, tutorStyle, BEST_MODELS } from "../../_lib.js";
-import { gradeOf, subjOf, topicsOf } from "../../_grades.js";
+import { json, bad, readBody, getSession, requireRole, gemini, tutorStyle, BEST_MODELS, THPT_MODELS } from "../../_lib.js";
+import { gradeOf, subjOf, topicsOf, isTHPT } from "../../_grades.js";
+import { QTYPES, normDS, badAnswer } from "../../_qtype.js";
 
 /* Giáo viên tải lên file đề (PDF hoặc ảnh, nhiều trang) hoặc bấm "Giao đề" ở thư viện đề thi
    (trình duyệt đổi các trang PDF thành ảnh rồi gửi lên). Gemini đọc đề, tách từng câu hỏi
@@ -23,7 +24,7 @@ export async function onRequestPost({ request, env }) {
   const pages = cleanPages(b.pages);
   if (!pages.length) return bad("Chưa có file đề (PDF hoặc ảnh).");
   if (pages.reduce((n, p) => n + p.length, 0) > 20_000_000) return bad("File quá nặng, thầy cô bớt số trang hoặc chụp nhỏ hơn nhé.");
-  const grade = gradeOf(b.grade), subj = subjOf(b), khtn = subj === "khtn", TOPICS = topicsOf(subj, grade);
+  const grade = gradeOf(b.grade), thpt = isTHPT(grade), subj = thpt ? "toan" : subjOf(b), khtn = subj === "khtn", TOPICS = topicsOf(subj, grade);
   const name = String(b.name || "").replace(/\s+/g, " ").trim().slice(0, 150); // tên file đề trong thư viện (nếu có)
   const prompt =
     `Đây là ${pages.length} trang (ảnh hoặc PDF) của một đề bài tập/kiểm tra ${khtn ? "Khoa học tự nhiên" : "Toán"} lớp ${grade}, đánh số trang theo thứ tự gửi, bắt đầu từ 1. ` +
@@ -32,6 +33,11 @@ export async function onRequestPost({ request, env }) {
     (khtn ? "Công thức và phương trình hoá học viết $\\ce{...}$ (vd $\\ce{H2SO4}$, $\\ce{Fe + 2HCl -> FeCl2 + H2 ^}$). Câu đúng/sai nhiều ý hoặc câu ghép nối thì để type 'tu_luan', chép đủ các ý. " : "") +
     "Câu có nhiều ý a), b), c) thì giữ chung một câu: question PHẢI gồm cả đoạn dẫn chung đứng trước các ý (mô tả tình huống, số liệu), sau đó mỗi ý xuống một dòng bắt đầu bằng **a)**, **b)**... Không chép số thứ tự câu (\"Câu 1:\", \"Bài 2.\") vào đầu question.\n" +
     "- type: 'trac_nghiem' nếu có các phương án A, B, C, D; khi đó choices là 4 phương án (bỏ chữ 'A.' ở đầu), còn question chỉ là phần hỏi. Ngược lại 'tu_luan' và choices rỗng.\n" +
+    (thpt
+      ? "- Đề cấp 3 thường có ba phần. Câu ĐÚNG/SAI (đoạn dẫn rồi 4 ý a, b, c, d để xét đúng sai): type 'dung_sai', question là đoạn dẫn, choices là 4 ý (bỏ chữ 'a)' ở đầu), answer là đúng 4 ký tự D (đúng) hoặc S (sai) theo thứ tự, vd DSSD; KHÔNG chép các ý vào question. " +
+        "Câu TRẢ LỜI NGẮN (đáp số là một con số để tô phiếu): type 'tra_loi_ngan', choices rỗng, answer chỉ ghi con số kiểu Việt Nam, vd 2,5 hoặc -3, không kèm đơn vị, không đặt trong $. Câu có đáp số không phải một con số thì để 'tu_luan'. " +
+        "Đề không ghi điểm thì points: trắc nghiệm 0.25, đúng/sai 1, trả lời ngắn 0.5.\n"
+      : "") +
     "- File có thể kèm phần ĐÁP ÁN / HƯỚNG DẪN CHẤM / LỜI GIẢI (thường ở các trang cuối, hoặc bảng đáp án trắc nghiệm). KHÔNG tách phần đó thành câu hỏi. " +
     "Câu nào có đáp án trong file thì answer, solution lấy THEO ĐÁP ÁN CỦA FILE (chép lại đầy đủ các bước, viết gọn lại cho dễ đọc) và answerFrom = 'de'. " +
     "Câu nào file không có đáp án thì TỰ GIẢI cẩn thận để có đáp án và lời giải theo từng bước (giải nháp và kiểm tra trước, chỉ ghi lời giải cuối cùng gọn gàng), answerFrom = 'ai'.\n" +
@@ -46,18 +52,19 @@ export async function onRequestPost({ request, env }) {
     "Bỏ qua phần không phải câu hỏi (tiêu đề trường, ma trận đề, bảng đặc tả, thông tin học sinh, hướng dẫn chung, số điện thoại, quảng cáo). Giữ đúng thứ tự câu trong đề.";
   try {
     const { data: out, model } = await gemini(env, {
-      system: tutorStyle(subj),
+      system: tutorStyle(subj, grade),
       contents: [{ role: "user", parts: [...pages.map(toPart), { text: prompt }] }],
       temperature: 0.2,
       maxTokens: 32768,
       prefer: BEST_MODELS, // model mạnh nhất còn lượt đọc đề và tự giải
+      ...(thpt ? { level: "high", maxTokens: 65536, prefer: THPT_MODELS, timeout: 240e3 } : {}), // đề cấp 3 dài và khó: cho nghĩ kĩ
       withModel: true,
       schema: {
         type: "ARRAY",
         items: {
           type: "OBJECT",
           properties: {
-            question: { type: "STRING" }, type: { type: "STRING", enum: ["tu_luan", "trac_nghiem"] }, choices: { type: "ARRAY", items: { type: "STRING" } },
+            question: { type: "STRING" }, type: { type: "STRING", enum: thpt ? QTYPES : ["tu_luan", "trac_nghiem"] }, choices: { type: "ARRAY", items: { type: "STRING" } },
             answer: { type: "STRING" }, solution: { type: "STRING" }, answerFrom: { type: "STRING", enum: ["de", "ai"] }, points: { type: "NUMBER" }, topic: { type: "STRING" }, difficulty: { type: "INTEGER" },
             hasFigure: { type: "BOOLEAN" }, figurePage: { type: "INTEGER" }, figureBox: { type: "ARRAY", items: { type: "NUMBER" } }, figureNote: { type: "STRING" },
           },
@@ -71,9 +78,17 @@ export async function onRequestPost({ request, env }) {
     for (const q of out || []) { q.question = nl(q.question); q.answer = nl(q.answer); q.solution = nl(q.solution); q.choices = (q.choices || []).map(nl); }
     const items = (out || []).filter((q) => q.question?.trim()).slice(0, 50).map((q, i) => {
       const box = Array.isArray(q.figureBox) && q.figureBox.length === 4 ? q.figureBox.map((v) => Math.max(0, Math.min(1000, +v || 0))) : null;
+      // Dạng câu: đáp án không đúng kiểu của dạng đó thì chuyển về tự luận để thầy cô xem lại
+      let type = QTYPES.includes(q.type) ? q.type : "tu_luan";
+      if (type === "trac_nghiem" && !(q.choices?.length >= 2)) type = "tu_luan";
+      if ((type === "dung_sai" || type === "tra_loi_ngan") && badAnswer({ ...q, choices: (q.choices || []).slice(0, 4) })) {
+        if (type === "dung_sai") q.question += "\n" + (q.choices || []).map((c, k) => `**${"abcd"[k]})** ${c}`).join("\n");
+        type = "tu_luan";
+      }
+      const hasOpts = type === "trac_nghiem" || type === "dung_sai";
       return {
-        id: "f_" + stamp + i, question: q.question.trim(), type: q.type === "trac_nghiem" && q.choices?.length >= 2 ? "trac_nghiem" : "tu_luan",
-        choices: q.type === "trac_nghiem" ? (q.choices || []).slice(0, 4) : [], answer: q.answer || "", solution: q.solution || "",
+        id: "f_" + stamp + i, question: q.question.trim(), type,
+        choices: hasOpts ? (q.choices || []).slice(0, 4) : [], answer: type === "dung_sai" ? normDS(q.answer) : q.answer || "", solution: q.solution || "",
         points: Math.max(0.25, Math.min(10, +q.points || 1)), topic: TOPICS.includes(q.topic) ? q.topic : "Khác", grade, subj, difficulty: Math.max(1, Math.min(3, +q.difficulty || 1)),
         hasFigure: !!q.hasFigure, figureNote: q.hasFigure ? q.figureNote || "" : "",
         figurePage: q.hasFigure && q.figurePage >= 1 && q.figurePage <= pages.length ? q.figurePage : null,
