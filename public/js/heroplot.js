@@ -92,7 +92,7 @@
   function nw(t) { return `<span class="eq">${tex(t)}</span>`; }
 
   // ----- Hàng chọn hình ở trang chủ -----
-  const HERO = ["heroparabola", "pytha", "corners", "thaukinh", "mattrang"]; // ba hình Toán, hai hình KHTN
+  const HERO = ["heroparabola", "pytha", "revolve12", "thaukinh", "mattrang"]; // ba hình Toán (hai cấp), hai hình KHTN
   const fig = (id) => window.FIGS.find((f) => f.id === id);
   const TICK = `<svg viewBox="0 0 16 16" width="13" height="13" aria-label="đã làm xong"><path d="M3 8.6l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 

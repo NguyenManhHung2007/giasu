@@ -10,13 +10,10 @@ globalThis.katex = katex; // mhchem gắn \\ce{} vào KaTeX (công thức hoá h
 new Function("require", "module", "exports", readFileSync(ROOT + "public/vendor/katex/mhchem.min.js", "utf8"))(() => katex, { exports: {} }, {});
 const { marked } = require(ROOT + "public/vendor/marked.min.js");
 const { fixTex } = require(ROOT + "public/js/mathtext.js");
-const load = async (f) => (await import(ROOT + "functions/" + f)).default;
-const khtnBank = await load("_data/bank_khtn.js"), khtnExams = await load("_data/exams_khtn.js");
-const bank = [...(await load("_data/bank.js")), ...khtnBank];
-const exams = [...(await load("_data/exams.js")), ...khtnExams];
-const { KHTN } = await import(ROOT + "functions/_grades.js");
+const { BANK: bank, EXAMS: exams } = await import(ROOT + "functions/_data/all.js"); // đủ các môn, các khối
+const { KHTN, GRADES } = await import(ROOT + "functions/_grades.js");
 globalThis.window = {};
-new Function(readFileSync(ROOT + "public/js/formulas.js", "utf8"))();
+for (const f of ["formulas.js", "formulas_thpt.js"]) new Function(readFileSync(ROOT + "public/js/" + f, "utf8"))();
 const KMACROS = { "\\raiz": "\\sqrt", "\\rox": "\\approx", "\\aprox": "\\approx", "\\can": "\\sqrt" };
 const warn = console.warn; console.warn = () => {}; // KaTeX cảnh báo chữ tiếng Việt trong \text{}: bỏ qua
 
@@ -66,6 +63,9 @@ for (const g of [6, 7, 8, 9]) {
     l.f.forEach(([n, f], i) => { add(`${w} f${i} name`, n); add(`${w} f${i}`, f); });
   }
 }
+
+for (const c of window.FORMULAS) if (!GRADES[c.grade || 9].topics.includes(c.topic)) { wrong++; console.log(`- sổ công thức lớp ${c.grade || 9}: không có chương "${c.topic}"`); }
+for (const q of bank) if (q.grade >= 10 && !GRADES[q.grade].topics.includes(q.topic)) { wrong++; console.log(`- ${q.id}: không có chương "${q.topic}"`); }
 
 let bad = wrong;
 for (const [w, s] of items) {

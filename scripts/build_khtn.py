@@ -129,6 +129,14 @@ def lessons(g):
     nums = [l["n"] for c in chapters for l in c["ls"]]
     if nums != list(range(1, len(nums) + 1)):
         die(f"lớp {g}", f"số bài không liên tục: {nums}")
+    # Số chương đúng như SGK (KHTN 7, 8, 9 có bài mở đầu đứng trước chương I) và trang bắt đầu của từng bài trong SGK
+    pages = json.load(open(os.path.join(SRC, "sgk.json"), encoding="utf-8"))[str(g)]["trang"]
+    if len(pages) != len(nums):
+        die(f"lớp {g}", "sgk.json thiếu trang của bài")
+    for i, c in enumerate(chapters):
+        c["no"] = i if chapters[0]["t"] == "Mở đầu" else i + 1
+        for l in c["ls"]:
+            l["p"] = pages[l["n"] - 1]
     for c in chapters:
         for l in c["ls"]:
             if not l["k"] or not l["q"]:

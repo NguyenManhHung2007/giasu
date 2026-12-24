@@ -1,6 +1,6 @@
-import { gemini, tutorStyle, BEST_MODELS } from "./_lib.js";
-import { subjOf } from "./_grades.js";
-
+import { gemini, tutorStyle, BEST_MODELS, THPT_THINK } from "./_lib.js";
+import { subjOf, isTHPT } from "./_grades.js";
+import { isAuto, normAns, autoGrade } from "./_qtype.js";
 
 // ---------- Quy tắc chấm tự luận (giáo viên yêu cầu chấm gắt, chấm theo ý) ----------
 const RULES =
@@ -18,7 +18,14 @@ const RULES =
 const RULES_KHTN = RULES
   .replace(/4\. Trừ điểm[\s\S]*?\n(?=5\.)/, "4. Trừ điểm (thường 0,25 mỗi lỗi, đưa vào rubric thành ý riêng hoặc trừ vào ý liên quan) khi: phương trình hoá học chưa cân bằng hoặc sai công thức chất (sai công thức chất thì không được điểm phương trình đó), thiếu điều kiện phản ứng khi đề yêu cầu; không ghi công thức trước khi thay số; không đổi đơn vị, thiếu hoặc sai đơn vị ở kết quả; làm tròn sai yêu cầu. Khi phân vân giữa hai mức điểm thì cho mức thấp hơn.\n")
   .replace(/5\. Hình học[\s\S]*?\n(?=6\.)/, "5. Câu giải thích, nêu khái niệm: chấm theo ý khoa học, chấp nhận diễn đạt khác SGK miễn đúng bản chất và đúng thuật ngữ; chỉ nêu kết luận mà không nêu nguyên nhân thì không được điểm phần giải thích. Tên chất chấp nhận cả tên IUPAC và tên tiếng Việt quen dùng. Sơ đồ (đường truyền tia sáng, mạch điện, sơ đồ lai) phải đủ kí hiệu, chiều mũi tên, tỉ lệ kiểu gen và kiểu hình mới được đủ điểm.\n");
-const rulesOf = (subj) => (subj === "khtn" ? RULES_KHTN : RULES);
+// Toán cấp 3: cùng khung chấm theo ý, thay các lỗi trừ điểm và mục hình học bằng yêu cầu của bậc THPT.
+const RULES_THPT = RULES
+  .replace("chấm thi THCS theo hướng dẫn chấm", "chấm thi THPT theo hướng dẫn chấm")
+  .replace(/4\. Trừ điểm[\s\S]*?\n(?=5\.)/, "4. Trừ điểm (thường 0,25 mỗi lỗi, đưa vào rubric thành ý riêng hoặc trừ vào ý liên quan) khi: thiếu tập xác định hoặc không đối chiếu điều kiện (mẫu khác 0, biểu thức dưới căn, cơ số và biểu thức trong lôgarit); thiếu $k \\in \\mathbb{Z}$ ở họ nghiệm lượng giác; thiếu hằng số $C$ của nguyên hàm; quên đổi cận khi đổi biến; xét dấu đạo hàm hoặc lập bảng biến thiên sai, kết luận khoảng đồng biến, nghịch biến bằng dấu hợp; tính xác suất không nêu số phần tử của không gian mẫu; bài toán tối ưu không đặt ẩn kèm điều kiện hoặc không chứng tỏ giá trị tìm được là lớn nhất, nhỏ nhất; thiếu hoặc sai đơn vị; thiếu kết luận; làm tròn sai yêu cầu hoặc làm tròn sớm ở bước trung gian. Khi phân vân giữa hai mức điểm thì cho mức thấp hơn.\n")
+  .replace(/5\. Hình học[\s\S]*?\n(?=6\.)/, "5. Hình học không gian: khẳng định song song, vuông góc, xác định góc hoặc khoảng cách mà không nêu căn cứ thì không được điểm ý đó; xác định sai góc hoặc sai chân đường vuông góc thì phần tính sau đó không được điểm. Làm bằng tọa độ thì phải nêu cách chọn hệ trục.\n");
+const rulesOf = (subj, thpt) => (subj === "khtn" ? RULES_KHTN : thpt ? RULES_THPT : RULES);
+// Khối của bộ câu: có câu lớp 10–12 thì chấm theo yêu cầu THPT và bật suy nghĩ kĩ
+const thptIn = (questions) => questions.some((q) => isTHPT(q.grade) && subjOf(q) === "toan");
 const subjIn = (questions) => (questions.some((q) => subjOf(q) === "khtn") ? "khtn" : "toan");
 const RUBRIC = { type: "ARRAY", items: { type: "OBJECT", properties: {
   y: { type: "STRING", description: "Ý cần có, viết tiếng Việt có dấu, vd: 'Tìm điều kiện xác định'" },
@@ -48,8 +55,6 @@ function fromRubric(r, maxPts = 1) {
   return { score, feedback };
 }
 
-const norm = (s) => String(s ?? "").trim().toUpperCase().replace(/[^A-D]/g, "").slice(0, 1);
-
 // questions: [{question,type,choices,answer,solution}], answers: [{text, choice, image}]
 // Trả về [{score (0..1), correct, feedback}]
 export async function gradeAnswers(env, questions, answers) {
@@ -57,24 +62,18 @@ export async function gradeAnswers(env, questions, answers) {
   const free = [];
   questions.forEach((q, i) => {
     const a = answers[i] || {};
-    if (q.type === "trac_nghiem" && q.choices?.length) {
-      const ok = norm(a.choice) && norm(a.choice) === norm(q.answer);
-      results[i] = {
-        score: ok ? 1 : 0,
-        correct: !!ok,
-        feedback: a.choice ? (ok ? "Chính xác!" : `Chưa đúng. Đáp án đúng là ${norm(q.answer)}.`) : "Chưa chọn đáp án.",
-      };
-    } else if (!a.text?.trim() && !a.image) {
+    if (isAuto(q)) results[i] = autoGrade(q, a.choice);
+    else if (!a.text?.trim() && !a.image) {
       results[i] = { score: 0, correct: false, feedback: "Chưa làm câu này." };
     } else free.push(i);
   });
   if (free.length) {
-    const subj = subjIn(questions);
+    const subj = subjIn(questions), thpt = thptIn(questions);
     const parts = [
       {
         text:
-          "Chấm các câu tự luận sau của học sinh THCS. Với mỗi câu, so sánh bài làm với đáp án/lời giải tham khảo. " +
-          "Nếu học sinh gửi ảnh bài làm viết tay thì đọc ảnh để chấm. Không bịa nội dung học sinh không viết.\n" + rulesOf(subj),
+          `Chấm các câu tự luận sau của học sinh ${thpt ? "THPT" : "THCS"}. Với mỗi câu, so sánh bài làm với đáp án/lời giải tham khảo. ` +
+          "Nếu học sinh gửi ảnh bài làm viết tay thì đọc ảnh để chấm. Không bịa nội dung học sinh không viết.\n" + rulesOf(subj, thpt),
       },
     ];
     free.forEach((i, k) => {
@@ -89,10 +88,11 @@ export async function gradeAnswers(env, questions, answers) {
     });
     try {
       const out = await gemini(env, {
-        system: tutorStyle(subj),
+        system: tutorStyle(subj, thpt ? 12 : 9),
         contents: [{ role: "user", parts }],
         prefer: GRADER,
         temperature: 0,
+        ...(thpt ? THPT_THINK : {}),
         schema: {
           type: "ARRAY",
           items: {
@@ -114,14 +114,11 @@ export async function gradeAnswers(env, questions, answers) {
   return results;
 }
 
-// Chấm theo chế độ "giáo viên chấm": trắc nghiệm vẫn chấm tự động (khách quan), tự luận để chờ GV.
+// Chấm theo chế độ "giáo viên chấm": trắc nghiệm, đúng/sai, trả lời ngắn vẫn chấm tự động (khách quan), tự luận để chờ GV.
 export function gradeLocalOnly(questions, answers) {
   return questions.map((q, i) => {
     const a = answers[i] || {};
-    if (q.type === "trac_nghiem" && q.choices?.length) {
-      const ok = norm(a.choice) && norm(a.choice) === norm(q.answer);
-      return { score: ok ? 1 : 0, correct: !!ok, feedback: a.choice ? (ok ? "Chính xác!" : `Chưa đúng. Đáp án đúng là ${norm(q.answer)}.`) : "Chưa chọn đáp án." };
-    }
+    if (isAuto(q)) return autoGrade(q, a.choice);
     if (!a.text?.trim() && !a.image && !a.fromWhole) return { score: 0, correct: false, feedback: "Chưa làm câu này." };
     return { score: 0, correct: false, feedback: "", pending: true };
   });
@@ -136,33 +133,35 @@ const toPart = (url) => {
    tách phần bài làm của từng câu (chép lại bằng chữ + LaTeX, ghi trang), và nếu score=true thì chấm luôn.
    Trả về { answers, grading } cùng độ dài với questions. Các câu học sinh đã làm trên web (chọn đáp án / gõ chữ) được giữ nguyên. */
 export async function gradeWhole(env, questions, answers, pages, { score = true } = {}) {
-  const subj = subjIn(questions);
+  const subj = subjIn(questions), thpt = thptIn(questions);
+  const KIND = { trac_nghiem: " (trắc nghiệm)", dung_sai: " (đúng/sai 4 ý)", tra_loi_ngan: " (trả lời ngắn)" };
   const list = questions.map((q, i) => {
-    const mcq = q.type === "trac_nghiem" && q.choices?.length;
-    let s = `\n### index ${i} – Câu ${i + 1}${mcq ? " (trắc nghiệm)" : ` (tự luận, điểm tối đa ${q.points || 1})`}\nĐề: ${q.question}${q.figureNote ? "\nHình vẽ của đề: " + q.figureNote : ""}`;
-    if (mcq) s += `\nCác lựa chọn: ${q.choices.map((c, k) => "ABCD"[k] + ". " + c).join("   ")}`;
-    if (score) s += `\nĐáp án tham khảo: ${q.answer || "(không có, hãy tự giải)"}\nLời giải tham khảo: ${q.solution || ""}`;
+    const auto = isAuto(q);
+    let s = `\n### index ${i} – Câu ${i + 1}${auto ? KIND[q.type] : ` (tự luận, điểm tối đa ${q.points || 1})`}\nĐề: ${q.question}${q.figureNote ? "\nHình vẽ của đề: " + q.figureNote : ""}`;
+    if (auto && q.type !== "tra_loi_ngan") s += `\n${q.type === "dung_sai" ? "Các ý" : "Các lựa chọn"}: ${q.choices.map((c, k) => (q.type === "dung_sai" ? "abcd"[k] + ") " : "ABCD"[k] + ". ") + c).join("   ")}`;
+    if (score && !auto) s += `\nĐáp án tham khảo: ${q.answer || "(không có, hãy tự giải)"}\nLời giải tham khảo: ${q.solution || ""}`;
     return s;
   }).join("\n");
   const prompt =
-    `Dưới đây là ${pages.length} trang ảnh/PDF bài làm viết tay của một học sinh THCS cho cả bài kiểm tra (đánh số trang theo thứ tự gửi, bắt đầu từ 1). ` +
+    `Dưới đây là ${pages.length} trang ảnh/PDF bài làm viết tay của một học sinh ${thpt ? "THPT" : "THCS"} cho cả bài kiểm tra (đánh số trang theo thứ tự gửi, bắt đầu từ 1). ` +
     "Nhiệm vụ: tách bài làm ra theo từng câu của đề. Học sinh có thể ghi 'Câu 1', 'Bài 1', '1)', 'a)'... hoặc làm không theo thứ tự; hãy đối chiếu nội dung với đề để biết đoạn nào thuộc câu nào. " +
     "Với mỗi câu (theo index): found = có tìm thấy bài làm không; pages = các số trang chứa bài làm câu đó; " +
     "work = chép lại trung thực bài làm của học sinh cho câu đó (giữ nguyên cả chỗ sai, xuống dòng giữa các bước; không tự sửa, không thêm bước học sinh không viết; chữ không đọc được ghi [không đọc được]). " +
     "Trong work, MỌI công thức, ký hiệu toán (kể cả BC^2, \\frac, \\widehat, \\cdot, ^\\circ, \\sin; công thức hoá học viết \\ce{...}) phải nằm trong cặp dấu $...$, chữ tiếng Việt để ngoài; " +
     "ví dụ đúng: 'Ta có $BC^2 = AB^2 + AC^2 = 169$, suy ra $BC = 13$ (cm). Vì $\\tan \\widehat{ACB} = \\frac{AB}{AC}$ nên…'; ví dụ SAI (không được viết): 'BC^2 = 169, \\tan \\widehat{ACB} = \\frac{AB}{AC}'. " +
-    "choice = chữ cái A/B/C/D học sinh chọn nếu là câu trắc nghiệm (để trống nếu không có). " +
+    "choice = câu trắc nghiệm: chữ cái A/B/C/D học sinh chọn; câu đúng/sai: đúng 4 ký tự theo thứ tự ý a, b, c, d, mỗi ký tự là D (học sinh ghi Đúng), S (ghi Sai) hoặc - (bỏ trống), vd DS-D; câu trả lời ngắn: con số học sinh ghi làm đáp số, vd -2,5; câu tự luận hoặc không tìm thấy thì để trống. " +
     (score
-      ? "Sau đó chấm từng câu tự luận dựa trên đúng phần bài làm đã chép (work).\n" + rulesOf(subj) + "\n"
+      ? "Sau đó chấm từng câu tự luận dựa trên đúng phần bài làm đã chép (work).\n" + rulesOf(subj, thpt) + "\n"
       : "KHÔNG chấm điểm (giáo viên sẽ chấm); để rubric = [], score = 0, correct = false, feedback = ''. ") +
     "Trả về đúng một phần tử cho mỗi index.\n\nĐỀ BÀI:" + list;
   const parts = [...pages.map(toPart), { text: prompt }];
   const out = await gemini(env, {
-    system: tutorStyle(subj),
+    system: tutorStyle(subj, thpt ? 12 : 9),
     contents: [{ role: "user", parts }],
     prefer: score ? GRADER : undefined,
     temperature: 0,
     maxTokens: 24576,
+    ...(thpt && score ? THPT_THINK : {}),
     schema: {
       type: "ARRAY",
       items: {
@@ -185,14 +184,14 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
       a.pages = (r.pages || []).filter((p) => p >= 1 && p <= pages.length);
       if (!a.text?.trim()) a.text = r.work || "";
       else a.text = a.text + "\n\n*(Phần trong ảnh)*\n" + (r.work || "");
-      if (!a.choice && norm(r.choice)) a.choice = norm(r.choice);
+      if (!a.choice && isAuto(q) && normAns(q, r.choice)) a.choice = normAns(q, r.choice);
     }
     return a;
   });
   const grading = score
     ? questions.map((q, i) => {
         const a = newAnswers[i], r = byIdx[i];
-        if (q.type === "trac_nghiem" && q.choices?.length) return gradeLocalOnly([q], [a])[0];
+        if (isAuto(q)) return autoGrade(q, a.choice);
         if (!a.text?.trim() && !a.image) return { score: 0, correct: false, feedback: "Không tìm thấy bài làm câu này trong ảnh." };
         if (!r) return { score: 0, correct: false, feedback: "AI chưa chấm được câu này. Giáo viên sẽ chấm sau.", pending: true };
         return { ...fromRubric(r, q.points || 1), correct: !!r.correct, ai: true };

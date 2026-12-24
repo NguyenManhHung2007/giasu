@@ -1,4 +1,4 @@
-import { studentGrade } from "./_grades.js";
+import { studentGrade, isTHPT } from "./_grades.js";
 import { getSettings, getTeachers, permsOf, OWNER } from "./_accounts.js";
 // Tiện ích dùng chung cho các API (chạy trên Cloudflare Pages Functions).
 // Dữ liệu lưu trong KV binding tên DB. Key Gemini nằm trong biến bí mật GEMINI_API_KEY.
@@ -119,18 +119,25 @@ export const can = (sess, perm) => !!(sess && sess.perms && sess.perms[perm]);
 // Làm sạch token dán vào secret: bỏ "Bearer ", khoảng trắng, xuống dòng, dấu nháy, ký tự vô hình
 export const cleanToken = (t) => String(t || "").trim().replace(/^Bearer\s+/i, "").replace(/[^A-Za-z0-9_.\-]/g, "");
 
-const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash"];
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.6-flash"];
 
 // Thứ tự model từ mạnh đến nhẹ (gói miễn phí không có Pro): dùng cho việc cần chính xác như đọc đề, tự giải.
 // Model nào hết lượt (429), quá tải (503) hay không có (404) thì tự chuyển sang model kế tiếp.
-export const BEST_MODELS = ["gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+export const BEST_MODELS = ["gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+// Toán cấp 3: các model Flash trên cộng hai model mới có trong gói miễn phí, model nhanh xếp trước. Gemini 3.6 Flash hay báo quá tải nên để cuối.
+export const THPT_MODELS = ["gemini-4-helium", "gemini-3-flash-preview", "gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash"];
+// Mặc định Flash Lite trả lời gần như không suy nghĩ: thử 8 bài lớp 10–12 khó chỉ đúng 2–3 bài, bật mức "high" thì đúng cả 8.
+// Token suy nghĩ tính vào maxOutputTokens nên phải nới giới hạn, nếu không câu trả lời bị cắt.
+export const THPT_THINK = { level: "high", maxTokens: 40960, prefer: THPT_MODELS };
+// Soạn bài cấp 3: 3.5 Flash Lite xong trong 10–25 giây, 3 Flash 30–60 giây, Gemini 4 Helium 1–3 phút. Câu nào cũng được giải lại một lần độc lập để kiểm tra.
+export const THPT_WRITERS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-4-helium"];
 
 // Model Flash miễn phí chỉ có ~20 lượt/ngày: khi báo hết lượt thì nghỉ 10 phút rồi mới thử lại,
 // để mỗi lượt chấm bài không phải chờ một lần gọi hỏng trước khi lùi về Flash Lite.
 const COOL = new Map(), COOL_MS = 10 * 60e3;
 const cooling = (m) => (COOL.get(m) || 0) > Date.now();
 
-export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096, prefer, withModel }) {
+export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096, prefer, withModel, level, code, timeout = level ? 110e3 : 0 }) {
   // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
   const key = cleanToken(env.GEMINI_API_KEY);
   if (!key) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
@@ -151,20 +158,32 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
     contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: { temperature, maxOutputTokens: maxTokens },
   };
+  // level: mức suy nghĩ trước khi trả lời ("low" | "medium" | "high"); code: cho AI chạy Python để kiểm tra phép tính
+  if (level) body.generationConfig.thinkingConfig = { thinkingLevel: level };
+  if (code) body.tools = [{ codeExecution: {} }];
   if (system) body.systemInstruction = { parts: [{ text: system }] };
   if (schema) {
     body.generationConfig.responseMimeType = "application/json";
     body.generationConfig.responseSchema = schema;
   }
+  const { thinkingConfig, ...plainCfg } = body.generationConfig;
+  const send = (model, b) => fetch(`${base}/v1beta/models/${model}:generateContent`, {
+    method: "POST", headers, body: JSON.stringify(b), ...(timeout ? { signal: AbortSignal.timeout(timeout) } : {}),
+  });
   let lastErr;
   for (let round = 0; round < 2; round++) {
     let busy = false; // có model hết lượt/quá tải: chờ rồi thử lại vòng 2
     for (const model of models) {
-      const r = await fetch(`${base}/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(body),
-      });
+      let r;
+      try {
+        r = await send(model, body);
+        // Model không nhận mức suy nghĩ hoặc công cụ chạy mã: gửi lại bản không có hai tuỳ chọn đó
+        if (r.status === 400 && (level || code) && /think|code.?exec|tool/i.test(await r.clone().text())) r = await send(model, { ...body, tools: undefined, generationConfig: plainCfg });
+      } catch (e) {
+        if (e.name !== "TimeoutError") throw e;
+        lastErr = new Error("AI nghĩ quá lâu, thử lại giúp mình nhé.");
+        continue;
+      }
       if (r.ok) {
         const d = await r.json();
         const cand = d.candidates?.[0];
@@ -202,12 +221,24 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
 
 const MON = { toan: "Toán", khtn: "Khoa học tự nhiên (Vật lí, Hoá học, Sinh học)" };
 export const gradeLine = (g, subj = "toan") => `\nHọc sinh đang học lớp ${g}: chỉ dùng kiến thức ${MON[subj] || MON.toan} từ lớp ${g} trở xuống.`;
-// Câu mở đầu cho AI theo từng môn; phần quy tắc trình bày dùng chung.
-export const tutorStyle = (subj = "toan") => {
-  const mon = MON[subj] || MON.toan;
-  return `Bạn là gia sư ${mon} THCS (lớp 6–9) thân thiện, kiên nhẫn, dạy theo chương trình SGK ${subj === "khtn" ? "Khoa học tự nhiên" : "Toán"} "Kết nối tri thức với cuộc sống" (Việt Nam). Dùng kiến thức đúng với lớp của học sinh, không dùng kiến thức của lớp trên.
-` + COMMON + (subj === "khtn" ? KHTN_STYLE : "");
+// Câu mở đầu cho AI theo từng môn và cấp học; phần quy tắc trình bày dùng chung.
+export const tutorStyle = (subj = "toan", grade = 9) => {
+  const mon = MON[subj] || MON.toan, thpt = isTHPT(grade) && subj !== "khtn";
+  return `Bạn là gia sư ${mon} ${thpt ? "THPT (lớp 10–12), giỏi luyện thi tốt nghiệp THPT," : "THCS (lớp 6–9)"} thân thiện, kiên nhẫn, dạy theo chương trình SGK ${subj === "khtn" ? "Khoa học tự nhiên" : "Toán"} "Kết nối tri thức với cuộc sống" (Việt Nam). Dùng kiến thức đúng với lớp của học sinh, không dùng kiến thức của lớp trên.
+` + COMMON + (subj === "khtn" ? KHTN_STYLE : thpt ? THPT_STYLE : "");
 };
+// Toán cấp 3: quy ước của SGK mới, cách kiểm tra lại kết quả và các lỗi hay gặp của từng mạch kiến thức.
+const THPT_STYLE = `
+Riêng Toán THPT, độ chính xác quan trọng nhất:
+- Trước khi viết ra, hãy tự giải nháp đến kết quả rồi kiểm tra lại bằng một cách khác (thay số, thử giá trị đặc biệt, đạo hàm ngược nguyên hàm, đếm trực tiếp trường hợp nhỏ, tính bằng tọa độ). Hai cách ra khác nhau thì tìm chỗ sai và làm lại. Chỉ viết lời giải cuối cùng, không viết phần nháp, không viết "chờ chút", "tính lại". Nếu đề thiếu dữ kiện hoặc sai thì nói rõ, không cố ra đáp số.
+- Kí hiệu theo SGK mới: tập xác định $D = \\mathbb{R}\\setminus\\{1\\}$; khoảng $(a;\\,b)$, tọa độ $A(1;\\,2;\\,3)$ ngăn bằng dấu chấm phẩy; số thập phân dùng dấu phẩy viết $2{,}5$; $C_n^k$, $A_n^k$; $\\overrightarrow{AB}$, $\\vec{u}$; $\\log_a b$, $\\ln x$; $\\overline{X}$ là số trung bình; góc giữa đường và mặt phẳng, góc nhị diện như SGK lớp 11; xác suất có điều kiện $P(A \\mid B)$, công thức xác suất toàn phần, công thức Bayes. Không dùng số phức, phép biến hình, phương trình mũ quá phức tạp đã bỏ khỏi chương trình 2018.
+- Hàm số: ghi tập xác định, đạo hàm, xét dấu đầy đủ rồi mới kết luận. "Giá trị cực đại" khác "điểm cực đại"; các khoảng đồng biến ngăn bằng chữ "và", không dùng dấu hợp. Tiệm cận phải tính giới hạn. Hàm phân thức bậc hai trên bậc nhất có tiệm cận xiên.
+- Nguyên hàm có $+C$; diện tích hình phẳng lấy giá trị tuyệt đối; thể tích tròn xoay có $\\pi$ và bình phương hàm số.
+- Mũ, lôgarit: đặt điều kiện trước; cơ số nhỏ hơn 1 thì bất phương trình đổi chiều. Lượng giác: đủ hai họ nghiệm, có $k \\in \\mathbb{Z}$, ghi rõ đơn vị độ hay radian.
+- Tổ hợp, xác suất: nói rõ có xét thứ tự hay không, có trùng hay không; kiểm tra xem có đếm lặp không.
+- Hình không gian: chỉ rõ chân đường vuông góc, góc cần tìm là góc nào và vì sao; khi tính nên kiểm tra lại bằng tọa độ.
+- Bài toán thực tế: đặt ẩn có đơn vị và điều kiện, lập hàm, tìm giá trị lớn nhất hoặc nhỏ nhất, trả lời đúng câu hỏi, chỉ làm tròn ở bước cuối theo yêu cầu.
+- Đề thi tốt nghiệp THPT có ba phần: 12 câu nhiều lựa chọn (0,25 điểm một câu), 4 câu đúng/sai mỗi câu 4 ý (đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm), 6 câu trả lời ngắn (0,5 điểm một câu). Với câu đúng/sai hãy xét riêng từng ý; với câu trả lời ngắn hãy ghi đáp số đúng yêu cầu làm tròn.`;
 const KHTN_STYLE = `
 Riêng môn Khoa học tự nhiên: công thức hoá học và phương trình hoá học viết bằng $\\ce{...}$ (vd $\\ce{H2SO4}$, $\\ce{2H2 + O2 -> 2H2O}$, $\\ce{Fe^2+}$, có nhiệt độ thì $\\ce{->[t^o]}$), phương trình phải cân bằng. Dùng tên chất theo IUPAC như SGK mới (sodium, oxygen, sulfuric acid, copper(II) oxide), lần đầu có thể kèm tên cũ trong ngoặc. Đại lượng vật lí luôn kèm đơn vị SI đúng, viết đơn vị ngoài công thức hoặc trong \\mathrm{}; bài tính toán theo thứ tự: tóm tắt, công thức, thay số, kết quả có đơn vị. Giải thích hiện tượng thì nêu nguyên nhân trước rồi mới nêu kết luận.`;
 const COMMON = `Luôn trả lời bằng tiếng Việt. Viết công thức bằng LaTeX: inline trong $...$, công thức riêng dòng trong $$...$$; MỌI lệnh LaTeX và ký hiệu mũ/chỉ số (\\frac, \\sqrt, \\widehat, \\cdot, ^\\circ, x^2, x_1) phải nằm TRONG cặp dấu $, không viết LaTeX trần lẫn trong câu chữ. Dùng Markdown (in đậm, gạch đầu dòng) cho dễ đọc.
