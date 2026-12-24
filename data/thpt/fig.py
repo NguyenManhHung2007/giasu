@@ -95,6 +95,17 @@ def graph(fs, x=(-4, 4), y=(-4, 4), u=30, ticks=(), yticks=(), pts=(), dash=(), 
     for lx, ly, s in labels: b += text(X(lx), Y(ly), s)
     return _svg(W, H, b)
 
+def _cho_nhan(px, py, ox, oy, segs, w, h):
+    """Chỗ đặt tên đỉnh: hướng ra ngoài; nếu đè lên cạnh thì xoay quanh đỉnh tìm chỗ thoáng nhất."""
+    def ho(dx, dy):  # khoảng cách từ tâm chữ tới cạnh gần nhất
+        X, Y, d = px + dx, py + dy, 99
+        for (a, b), (c, e) in segs:
+            u, v = c - a, e - b; t = max(0, min(1, ((X - a) * u + (Y - b) * v) / (u * u + v * v or 1))); d = min(d, math.hypot(X - a - t * u, Y - b - t * v))
+        return d if 8 < X < w - 8 and 10 < Y < h - 6 else 0
+    if ho(ox, oy) >= 9: return ox, oy
+    a0 = math.atan2(oy, ox); c = [(r * math.cos(a0 + i * math.pi / 18), r * math.sin(a0 + i * math.pi / 18), abs(i), r) for r in (13, 16) for i in range(-18, 18)]
+    x, y, *_ = max(c, key=lambda z: min(ho(z[0], z[1]), 11) - .08 * z[2] - .1 * z[3]); return x, y
+
 def poly3d(pts, solid=(), hidden=(), labels=None, w=300, h=240, extra=""):
     """Hình không gian vẽ theo tọa độ phẳng đã chọn sẵn. pts: {tên: (x, y)}; cạnh ghi "AB"."""
     b = f'<rect width="{w}" height="{h}" fill="#fff"/>'
@@ -105,8 +116,8 @@ def poly3d(pts, solid=(), hidden=(), labels=None, w=300, h=240, extra=""):
     cx = sum(p[0] for p in pts.values()) / len(pts); cy = sum(p[1] for p in pts.values()) / len(pts)
     for n, (px, py) in pts.items():
         dx, dy = px - cx, py - cy; m = math.hypot(dx, dy) or 1
-        ox, oy = (labels or {}).get(n, (13 * dx / m, 13 * dy / m))
-        b += text(px + ox, py + oy + 5, n)
+        ox, oy = (labels or {}).get(n) or _cho_nhan(px, py, 13 * dx / m, 13 * dy / m, [(pts[p], pts[q]) for p, q in map(k, [*solid, *hidden])], w, h)
+        b += text(px + ox, py + oy + 5, n, extra='paint-order="stroke" stroke="#fff" stroke-width="3"')
     return _svg(w, h, b)
 
 def bars(cats, vals, ylab="", w=360, h=210):

@@ -767,7 +767,7 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
 }
 
 /* Tạo đề mới theo cấu trúc thi (Toán cấp 3) */
-.mixcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 24px; align-items: center; }
+.mixcard { display: grid; gap: 14px; }
 .mixcard h2 { margin: 0 0 4px; }
 .mixcard p { margin: 0; }
 .mixcard .row > * { flex: 0 0 auto; min-width: 0; }
@@ -982,7 +982,6 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
   .dsr { grid-template-columns: 22px minmax(0, 1fr); }
   .dsb, .dsk { grid-column: 2; justify-self: start; text-align: left; }
   .dsb button { min-width: 84px; min-height: 44px; }
-  .mixcard { grid-template-columns: minmax(0, 1fr); }
   .mixcard .row > * { flex: 1 1 auto; }
   .exlist { margin-bottom: 20px; }
   .exrow { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 16px; }

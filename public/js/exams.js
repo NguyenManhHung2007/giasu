@@ -88,7 +88,7 @@
     const G = ctx.curGrade(), M = ctx.curSubj(), ML = ctx.monLop(G, M);
     const allEx = T ? data.exams : data, exams = allEx.filter((e) => (e.grade || 9) === G && ctx.subjOf(e) === M);
     const groups = [...new Set(exams.map((e) => e.group))];
-    const MIX = { 12: [["tn", "Thi tốt nghiệp THPT"], ["12a", "Cuối kì 1"], ["12b", "Cuối kì 2"]], 11: [["11a", "Cuối kì 1"], ["11b", "Cuối kì 2"]], 10: [["10a", "Cuối kì 1"], ["10b", "Cuối kì 2"]] }[G];
+    const MIX = { 12: [["tn", "Thi tốt nghiệp THPT"], ["12c", "Giữa kì 1"], ["12a", "Cuối kì 1"], ["12d", "Giữa kì 2"], ["12b", "Cuối kì 2"]], 11: [["11c", "Giữa kì 1"], ["11a", "Cuối kì 1"], ["11d", "Giữa kì 2"], ["11b", "Cuối kì 2"]], 10: [["10c", "Giữa kì 1"], ["10a", "Cuối kì 1"], ["10d", "Giữa kì 2"], ["10b", "Cuối kì 2"]] }[G];
     let html = `<div class="top"><h1>Luyện đề ${ML}</h1><span class="muted small">${exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
       ${!exams.length ? `<div class="card empty">Luyện đề ${ML} chưa có đề gõ sẵn.${T ? " Thầy cô có thể giao đề " + ML + " cho học sinh bằng mục \"Lấy câu hỏi từ file đề\" ở Giao bài mới (AI đọc PDF/ảnh đề)." : " Trong lúc chờ, em xem đề thi các trường ở dưới nhé."}</div>${ctx.docsHTML(G)}` : ""}
       <div class="fb info small">Bấm <b>Làm bài</b> ${ctx.isTHPT(G) ? "để bắt đầu tính giờ như thi thật. Đề theo cấu trúc thi tốt nghiệp THPT có ba phần: trắc nghiệm, đúng/sai và trả lời ngắn, chọn và điền đáp án ngay trên web, nộp xong có điểm và lời giải. Điểm câu đúng/sai tính như thi thật: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.</div><p></p>" : `để bắt đầu tính giờ như thi thật. Làm ra giấy rồi <b>chụp ảnh nộp cả bài</b> (hoặc gõ nếu muốn), sau đó chọn <b>AI chấm</b> ngay hoặc <b>gửi thầy cô chấm</b>. Trắc nghiệm bấm chọn trên web, chấm tự động. Mỗi đề làm xong được XP.</div><p></p>`}`;
@@ -110,7 +110,7 @@
     }
     if (exams.length) html += `<details class="card"><summary style="cursor:pointer"><b>${M === "khtn" ? `Thêm đề thi, tài liệu ${ML}` : ctx.isTHPT(G) ? `Đề thi thử, đề các trường và tài liệu Toán ${G}` : `Thêm đề thi lớp ${G} của TP.HCM, Hà Nội và các tỉnh`}</b> <span class="small muted">(file PDF, xem và tải ngay)</span></summary><div style="margin-top:10px">${ctx.docsHTML(G).replace('class="card docs"', 'class="docs"')}</div></details>`;
     view().innerHTML = html;
-    view().querySelectorAll("[data-mix]").forEach((b) => (b.onclick = () => { location.hash = `#/exam/mix-${b.dataset.mix}-${Math.random().toString(36).slice(2, 8).padEnd(6, "0")}`; }));
+    view().querySelectorAll("[data-mix]").forEach((b) => (b.onclick = () => { location.hash = `#/exam/mix-${b.dataset.mix}-2${Math.random().toString(36).slice(2, 8).padEnd(6, "0")}`; }));
     if (document.getElementById("docs")) ctx.bindDocs(G);
   }
 
