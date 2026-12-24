@@ -38,6 +38,11 @@ for (const def of window.FIGS) {
     if (def.orbit) { s.yaw = rnd() * 6.3 - 3; s.pit = 0.02 + rnd() * 1.48; }
     const o = def.draw(s, p); def.goal(s);
     if (o.done) done++;
+    // Chữ sáng màu nằm trên nền tối phải ở trong <g class="onk"> (viền chữ tối), nếu không viền trắng mặc định làm nhoè chữ
+    for (const [t, c] of o.svg.replace(/<g class="onk">.*?<\/g>/gs, "").matchAll(/<text[^>]*fill:(#[\da-f]{3,6})[^>]*>[^<]*/gi)) {
+      const h = c.length === 4 ? c.replace(/[\da-f]/gi, "$&$&") : c, [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+      if (0.299 * r + 0.587 * g + 0.114 * b > 160) errs.add(`${def.id}: chữ sáng màu thiếu nhóm onk: ${t.replace(/.*>/, "").replace(/\d+/g, "#")}`);
+    }
     if (/NaN|Infinity|undefined/.test(o.svg + o.top + o.note + (o.done ? o.ok : ""))) errs.add(`${def.id}: số hỏng ở ${JSON.stringify(s)}`);
     if (def.id === "tangent" && o.done && !near(Math.hypot(...s.M), 2 * s.R)) errs.add("tangent: đều mà OM khác 2R");
     if (def.id === "section11" && !(o.N >= 3 && o.N <= 6)) errs.add(`section11: thiết diện ${o.N} cạnh`);
