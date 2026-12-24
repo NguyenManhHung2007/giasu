@@ -151,7 +151,8 @@ def exams(g):
     while (s := r.next()) is not None:
         if s.startswith("%% "):
             i, gr, title, mins = [x.strip() for x in s[3:].split("|")]
-            e = {"id": i, "grade": int(gr), "subj": "khtn", "title": title, "group": f"Bộ đề ôn KHTN {g} theo học kì, sách Kết nối tri thức",
+            e = {"id": i, "grade": int(gr), "subj": "khtn", "title": title,
+                 "group": f"Đề học sinh giỏi KHTN {g}, tự soạn theo sách Kết nối tri thức" if "hsg" in i else f"Bộ đề ôn KHTN {g} theo học kì, sách Kết nối tri thức",
                  "source": "Dạy Tốt Học Tốt biên soạn", "url": None, "duration": int(mins), "totalPoints": 0, "sections": []}
             num = 0
             out.append(e)

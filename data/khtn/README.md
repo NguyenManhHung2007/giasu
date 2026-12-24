@@ -28,6 +28,8 @@ Thứ tự A, B, C, D xếp theo nội dung câu nên build lại không đổi 
 
 ## Đề: `de/6.txt` … `de/9.txt`
 
+Mã đề: `k6ck2` là đề số 1, `k6ck2b`, `k6ck2c` là đề số 2, 3 cùng loại; `k6hsg1`, `k6hsg2`… là đề học sinh giỏi tự soạn, web xếp thành nhóm riêng. Sửa đề xong chạy lại `scripts/build_khtn.py` rồi `scripts/khtn_pdf.mjs`.
+
 ```
 %% k9gk1 | 9 | Tiêu đề đề | 60
 % I. Trắc nghiệm (4,0 điểm) | 0.25

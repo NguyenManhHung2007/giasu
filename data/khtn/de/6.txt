@@ -499,3 +499,678 @@ b) Trên Mặt Trăng trọng lượng vật chỉ bằng $\dfrac{1}{6}$ trên T
 = 10 N; khối lượng không đổi, vẫn 6 kg
 == Trọng lượng trên Mặt Trăng: $60 : 6 = 10$ (N).
 Khối lượng là số đo lượng chất nên không đổi, vẫn là 6 kg.
+%% k6ck2b | 6 | Cuối kì 2, đề số 2 (tự soạn): đa dạng sinh học, lực, năng lượng | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Nhóm thực vật nào có mạch dẫn, sinh sản bằng bào tử, không có hoa và hạt?
++ Dương xỉ
+- Rêu
+- Hạt trần
+- Hạt kín
+= Rêu chưa có mạch dẫn; Hạt trần và Hạt kín đều sinh sản bằng hạt.
+? Động vật nào thuộc lớp Lưỡng cư?
++ Ếch đồng
+- Cá chép
+- Thằn lằn
+- Cá voi
+= Ếch có da trần, ẩm ướt, sống được cả dưới nước và trên cạn. Thằn lằn là bò sát, cá voi là thú.
+? Nơi nào có độ đa dạng sinh học cao nhất?
++ Rừng mưa nhiệt đới
+- Hoang mạc
+- Vùng cực
+- Núi cao phủ tuyết
+= Rừng mưa nhiệt đới nóng, ẩm, nhiều thức ăn nên rất nhiều loài sinh sống.
+? Việc làm nào góp phần bảo vệ đa dạng sinh học?
++ Trồng rừng và lập khu bảo tồn
+- Săn bắt động vật hoang dã
+- Thả loài ngoại lai vào tự nhiên
+- Đốt rừng làm nương rẫy
+= Trồng rừng, lập khu bảo tồn giữ được nơi ở của các loài; ba việc còn lại đều làm suy giảm đa dạng sinh học.
+? Trường hợp nào lực chỉ làm vật biến dạng mà không làm vật thay đổi chuyển động?
++ Ấn ngón tay vào cục đất nặn đang nằm yên trên bàn
+- Đá mạnh vào quả bóng cao su
+- Bóp phanh khi xe đạp đang chạy
+- Gió đẩy thuyền buồm đi nhanh dần
+= Cục đất nặn bị lõm nhưng vẫn nằm yên. Quả bóng vừa biến dạng vừa bay đi; xe đạp và thuyền thay đổi chuyển động.
+? Treo một vật vào lực kế, lực kế chỉ 3,5 N. Khối lượng của vật khoảng
++ 350 g
+- 35 g
+- 3,5 kg
+- 35 kg
+= $m = P : 10 = 3{,}5 : 10 = 0{,}35$ (kg) $= 350$ g.
+? Treo vật 100 g thì lò xo dãn 2 cm. Treo vật 300 g (lò xo vẫn đàn hồi) thì lò xo dãn
++ 6 cm
+- 2 cm
+- 3 cm
+- 5 cm
+= Độ dãn tỉ lệ thuận với khối lượng vật treo: $2 \cdot 3 = 6$ (cm).
+? Người ta lắp ổ bi vào trục quay của bánh xe để
++ giảm lực ma sát
+- tăng lực ma sát
+- tăng trọng lượng của bánh xe
+- tăng lực cản của không khí
+= Khi có ổ bi, các bề mặt lăn trên nhau thay vì trượt nên ma sát nhỏ hơn nhiều.
+? Đi bộ dưới nước khó hơn đi bộ trên cạn vì
++ lực cản của nước lớn hơn lực cản của không khí
+- trọng lượng của người tăng lên khi ở dưới nước
+- dưới nước không có lực ma sát
+- nước không tác dụng lực lên người
+= Nước cản chuyển động mạnh hơn không khí nhiều lần.
+? So với mặt đất, vật nào có thế năng hấp dẫn?
++ Quả dừa đang ở trên cây
+- Hòn bi nằm yên trên mặt đất
+- Xe đạp đang chạy trên mặt đường nằm ngang
+- Lò xo bị nén đặt trên mặt đất
+= Vật ở trên cao so với mặt đất có thế năng hấp dẫn. Xe đạp có động năng, lò xo bị nén có thế năng đàn hồi.
+? Khi sạc pin điện thoại, năng lượng chuyển hoá chủ yếu là
++ điện năng thành hoá năng
+- hoá năng thành điện năng
+- nhiệt năng thành điện năng
+- quang năng thành hoá năng
+= Dòng điện nạp năng lượng vào pin dưới dạng năng lượng hoá học.
+? Một quạt điện nhận 500 J điện năng, trong đó 380 J biến thành động năng của cánh quạt và luồng gió. Năng lượng hao phí là
++ 120 J
+- 380 J
+- 500 J
+- 880 J
+= $500 - 380 = 120$ (J), chủ yếu ở dạng nhiệt và âm.
+? Nguồn năng lượng nào là năng lượng tái tạo?
++ Địa nhiệt
+- Dầu mỏ
+- Khí tự nhiên
+- Than đá
+= Nhiệt từ lòng đất được bổ sung liên tục; ba nguồn còn lại là nhiên liệu hoá thạch.
+? Ta thấy Mặt Trời mọc ở phía đông, lặn ở phía tây vì
++ Trái Đất tự quay quanh trục từ tây sang đông
+- Trái Đất tự quay quanh trục từ đông sang tây
+- Mặt Trời quay quanh Trái Đất từ đông sang tây
+- Mặt Trăng che khuất Mặt Trời
+= Trái Đất quay từ tây sang đông nên ta thấy Mặt Trời dịch chuyển ngược lại, từ đông sang tây.
+? Khoảng thời gian giữa hai lần trăng tròn liên tiếp là khoảng
++ 29,5 ngày
+- 24 giờ
+- 7 ngày
+- 365 ngày
+= Chu kì các pha của Mặt Trăng khoảng 29,5 ngày, gần bằng một tháng âm lịch.
+? Ngân Hà là
++ thiên hà có chứa hệ Mặt Trời
+- hành tinh lớn nhất trong hệ Mặt Trời
+- đám mây sáng trong khí quyển Trái Đất
+- một ngôi sao ở rất xa
+= Ngân Hà gồm hàng trăm tỉ thiên thể, hệ Mặt Trời chỉ là một phần rất nhỏ của nó.
+% II. Tự luận (6,0 điểm)
+#1 Xây dựng khoá lưỡng phân để phân biệt bốn động vật: cá chép, chim bồ câu, thằn lằn, mèo.
+= Lần lượt chia đôi theo các đặc điểm: sống dưới nước; có lông vũ; có lông mao
+== Một cách làm (mỗi bước đúng 0,25 điểm, đủ tên bốn động vật được trọn điểm):
+1a. Sống dưới nước, thở bằng mang: **cá chép**.
+1b. Sống trên cạn, thở bằng phổi: sang bước 2.
+2a. Có lông vũ, có cánh: **chim bồ câu**.
+2b. Không có lông vũ: sang bước 3.
+3a. Da khô, phủ vảy sừng, đẻ trứng: **thằn lằn**.
+3b. Có lông mao, nuôi con bằng sữa: **mèo**.
+Học sinh chọn đặc điểm khác nhưng phân biệt đúng vẫn cho đủ điểm.
+#1 Ở một vùng, người dân bắt quá nhiều chim sâu và rắn. Vài năm sau, sâu hại và chuột phá lúa nặng hơn trước.
+a) Giải thích vì sao sâu hại và chuột tăng lên. | 0.5
+= Chim ăn sâu, rắn ăn chuột; mất chúng thì sâu và chuột sinh sôi nhanh
+== Chim sâu ăn sâu bọ, rắn ăn chuột nên chúng giữ cho số lượng sâu và chuột không tăng quá nhiều. Khi chim và rắn bị bắt gần hết, sâu và chuột không còn bị kìm hãm nên sinh sản nhanh và phá hoại mùa màng.
+b) Nêu hai việc cần làm để bảo vệ các loài có ích này. | 0.5
+= Cấm săn bắt, mua bán; giữ và trồng thêm cây làm nơi ở; hạn chế thuốc trừ sâu
+== Nêu được hai trong các việc (mỗi việc 0,25 điểm): không săn bắt, mua bán chim và rắn; giữ rừng, trồng cây làm nơi ở, làm tổ; hạn chế dùng thuốc trừ sâu hoá học; tuyên truyền cho mọi người.
+#1.5 Một lò xo treo thẳng đứng có chiều dài tự nhiên 12 cm. Treo vật 100 g thì lò xo dài 13,5 cm. Lò xo luôn trong giới hạn đàn hồi.
+a) Tính độ dãn của lò xo khi treo vật 100 g. | 0.5
+= 1,5 cm
+== $\Delta l = 13{,}5 - 12 = 1{,}5$ (cm).
+b) Treo vật 240 g thì lò xo dài bao nhiêu? | 0.5
+= 15,6 cm
+== 240 g gấp 2,4 lần 100 g nên độ dãn là $1{,}5 \cdot 2{,}4 = 3{,}6$ (cm).
+Chiều dài lò xo: $12 + 3{,}6 = 15{,}6$ (cm).
+c) Treo vật X thì lò xo dài 16,5 cm. Tính khối lượng của X. | 0.5
+= 300 g
+== Độ dãn: $16{,}5 - 12 = 4{,}5$ (cm), gấp $4{,}5 : 1{,}5 = 3$ lần độ dãn khi treo 100 g.
+Khối lượng của X: $100 \cdot 3 = 300$ (g).
+#1.5 Một ấm điện dùng 400 kJ điện năng để đun sôi nước, trong đó nước nhận được 340 kJ.
+a) Tính năng lượng hao phí. | 0.5
+= 60 kJ
+== $400 - 340 = 60$ (kJ). Phần này làm nóng vỏ ấm và toả ra không khí xung quanh.
+b) Năng lượng hao phí chiếm bao nhiêu phần trăm điện năng đã dùng? | 0.5
+= 15%
+== $\dfrac{60}{400} \cdot 100\% = 15\%$.
+c) Nêu hai cách làm giảm năng lượng hao phí khi đun nước. | 0.5
+= Đậy kín nắp; chỉ đun đủ lượng nước cần; làm sạch cặn trong ấm; tắt ngay khi nước sôi
+== Nêu đúng hai cách (mỗi cách 0,25 điểm): đậy kín nắp ấm; đun vừa đủ lượng nước cần dùng; thường xuyên cọ sạch cặn ở đáy ấm; ngắt điện ngay khi nước sôi; dùng ấm có vỏ cách nhiệt.
+#1 Tìm hiểu về Mặt Trăng.
+a) Mặt Trăng không tự phát sáng. Vì sao ban đêm ta vẫn nhìn thấy Mặt Trăng? | 0.5
+= Mặt Trăng phản xạ ánh sáng của Mặt Trời tới mắt ta
+== Mặt Trời chiếu sáng một nửa Mặt Trăng. Phần được chiếu sáng này phản xạ ánh sáng Mặt Trời, ánh sáng đó truyền tới mắt nên ta nhìn thấy Mặt Trăng.
+b) Vì sao trong một tháng ta nhìn thấy Mặt Trăng có nhiều hình dạng khác nhau? | 0.5
+= Mặt Trăng quay quanh Trái Đất nên phần được chiếu sáng mà ta nhìn thấy thay đổi
+== Mặt Trăng quay quanh Trái Đất, vị trí của nó so với Trái Đất và Mặt Trời thay đổi từng ngày. Vì vậy phần diện tích được Mặt Trời chiếu sáng mà ta nhìn thấy cũng thay đổi: không trăng, trăng khuyết, bán nguyệt, trăng tròn.
+%% k6ck2c | 6 | Cuối kì 2, đề số 3 (tự soạn): sinh vật, lực, năng lượng, bầu trời | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Cây nào thuộc nhóm thực vật Hạt kín?
++ Cây lúa
+- Cây thông
+- Cây dương xỉ
+- Cây rêu tường
+= Lúa có hoa, hạt nằm trong quả. Thông là Hạt trần, có hạt nằm lộ trên lá noãn.
+? Đặc điểm nào dùng để phân biệt động vật có xương sống với động vật không xương sống?
++ Có xương cột sống hay không
+- Biết di chuyển hay không
+- Sống trên cạn hay dưới nước
+- Cơ thể to hay nhỏ
+= Tên gọi hai nhóm dựa vào việc cơ thể có xương cột sống hay không.
+? Cá voi được xếp vào lớp Thú vì
++ đẻ con, nuôi con bằng sữa
+- sống ở biển, bơi rất giỏi
+- có kích thước rất lớn
+- thở bằng mang và đẻ trứng
+= Đẻ con, nuôi con bằng sữa là đặc điểm của lớp Thú. Cá voi sống dưới nước nhưng thở bằng phổi.
+? Loại nấm nào được dùng để làm nở bột bánh mì?
++ Nấm men
+- Nấm rơm
+- Nấm linh chi
+- Nấm mốc đen
+= Nấm men lên men tạo khí carbon dioxide làm bột phồng lên.
+? Dùng hai tay ép hai đầu một lò xo lại. Lực của tay làm lò xo
++ bị biến dạng
+- tăng khối lượng
+- giảm trọng lượng
+- đổi chất liệu
+= Lực làm lò xo ngắn lại, tức là bị biến dạng.
+? Để đo một lực có độ lớn khoảng 4 N, nên chọn lực kế nào?
++ GHĐ 5 N, ĐCNN 0,1 N
+- GHĐ 1 N, ĐCNN 0,01 N
+- GHĐ 3 N, ĐCNN 0,05 N
+- GHĐ 100 N, ĐCNN 2 N
+= Lực kế phải có GHĐ lớn hơn 4 N; loại GHĐ 100 N có ĐCNN 2 N quá lớn nên kém chính xác.
+? Một túi gạo có khối lượng 5 kg thì có trọng lượng khoảng
++ 50 N
+- 5 N
+- 500 N
+- 0,5 N
+= $P = 10m = 10 \cdot 5 = 50$ (N).
+? Trường hợp nào có lực ma sát nghỉ?
++ Quyển sách nằm yên trên mặt bàn hơi nghiêng
+- Hộp gỗ trượt trên sàn nhà
+- Viên phấn trượt trên bảng
+- Lốp xe trượt trên đường khi phanh gấp
+= Ma sát nghỉ giữ quyển sách không bị trượt xuống. Ba trường hợp còn lại là ma sát trượt.
+? Thả cùng lúc, cùng độ cao một tờ giấy phẳng và một tờ giấy giống hệt đã vo tròn. Tờ vo tròn rơi nhanh hơn vì
++ lực cản của không khí lên nó nhỏ hơn
+- nó nặng hơn
+- lực hút của Trái Đất lên nó lớn hơn
+- không khí không cản nó
+= Hai tờ nặng như nhau, nhưng tờ vo tròn có diện tích mặt cản nhỏ hơn.
+? Khi bắn cung, mũi tên bay đi được là nhờ năng lượng chuyển hoá từ
++ thế năng đàn hồi của cánh cung
+- hoá năng của mũi tên
+- nhiệt năng của dây cung
+- năng lượng âm
+= Cánh cung bị uốn cong có thế năng đàn hồi, khi buông tay biến thành động năng của mũi tên.
+? Thiết bị nào biến đổi quang năng thành điện năng?
++ Pin mặt trời
+- Bóng đèn LED
+- Quạt điện
+- Bếp gas
+= Pin mặt trời nhận ánh sáng và tạo ra điện.
+? Khi xe máy chạy, năng lượng hao phí chủ yếu ở dạng
++ nhiệt và âm
+- động năng của xe
+- hoá năng của xăng
+- thế năng của xe
+= Động cơ nóng lên và phát ra tiếng ồn là phần năng lượng không dùng để đưa xe đi.
+? Hành động nào gây lãng phí năng lượng?
++ Mở cửa tủ lạnh thật lâu để chọn đồ
+- Rút sạc khi pin đã đầy
+- Ngồi học cạnh cửa sổ vào ban ngày
+- Đi bộ khi quãng đường ngắn
+= Mở lâu thì không khí nóng tràn vào, tủ phải chạy nhiều hơn để làm lạnh lại.
+? Hành tinh nào gần Mặt Trời nhất?
++ Thuỷ tinh
+- Kim tinh
+- Trái Đất
+- Mộc tinh
+= Thứ tự từ gần đến xa: Thuỷ tinh, Kim tinh, Trái Đất, Hoả tinh, Mộc tinh, Thổ tinh, Thiên Vương tinh, Hải Vương tinh.
+? Vào đêm không trăng, ta không nhìn thấy Mặt Trăng vì
++ nửa tối của Mặt Trăng hướng về Trái Đất
+- Mặt Trăng ngừng phát sáng
+- Mặt Trăng bay ra xa Trái Đất
+- Mặt Trăng luôn bị mây che
+= Lúc đó Mặt Trăng ở phía Mặt Trời, nửa được chiếu sáng quay về phía Mặt Trời.
+? Khi ở Việt Nam là giữa trưa thì ở nơi đối diện bên kia Trái Đất là
++ nửa đêm
+- giữa trưa
+- buổi sáng
+- buổi chiều
+= Hai nơi đối diện nhau qua Trái Đất có giờ chênh nhau khoảng 12 tiếng.
+% II. Tự luận (6,0 điểm)
+#1 Cho các cây: rêu tường, dương xỉ, thông, lúa, vạn tuế, bưởi.
+a) Xếp các cây trên vào bốn nhóm: Rêu, Dương xỉ, Hạt trần, Hạt kín. | 0.5
+= Rêu: rêu tường. Dương xỉ: dương xỉ. Hạt trần: thông, vạn tuế. Hạt kín: lúa, bưởi.
+== - Rêu: rêu tường.
+- Dương xỉ: cây dương xỉ.
+- Hạt trần: thông, vạn tuế.
+- Hạt kín: lúa, bưởi.
+Đúng từ 5 đến 6 cây được 0,5 điểm, đúng 3 đến 4 cây được 0,25 điểm.
+b) Nêu hai vai trò của thực vật đối với môi trường. | 0.5
+= Cân bằng khí oxygen và carbon dioxide; giữ đất, giữ nước, chống xói mòn; điều hoà khí hậu
+== Nêu đúng hai vai trò (mỗi vai trò 0,25 điểm): quang hợp hấp thụ carbon dioxide, thải oxygen; rễ giữ đất, chống xói mòn, sạt lở, hạn chế lũ lụt; làm mát, điều hoà khí hậu; giảm bụi, giảm ô nhiễm không khí; là nơi ở của nhiều động vật.
+#1 Bệnh sốt rét do sinh vật nào gây ra và lây truyền bằng cách nào? Nêu hai biện pháp phòng bệnh.
+= Do trùng sốt rét, lây qua muỗi Anopheles đốt; ngủ màn, diệt muỗi và bọ gậy
+== - Bệnh do **trùng sốt rét** (nguyên sinh vật) gây ra (0,25 điểm).
+- Bệnh lây khi muỗi Anopheles đốt người bệnh rồi đốt sang người lành (0,25 điểm).
+- Hai biện pháp (mỗi biện pháp 0,25 điểm): ngủ màn; diệt muỗi, diệt bọ gậy; dọn vệ sinh, không để nước đọng; phát quang bụi rậm quanh nhà.
+#1.5 Một người kéo thùng hàng nằm trên sàn theo phương nằm ngang, từ trái sang phải.
+a) Lực kéo là 150 N. Mô tả mũi tên biểu diễn lực này với tỉ xích 1 cm ứng với 50 N. | 0.75
+= Gốc tại thùng hàng, nằm ngang, chiều từ trái sang phải, dài 3 cm
+== - Gốc mũi tên đặt tại thùng hàng, chỗ buộc dây kéo (0,25 điểm).
+- Phương nằm ngang, chiều từ trái sang phải (0,25 điểm).
+- Độ dài: $150 : 50 = 3$ (cm) (0,25 điểm).
+b) Lúc đầu người đó chỉ kéo với lực 50 N và thùng vẫn đứng yên. Lực nào đã giữ thùng đứng yên? Nêu phương, chiều của lực đó. | 0.75
+= Lực ma sát nghỉ của sàn, phương nằm ngang, chiều từ phải sang trái
+== Đó là **lực ma sát nghỉ** do mặt sàn tác dụng lên thùng (0,25 điểm). Lực này có phương nằm ngang (0,25 điểm), chiều từ phải sang trái, ngược với lực kéo (0,25 điểm).
+#1.5 Một lớp học có 8 bóng đèn 36 W. Nhà trường thay bằng 8 đèn LED 18 W có độ sáng tương đương. Mỗi ngày thắp 5 giờ, mỗi tháng học 22 ngày.
+a) Trước khi thay, 8 bóng đèn thắp trong 1 giờ dùng hết bao nhiêu kW·h điện? | 0.5
+= 0,288 kW·h
+== Tổng công suất: $8 \cdot 36 = 288$ (W) $= 0{,}288$ (kW).
+Điện năng dùng trong 1 giờ: $0{,}288 \cdot 1 = 0{,}288$ (kW·h).
+b) Mỗi tháng lớp học tiết kiệm được bao nhiêu kW·h? | 0.5
+= 15,84 kW·h
+== Công suất giảm: $8 \cdot (36 - 18) = 144$ (W) $= 0{,}144$ (kW).
+Thời gian thắp: $5 \cdot 22 = 110$ (giờ).
+Tiết kiệm: $0{,}144 \cdot 110 = 15{,}84$ (kW·h).
+c) Nêu thêm hai việc giúp tiết kiệm điện ở lớp học. | 0.5
+= Tắt đèn, quạt khi ra khỏi lớp; mở cửa sổ lấy ánh sáng, gió tự nhiên
+== Nêu đúng hai việc (mỗi việc 0,25 điểm): tắt đèn, quạt, máy chiếu khi ra khỏi lớp; mở cửa sổ để lấy ánh sáng và gió tự nhiên; chỉ bật số quạt, số đèn cần dùng; lau sạch bóng đèn; để điều hoà từ 26 °C trở lên.
+#1 Hệ Mặt Trời.
+a) Kể tên bốn hành tinh vòng trong theo thứ tự từ gần đến xa Mặt Trời. | 0.5
+= Thuỷ tinh, Kim tinh, Trái Đất, Hoả tinh
+== Thứ tự: Thuỷ tinh, Kim tinh, Trái Đất, Hoả tinh. Kể đủ tên nhưng sai thứ tự được 0,25 điểm.
+b) Hoả tinh quay một vòng quanh Mặt Trời mất nhiều hay ít thời gian hơn Trái Đất? Vì sao? | 0.5
+= Nhiều hơn, vì Hoả tinh ở xa Mặt Trời hơn
+== Mất nhiều thời gian hơn (0,25 điểm). Hành tinh càng xa Mặt Trời thì quay một vòng quanh Mặt Trời càng lâu, mà Hoả tinh ở xa Mặt Trời hơn Trái Đất (0,25 điểm). Thực tế Hoả tinh cần khoảng 687 ngày.
+%% k6hsg1 | 6 | Học sinh giỏi lớp 6, đề số 1 (tự soạn) | 120
+% I. Trắc nghiệm (3,0 điểm) | 0.25
+? Dụng cụ nào phù hợp để quan sát tế bào biểu bì vảy hành?
++ Kính hiển vi quang học
+- Kính lúp cầm tay
+- Kính cận
+- Ống nhòm
+= Tế bào vảy hành quá nhỏ, kính lúp chỉ phóng to vài lần đến vài chục lần nên không đủ.
+? Thân nhiệt của một người là 37 °C. Đọc theo thang Fahrenheit, nhiệt độ này là
++ 98,6 °F
+- 66,6 °F
+- 69 °F
+- 100,6 °F
+= $37 \cdot 1{,}8 + 32 = 98{,}6$ (°F).
+? Một bạn đo và ghi đúng kết quả chiều dài bút chì là 15,4 cm. Thước bạn dùng có thể có ĐCNN là
++ 0,2 cm
+- 0,3 cm
+- 0,5 cm
+- 1 cm
+= Kết quả đo phải là bội của ĐCNN: $15{,}4 : 0{,}2 = 77$. Chia 15,4 cho 0,3; 0,5 hay 1 đều không ra số tự nhiên.
+? Coi oxygen chiếm $\dfrac{1}{5}$ thể tích không khí. Một căn phòng chứa 60 m³ không khí có khoảng bao nhiêu m³ oxygen?
++ 12 m³
+- 5 m³
+- 48 m³
+- 300 m³
+= $60 : 5 = 12$ (m³).
+? Buổi sáng sớm thường có các giọt sương đọng trên lá cây. Đó là do hơi nước trong không khí đã
++ ngưng tụ
+- bay hơi
+- nóng chảy
+- đông đặc
+= Ban đêm trời lạnh, hơi nước gặp lá lạnh chuyển từ thể khí sang thể lỏng.
+? Đeo khẩu trang giúp ngăn bụi đi vào mũi. Khẩu trang tách bụi ra khỏi không khí theo cách nào?
++ Lọc
+- Chiết
+- Cô cạn
+- Lắng
+= Không khí đi qua được các khe nhỏ của lớp vải, còn hạt bụi to hơn bị giữ lại.
+? Từ một tế bào mẹ, sau 5 lần sinh sản liên tiếp tạo thành bao nhiêu tế bào con?
++ 32
+- 5
+- 10
+- 25
+= Mỗi lần số tế bào gấp đôi: $2^5 = 32$.
+? Bào quan nào có ở tế bào lá cây mà không có ở tế bào động vật?
++ Lục lạp
+- Nhân
+- Màng tế bào
+- Tế bào chất
+= Lục lạp chứa diệp lục, là nơi quang hợp. Ba thành phần còn lại có ở cả hai loại tế bào.
+? Virus chưa được coi là một cơ thể sống hoàn chỉnh vì
++ chưa có cấu tạo tế bào
+- có kích thước lớn hơn tế bào
+- không gây hại cho sinh vật nào
+- không chứa vật chất di truyền
+= Virus chỉ gồm vỏ protein và lõi là vật chất di truyền, phải nhờ tế bào chủ mới nhân lên được.
+? Một xe chở hàng có khối lượng 2,5 tấn. Trọng lượng của xe khoảng
++ 25 000 N
+- 25 N
+- 250 N
+- 2 500 N
+= $2{,}5$ tấn $= 2\,500$ kg nên $P = 10 \cdot 2\,500 = 25\,000$ (N).
+? Một viên bi được thả từ đỉnh máng nghiêng. Trong khi viên bi lăn xuống thì
++ thế năng hấp dẫn giảm, động năng tăng
+- thế năng hấp dẫn tăng, động năng giảm
+- thế năng hấp dẫn và động năng cùng tăng
+- thế năng hấp dẫn và động năng cùng giảm
+= Độ cao giảm nên thế năng hấp dẫn giảm, bi lăn nhanh dần nên động năng tăng.
+? Ánh sáng đi từ Mặt Trời đến Trái Đất mất khoảng 500 giây, mỗi giây đi được 300 000 km. Khoảng cách từ Mặt Trời đến Trái Đất là khoảng
++ 150 triệu km
+- 15 triệu km
+- 60 triệu km
+- 600 triệu km
+= $300\,000 \cdot 500 = 150\,000\,000$ (km).
+% II. Tự luận (7,0 điểm)
+#1 Một quyển sách có 240 trang. Phần ruột sách (không tính bìa) dày 12 mm. Thước đo có ĐCNN 1 mm.
+a) Vì sao không thể đo trực tiếp độ dày của một tờ giấy bằng thước này? Nêu cách làm để xác định được độ dày đó. | 0.5
+= Tờ giấy mỏng hơn ĐCNN; đo độ dày của nhiều tờ rồi chia cho số tờ
+== Một tờ giấy mỏng hơn 1 mm rất nhiều nên thước không đọc được (0,25 điểm). Cách làm: ép chặt nhiều tờ giấy, đo độ dày của cả tập rồi chia cho số tờ (0,25 điểm).
+b) Tính độ dày của một tờ giấy trong quyển sách. | 0.5
+= 0,1 mm
+== Mỗi tờ giấy có 2 trang nên số tờ là $240 : 2 = 120$ (tờ).
+Độ dày một tờ: $12 : 120 = 0{,}1$ (mm).
+#1.5 Một hỗn hợp gồm mạt sắt, cát, mùn cưa và muối ăn. Trình bày cách tách riêng từng chất ra khỏi hỗn hợp, mỗi bước nêu rõ đã dựa vào tính chất nào.
+= Nam châm lấy sắt; cho nước vào, vớt mùn cưa nổi; lọc lấy cát; cô cạn nước lọc lấy muối
+== - Đưa nam châm lại gần hỗn hợp, mạt sắt bị hút ra: dựa vào tính bị nam châm hút của sắt (0,25 điểm).
+- Cho phần còn lại vào nước, khuấy đều cho muối tan hết. Mùn cưa nhẹ hơn nước nên nổi lên, vớt ra, rửa và phơi khô (0,5 điểm).
+- Rót hỗn hợp qua giấy lọc: cát không tan bị giữ lại, rửa bằng nước sạch rồi phơi khô (0,25 điểm).
+- Đun nước lọc cho nước bay hơi hết, còn lại muối ăn: muối tan trong nước và không bay hơi khi đun (0,5 điểm).
+#1 Có 3 tế bào cùng loại, mỗi tế bào đều sinh sản liên tiếp một số lần như nhau và tạo ra tất cả 96 tế bào.
+a) Mỗi tế bào đã sinh sản mấy lần? | 0.5
+= 5 lần
+== Mỗi tế bào ban đầu tạo ra: $96 : 3 = 32$ (tế bào).
+Vì $32 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 2^5$ nên mỗi tế bào đã sinh sản 5 lần.
+b) Nêu ý nghĩa của sự lớn lên và sinh sản của tế bào đối với cơ thể người. | 0.5
+= Giúp cơ thể lớn lên; thay thế tế bào già, chết, tế bào bị tổn thương
+== - Tăng số lượng và kích thước tế bào, giúp cơ thể lớn lên (0,25 điểm).
+- Tạo tế bào mới thay cho tế bào già, chết hoặc bị tổn thương, nhờ đó vết thương lành lại (0,25 điểm).
+#1 Vận dụng hiểu biết về đa dạng thế giới sống, trả lời các câu hỏi sau.
+a) Có bạn xếp nấm rơm vào giới Thực vật vì nấm mọc cố định một chỗ. Bạn đó xếp đúng hay sai? Vì sao? | 0.5
+= Sai, vì nấm không có diệp lục, không tự quang hợp mà lấy chất dinh dưỡng có sẵn
+== Bạn đó xếp sai (0,25 điểm). Tế bào nấm không có lục lạp nên nấm không quang hợp được, phải lấy chất dinh dưỡng từ rơm rạ, xác sinh vật. Vì vậy nấm được xếp vào giới Nấm riêng (0,25 điểm).
+b) Cúm là bệnh do virus gây ra. Vì sao không nên tự ý mua thuốc kháng sinh về uống khi bị cúm? | 0.5
+= Kháng sinh chỉ diệt vi khuẩn, không diệt được virus; dùng sai làm vi khuẩn kháng thuốc
+== Thuốc kháng sinh chỉ có tác dụng với vi khuẩn, không có tác dụng với virus nên không chữa được cúm (0,25 điểm). Dùng bừa bãi còn có hại cho cơ thể và làm xuất hiện vi khuẩn kháng thuốc (0,25 điểm).
+#1.5 Một lò xo treo thẳng đứng, luôn trong giới hạn đàn hồi. Treo vật 200 g thì lò xo dài 14 cm. Treo vật 500 g thì lò xo dài 20 cm.
+a) Mỗi khi treo thêm 100 g thì lò xo dài thêm bao nhiêu? | 0.5
+= 2 cm
+== Khối lượng tăng $500 - 200 = 300$ (g) thì lò xo dài thêm $20 - 14 = 6$ (cm).
+Treo thêm 100 g thì lò xo dài thêm $6 : 3 = 2$ (cm).
+b) Tính chiều dài tự nhiên của lò xo. | 0.5
+= 10 cm
+== Treo 200 g thì lò xo dãn $2 \cdot 2 = 4$ (cm).
+Chiều dài tự nhiên: $14 - 4 = 10$ (cm).
+c) Treo một vật có trọng lượng 3,5 N thì lò xo dài bao nhiêu? | 0.5
+= 17 cm
+== Khối lượng của vật: $3{,}5 : 10 = 0{,}35$ (kg) $= 350$ (g).
+Lò xo dãn: $3{,}5 \cdot 2 = 7$ (cm).
+Chiều dài lò xo: $10 + 7 = 17$ (cm).
+#1 Trong một buổi sáng, một tấm pin mặt trời nhận 3 000 kJ năng lượng ánh sáng và biến 18% số năng lượng đó thành điện năng.
+a) Tính điện năng thu được. Phần năng lượng còn lại chủ yếu chuyển thành dạng nào? | 0.5
+= 540 kJ; phần còn lại chủ yếu thành nhiệt
+== Điện năng: $3\,000 \cdot 18\% = 540$ (kJ) (0,25 điểm).
+Phần còn lại $3\,000 - 540 = 2\,460$ (kJ) chủ yếu làm nóng tấm pin và toả nhiệt ra môi trường, một phần phản xạ trở lại (0,25 điểm).
+b) Dùng hết điện năng này để thắp một đèn LED 10 W (mỗi giây dùng 10 J) thì đèn sáng được bao lâu? | 0.5
+= 15 giờ
+== $540$ kJ $= 540\,000$ J.
+Thời gian: $540\,000 : 10 = 54\,000$ (giây) $= 15$ (giờ).
+%% k6hsg2 | 6 | Học sinh giỏi lớp 6, đề số 2 (tự soạn) | 120
+% I. Trắc nghiệm (3,0 điểm) | 0.25
+? Trong phòng thực hành, biển hình tam giác, viền đen, nền vàng cho biết
++ cảnh báo nguy hiểm
+- điều bắt buộc phải làm
+- điều bị cấm
+- lối thoát hiểm
+= Biển cấm hình tròn viền đỏ; biển bắt buộc hình tròn nền xanh; biển cảnh báo hình tam giác, viền đen, nền vàng.
+? Nhiệt độ phòng đọc được là 68 °F, tương ứng với
++ 20 °C
+- 36 °C
+- 37,8 °C
+- 100 °C
+= $(68 - 32) : 1{,}8 = 20$ (°C).
+? Đặt vật và quả cân 10 g lên đĩa trái, đặt quả cân 200 g và quả cân 50 g lên đĩa phải thì cân thăng bằng. Khối lượng của vật là
++ 240 g
+- 250 g
+- 260 g
+- 190 g
+= $m + 10 = 200 + 50$ nên $m = 240$ (g).
+? Không dùng nước để dập đám cháy do xăng, dầu vì
++ xăng, dầu nổi lên mặt nước, cháy lan rộng hơn
+- nước là chất duy trì sự cháy như oxygen
+- nước làm cho xăng, dầu nóng lên nhanh hơn
+- xăng, dầu tan trong nước thành chất dễ cháy
+= Xăng, dầu nhẹ hơn nước và không tan trong nước. Nên phủ cát, chăn ướt hoặc dùng bình chữa cháy để ngăn xăng dầu tiếp xúc với oxygen.
+? Việc nào KHÔNG làm cho đường trong cốc nước tan nhanh hơn?
++ Cho thêm thật nhiều đường vào cốc
+- Khuấy đều
+- Dùng nước nóng
+- Nghiền nhỏ đường trước khi cho vào
+= Ba cách để chất rắn tan nhanh là khuấy, đun nóng và nghiền nhỏ. Thêm nhiều đường chỉ làm đường lâu tan hết hơn.
+? Trường hợp nào là nhũ tương?
++ Dầu ăn và nước được lắc mạnh
+- Nước đường
+- Nước sông có nhiều phù sa
+- Nước muối sinh lí
+= Nhũ tương gồm các giọt chất lỏng lơ lửng trong một chất lỏng khác. Nước phù sa là huyền phù; hai loại còn lại là dung dịch.
+? Các cấp độ tổ chức của cơ thể đa bào từ thấp đến cao là
++ tế bào, mô, cơ quan, hệ cơ quan, cơ thể
+- mô, tế bào, cơ quan, hệ cơ quan, cơ thể
+- tế bào, cơ quan, mô, hệ cơ quan, cơ thể
+- tế bào, mô, hệ cơ quan, cơ quan, cơ thể
+= Nhiều tế bào giống nhau tạo thành mô, nhiều mô tạo thành cơ quan, các cơ quan phối hợp thành hệ cơ quan.
+? Trùng roi xanh thuộc giới nào?
++ Giới Nguyên sinh
+- Giới Khởi sinh
+- Giới Thực vật
+- Giới Nấm
+= Trùng roi là sinh vật đơn bào, nhân thực nên thuộc giới Nguyên sinh. Giới Khởi sinh gồm các sinh vật nhân sơ.
+? Dơi biết bay nhưng được xếp vào lớp Thú vì
++ có lông mao, nuôi con bằng sữa
+- có cánh và có lông vũ bao phủ
+- đẻ trứng và ấp trứng
+- hoạt động vào ban đêm
+= Dơi đẻ con và nuôi con bằng sữa. Cánh của dơi là màng da, không phải cánh có lông vũ như chim.
+? Khi ta bước đi trên mặt đường, lực nào giúp bàn chân không bị trượt về phía sau?
++ Lực ma sát nghỉ
+- Lực ma sát trượt
+- Lực đàn hồi của mặt đường
+- Lực cản của không khí
+= Chân đạp về phía sau, mặt đường tác dụng lực ma sát nghỉ hướng về phía trước giúp người tiến lên.
+? Lực nào là lực không tiếp xúc?
++ Lực của nam châm hút đinh sắt đặt cách nó 2 cm
+- Lực của tay đẩy cánh cửa
+- Lực của vợt đánh vào quả cầu lông
+- Lực của dây kéo xe trượt
+= Nam châm hút đinh sắt mà không cần chạm vào đinh.
+? Hôm nay là ngày trăng tròn. Khoảng bao nhiêu ngày nữa thì đến ngày không trăng gần nhất?
++ 15 ngày
+- 7 ngày
+- 22 ngày
+- 30 ngày
+= Từ trăng tròn đến không trăng là nửa chu kì: $29{,}5 : 2 \approx 15$ (ngày).
+% II. Tự luận (7,0 điểm)
+#1.5 Một bình chia độ đang chứa 120 cm³ nước. Thả chìm hòn đá vào bình, nước dâng lên đến vạch 165 cm³. Thả chìm tiếp một quả cầu sắt, nước dâng lên đến vạch 190 cm³.
+a) Tính thể tích của hòn đá và của quả cầu sắt. | 0.5
+= Hòn đá 45 cm³, quả cầu sắt 25 cm³
+== Hòn đá: $165 - 120 = 45$ (cm³) (0,25 điểm).
+Quả cầu sắt: $190 - 165 = 25$ (cm³) (0,25 điểm).
+b) Một hòn đá khác to hơn, không bỏ lọt vào bình chia độ. Nêu cách đo thể tích của nó. | 0.5
+= Dùng bình tràn: đo thể tích nước tràn ra khi thả chìm hòn đá
+== Đổ đầy nước vào bình tràn đến miệng vòi (0,25 điểm). Thả chìm hòn đá vào, hứng nước tràn ra rồi đo bằng bình chia độ. Thể tích nước tràn ra bằng thể tích hòn đá (0,25 điểm).
+c) Vì sao không dùng nước để đo thể tích viên đường theo cách trên? Nêu một cách khắc phục. | 0.5
+= Đường tan trong nước; thay nước bằng cát mịn hoặc bọc kín viên đường
+== Đường tan trong nước nên mực nước dâng lên không cho biết đúng thể tích viên đường (0,25 điểm). Có thể thay nước bằng cát khô thật mịn, dầu ăn, hoặc bọc viên đường bằng lớp màng rất mỏng không thấm nước (0,25 điểm).
+#1.5 Một phòng học kín dài 8 m, rộng 6 m, cao 3,5 m. Oxygen chiếm 21% thể tích không khí.
+a) Tính thể tích oxygen có trong phòng (bỏ qua thể tích đồ đạc). | 0.5
+= 35,28 m³
+== Thể tích không khí: $8 \cdot 6 \cdot 3{,}5 = 168$ (m³).
+Thể tích oxygen: $168 \cdot 21\% = 35{,}28$ (m³).
+b) Lớp có 42 học sinh. Mỗi em thở 16 lần trong một phút, mỗi lần giữ lại 0,02 lít oxygen. Trong 1 giờ cả lớp dùng hết bao nhiêu lít oxygen? | 0.5
+= 806,4 lít
+== Một em dùng trong 1 phút: $16 \cdot 0{,}02 = 0{,}32$ (lít).
+Cả lớp dùng trong 60 phút: $42 \cdot 0{,}32 \cdot 60 = 806{,}4$ (lít).
+c) Ngoài việc oxygen giảm, không khí trong phòng kín đông người còn thay đổi thế nào? Cần làm gì để không khí trong lớp trong lành? | 0.5
+= Khí carbon dioxide và hơi nước tăng, không khí nóng, ngột ngạt; cần mở cửa, thông gió
+== Người thở ra khí carbon dioxide và hơi nước nên hai khí này tăng lên, phòng nóng và ngột ngạt hơn (0,25 điểm). Cần mở cửa sổ, cửa ra vào giờ nghỉ, dùng quạt thông gió, trồng cây quanh lớp, giữ vệ sinh phòng học (0,25 điểm).
+#1 Tìm hiểu về tế bào.
+a) Nêu hai điểm khác nhau giữa tế bào nhân sơ và tế bào nhân thực. | 0.5
+= Nhân sơ: chưa có màng nhân, kích thước nhỏ, ít bào quan; nhân thực: có nhân hoàn chỉnh, lớn hơn, nhiều bào quan
+== - Tế bào nhân sơ chưa có nhân hoàn chỉnh (vật chất di truyền nằm ở vùng nhân, không có màng bao bọc); tế bào nhân thực có nhân được màng nhân bao bọc (0,25 điểm).
+- Tế bào nhân sơ nhỏ, tế bào chất không có bào quan có màng; tế bào nhân thực lớn hơn, có nhiều bào quan có màng (0,25 điểm).
+b) Khi bị đứt tay, sau vài ngày vết thương lành lại. Giải thích dựa vào sự sinh sản của tế bào. | 0.5
+= Các tế bào quanh vết thương phân chia tạo tế bào mới lấp chỗ bị mất
+== Các tế bào da ở quanh vết thương lớn lên và sinh sản nhanh, tạo ra nhiều tế bào mới (0,25 điểm). Tế bào mới thay thế các tế bào bị chết, lấp kín vết thương (0,25 điểm).
+#1 Cho năm sinh vật: vi khuẩn lactic, trùng giày, nấm men, cây lúa, giun đất. Mỗi sinh vật thuộc giới nào? Mỗi giới nêu một đặc điểm giúp em nhận ra.
+= Khởi sinh, Nguyên sinh, Nấm, Thực vật, Động vật
+== Mỗi sinh vật đúng cả giới và đặc điểm được 0,2 điểm:
+- Vi khuẩn lactic: giới **Khởi sinh**, cơ thể đơn bào, nhân sơ.
+- Trùng giày: giới **Nguyên sinh**, cơ thể đơn bào, nhân thực.
+- Nấm men: giới **Nấm**, nhân thực, không có diệp lục, lấy chất dinh dưỡng có sẵn.
+- Cây lúa: giới **Thực vật**, đa bào, có diệp lục, tự quang hợp.
+- Giun đất: giới **Động vật**, đa bào, không có diệp lục, di chuyển được.
+#1 Một thùng hàng khối lượng 12 kg đặt trên sàn nằm ngang. Người ta kéo thùng trượt đều trên sàn bằng lực kéo nằm ngang 36 N. Biết rằng khi vật trượt đều, lực kéo và lực ma sát trượt có độ lớn bằng nhau.
+a) Tính trọng lượng của thùng và cho biết độ lớn, chiều của lực ma sát trượt. | 0.5
+= 120 N; lực ma sát trượt 36 N, ngược chiều chuyển động
+== Trọng lượng: $P = 10 \cdot 12 = 120$ (N) (0,25 điểm).
+Lực ma sát trượt có độ lớn 36 N, ngược chiều chuyển động của thùng (0,25 điểm).
+b) Nêu hai cách giúp kéo thùng nhẹ nhàng hơn và giải thích. | 0.5
+= Đặt thùng lên xe đẩy hoặc con lăn; làm nhẵn, bôi trơn mặt sàn
+== Nêu đúng hai cách (mỗi cách 0,25 điểm): đặt thùng lên xe đẩy hoặc con lăn vì ma sát lăn nhỏ hơn ma sát trượt nhiều; làm sàn nhẵn hoặc bôi trơn để giảm ma sát trượt; bỏ bớt hàng cho thùng nhẹ hơn vì lực ép lên sàn giảm.
+#1 Một ô tô đi 100 km dùng hết 7 lít xăng. Mỗi lít xăng cháy toả ra 32 000 kJ, trong đó chỉ 25% chuyển thành động năng giúp xe chạy.
+a) Tính phần năng lượng có ích và phần năng lượng hao phí khi xe đi 100 km. | 0.5
+= Có ích 56 000 kJ, hao phí 168 000 kJ
+== Năng lượng xăng toả ra: $7 \cdot 32\,000 = 224\,000$ (kJ).
+Có ích: $224\,000 \cdot 25\% = 56\,000$ (kJ) (0,25 điểm).
+Hao phí: $224\,000 - 56\,000 = 168\,000$ (kJ) (0,25 điểm).
+b) Nêu hai việc giúp giảm lượng xăng dầu tiêu thụ trong đi lại hằng ngày. | 0.5
+= Đi bộ, xe đạp, xe buýt; đi chung xe; tắt máy khi dừng lâu; bảo dưỡng xe
+== Nêu đúng hai việc (mỗi việc 0,25 điểm): đi bộ, đi xe đạp khi quãng đường ngắn; đi xe buýt hoặc đi chung xe; tắt máy khi dừng lâu; bảo dưỡng xe, bơm lốp đủ hơi; dùng xe điện.
+%% k6hsg3 | 6 | Học sinh giỏi lớp 6, đề số 3 (tự soạn) | 120
+% I. Trắc nghiệm (3,0 điểm) | 0.25
+? Lĩnh vực nào của khoa học tự nhiên nghiên cứu các hành tinh và ngôi sao?
++ Thiên văn học
+- Sinh học
+- Hoá học
+- Khoa học Trái Đất
+= Khoa học Trái Đất nghiên cứu cấu tạo và khí quyển của Trái Đất, còn các thiên thể là đối tượng của Thiên văn học.
+? Một bạn đo thời gian con lắc đung đưa 10 lần liên tiếp được 15 giây. Mỗi lần đung đưa mất
++ 1,5 giây
+- 0,67 giây
+- 5 giây
+- 150 giây
+= $15 : 10 = 1{,}5$ (giây). Đo nhiều lần rồi chia ra cho kết quả chính xác hơn đo một lần.
+? Bơm không khí vào bóng rồi ép lại, bóng nhỏ đi. Đó là vì chất khí
++ dễ bị nén
+- có hình dạng cố định
+- có thể tích cố định
+- không có khối lượng
+= Các hạt trong chất khí ở xa nhau nên chất khí dễ bị nén, khác với chất rắn và chất lỏng.
+? Trong suốt thời gian cục nước đá đang tan, nhiệt độ của nước lẫn nước đá
++ giữ ở 0 °C
+- tăng dần từ 0 °C
+- giảm dần xuống dưới 0 °C
+- bằng nhiệt độ phòng
+= Khi đang nóng chảy, nhiệt độ của chất không thay đổi. Nước đá nóng chảy ở 0 °C.
+? Tay cầm của nồi, chảo thường làm bằng gỗ hoặc nhựa vì các vật liệu này
++ dẫn nhiệt kém
+- dẫn điện tốt
+- dẫn nhiệt tốt
+- cứng hơn kim loại
+= Tay cầm nóng chậm nên người dùng không bị bỏng.
+? Khi bóp phanh cho xe đạp dừng lại, động năng của xe chủ yếu chuyển thành
++ nhiệt năng
+- hoá năng
+- điện năng
+- thế năng hấp dẫn
+= Má phanh cọ vào vành xe nóng lên.
+? Loại tế bào nào của người có thể dài tới khoảng một mét?
++ Tế bào thần kinh
+- Tế bào hồng cầu
+- Tế bào biểu bì
+- Tế bào xương
+= Sợi của tế bào thần kinh kéo dài từ tuỷ sống đến ngón chân. Các tế bào còn lại chỉ nhìn thấy qua kính hiển vi.
+? Trùng kiết lị xâm nhập vào cơ thể người chủ yếu qua
++ thức ăn, nước uống bị nhiễm bẩn
+- vết muỗi đốt
+- đường hô hấp
+- vết xước ngoài da
+= Vì vậy cần ăn chín, uống sôi, rửa tay trước khi ăn và sau khi đi vệ sinh.
+? Nhóm thực vật nào có số loài nhiều nhất hiện nay?
++ Hạt kín
+- Hạt trần
+- Dương xỉ
+- Rêu
+= Hạt kín có mạch dẫn, hoa, quả và hạt được bảo vệ trong quả nên sống được ở nhiều môi trường.
+? Lò xo có chiều dài tự nhiên 10 cm, treo vật 100 g thì dài 11 cm. Khi lò xo dài 14 cm (vẫn đàn hồi), vật treo có khối lượng
++ 400 g
+- 127 g
+- 140 g
+- 1 400 g
+= Lò xo dãn $14 - 10 = 4$ (cm), gấp 4 lần so với khi treo 100 g.
+? Lực hút của Mặt Trăng lên một vật bằng khoảng $\dfrac{1}{6}$ lực hút của Trái Đất lên vật đó. Một người 72 kg đứng trên Mặt Trăng có trọng lượng khoảng
++ 120 N
+- 12 N
+- 72 N
+- 720 N
+= $P = 720 : 6 = 120$ (N).
+? Trái Đất quay một vòng ($360^\circ$) quanh trục hết 24 giờ. Mỗi giờ Trái Đất quay được một góc
++ $15^\circ$
+- $24^\circ$
+- $30^\circ$
+- $60^\circ$
+= $360^\circ : 24 = 15^\circ$.
+% II. Tự luận (7,0 điểm)
+#1 Một vòi nước bị rò, mỗi giây nhỏ 2 giọt.
+a) Nêu cách dùng ống đong để xác định thể tích của một giọt nước. | 0.5
+= Hứng nhiều giọt vào ống đong, đọc thể tích rồi chia cho số giọt
+== Hứng vào ống đong một số giọt lớn, ví dụ 100 giọt, vừa hứng vừa đếm (0,25 điểm). Đọc thể tích nước trong ống rồi chia cho số giọt (0,25 điểm).
+b) Đo được 20 giọt nước có thể tích 1 mL. Sau một ngày đêm, bao nhiêu lít nước bị lãng phí? | 0.5
+= 8,64 lít
+== Một ngày đêm có $24 \cdot 3\,600 = 86\,400$ (giây).
+Số giọt: $2 \cdot 86\,400 = 172\,800$ (giọt).
+Thể tích: $172\,800 : 20 = 8\,640$ (mL) $= 8{,}64$ (lít).
+#1.5 Người dân vùng biển dẫn nước biển vào ruộng muối, phơi nắng để thu muối. Coi 100 kg nước biển có 3,5 kg muối.
+a) Cần bao nhiêu kilôgam nước biển để thu được 140 kg muối (coi như không bị hao hụt)? | 0.5
+= 4 000 kg
+== $140 : 3{,}5 \cdot 100 = 4\,000$ (kg).
+b) Quá trình phơi nước biển thu muối dựa vào sự chuyển thể nào? Vì sao muối còn lại trên ruộng? | 0.5
+= Sự bay hơi của nước; muối không bay hơi nên kết tinh lại
+== Nước chuyển từ thể lỏng sang thể khí, đó là sự bay hơi (0,25 điểm). Muối không bay hơi ở nhiệt độ này nên khi nước cạn dần, muối kết tinh lại trên ruộng (0,25 điểm).
+c) Vì sao ruộng muối được làm rộng và nông? Thời tiết thế nào thì thu được muối nhanh? | 0.5
+= Mặt thoáng rộng thì nước bay hơi nhanh; trời nắng nóng, có gió, khô ráo
+== Ruộng rộng và nông có mặt thoáng lớn nên nước bay hơi nhanh (0,25 điểm). Trời nắng nóng, nhiều gió, không mưa thì nước bay hơi nhanh, thu được muối sớm (0,25 điểm).
+#1 Ở nhiệt độ thích hợp, một loại vi khuẩn cứ 20 phút lại phân chia một lần, mỗi vi khuẩn thành hai. Lúc 7 giờ, một đĩa thức ăn để ngoài có 100 vi khuẩn.
+a) Đến 10 giờ cùng ngày, trên đĩa thức ăn có bao nhiêu vi khuẩn? | 0.5
+= 51 200 vi khuẩn
+== Từ 7 giờ đến 10 giờ là 3 giờ $= 180$ phút, vi khuẩn phân chia $180 : 20 = 9$ (lần).
+Số vi khuẩn: $100 \cdot 2^9 = 100 \cdot 512 = 51\,200$.
+b) Vì sao thức ăn thừa cần cất vào tủ lạnh và đun kĩ lại trước khi ăn? | 0.5
+= Nhiệt độ thấp làm vi khuẩn sinh sản chậm; đun kĩ diệt phần lớn vi khuẩn
+== Trong tủ lạnh nhiệt độ thấp nên vi khuẩn sinh sản rất chậm, thức ăn lâu hỏng (0,25 điểm). Tủ lạnh không diệt được vi khuẩn nên phải đun kĩ để diệt chúng trước khi ăn (0,25 điểm).
+#1.5 Cho các động vật: châu chấu, giun đất, mực, cá rô phi, ếch đồng, rắn hổ mang, chim sẻ, chuột đồng.
+a) Xếp các động vật trên vào hai nhóm: không xương sống và có xương sống. Với nhóm có xương sống, ghi rõ tên lớp. | 1
+= Không xương sống: châu chấu, giun đất, mực. Có xương sống: cá rô phi (Cá), ếch (Lưỡng cư), rắn (Bò sát), chim sẻ (Chim), chuột (Thú)
+== - Không xương sống: châu chấu, giun đất, mực (0,375 điểm, mỗi con 0,125).
+- Có xương sống: cá rô phi (lớp Cá), ếch đồng (lớp Lưỡng cư), rắn hổ mang (lớp Bò sát), chim sẻ (lớp Chim), chuột đồng (lớp Thú) (0,625 điểm, mỗi con 0,125).
+b) Nêu hai đặc điểm cơ thể giúp chim sẻ bay được. | 0.5
+= Chi trước biến đổi thành cánh; có lông vũ, cơ thể nhẹ
+== Nêu đúng hai đặc điểm (mỗi đặc điểm 0,25 điểm): chi trước biến đổi thành cánh; có lông vũ bao phủ; xương nhẹ, xốp; mình hình thoi làm giảm lực cản của không khí.
+#1 Lò xo của một lực kế dãn thêm 1 cm khi chịu lực kéo 2 N. Trên lực kế, vạch 0 cách vạch lớn nhất 5 cm. Lò xo luôn trong giới hạn đàn hồi.
+a) Tính GHĐ của lực kế. Có thể dùng lực kế này để đo trọng lượng của vật 1,2 kg không? | 0.5
+= 10 N; không, vì vật nặng 12 N
+== GHĐ: $2 \cdot 5 = 10$ (N) (0,25 điểm).
+Vật 1,2 kg có trọng lượng $10 \cdot 1{,}2 = 12$ (N) lớn hơn 10 N nên không dùng được, còn có thể làm hỏng lực kế (0,25 điểm).
+b) Treo vào lực kế một vật 650 g thì lò xo dãn bao nhiêu xentimét? | 0.5
+= 3,25 cm
+== Trọng lượng của vật: $10 \cdot 0{,}65 = 6{,}5$ (N).
+Độ dãn: $6{,}5 : 2 = 3{,}25$ (cm).
+#1 Trái Đất tự quay quanh trục từ tây sang đông, mỗi giờ quay được $15^\circ$.
+a) Hai thành phố cùng nằm gần Xích đạo, thành phố A ở phía đông thành phố B và lệch nhau $30^\circ$ kinh độ. Nơi nào thấy Mặt Trời mọc trước, trước bao lâu? | 0.5
+= Thành phố A thấy trước, trước khoảng 2 giờ
+== Trái Đất quay từ tây sang đông nên nơi ở phía đông đi vào vùng được chiếu sáng trước, tức là thành phố A thấy Mặt Trời mọc trước (0,25 điểm).
+Thời gian chênh: $30 : 15 = 2$ (giờ) (0,25 điểm).
+b) Đêm 20 tháng 3 là đêm trăng tròn. Lần trăng tròn tiếp theo vào khoảng ngày nào? | 0.5
+= Khoảng 18 hoặc 19 tháng 4
+== Hai lần trăng tròn liên tiếp cách nhau khoảng 29,5 ngày (0,25 điểm). Tháng 3 có 31 ngày, từ đêm 20/3 thêm 29,5 ngày là khoảng ngày 18 hoặc 19 tháng 4 (0,25 điểm).

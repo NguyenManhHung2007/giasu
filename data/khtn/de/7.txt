@@ -505,3 +505,396 @@ Lượng nước: $40 \cdot 42 = 1\,680$ (mL) $= 1{,}68$ (L).
 == - Cho ăn đủ chất dinh dưỡng, phù hợp từng giai đoạn: cung cấp nguyên liệu, năng lượng cho cơ thể lớn lên.
 - Giữ chuồng ấm về mùa đông, thoáng mát về mùa hè: vật nuôi không phải tốn nhiều năng lượng để điều hoà thân nhiệt, chất dinh dưỡng dành cho sinh trưởng.
 - (Có thể nêu thêm: vệ sinh chuồng trại, tiêm phòng, cho tắm nắng.)
+%% k7hsg1 | 7 | Học sinh giỏi lớp 7, đề số 1 (tự soạn) | 120
+% I. Trắc nghiệm (3,0 điểm) | 0.25
+? Nguyên tử của nguyên tố X có 12 proton. Trong bảng tuần hoàn, X nằm ở
++ chu kì 3, nhóm IIA
+- chu kì 2, nhóm IIA
+- chu kì 2, nhóm IIIA
+- chu kì 3, nhóm IIIA
+= 12 electron xếp thành ba lớp 2, 8, 2: có 3 lớp nên ở chu kì 3, lớp ngoài cùng có 2 electron nên ở nhóm IIA.
+? Dãy chất nào chỉ gồm các đơn chất?
++ Khí oxygen, đồng, khí nitrogen
+- Nước, sắt, khí hydrogen
+- Muối ăn, đồng, khí oxygen
+- Khí carbon dioxide, khí nitrogen, sắt
+= Đơn chất tạo nên từ một nguyên tố. Nước, muối ăn, carbon dioxide là hợp chất.
+? Hoá trị của Fe trong hợp chất $\ce{Fe2O3}$ là
++ III
+- I
+- II
+- VI
+= Gọi hoá trị của Fe là $a$: $2a = 3 \cdot 2$ nên $a = 3$.
+? Chất nào có liên kết ion?
++ $\ce{MgO}$
+- $\ce{H2O}$
+- $\ce{CO2}$
+- $\ce{CH4}$
+= Mg là kim loại nhường 2 electron, O là phi kim nhận 2 electron. Ba chất còn lại tạo bởi các phi kim, có liên kết cộng hoá trị.
+? Tốc độ 54 km/h bằng
++ 15 m/s
+- 5,4 m/s
+- 54 m/s
+- 194,4 m/s
+= $54 : 3{,}6 = 15$ (m/s).
+? Nhìn thấy tia chớp, 4 giây sau mới nghe tiếng sấm. Tốc độ âm trong không khí là 340 m/s. Nơi có sét cách người quan sát khoảng
++ 1 360 m
+- 85 m
+- 680 m
+- 2 720 m
+= Ánh sáng truyền gần như tức thời nên $s = 340 \cdot 4 = 1\,360$ (m).
+? Gảy mạnh hơn vào một dây đàn thì âm phát ra to hơn vì
++ biên độ dao động lớn hơn
+- tần số dao động lớn hơn
+- tốc độ truyền âm lớn hơn
+- dây đàn dài hơn
+= Độ to của âm phụ thuộc biên độ, còn độ cao phụ thuộc tần số.
+? Chiếu tia sáng tới gương phẳng với góc tới $35^\circ$. Góc giữa tia tới và tia phản xạ là
++ $70^\circ$
+- $35^\circ$
+- $55^\circ$
+- $110^\circ$
+= Góc phản xạ bằng góc tới nên góc giữa hai tia là $35^\circ + 35^\circ = 70^\circ$.
+? Ở bên ngoài thanh nam châm, các đường sức từ
++ đi ra từ cực Bắc, đi vào cực Nam
+- đi ra từ cực Nam, đi vào cực Bắc
+- đi ra từ cả hai cực
+- là những đường thẳng song song
+= Đó là quy ước chiều đường sức từ ở bên ngoài nam châm.
+? Nguyên liệu của quá trình quang hợp là
++ nước và carbon dioxide
+- nước và oxygen
+- glucose và oxygen
+- glucose và carbon dioxide
+= Quang hợp dùng nước, carbon dioxide và năng lượng ánh sáng để tạo glucose và oxygen.
+? Nước và chất khoáng được vận chuyển từ rễ lên lá nhờ
++ mạch gỗ
+- mạch rây
+- lông hút
+- khí khổng
+= Mạch gỗ vận chuyển nước và chất khoáng từ rễ lên; mạch rây vận chuyển chất hữu cơ từ lá đi các bộ phận khác.
+? Thuỷ tức sinh sản vô tính bằng cách
++ nảy chồi
+- phân mảnh
+- trinh sinh
+- tạo bào tử
+= Chồi mọc ra từ cơ thể mẹ, lớn lên rồi tách thành cơ thể mới.
+% II. Tự luận (7,0 điểm)
+#1.5 Nguyên tử của nguyên tố X có tổng số hạt proton, neutron, electron là 40. Số hạt mang điện nhiều hơn số hạt không mang điện là 12.
+a) Tính số proton, neutron, electron của X. | 0.5
+= 13 proton, 13 electron, 14 neutron
+== Gọi số proton là $p$ (số electron cũng là $p$), số neutron là $n$.
+Ta có $2p + n = 40$ và $2p - n = 12$.
+Cộng hai vế: $4p = 52$ nên $p = 13$, $n = 40 - 26 = 14$.
+b) Cho biết X là nguyên tố nào, sự sắp xếp electron theo lớp và vị trí của X trong bảng tuần hoàn. | 0.5
+= Aluminium (Al); 2, 8, 3; ô 13, chu kì 3, nhóm IIIA
+== $p = 13$ nên X là aluminium (Al), ở ô số 13 (0,25 điểm).
+Các lớp electron: 2, 8, 3. Có 3 lớp nên thuộc chu kì 3; lớp ngoài cùng có 3 electron nên thuộc nhóm IIIA (0,25 điểm).
+c) Lập công thức hoá học của hợp chất tạo bởi X và Cl (hoá trị I), tính phần trăm khối lượng của X trong hợp chất (Al = 27, Cl = 35,5). | 0.5
+= $\ce{AlCl3}$; khoảng 20,22%
+== Al hoá trị III, Cl hoá trị I nên công thức là $\ce{AlCl3}$ (0,25 điểm).
+Khối lượng phân tử: $27 + 3 \cdot 35{,}5 = 133{,}5$ (amu).
+$\%\text{Al} = \dfrac{27}{133{,}5} \cdot 100\% \approx 20{,}22\%$ (0,25 điểm).
+#1.5 Hợp chất Y là thành phần chính của đá vôi, có khối lượng phân tử 100 amu, gồm 40% Ca, 12% C, còn lại là O theo khối lượng (Ca = 40, C = 12, O = 16).
+a) Lập công thức hoá học của Y. | 1
+= $\ce{CaCO3}$
+== $\%\text{O} = 100\% - 40\% - 12\% = 48\%$ (0,25 điểm).
+Số nguyên tử Ca: $\dfrac{100 \cdot 40\%}{40} = 1$; số nguyên tử C: $\dfrac{100 \cdot 12\%}{12} = 1$; số nguyên tử O: $\dfrac{100 \cdot 48\%}{16} = 3$ (0,5 điểm).
+Công thức hoá học: $\ce{CaCO3}$ (0,25 điểm).
+b) Biết Ca hoá trị II, xác định hoá trị của nhóm $\ce{CO3}$ rồi viết công thức hợp chất của Na (hoá trị I) với nhóm này. | 0.5
+= Hoá trị II; $\ce{Na2CO3}$
+== Trong $\ce{CaCO3}$: $1 \cdot 2 = 1 \cdot b$ nên nhóm $\ce{CO3}$ có hoá trị II (0,25 điểm).
+Na hoá trị I nên cần 2 nguyên tử Na cho một nhóm $\ce{CO3}$: $\ce{Na2CO3}$ (0,25 điểm).
+#1.5 Hai địa điểm A và B cách nhau 120 km. Lúc 7 giờ, xe thứ nhất đi từ A về B với tốc độ 40 km/h. Lúc 7 giờ 30 phút, xe thứ hai đi từ B về A với tốc độ 60 km/h.
+a) Lúc 8 giờ hai xe cách nhau bao nhiêu kilômét? | 0.5
+= 50 km
+== Đến 8 giờ, xe thứ nhất đi được $40 \cdot 1 = 40$ (km), xe thứ hai đi được $60 \cdot 0{,}5 = 30$ (km).
+Khoảng cách: $120 - 40 - 30 = 50$ (km).
+b) Hai xe gặp nhau lúc mấy giờ, cách A bao nhiêu kilômét? | 0.5
+= Lúc 8 giờ 30 phút, cách A 60 km
+== Từ 8 giờ, hai xe còn cách nhau 50 km, mỗi giờ lại gần nhau thêm $40 + 60 = 100$ (km).
+Thời gian đến lúc gặp: $50 : 100 = 0{,}5$ (giờ), tức là lúc 8 giờ 30 phút (0,25 điểm).
+Xe thứ nhất đã đi 1,5 giờ nên chỗ gặp cách A: $40 \cdot 1{,}5 = 60$ (km) (0,25 điểm).
+c) Vẽ trên cùng một hình đồ thị khoảng cách tới A theo thời gian của hai xe. | 0.5
+= Hai đoạn thẳng cắt nhau tại điểm (8 giờ 30 phút; 60 km)
+== - Trục ngang ghi thời gian, trục đứng ghi khoảng cách tới A (km).
+- Xe thứ nhất: đoạn thẳng nối điểm (7 giờ; 0 km) với điểm (10 giờ; 120 km) (0,25 điểm).
+- Xe thứ hai: đoạn thẳng nối điểm (7 giờ 30 phút; 120 km) với điểm (9 giờ 30 phút; 0 km). Hai đoạn cắt nhau tại (8 giờ 30 phút; 60 km) (0,25 điểm).
+#1 Một người đứng trước vách núi và hét to, sau 1,2 s thì nghe tiếng vang. Tốc độ âm trong không khí là 340 m/s.
+a) Tính khoảng cách từ người đó đến vách núi. | 0.5
+= 204 m
+== Âm đi từ người đến vách núi rồi quay lại nên quãng đường âm đi là $340 \cdot 1{,}2 = 408$ (m).
+Khoảng cách: $408 : 2 = 204$ (m).
+b) Người đó đi thẳng về phía vách núi rồi lại hét, lần này nghe tiếng vang sau 1 s. Người đó đã đi bao nhiêu mét? | 0.5
+= 34 m
+== Khoảng cách mới: $340 \cdot 1 : 2 = 170$ (m) (0,25 điểm).
+Quãng đường đã đi: $204 - 170 = 34$ (m) (0,25 điểm).
+#1.5 Để chứng minh ánh sáng cần cho quang hợp, một nhóm học sinh đặt chậu khoai lang trong bóng tối 2 ngày, sau đó dùng băng giấy đen bịt kín một phần của một chiếc lá ở cả hai mặt rồi đưa cây ra nắng 6 giờ. Lá được cắt, bỏ băng giấy, đun cách thuỷ trong cồn, rửa sạch và nhỏ dung dịch iodine.
+a) Vì sao phải để cây trong bóng tối 2 ngày và phải đun lá trong cồn? | 0.5
+= Để lá dùng hết tinh bột có sẵn; để tẩy chất diệp lục
+== - Để trong tối, cây không quang hợp nên tinh bột có sẵn trong lá bị dùng hết, kết quả không bị sai (0,25 điểm).
+- Đun trong cồn để tẩy hết chất diệp lục, nhờ đó thấy rõ màu của iodine (0,25 điểm).
+b) Dự đoán màu của phần lá bị bịt và phần lá không bị bịt sau khi nhỏ iodine. Giải thích. | 0.5
+= Phần không bịt có màu xanh tím; phần bị bịt không có màu xanh tím
+== Phần không bị bịt có ánh sáng nên quang hợp tạo tinh bột, tinh bột gặp iodine có màu xanh tím (0,25 điểm). Phần bị bịt không có ánh sáng, không tạo tinh bột nên không có màu xanh tím (0,25 điểm).
+c) Rút ra kết luận và nêu một việc làm trong trồng trọt dựa vào kết luận đó. | 0.5
+= Cây cần ánh sáng để quang hợp tạo tinh bột; trồng với mật độ hợp lí, tỉa cành, chiếu sáng thêm
+== Kết luận: lá cây chỉ tạo được tinh bột khi có ánh sáng (0,25 điểm). Vận dụng (nêu đúng một việc, 0,25 điểm): trồng cây với mật độ vừa phải; tỉa bớt cành, lá che nhau; chiếu đèn thêm cho cây trong nhà kính.
+%% k7hsg2 | 7 | Học sinh giỏi lớp 7, đề số 2 (tự soạn) | 120
+% I. Trắc nghiệm (3,0 điểm) | 0.25
+? Nguyên tử của các nguyên tố nhóm VIA có số electron ở lớp ngoài cùng là
++ 6
+- 2
+- 4
+- 8
+= Với các nhóm A, số thứ tự nhóm bằng số electron lớp ngoài cùng.
+? Khối lượng phân tử của $\ce{H2SO4}$ là (H = 1, S = 32, O = 16)
++ 98 amu
+- 49 amu
+- 82 amu
+- 97 amu
+= $2 \cdot 1 + 32 + 4 \cdot 16 = 98$ (amu).
+? Công thức hoá học của hợp chất tạo bởi S hoá trị VI và O là
++ $\ce{SO3}$
+- $\ce{SO2}$
+- $\ce{S2O3}$
+- $\ce{S6O2}$
+= $\ce{S_xO_y}$: $6x = 2y$ nên $x : y = 1 : 3$.
+? Nguyên tố nào là khí hiếm?
++ Argon
+- Chlorine
+- Hydrogen
+- Nitrogen
+= Argon ở nhóm VIIIA, lớp ngoài cùng đã đủ 8 electron nên rất khó phản ứng.
+? Trên đồ thị quãng đường theo thời gian, một đoạn nằm ngang cho biết vật
++ đứng yên
+- chuyển động với tốc độ không đổi khác 0
+- chuyển động nhanh dần
+- quay trở lại chỗ xuất phát
+= Thời gian trôi qua mà quãng đường không tăng thì vật đứng yên.
+? Một vật dao động 450 lần trong 1,5 giây. Tần số dao động là
++ 300 Hz
+- 30 Hz
+- 450 Hz
+- 675 Hz
+= $f = 450 : 1{,}5 = 300$ (Hz).
+? Một vật đặt trước gương phẳng 40 cm. Dời vật ra xa gương thêm 10 cm thì vật cách ảnh của nó
++ 100 cm
+- 50 cm
+- 80 cm
+- 90 cm
+= Vật cách gương 50 cm, ảnh cũng cách gương 50 cm nên vật cách ảnh 100 cm.
+? Cách nào làm tăng lực từ của nam châm điện?
++ Tăng số vòng dây quấn quanh lõi sắt
+- Đổi chiều dòng điện
+- Thay lõi sắt bằng lõi gỗ
+- Giảm cường độ dòng điện
+= Lực từ mạnh hơn khi nhiều vòng dây hơn hoặc dòng điện lớn hơn. Đổi chiều dòng điện chỉ làm đổi cực từ.
+? Quá trình hô hấp tế bào diễn ra chủ yếu ở
++ ti thể
+- lục lạp
+- nhân tế bào
+- màng tế bào
+= Ti thể là nơi phân giải glucose, giải phóng năng lượng. Lục lạp là nơi quang hợp.
+? Tập tính nào là tập tính học được?
++ Chó chạy lại khi nghe chủ gọi tên
+- Nhện giăng tơ
+- Ve sầu kêu vào mùa hè
+- Chim non há miệng khi chim mẹ mớm mồi
+= Chó phải được chủ gọi và cho ăn nhiều lần mới quen. Ba tập tính còn lại là bẩm sinh.
+? Thân cây gỗ to ra là nhờ hoạt động của
++ mô phân sinh bên
+- mô phân sinh đỉnh rễ
+- mô phân sinh đỉnh ngọn
+- mạch gỗ và mạch rây
+= Mô phân sinh đỉnh làm thân, rễ dài ra; mô phân sinh bên làm thân, rễ to ra.
+? Loài nào thường dùng siêu âm để định hướng khi bay đêm?
++ Dơi
+- Cú mèo
+- Chim bồ câu
+- Muỗi
+= Dơi phát siêu âm (trên 20 000 Hz) rồi thu âm phản xạ để biết vị trí vật cản và con mồi.
+% II. Tự luận (7,0 điểm)
+#1.5 Hợp chất tạo bởi nguyên tố R (hoá trị III) và oxygen (hoá trị II), trong đó R chiếm 70% khối lượng.
+a) Viết công thức chung của hợp chất. | 0.25
+= $\ce{R2O3}$
+== $\ce{R_xO_y}$: $3x = 2y$ nên $x : y = 2 : 3$, công thức là $\ce{R2O3}$.
+b) Xác định nguyên tố R (Al = 27, Cr = 52, Fe = 56, O = 16). | 0.75
+= Iron (Fe)
+== Oxygen chiếm $100\% - 70\% = 30\%$, ứng với $3 \cdot 16 = 48$ (amu) (0,25 điểm).
+Khối lượng phân tử: $48 : 30\% = 160$ (amu) (0,25 điểm).
+$2R = 160 - 48 = 112$ nên $R = 56$, R là iron (Fe) (0,25 điểm).
+c) Trong 8 g hợp chất trên có bao nhiêu gam nguyên tố R? | 0.5
+= 5,6 g
+== $8 \cdot 70\% = 5{,}6$ (g).
+#1 Nguyên tử của nguyên tố X có 3 lớp electron, lớp ngoài cùng có 6 electron.
+a) Tính số proton của X, cho biết tên và kí hiệu của X. | 0.5
+= 16 proton; sulfur, S
+== Các lớp electron: 2, 8, 6 nên có $2 + 8 + 6 = 16$ (electron), số proton cũng là 16 (0,25 điểm). X là sulfur, kí hiệu S (0,25 điểm).
+b) Mô tả sự tạo thành liên kết trong phân tử hợp chất của X với hydrogen. | 0.5
+= Trong $\ce{H2S}$, S góp chung với mỗi H một electron, tạo hai cặp electron dùng chung
+== S cần thêm 2 electron để lớp ngoài cùng có 8, mỗi H cần thêm 1 electron để có 2 (0,25 điểm). S góp chung 1 electron với mỗi nguyên tử H, tạo thành hai cặp electron dùng chung. Đó là liên kết cộng hoá trị, công thức phân tử $\ce{H2S}$ (0,25 điểm).
+#1.5 Một đoàn tàu dài 150 m chạy với tốc độ không đổi 54 km/h.
+a) Tính thời gian tàu chạy qua một người đứng yên bên đường ray. | 0.5
+= 10 s
+== $54$ km/h $= 15$ m/s. Từ lúc đầu tàu đến lúc đuôi tàu đi ngang người đó, tàu chạy được 150 m.
+Thời gian: $150 : 15 = 10$ (s).
+b) Tính thời gian từ lúc đầu tàu lên cầu đến lúc đuôi tàu rời khỏi cầu, biết cầu dài 600 m. | 0.5
+= 50 s
+== Tàu phải chạy quãng đường $600 + 150 = 750$ (m).
+Thời gian: $750 : 15 = 50$ (s).
+c) Tàu chạy qua hết một đường hầm trong 70 s (từ lúc đầu tàu vào hầm đến lúc đuôi tàu ra khỏi hầm). Tính chiều dài đường hầm. | 0.5
+= 900 m
+== Quãng đường tàu chạy: $15 \cdot 70 = 1\,050$ (m).
+Chiều dài hầm: $1\,050 - 150 = 900$ (m).
+#1.5 Vận dụng định luật phản xạ ánh sáng.
+a) Một tia sáng chiếu tới gương phẳng, hợp với mặt gương góc $40^\circ$. Tính góc tới và góc phản xạ. | 0.5
+= Góc tới $50^\circ$, góc phản xạ $50^\circ$
+== Pháp tuyến vuông góc với mặt gương nên góc tới $i = 90^\circ - 40^\circ = 50^\circ$ (0,25 điểm).
+Góc phản xạ $i' = i = 50^\circ$ (0,25 điểm).
+b) Tia sáng Mặt Trời chiếu xiên xuống, hợp với phương nằm ngang góc $30^\circ$. Người ta dùng một gương phẳng hắt tia sáng này thẳng đứng xuống đáy giếng. Tính góc tới và góc giữa mặt gương với phương nằm ngang. | 1
+= Góc tới $60^\circ$; gương nghiêng $60^\circ$ so với phương nằm ngang
+== Gọi SI là tia tới, IR là tia phản xạ hướng thẳng đứng xuống dưới. Tia SI từ trên cao chiếu xuống, SI hợp với phương ngang góc $30^\circ$ nên góc giữa SI và IR là $\widehat{SIR} = 30^\circ + 90^\circ = 120^\circ$ (0,5 điểm).
+Góc tới: $i = 120^\circ : 2 = 60^\circ$ (0,25 điểm).
+Tia IR hợp với mặt gương góc $90^\circ - 60^\circ = 30^\circ$, mà IR thẳng đứng nên mặt gương hợp với phương nằm ngang góc $90^\circ - 30^\circ = 60^\circ$ (0,25 điểm).
+#1.5 Vận dụng hiểu biết về sinh trưởng và phát triển của sinh vật.
+a) Vì sao người trồng thanh long thường thắp đèn vào ban đêm trong mùa có ngày ngắn? | 0.5
+= Thanh long cần ngày dài mới ra hoa; thắp đèn kéo dài thời gian chiếu sáng để cây ra hoa trái vụ
+== Thanh long ra hoa khi thời gian chiếu sáng trong ngày dài (0,25 điểm). Mùa đông ngày ngắn, thắp đèn ban đêm kéo dài thời gian chiếu sáng nên cây ra hoa, cho quả trái vụ, bán được giá hơn (0,25 điểm).
+b) Người ta bấm ngọn cây bầu, bí nhưng lại tỉa cành cho cây lấy gỗ. Giải thích hai cách làm này. | 0.5
+= Bấm ngọn để ra nhiều cành, hoa, quả; tỉa cành để thân cao, thẳng, ít mấu
+== - Bấm ngọn làm thân ngừng dài ra, chất dinh dưỡng dồn cho các chồi bên nên cây ra nhiều cành, nhiều hoa và quả (0,25 điểm).
+- Tỉa cành giúp chất dinh dưỡng tập trung nuôi thân chính, cây mọc cao, thẳng, gỗ ít mấu (0,25 điểm).
+c) Kể tên các giai đoạn trong vòng đời của muỗi. Vì sao diệt bọ gậy là cách phòng bệnh sốt xuất huyết hiệu quả? | 0.5
+= Trứng, ấu trùng (bọ gậy), nhộng, muỗi trưởng thành; bọ gậy sống tập trung trong nước, chưa đốt người nên dễ diệt
+== Các giai đoạn: trứng, ấu trùng (bọ gậy), nhộng, muỗi trưởng thành (0,25 điểm). Bọ gậy sống tập trung trong nước đọng, chưa bay đi và chưa truyền bệnh nên dễ diệt; diệt bọ gậy thì không còn muỗi trưởng thành để truyền bệnh (0,25 điểm).
+%% k7hsg3 | 7 | Học sinh giỏi lớp 7, đề số 3 (tự soạn) | 120
+% I. Trắc nghiệm (3,0 điểm) | 0.25
+? Thấy mây đen kéo đến và gió mạnh, bạn Hoa nói trời sắp mưa. Bạn Hoa đã dùng kĩ năng
++ dự đoán
+- đo
+- phân loại
+- viết báo cáo
+= Dự đoán là đưa ra nhận định về điều sẽ xảy ra dựa trên điều quan sát được và hiểu biết đã có.
+? Một nguyên tử có 11 proton và 12 neutron. Khối lượng của nguyên tử này khoảng
++ 23 amu
+- 11 amu
+- 12 amu
+- 34 amu
+= Khối lượng electron rất nhỏ nên khối lượng nguyên tử xấp xỉ $11 + 12 = 23$ (amu).
+? Ở điều kiện thường, phần lớn hợp chất ion
++ là chất rắn, khó nóng chảy, khó bay hơi
+- là chất khí
+- là chất lỏng, dễ bay hơi
+- là chất rắn, rất dễ nóng chảy
+= Các ion trái dấu hút nhau rất mạnh nên hợp chất ion có nhiệt độ nóng chảy cao, ví dụ muối ăn nóng chảy ở khoảng 801 °C.
+? Phần trăm khối lượng của oxygen trong nước $\ce{H2O}$ là (H = 1, O = 16)
++ 88,9%
+- 11,1%
+- 33,3%
+- 94,1%
+= $\dfrac{16}{18} \cdot 100\% \approx 88{,}9\%$.
+? Một người đi 2 km đầu hết 10 phút, đi tiếp 1 km hết 5 phút. Tốc độ trung bình trên cả quãng đường là
++ 12 km/h
+- 3 km/h
+- 15 km/h
+- 20 km/h
+= $3$ km đi hết $15$ phút $= 0{,}25$ giờ nên $v = 3 : 0{,}25 = 12$ (km/h).
+? Một ô tô đi qua hai vạch cách nhau 5 m hết 0,25 s trên đoạn đường giới hạn tốc độ 60 km/h. Kết luận nào đúng?
++ Xe đi 72 km/h, vượt quá tốc độ
+- Xe đi 20 km/h, không vượt quá tốc độ
+- Xe đi 45 km/h, không vượt quá tốc độ
+- Xe đi 125 km/h, vượt quá tốc độ
+= $v = 5 : 0{,}25 = 20$ (m/s) $= 72$ (km/h), lớn hơn 60 km/h.
+? Vật nào phản xạ âm tốt nhất?
++ Tấm kính phẳng, nhẵn
+- Rèm nhung
+- Tấm xốp
+- Đệm cao su mềm
+= Vật cứng, bề mặt nhẵn phản xạ âm tốt. Vật mềm, xốp, bề mặt gồ ghề hấp thụ âm tốt.
+? Kim nam châm đặt tự do trên mặt đất luôn chỉ gần đúng hướng bắc nam vì
++ Trái Đất có từ trường
+- Trái Đất hút mọi vật về phía tâm
+- có gió thổi theo hướng bắc nam
+- kim nam châm chịu lực hút của Mặt Trời
+= Trái Đất giống như một nam châm khổng lồ, từ trường của nó làm kim nam châm định hướng.
+? Ở lá cây, trao đổi khí với môi trường diễn ra chủ yếu qua
++ khí khổng
+- gân lá
+- cuống lá
+- lục lạp
+= Khí khổng đóng, mở để cho carbon dioxide, oxygen và hơi nước đi qua.
+? Sau khi thụ tinh, bộ phận nào của hoa phát triển thành quả?
++ Bầu nhuỵ
+- Noãn
+- Bao phấn
+- Đài hoa
+= Noãn phát triển thành hạt, bầu nhuỵ phát triển thành quả chứa hạt.
+? Vòng tuần hoàn nhỏ ở người đưa máu từ tim đến
++ phổi rồi trở về tim
+- các cơ quan rồi trở về tim
+- gan rồi trở về tim
+- não rồi trở về tim
+= Ở phổi, máu thải carbon dioxide và nhận oxygen. Vòng tuần hoàn lớn đưa máu đến các cơ quan.
+? Vùng nào phía sau vật cản sáng nhận được một phần ánh sáng từ nguồn sáng rộng?
++ Vùng nửa tối
+- Vùng tối
+- Vùng sáng hoàn toàn
+- Không có vùng nào như vậy
+= Vùng tối không nhận được ánh sáng từ nguồn truyền tới; vùng nửa tối nhận được một phần.
+% II. Tự luận (7,0 điểm)
+#1.5 Phân tử hợp chất M gồm 2 nguyên tử của nguyên tố X liên kết với 1 nguyên tử O, có khối lượng phân tử 62 amu (Li = 7, Na = 23, K = 39, S = 32, O = 16).
+a) Xác định nguyên tố X và viết công thức hoá học của M. | 0.5
+= Sodium (Na); $\ce{Na2O}$
+== $2X + 16 = 62$ nên $X = 23$, X là sodium (Na) (0,25 điểm).
+Công thức hoá học của M: $\ce{Na2O}$ (0,25 điểm).
+b) Tính hoá trị của X trong M. Lập công thức hợp chất tạo bởi X và nhóm $\ce{SO4}$ (hoá trị II). | 0.5
+= Hoá trị I; $\ce{Na2SO4}$
+== $2 \cdot a = 1 \cdot 2$ nên $a = 1$, Na hoá trị I (0,25 điểm).
+$\ce{Na_x(SO4)_y}$: $1 \cdot x = 2 \cdot y$ nên $x : y = 2 : 1$, công thức là $\ce{Na2SO4}$ (0,25 điểm).
+c) Tính phần trăm khối lượng của X trong hợp chất vừa lập. | 0.5
+= Khoảng 32,39%
+== Khối lượng phân tử $\ce{Na2SO4}$: $2 \cdot 23 + 32 + 4 \cdot 16 = 142$ (amu) (0,25 điểm).
+$\%\text{Na} = \dfrac{46}{142} \cdot 100\% \approx 32{,}39\%$ (0,25 điểm).
+#1 Cho các chất: khí nitrogen $\ce{N2}$, đường glucose $\ce{C6H12O6}$, đồng $\ce{Cu}$, khí carbon dioxide $\ce{CO2}$, khí ozone $\ce{O3}$.
+a) Chất nào là đơn chất, chất nào là hợp chất? Vì sao? | 0.5
+= Đơn chất: nitrogen, đồng, ozone. Hợp chất: glucose, carbon dioxide
+== Đơn chất: $\ce{N2}$, $\ce{Cu}$, $\ce{O3}$ vì mỗi chất chỉ do một nguyên tố hoá học tạo nên (0,25 điểm).
+Hợp chất: $\ce{C6H12O6}$, $\ce{CO2}$ vì do hai nguyên tố trở lên tạo nên (0,25 điểm).
+b) Tính khối lượng phân tử của glucose và phần trăm khối lượng của carbon trong glucose (C = 12, H = 1, O = 16). | 0.5
+= 180 amu; 40%
+== Khối lượng phân tử: $6 \cdot 12 + 12 \cdot 1 + 6 \cdot 16 = 180$ (amu) (0,25 điểm).
+$\%\text{C} = \dfrac{72}{180} \cdot 100\% = 40\%$ (0,25 điểm).
+#1.5 Nhà An cách trường 4 km. An dự định đi xe đạp với tốc độ 12 km/h để đến trường đúng 7 giờ.
+a) An phải đi khỏi nhà lúc mấy giờ? | 0.5
+= 6 giờ 40 phút
+== Thời gian đi: $4 : 12 = \dfrac{1}{3}$ (giờ) $= 20$ (phút). An phải đi lúc 6 giờ 40 phút.
+b) Đi được nửa đường thì xe bị tuột xích, An phải dừng 5 phút để sửa. Muốn đến trường đúng 7 giờ, An phải đi nửa đường còn lại với tốc độ bao nhiêu? | 0.5
+= 24 km/h
+== Nửa đường đầu đi hết 10 phút, sửa xe 5 phút nên thời gian còn lại là $20 - 10 - 5 = 5$ (phút) $= \dfrac{1}{12}$ (giờ) (0,25 điểm).
+Tốc độ cần đi: $2 : \dfrac{1}{12} = 24$ (km/h) (0,25 điểm).
+c) Nếu sau khi sửa xe, An vẫn đi với tốc độ 12 km/h thì tốc độ trung bình trên cả quãng đường, tính cả thời gian sửa xe, là bao nhiêu? | 0.5
+= 9,6 km/h
+== Tổng thời gian: $20 + 5 = 25$ (phút) $= \dfrac{5}{12}$ (giờ) (0,25 điểm).
+Tốc độ trung bình: $4 : \dfrac{5}{12} = 9{,}6$ (km/h) (0,25 điểm).
+#1.5 Một người áp tai vào đường ray thẳng. Ở xa, một công nhân gõ một nhát búa xuống đường ray. Người đó nghe được hai tiếng gõ cách nhau 2,8 s. Tốc độ âm trong không khí là 340 m/s, trong thép là 5 100 m/s.
+a) Vì sao gõ một nhát mà nghe được hai tiếng? Tiếng nào đến trước? | 0.5
+= Âm truyền theo hai đường: qua thép và qua không khí; tiếng truyền qua thép đến trước
+== Tiếng gõ truyền đến tai theo hai đường: qua đường ray thép và qua không khí (0,25 điểm). Âm truyền trong thép nhanh hơn trong không khí nhiều lần nên tiếng truyền qua đường ray đến trước (0,25 điểm).
+b) Tính khoảng cách từ người đó đến chỗ gõ búa. | 1
+= 1 020 m
+== Gọi khoảng cách là $s$ (m). Thời gian âm truyền qua không khí là $\dfrac{s}{340}$, qua thép là $\dfrac{s}{5\,100}$ (0,25 điểm).
+Ta có $\dfrac{s}{340} - \dfrac{s}{5\,100} = 2{,}8$ (0,25 điểm).
+Vì $5\,100 = 15 \cdot 340$ nên $\dfrac{15s - s}{5\,100} = 2{,}8$, suy ra $14s = 14\,280$ (0,25 điểm).
+$s = 1\,020$ (m) (0,25 điểm).
+Thử lại: $1\,020 : 340 = 3$ (s), $1\,020 : 5\,100 = 0{,}2$ (s), chênh nhau 2,8 s.
+#1.5 Có ba chuông thuỷ tinh kín giống nhau. Chuông 1 chỉ có một con chuột. Chuông 2 có một con chuột và một chậu cây, đặt ngoài sáng. Chuông 3 có một con chuột và một chậu cây như chuông 2 nhưng đặt trong tối. Các con chuột giống nhau.
+a) Sắp xếp ba chuông theo thứ tự chuột sống được lâu nhất đến ngắn nhất. Giải thích. | 1
+= Chuông 2, chuông 1, chuông 3
+== Thứ tự: chuông 2, chuông 1, chuông 3 (0,25 điểm).
+- Chuông 2: có ánh sáng nên cây quang hợp, hấp thụ carbon dioxide và thải oxygen cho chuột hô hấp (0,25 điểm).
+- Chuông 1: chỉ có chuột hô hấp, oxygen giảm dần, carbon dioxide tăng dần (0,25 điểm).
+- Chuông 3: trong tối cây không quang hợp mà chỉ hô hấp, cùng dùng oxygen với chuột nên oxygen hết nhanh nhất (0,25 điểm).
+b) Từ đó giải thích vì sao không nên để nhiều cây xanh trong phòng ngủ đóng kín cửa vào ban đêm. | 0.5
+= Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide làm không khí trong phòng ngột ngạt
+== Ban đêm không có ánh sáng, cây không quang hợp mà vẫn hô hấp, lấy oxygen và thải carbon dioxide (0,25 điểm). Phòng đóng kín thì oxygen giảm, carbon dioxide tăng, người ngủ dễ thấy ngột ngạt, mệt mỏi (0,25 điểm).
