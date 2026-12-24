@@ -1235,7 +1235,7 @@ function simsPage(which) {
   view().innerHTML = `<div class="top"><h1>Mô phỏng ${monLop(g)}</h1><span class="small muted">${S.length} mô phỏng theo SGK Kết nối tri thức${n3 ? `, có <span style="white-space:nowrap">${n3} hình 3D</span>` : ""}</span></div>
   <select class="simsel" id="simsel" aria-label="Chọn mô phỏng">${topics.map((t) => `<optgroup label="${esc(t)}">${S.filter((m) => simTopic(m, g) === t).map((m) => `<option value="${m.id}" ${m === cur ? "selected" : ""}>${esc(m.title)}${m.is3d ? " (3D)" : ""}</option>`).join("")}</optgroup>`).join("")}</select>
   <div class="card simnav">${topics.map((t) => `<div class="simgrp"><div class="small muted">${esc(t)}</div><div class="row">${S.filter((m) => simTopic(m, g) === t).map((m) => `<a class="btn sm ${m === cur ? "" : "ghost"} auto" href="#/sims/${m.id}">${esc(m.title)}${m.is3d ? ' <span class="t3d">3D</span>' : ""}</a>`).join("")}</div></div>`).join("")}</div>
-  ${cur ? `<div class="card sim"><div class="row" style="margin-bottom:6px"><h2 class="auto" style="flex:1;margin:0">${esc(cur.title)}</h2><span class="tag gray auto">${esc(simTopic(cur, g))}</span></div><div id="simbox"></div><div id="simquiz"></div>
+  ${cur ? `<div class="card sim"><div class="row simhead"><h2 class="auto">${esc(cur.title)}</h2><span class="tag gray auto">${esc(simTopic(cur, g))}</span></div><div id="simbox"></div><div id="simquiz"></div>
     <div class="row simlinks"><a class="btn sm auto" href="#/practice/${encodeURIComponent(simTopic(cur, g))}">Luyện tập chủ đề này</a>${subjOf(cur) === "khtn" ? (cur.les?.[g] || []).map((n) => `<a class="btn sm white auto" href="${lessonUrl(g, n)}">Kiến thức bài ${n}</a>`).join("") : `<a class="btn sm white auto" href="#/formulas">Công thức lớp ${g}</a>`}<a class="btn sm white auto" href="#/${SUBJ[curSubj()].path}/${g}">Đề và tài liệu lớp ${g}</a></div></div>` : '<div class="card empty">Chưa có mô phỏng cho khối này.</div>'}`;
   $("#simsel").onchange = (e) => (location.hash = "#/sims/" + e.target.value);
   if (cur) { cur.mount($("#simbox"), { md, mdi }); window.SIMQUIZ?.mount($("#simquiz"), cur.id); }
@@ -1294,6 +1294,8 @@ async function route() {
   if (routes[page] && !canUse(page)) { view().innerHTML = `<div class="card fb warn">${T ? "Tài khoản của thầy cô chưa được cấp quyền dùng mục này. Hãy liên hệ quản trị viên." : "Mục này chưa được mở cho tài khoản của em. Em hỏi thầy cô nhé."}</div>`; return; }
   try { await (routes[page] || routes.home)(); } catch (e) { view().innerHTML = `<div class="card fb bad">${esc(e.message)}</div>`; }
   scrollTo(0, 0);
+  // Mở một mô phỏng cụ thể trên máy tính: cuộn tới hình, khỏi phải kéo qua danh sách mỗi lần chọn
+  if (page === "sims" && a && $(".simnav")?.offsetHeight) scrollTo(0, $(".card.sim").getBoundingClientRect().top + scrollY - 16);
 }
 
 async function boot() {

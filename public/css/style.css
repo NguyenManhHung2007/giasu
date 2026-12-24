@@ -355,6 +355,8 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .lb td.top3 { color: var(--pri-ink); }
 
 /* ---------- Mô phỏng, công thức ---------- */
+.simhead { margin-bottom: 6px; }
+.simhead h2 { flex: 1; margin: 0; }
 .simnav { display: grid; gap: 14px 24px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); align-items: start; }
 .simgrp .row { gap: 6px; margin-top: 4px; }
 .ftoc { margin-bottom: 12px; }
@@ -1118,6 +1120,8 @@ a.db-cta:hover{border-color:var(--pri)}
 
   /* Mô phỏng */
   .simnav { display: none; }
+  .simhead { flex-wrap: wrap; gap: 6px; }
+  .simhead h2 { flex: 1 1 100%; }
   .simsel { display: block; margin-bottom: 14px; font-weight: 500; }
   .plot { padding: 6px 12px 12px; }
   .fig-tabs { margin: 0 -4px 10px; }
