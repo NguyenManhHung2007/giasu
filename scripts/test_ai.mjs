@@ -1,5 +1,6 @@
 // Kiểm tra phần gọi AI (functions/_lib.js) bằng Gemini giả: đổi model khi lỗi, chạy dự phòng khi chậm, trả lời dần, nhớ lại câu trả lời.
 // Chạy: node scripts/test_ai.mjs
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { gemini, race, streamReply, meter, recall, remember, FAST_MODELS, STRONG_MODELS } from "../functions/_lib.js";
 import { gradeAnswers, gradeWhole } from "../functions/_grade.js";
@@ -105,6 +106,17 @@ await test("cổng trung gian không cho trả lời dần thì tự gọi kiể
     globalThis.fetch = async (u) => (/stream/.test(String(u)) ? no() : reply(ans("đủ câu")));
     assert.equal(await gemini(env, { prompt: "x", prefer: ["g1", "g2"], onText: (t) => (got += t) }), "đủ câu"); assert.equal(got, "đủ câu");
   }
+});
+await test("trình duyệt hiện chữ đều tay dù chữ về cả một lượt", async () => {
+  const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8"), a = src.indexOf("function typist("), b = src.indexOf("\n}\n", a) + 2;
+  const make = (hidden) => new Function("document", src.slice(a, b) + "\nreturn typist;")({ hidden, addEventListener() {}, removeEventListener() {} });
+  const full = "Định lí Vi-ét nói về tổng và tích hai nghiệm. ".repeat(8), seen = [];
+  let pen = make(false)((t) => seen.push(t));
+  const t0 = Date.now(); pen.put(full); await pen.end();
+  assert.equal(seen.at(-1), full); assert.ok(seen.length >= 8, `chỉ có ${seen.length} bước`); assert.ok(Date.now() - t0 < 2500);
+  for (const s of seen) { assert.ok(full.startsWith(s)); assert.ok(s === full || /\s/.test(full[s.length])); } // trọn từ
+  pen.put("Viết lại"); await pen.end(); assert.equal(seen.at(-1), "Viết lại"); // model khác viết lại từ đầu
+  const once = []; pen = make(true)((t) => once.push(t)); pen.put(full); await pen.end(); assert.deepEqual(once, [full]); // tab đang ẩn
 });
 await test("race: hết model thì báo lỗi cuối", async () => {
   await assert.rejects(race(["a", "b"], async (m) => { throw new Error("lỗi " + m); }), /lỗi b/);
