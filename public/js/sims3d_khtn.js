@@ -194,7 +194,7 @@
     tasks: [
       { q: "Đun rồi dừng lại lúc nước đá đang tan. Lúc đó nhiệt độ có tăng không?", ok: (s) => s.t > T1 && s.t < T2, win: "Đang tan thì nhiệt độ giữ nguyên ở 0 °C, dù vẫn đun." },
       { q: "Đun tiếp tới khi nước sôi.", ok: (s) => s.t > T3 + 0.03, win: "Nước sôi ở 100 °C, nhiệt độ lại đứng yên trong suốt lúc sôi." },
-      { q: "Quay lại lúc các hạt xếp sát nhau, có trật tự.", ok: (s) => s.t < T1, win: "Ở thể rắn các hạt chỉ rung tại chỗ, nên nước đá giữ nguyên hình dạng." }],
+      { q: "Quay lại lúc các hạt xếp sát nhau, có trật tự.", back: true, ok: (s) => s.t < T1, win: "Ở thể rắn các hạt chỉ rung tại chỗ, nên nước đá giữ nguyên hình dạng." }],
     build(K) {
       const X = K.X, m = new X.InstancedMesh(new X.SphereGeometry(0.23, 20, 14), K.paint("#ffffff", { rough: 0.45 }), NH); m.castShadow = true; m.frustumCulled = false; K.add(m); K.store.m = m; K.store.w = 0; K.store.c = [new X.Color("#8fb4f3"), new X.Color("#2f6bdb"), new X.Color("#f4a07c")];
       K.floor(-0.95, 7); K.lathe([0, 0, 0], [[0, -0.02], [1.75, -0.02], [1.75, 2.35], [1.82, 2.4]], K.glass("#9fb6da", { op: 0.1, rim: 0.5 }), 72); K.path(K.circle([0, 0, 2.4], 1.8), C.ink2, 1.6); K.path(K.circle([0, 0, 0], 1.76), C.ink2, 1.4); K.lathe([0, 0, -0.95], [[0, 0.42], [0.62, 0.42], [0.7, 0.34], [0.7, 0.14], [1.05, 0.08], [1.05, 0], [0, 0]], K.paint("#5b667c", { rough: 0.5, metal: 0.3 }), 48); [0, 1, 2].forEach((i) => { const a = (i * 2 * PI) / 3 + 0.5; K.rod([1.62 * Math.cos(a), 1.62 * Math.sin(a), -0.95], [1.62 * Math.cos(a), 1.62 * Math.sin(a), -0.06], 0.05, "#5b667c"); }); K.path(K.circle([0, 0, -0.05], 1.62), "#5b667c", 3);
@@ -365,11 +365,12 @@
     id: "langkinh9", tab: "Lăng kính", title: "Lăng kính tách ánh sáng trắng thành bảy màu", grade: 9, topic: "Ánh sáng", les: { 9: [7] },
     cam: { yaw: -1.25, pit: 0.62, r: 3.7, at: [0.6, -0.1, 0.2] },
     state: () => ({ i: 40, c: "7" }),
-    ctrls: [{ type: "range", id: "i", label: "Góc tới", words: true, min: 30, max: 75, step: 1, show: (v) => `${v}°` }, { type: "seg", id: "c", label: "Ánh sáng chiếu vào", options: [["7", "Trắng"], ["0", "Đỏ"], ["3", "Lục"], ["6", "Tím"]] }],
+    ctrls: [{ type: "range", id: "i", label: "Góc tới", words: true, min: 36, max: 75, step: 1, show: (v) => `${v}°` }, { type: "seg", id: "c", label: "Ánh sáng chiếu vào", options: [["7", "Trắng"], ["0", "Đỏ"], ["3", "Lục"], ["6", "Tím"]] }],
     views: [["Từ trên xuống", -PI / 2, 1.52], ["Nhìn vào màn", PI + 0.5, 0.25]],
     tasks: [
       { q: "Trong bảy màu, tia nào bị lệch nhiều nhất? Chọn ánh sáng một màu để so sánh.", ok: (s) => s.c === "6", win: "Tia tím lệch nhiều nhất vì chiết suất của thuỷ tinh với ánh sáng tím lớn nhất. Tia đỏ lệch ít nhất." },
-      { q: "Chọn ánh sáng trắng rồi chỉnh góc tới để dải màu trên màn trải rộng nhất.", ok: (s) => s.c === "7" && s.i <= 32, win: "Góc tới nhỏ thì tia ló ra sát mặt lăng kính, các màu tách nhau xa nhất." }],
+      { q: "Chọn ánh sáng trắng rồi chỉnh góc tới để dải màu trên màn trải rộng nhất.", ok: (s) => s.c === "7" && s.i <= 37, win: "Góc tới nhỏ thì tia ló ra sát mặt lăng kính, các màu tách nhau xa nhất." },
+      { q: "Chiếu riêng ánh sáng đỏ. Qua lăng kính nó có tách thành nhiều màu nữa không?", ok: (s) => s.c === "0", win: "Không. Ánh sáng đỏ là ánh sáng đơn sắc: lăng kính làm nó lệch đi, không nhuộm thêm màu nào." }],
     draw(K, s) {
       const X = K.X, H = 0.62, P3 = ([x, y], z = 0) => [x, y, z]; K.floor(-0.75, 7);
       const F = [[...PR].reverse().map((p) => P3(p, -H)), PR.map((p) => P3(p, H)), ...PR.map((p, i) => { const q = PR[(i + 1) % 3]; return [P3(p, -H), P3(q, -H), P3(q, H), P3(p, H)]; })]; F.forEach((f) => K.face(f, "#7fb0ee", 0.2)); K.segs(F.flatMap((f) => f.map((p, i) => [p, f[(i + 1) % f.length]])), C.blue, 1.6);

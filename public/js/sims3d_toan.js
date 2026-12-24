@@ -253,7 +253,7 @@
       if (!cau) {
         const w = pours(s.t, 3), z0 = h * 1.16, L = (w.done / 3) * h, q = Math.cbrt(w.left); water([0, 0, 0.005], r, r, L); K.drum(O, r, r, h, { op: 0.04, rim: 0.2 });
         if (w.left > 0.001) water([0, 0, z0], 0, r * q, h * q); K.drum([0, 0, z0], 0, r, h, { op: 0.05, rim: 0.22, c: C.pri }); if (w.on) K.rod([0, 0, z0], [0, 0, L], 0.045 * r, C.blue);
-        const a = -0.4, X = [r * 1.25 * Math.cos(a), r * 1.25 * Math.sin(a), 0]; K.dim(X, add(X, [0, 0, h]), "h"); K.dim(add(X, [0, 0, z0]), add(X, [0, 0, z0 + h]), "h"); K.segs([[[0, 0, z0 + h], [r, 0, z0 + h]]], C.ink2, 1.6); K.text([r / 2, 0, z0 + h], "r", { dy: -8 });
+        const a = -0.4, X = [r * 1.25 * Math.cos(a), r * 1.25 * Math.sin(a), 0]; K.dim(X, add(X, [0, 0, h]), "h", { dx: 18 }); K.dim(add(X, [0, 0, z0]), add(X, [0, 0, z0 + h]), "h"); K.segs([[[0, 0, z0 + h], [r, 0, z0 + h]]], C.ink2, 1.6); K.text([r / 2, 0, z0 + h], "r", { dy: -8 });
         return;
       }
       const d = dunk(s), P = [r * 2.55, 0, 0], L2 = d.out / (PI * r * r); water([0, 0, 0.005], r, r, d.L); K.drum(O, r, r, h, { op: 0.04, rim: 0.2 }); K.orb([0, 0, d.b + r], r * 0.995, { c: C.pri, op: 0.42, rim: 0.8 });

@@ -2,6 +2,8 @@
 # - test_mathtext: bộ sửa công thức (public/js/mathtext.js) xử lý đúng các kiểu chữ AI hay viết sai
 # - check_math: rà toàn bộ kho câu, đề Luyện đề, sổ công thức
 # - test_dragsims: mô phỏng kéo thả không ra số hỏng, tính chất toán học luôn đúng
+# - test_sims3d: mô phỏng 3D dựng được, không có toạ độ hỏng, thử thách nào cũng làm được
+# - test_simquiz: mô phỏng nào cũng có câu hỏi nhanh, công thức gõ đúng
 # - test_qtypes: chấm câu trắc nghiệm, đúng/sai, trả lời ngắn; mọi câu trong kho tự chấm đúng đáp án của mình
 # - test_mix: đề Toán cấp 3 do máy ghép luôn đủ 12 + 4 + 6 câu, không trùng
 # - test_wrong: sổ lỗi sai ghi, hẹn, xoá câu đúng lúc và lấy lại được mọi câu trong đề; đếm ngược ngày thi
@@ -21,6 +23,8 @@ jobs:
       - run: node scripts/test_mathtext.mjs
       - run: node scripts/check_math.mjs
       - run: node scripts/test_dragsims.mjs
+      - run: node scripts/test_sims3d.mjs
+      - run: node scripts/test_simquiz.mjs
       - run: node scripts/test_qtypes.mjs
       - run: node scripts/test_mix.mjs
       - run: node scripts/test_wrong.mjs

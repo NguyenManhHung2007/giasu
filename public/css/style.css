@@ -355,20 +355,25 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .lb td.top3 { color: var(--pri-ink); }
 
 /* ---------- Mô phỏng, công thức ---------- */
-.sim canvas { width: 100%; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-box); touch-action: none; }
-.sim input[type=range] { width: 100%; }
-.sim .ctrl { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; margin: 12px 0; }
 .simnav { display: grid; gap: 14px 24px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); align-items: start; }
 .simgrp .row { gap: 6px; margin-top: 4px; }
 .ftoc { margin-bottom: 12px; }
 .ftoc > a { flex: 0 0 auto; min-width: 0; text-decoration: none; }
-.sgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 10px 0; }
-.sgrid span { display: grid; place-items: center; height: 38px; border-radius: var(--r-tag); background: #eef1f5; font-weight: 500; border: 2px solid transparent; }
-.sgrid span.mul { background: #cfdcf6; }
-.sgrid span.div { background: #cdebdc; }
-.sgrid span.mul.div { background: linear-gradient(135deg, #cfdcf6 50%, #cdebdc 50%); }
-.sgrid span.x { color: #b3bccb; text-decoration: line-through; }
-.sgrid span.pr { border-color: var(--bad); color: var(--bad); }
+.t3d { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 4px; background: #dfe8fb; color: #2353b8; font-size: 11.5px; font-weight: 700; line-height: 1.5; vertical-align: 1px; }
+/* Câu hỏi nhanh dưới mô phỏng (simquiz.js) */
+.sq { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.sq-h { display: flex; align-items: baseline; gap: 12px; }
+.sq-h h3 { margin: 0; }
+.sq-q { margin: 6px 0 0; font-size: 16.5px; line-height: 1.6; font-weight: 500; }
+.sq-q:focus { outline: none; }
+.sq .choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 10px; }
+.sq .choice { font: inherit; align-items: center; }
+.sq-e p { margin: 12px 0 10px; line-height: 1.6; }
+.sq-e .ok { color: var(--ok); }
+.sq-e .no { color: var(--bad); }
+.sq-e .ok svg { width: 16px; height: 16px; margin-right: 5px; vertical-align: -2px; }
+.sq-b > .btn { margin-top: 10px; }
+.simlinks { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .formula { margin: 6px 0; padding: 8px 14px; background: var(--bg); border-left: 3px solid var(--pri); overflow-x: auto; overflow-y: hidden; border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
 .card .fi { margin: 12px 0 0; }
 .card .fi > b { font-weight: 500; }
@@ -860,7 +865,7 @@ a.db-cta:hover{border-color:var(--pri)}
 .f3-stage { position: relative; aspect-ratio: 1.12; cursor: grab; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .f3-stage.drag { cursor: grabbing; }
 .f3-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--link); }
-.sim .f3-stage canvas, .f3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: none; touch-action: inherit; }
+.f3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: none; touch-action: inherit; }
 .f3-ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .f3-ov .hd { pointer-events: auto; }
 .plot .hd.vong .hv, .plot .hd.vong:hover .hv, .plot .hd.vong.drag .hv, .plot .hd.vong:focus-visible .hv { fill: transparent; stroke: var(--pri); r: 22px; }

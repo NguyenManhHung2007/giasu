@@ -233,7 +233,7 @@ async function publicPage() {
     <section class="hero">
       <div>
         <h1>Công thức từ đâu ra?<br> Kéo hình là thấy.</h1>
-        <p>Web có ${(window.SIMS || []).length} mô phỏng Toán lớp&nbsp;6 đến lớp&nbsp;12 và Khoa học tự nhiên cấp&nbsp;2, kèm bài tập theo SGK Kết nối tri thức, đề thi thật của nhiều trường và đề luyện thi tốt nghiệp THPT. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
+        <p>Web có ${(window.SIMS || []).length} mô phỏng Toán lớp&nbsp;6 đến lớp&nbsp;12 và Khoa học tự nhiên cấp&nbsp;2, trong đó ${(window.SIMS || []).filter((m) => m.is3d).length}&nbsp;hình 3D xoay được, kèm bài tập theo SGK Kết nối tri thức, đề thi thật của nhiều trường và đề luyện thi tốt nghiệp THPT. Làm bài ra giấy, chụp ảnh nộp là biết mình sai ở bước&nbsp;nào.</p>
         <div class="hero-cta"><a class="btn" href="#/dang-ky">Tạo tài khoản miễn phí</a><a class="btn white" href="#/dang-nhap">Đăng nhập</a></div>
         <p class="hero-see">Xem trước <a href="#/lop/9">Toán 9</a>, <a href="#/lop/12">Toán 12</a> hoặc <a href="#/khtn/9">KHTN 9</a></p>
         <p class="hero-tutor">Cần gia sư Toán, Lý, Tin? <a href="#lien-he" id="tolh">Liên hệ với mình</a></p>
