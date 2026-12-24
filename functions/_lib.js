@@ -115,29 +115,94 @@ export const requireRole = (sess, ...roles) => sess && roles.includes(sess.role)
 export const can = (sess, perm) => !!(sess && sess.perms && sess.perms[perm]);
 
 // ---------- Gemini ----------
-// flash-lite: nhanh, hạn mức miễn phí cao nhất; các model sau chỉ dùng khi model trước quá tải/hết hạn mức.
 // Làm sạch token dán vào secret: bỏ "Bearer ", khoảng trắng, xuống dòng, dấu nháy, ký tự vô hình
 export const cleanToken = (t) => String(t || "").trim().replace(/^Bearer\s+/i, "").replace(/[^A-Za-z0-9_.\-]/g, "");
 
-const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.6-flash"];
+/* Chọn model (đo ngày 24/12/2026, cùng câu lệnh của web):
+   - 3.1 Flash Lite có bật suy nghĩ: giải một câu 4–5 giây (mức "medium", đúng 30/30 câu thử lớp 6–12), chấm 6–8 bài 8–15 giây (mức "high", đúng 36/36),
+     ngang 3.6 Flash nhưng 3.6 Flash mất 17–61 giây. Để mặc định (không suy nghĩ) thì model Lite chấm sai 3/8 bài, nên luôn phải bật.
+   - Đọc file đề (nhiều hình, bảng đáp án nhiều mã đề) và soạn câu cho thầy cô: model Lite đọc nhầm, câu đơn giản hơn, nên dùng STRONG_MODELS.
+   Model nào hết lượt (429), quá tải (503) hay không có (404) thì tự chuyển sang model kế tiếp. */
+// 3.1 Flash Lite có mặt hai lần: khoảng 1/10 lượt gọi bị treo hơn 20 giây, gọi lại thường xong ngay; 3.5 Flash Lite hay báo quá tải.
+export const FAST_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.6-flash"];
+// Đọc đề vào 10 Lào Cai 5 trang, bảng đáp án 24 mã đề: 4 hydrogen đúng 22/22 câu (60 giây); 3.8, 3.7 Flash 19/22 (50 giây); 3.6 Flash 19/22 (80 giây).
+export const STRONG_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite"];
+// 3.5 Flash Lite để "medium" vẫn chấm sai 1/8 bài, phải lên "high"
+const LEVEL_OF = (model, level) => (level === "medium" && model === "gemini-3.5-flash-lite" ? "high" : level);
 
-// Thứ tự model từ mạnh đến nhẹ (gói miễn phí không có Pro): dùng cho việc cần chính xác như đọc đề, tự giải.
-// Model nào hết lượt (429), quá tải (503) hay không có (404) thì tự chuyển sang model kế tiếp.
-export const BEST_MODELS = ["gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
-// Toán cấp 3: các model Flash trên cộng hai model mới có trong gói miễn phí, model nhanh xếp trước. Gemini 3.6 Flash hay báo quá tải nên để cuối.
-export const THPT_MODELS = ["gemini-4-helium", "gemini-3-flash-preview", "gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash"];
-// Mặc định Flash Lite trả lời gần như không suy nghĩ: thử 8 bài lớp 10–12 khó chỉ đúng 2–3 bài, bật mức "high" thì đúng cả 8.
-// Token suy nghĩ tính vào maxOutputTokens nên phải nới giới hạn, nếu không câu trả lời bị cắt.
-export const THPT_THINK = { level: "high", maxTokens: 40960, prefer: THPT_MODELS };
-// Soạn bài cấp 3: 3.5 Flash Lite xong trong 10–25 giây, 3 Flash 30–60 giây, Gemini 4 Helium 1–3 phút. Câu nào cũng được giải lại một lần độc lập để kiểm tra.
-export const THPT_WRITERS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-4-helium"];
-
-// Model Flash miễn phí chỉ có ~20 lượt/ngày: khi báo hết lượt thì nghỉ 10 phút rồi mới thử lại,
-// để mỗi lượt chấm bài không phải chờ một lần gọi hỏng trước khi lùi về Flash Lite.
-const COOL = new Map(), COOL_MS = 10 * 60e3;
+// Model báo hết lượt trong ngày thì nghỉ 10 phút, quá tải hoặc hết lượt trong phút thì nghỉ 30 giây: các lần gọi sau thử model khác trước.
+const COOL = new Map();
 const cooling = (m) => (COOL.get(m) || 0) > Date.now();
 
-export async function gemini(env, { system, contents, prompt, schema, temperature = 0.4, maxTokens = 4096, prefer, withModel, level, code, timeout = level ? 110e3 : 0 }) {
+/* Chạy lần lượt các model, có dự phòng: model đang chạy bị lỗi thì sang model kế tiếp ngay; quá hedge mili giây chưa xong thì
+   chạy thêm model kế tiếp song song (sau mỗi khoảng hedge một model, tối đa 3), ai xong trước lấy kết quả của người đó và huỷ các model còn lại.
+   run(model, signal, claim): claim() báo "đã có chữ", từ lúc đó không chạy thêm và huỷ model còn lại; trả về false nếu model khác đã nhận. */
+export function race(models, run, hedge = 0) {
+  return new Promise((resolve, reject) => {
+    const live = new Map();
+    let i = 0, over = false, timer, lastErr = null, owner = null, busy = false;
+    const stop = (keep) => { clearTimeout(timer); for (const [k, c] of live) if (k !== keep) { live.delete(k); c.abort(); } };
+    const next = () => {
+      clearTimeout(timer);
+      if (over || owner !== null || live.size >= 3) return;
+      if (i >= models.length) { if (!live.size) { over = true; reject(Object.assign(lastErr || new Error("Không có model AI nào dùng được."), { busy })); } return; }
+      const k = i++, m = models[k], c = new AbortController(); // k: thứ tự trong danh sách (một model có thể có mặt hai lần)
+      live.set(k, c);
+      if (hedge && i < models.length && live.size < 3) timer = setTimeout(next, hedge);
+      const claim = () => { if (over || !live.has(k) || (owner !== null && owner !== k)) return false; if (owner === null) { owner = k; stop(k); } return true; };
+      run(m, c.signal, claim).then((v) => { if (over || !live.has(k)) return; over = true; stop(k); resolve(v); }, (e) => {
+        if (over || !live.has(k)) return; // đã bị huỷ
+        live.delete(k); lastErr = e; busy ||= !!e.busy;
+        if (owner === k) owner = null;
+        if (e.fatal) { over = true; stop(); reject(e); } else next();
+      });
+    };
+    next();
+  });
+}
+
+// Đọc luồng SSE của Gemini: gọi onPart(chữ) cho từng đoạn, trả về {text, finish}
+async function readSSE(r, onPart) {
+  const dec = new TextDecoder(), rd = r.body.getReader();
+  let buf = "", text = "", finish = "", err = null;
+  const line = (ln) => {
+    if (!ln.startsWith("data:")) return;
+    let d; try { d = JSON.parse(ln.slice(5)); } catch { return; }
+    if (d.error) { err = d.error; return; }
+    const c = d.candidates?.[0];
+    for (const p of c?.content?.parts || []) if (!p.thought && p.text) { text += p.text; onPart(p.text); }
+    if (c?.finishReason) finish = c.finishReason;
+  };
+  for (;;) {
+    const { value, done } = await rd.read();
+    buf += done ? dec.decode() : dec.decode(value, { stream: true });
+    const rows = buf.split(/\r?\n/);
+    buf = done ? "" : rows.pop();
+    rows.forEach(line);
+    if (done) break;
+  }
+  return { text, finish, err };
+}
+
+const fail = (msg, extra) => Object.assign(new Error(msg), extra);
+const BUSY = [429, 500, 502, 503, 504];
+function httpError(status, detail) {
+  const day = /PerDay/i.test(detail);
+  const msg = status === 429 ? (day ? "Gemini đã hết lượt miễn phí trong ngày (có lại vào khoảng 14–15 giờ chiều)." : "Nhiều người đang dùng AI cùng lúc, thử lại sau một phút nhé.")
+    : status === 400 && /API key/i.test(detail) ? "Key Gemini không hợp lệ, kiểm tra lại secret GEMINI_API_KEY trên Cloudflare."
+    : status === 400 && /location is not supported/i.test(detail) ? "Gemini không hỗ trợ vùng máy chủ đang chạy web (cần bật Placement hoặc AI Gateway trên Cloudflare)."
+    : status === 403 ? "Key Gemini bị từ chối (403): " + detail.slice(0, 150)
+    : `Gemini lỗi ${status}: ${detail.slice(0, 200)}`;
+  // Sai key, sai vùng thì đổi model cũng vô ích: báo lỗi luôn
+  return fail(msg, { status, day, busy: BUSY.includes(status), fatal: status === 401 || status === 403 || (status === 400 && /API key|location is not supported/i.test(detail)) });
+}
+
+/* Gọi Gemini. Tham số hay dùng:
+   - prefer: danh sách model thử trước (mặc định FAST_MODELS); level: mức suy nghĩ "low" | "medium" | "high" (token suy nghĩ tính vào maxTokens nên phải để rộng)
+   - Không đặt temperature: dòng Gemini 3 để thấp hơn mặc định thì hay nghĩ lòng vòng tới hết 30.000 token (gần một phút) rồi mới trả lời (đo 24/12/2026).
+   - schema: trả về JSON; onText(đoạn chữ), onReset(): nhận chữ dần khi AI đang viết (onReset: model đang viết bị ngắt, bỏ phần đã hiện để viết lại)
+   - timeout: tối đa cho một model; hedge: sau bao lâu chưa có kết quả thì chạy thêm model dự phòng */
+export async function gemini(env, { system, contents, prompt, schema, maxTokens = 16384, prefer = FAST_MODELS, withModel, level = "medium", timeout = 60e3, onText, hedge = onText ? 8e3 : 12e3, onReset, pause = 3000 }) {
   // Bỏ khoảng trắng/xuống dòng/dấu nháy lỡ dán kèm khi nhập secret
   const key = cleanToken(env.GEMINI_API_KEY);
   if (!key) throw new Error("Chưa cấu hình GEMINI_API_KEY trên server.");
@@ -148,75 +213,99 @@ export async function gemini(env, { system, contents, prompt, schema, temperatur
   // AI Gateway có bật xác thực: gửi kèm token nếu có secret GEMINI_GATEWAY_TOKEN
   const gwToken = cleanToken(env.GEMINI_GATEWAY_TOKEN);
   if (gwToken) headers["cf-aig-authorization"] = "Bearer " + gwToken;
-  let models = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_MODELS;
-  // Việc hiếm nhưng cần chính xác (vd đọc đề) có thể ưu tiên model mạnh hơn; hết lượt thì tự lùi về model mặc định
-  // prefer: một model hoặc danh sách model (thử lần lượt trước các model mặc định)
-  const pref = [].concat(prefer || []);
-  if (pref.length) models = [...pref, ...models.filter((m) => !pref.includes(m))];
-  models = [...models.filter((m) => !cooling(m)), ...models.filter(cooling)]; // model đang nghỉ xếp cuối
-  const body = {
-    contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { temperature, maxOutputTokens: maxTokens },
+  // GEMINI_MODEL (nếu đặt) đứng đầu cho việc thường; việc cần model mạnh giữ thứ tự riêng
+  const first = env.GEMINI_MODEL && prefer === FAST_MODELS ? [env.GEMINI_MODEL] : [];
+  const list = [...first, ...[].concat(prefer)], all = [...list, ...FAST_MODELS.filter((m) => !list.includes(m))];
+  const makeBody = (model, plain) => {
+    const cfg = { maxOutputTokens: maxTokens };
+    if (level && !plain) cfg.thinkingConfig = { thinkingLevel: LEVEL_OF(model, level) };
+    if (schema) { cfg.responseMimeType = "application/json"; cfg.responseSchema = schema; }
+    return JSON.stringify({ contents: contents || [{ role: "user", parts: [{ text: prompt }] }], generationConfig: cfg, ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}) });
   };
-  // level: mức suy nghĩ trước khi trả lời ("low" | "medium" | "high"); code: cho AI chạy Python để kiểm tra phép tính
-  if (level) body.generationConfig.thinkingConfig = { thinkingLevel: level };
-  if (code) body.tools = [{ codeExecution: {} }];
-  if (system) body.systemInstruction = { parts: [{ text: system }] };
-  if (schema) {
-    body.generationConfig.responseMimeType = "application/json";
-    body.generationConfig.responseSchema = schema;
-  }
-  const { thinkingConfig, ...plainCfg } = body.generationConfig;
-  const send = (model, b) => fetch(`${base}/v1beta/models/${model}:generateContent`, {
-    method: "POST", headers, body: JSON.stringify(b), ...(timeout ? { signal: AbortSignal.timeout(timeout) } : {}),
-  });
-  let lastErr;
-  for (let round = 0; round < 2; round++) {
-    let busy = false; // có model hết lượt/quá tải: chờ rồi thử lại vòng 2
-    for (const model of models) {
-      let r;
-      try {
-        r = await send(model, body);
-        // Model không nhận mức suy nghĩ hoặc công cụ chạy mã: gửi lại bản không có hai tuỳ chọn đó
-        if (r.status === 400 && (level || code) && /think|code.?exec|tool/i.test(await r.clone().text())) r = await send(model, { ...body, tools: undefined, generationConfig: plainCfg });
-      } catch (e) {
-        if (e.name !== "TimeoutError") throw e;
-        lastErr = new Error("AI nghĩ quá lâu, thử lại giúp mình nhé.");
-        continue;
+  const run = async (model, signal, claim) => {
+    const c = new AbortController(), kill = () => c.abort();
+    let late = false, shown = false;
+    signal.addEventListener("abort", kill);
+    const timer = setTimeout(() => { late = true; kill(); }, timeout);
+    const send = (plain) => fetch(`${base}/v1beta/models/${model}:${onText ? "streamGenerateContent?alt=sse" : "generateContent"}`, { method: "POST", headers, body: makeBody(model, plain), signal: c.signal });
+    try {
+      let r = await send(false);
+      if (r.status === 400 && level && /think/i.test(await r.clone().text())) r = await send(true); // model không nhận mức suy nghĩ
+      if (!r.ok) throw httpError(r.status, await r.text());
+      let text, finish;
+      if (onText) {
+        const out = await readSSE(r, (t) => { if (claim()) { shown = true; onText(t); } });
+        if (out.err) throw httpError(out.err.code || 503, out.err.message || "");
+        ({ text, finish } = out);
+      } else {
+        const cand = (await r.json()).candidates?.[0];
+        text = (cand?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
+        finish = cand?.finishReason;
       }
-      if (r.ok) {
-        const d = await r.json();
-        const cand = d.candidates?.[0];
-        const text = (cand?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
-        if (!text) {
-          lastErr = new Error("Gemini không trả lời (có thể bị chặn nội dung).");
-          continue;
-        }
-        let data = text;
-        if (schema) {
-          // JSON bị cắt giữa chừng (hết số token) thì thử model kế tiếp thay vì báo lỗi ngay
-          try { data = JSON.parse(text); } catch {
-            lastErr = new Error(cand?.finishReason === "MAX_TOKENS" ? "Câu trả lời của AI quá dài nên bị cắt. Thầy cô bớt số trang rồi thử lại nhé." : "AI trả về dữ liệu lỗi, thầy cô thử lại nhé.");
-            continue;
-          }
-        }
-        return withModel ? { data, model } : data;
+      // Dừng giữa chừng (mất kết nối, bị chặn) thì coi như lỗi, không đưa câu trả lời cụt cho học sinh
+      if (!text || !["STOP", "MAX_TOKENS"].includes(finish)) throw fail(text ? "AI trả lời bị ngắt giữa chừng, thử lại giúp mình nhé." : "Gemini không trả lời (có thể bị chặn nội dung).");
+      if (!schema) return { data: text, model };
+      try { return { data: JSON.parse(text), model }; } catch {
+        throw fail(finish === "MAX_TOKENS" ? "Câu trả lời của AI quá dài nên bị cắt. Thầy cô bớt số trang rồi thử lại nhé." : "AI trả về dữ liệu lỗi, thầy cô thử lại nhé.");
       }
-      const detail = (await r.text()).slice(0, 300);
-      if (r.status === 429 && !/lite/.test(model)) COOL.set(model, Date.now() + COOL_MS);
-      lastErr = new Error(
-        r.status === 429 ? "Gemini đã hết lượt miễn phí (thử lại sau ít phút hoặc ngày mai)."
-        : r.status === 400 && /API key/i.test(detail) ? "Key Gemini không hợp lệ, kiểm tra lại secret GEMINI_API_KEY trên Cloudflare."
-        : r.status === 400 && /location is not supported/i.test(detail) ? "Gemini không hỗ trợ vùng máy chủ đang chạy web (cần bật Placement hoặc AI Gateway trên Cloudflare)."
-        : r.status === 403 ? "Key Gemini bị từ chối (403): " + detail.slice(0, 150)
-        : `Gemini lỗi ${r.status}: ${detail.slice(0, 200)}`);
-      if (![429, 500, 503, 404].includes(r.status)) throw lastErr;
-      if (r.status !== 404) busy = true;
+    } catch (e) {
+      if (shown && !signal.aborted) onReset?.();
+      if (e.status === 429 || e.busy) COOL.set(model, Date.now() + (e.day ? 10 * 60e3 : 30e3));
+      if (late) throw fail("AI nghĩ quá lâu, thử lại giúp mình nhé.");
+      if (e.name === "TypeError") throw fail("Không kết nối được tới Gemini, thử lại giúp mình nhé.", { busy: true });
+      throw e;
+    } finally { clearTimeout(timer); signal.removeEventListener("abort", kill); }
+  };
+  for (let round = 0; ; round++) {
+    const models = [...all.filter((m) => !cooling(m)), ...all.filter(cooling)]; // model đang nghỉ xếp cuối
+    try {
+      const out = await race(models, run, hedge);
+      return withModel ? out : out.data;
+    } catch (e) {
+      if (round || !e.busy) throw e;
+      await new Promise((res) => setTimeout(res, pause)); // cả loạt đều bận: chờ một chút rồi thử lại đúng một lần
     }
-    if (!busy) break;
-    await new Promise((res) => setTimeout(res, 4000)); // hạn mức 15 lượt/phút của gói miễn phí: chờ rồi thử lại
   }
-  throw lastErr;
+}
+
+/* Trả lời dần cho trình duyệt: mỗi dòng là một JSON {t: chữ} | {reset: 1} | {n: số câu đã xong} | {wait: 1} | {error} | {done: 1, ...kết quả}.
+   Vài giây lại gửi một dòng {wait} để điện thoại, mạng trường không ngắt kết nối khi AI đang nghĩ. */
+export function streamReply(ctx, work) {
+  const { readable, writable } = new TransformStream(), w = writable.getWriter(), te = new TextEncoder();
+  const send = (o) => w.write(te.encode(JSON.stringify(o) + "\n")).catch(() => {});
+  const job = (async () => {
+    send({ wait: 1 });
+    const beat = setInterval(() => send({ wait: 1 }), 8000);
+    try { const d = await work(send); await send({ done: 1, ...d }); } catch (e) { await send({ error: e.message }); }
+    clearInterval(beat);
+    await w.close().catch(() => {});
+  })();
+  ctx.waitUntil?.(job);
+  return new Response(readable, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" } });
+}
+
+// Đếm số câu AI đã viết xong từ JSON đang chảy về (đếm khoá key), báo cho trình duyệt bằng {n}
+export function meter(send, key) {
+  const k = `"${key}"`;
+  let tail = "", n = 0;
+  return {
+    onText: (t) => {
+      const s = tail + t, more = s.split(k).length - 1;
+      tail = s.slice(-(k.length - 1));
+      if (more) send({ n: (n += more) });
+    },
+    onReset: () => { tail = ""; n = 0; send({ n }); },
+  };
+}
+
+/* Nhớ lại câu trả lời của AI cho cùng một yêu cầu (gợi ý, lời giải của cùng một đề bài) bằng bộ nhớ đệm miễn phí của Cloudflare:
+   bạn thứ hai bấm là có ngay, không tốn lượt Gemini. Chỉ dùng cho yêu cầu không có bài làm của học sinh. */
+const cacheReq = async (parts) => new Request("https://daytot.cache/ai/v1/" + (await sha256(parts.join("\u0001"))));
+export async function recall(parts) {
+  try { const r = await globalThis.caches?.default?.match(await cacheReq(parts)); return r ? await r.text() : null; } catch { return null; }
+}
+export async function remember(parts, text, days = 30) {
+  try { await globalThis.caches?.default?.put(await cacheReq(parts), new Response(text, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": `public, max-age=${days * 86400}` } })); } catch {}
 }
 
 const MON = { toan: "Toán", khtn: "Khoa học tự nhiên (Vật lí, Hoá học, Sinh học)" };

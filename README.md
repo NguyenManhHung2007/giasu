@@ -20,7 +20,7 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 12, chạy trên **Clo
 - Đếm ngược ngày thi tốt nghiệp THPT: `EXAM_DAY` trong `public/js/grades.js`. Bộ mới dự kiến 11–12/6/2027, có lịch chính thức khác thì sửa ở đó.
 - Thư viện `public/tl/10`, `11`, `12`: file tự soạn (dòng `"w":1`, sinh bằng `scripts/thpt_pdf.mjs`: sổ công thức, chuyên đề từng chương, đề cương, đề giữa kì, cuối kì, luyện thi, đều có lời giải) và đề thi thử, khảo sát của các sở, các trường.
 - 18 mô phỏng ở `public/js/thptsims.js`; hình không gian đặt `orbit: true` để xoay được. Sổ công thức ở `public/js/formulas_thpt.js`.
-- Gemini phải bật `thinkingLevel: "high"` cho toán cấp 3 (`THPT_THINK` trong `functions/_lib.js`). Câu do AI tạo được giải lại độc lập, hai lần khác đáp số thì bỏ câu đó.
+- Gemini luôn phải bật mức suy nghĩ (`level` trong `gemini()` ở `functions/_lib.js`), để mặc định thì model Lite sai nhiều. Câu AI tạo cho học sinh luyện tập và câu cấp 3 được giải lại độc lập, hai lần khác đáp số thì bỏ câu đó.
 
 ## Tính năng
 
@@ -72,7 +72,7 @@ scripts/           công cụ trích bài từ PDF bằng Gemini
 1. Tạo dự án Pages nối với repo này. Build command: *(để trống)*. Build output directory: `public`.
 2. Tạo một **KV namespace** (vd `giasu-db`), rồi vào *Settings → Bindings* thêm KV binding tên **`DB`** trỏ tới namespace đó.
 3. Vào *Settings → Variables and Secrets* thêm secret **`GEMINI_API_KEY`** = key Gemini (lấy ở https://aistudio.google.com/apikey). **Không** ghi key vào code.
-4. (Tuỳ chọn) biến `GEMINI_MODEL` để chọn model ưu tiên. Mặc định việc cần chính xác (chấm bài, giải thích, soạn đề, đọc đề từ ảnh) dùng `gemini-3.5-flash`, việc nhẹ dùng `gemini-3.5-flash-lite`; hết lượt hoặc quá tải thì tự chuyển model khác.
+4. (Tuỳ chọn) biến `GEMINI_MODEL` để chọn model ưu tiên. Mặc định (đo 24/12/2026): trò chuyện, gợi ý, giải bài, chấm bài, luyện tập dùng `gemini-3.1-flash-lite` có bật suy nghĩ (`FAST_MODELS`); đọc file đề và soạn câu cho giáo viên lớp 6–9 dùng model mạnh (`STRONG_MODELS`). Model hết lượt, quá tải hoặc trả lời chậm thì tự chuyển sang model khác.
 5. Deploy lại. Lần đầu mở web, bấm **Đăng ký → Giáo viên**: tài khoản đầu tiên là quản trị viên.
 
 ## Chạy trên máy

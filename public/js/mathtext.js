@@ -238,7 +238,31 @@
       .trim();
   }
 
-  const api = { fixTex, autoWrap, toPlain, VN };
+  // Chữ AI đang viết dở: chỉ giữ phần hiện được ngay. Công thức chưa viết xong (chưa có dấu $ đóng) thì chờ,
+  // để học sinh không thấy mã LaTeX nhấp nháy; chữ đậm chưa đóng thì tạm đóng.
+  function partial(text) {
+    let s = String(text ?? "").replace(/@@?M?\d*$/, "");
+    const CLOSE = { "$$": "$$", "$": "$", "\\[": "\\]", "\\(": "\\)" };
+    let from = 0; // đầu phần chữ thường sau công thức cuối cùng
+    for (let i = 0; i < s.length; ) {
+      if (s[i] === "\\" && (s[i + 1] === "$" || s[i + 1] === "\\")) { i += 2; continue; }
+      const open = s.startsWith("$$", i) ? "$$" : s[i] === "$" ? "$" : s.startsWith("\\[", i) || s.startsWith("\\(", i) ? s.slice(i, i + 2) : "";
+      if (!open) { i++; continue; }
+      let end = s.indexOf(CLOSE[open], i + open.length);
+      while (open === "$" && end > 0 && s[end - 1] === "\\") end = s.indexOf("$", end + 1);
+      if (end < 0) { s = s.slice(0, i); break; }
+      i = from = end + CLOSE[open].length;
+    }
+    // Lệnh LaTeX trần (AI quên dấu $) ở dòng đang viết: chờ hết dòng mới hiện
+    const nl = s.lastIndexOf("\n") + 1;
+    const at = Math.max(nl, from), k = s.slice(at).search(/\\|[\^_]\S*$|\{/);
+    if (k >= 0) s = s.slice(0, s.slice(0, at + k).search(/\S*$/));
+    s = s.replace(/[*_`#~]+$/, "");
+    const last = s.slice(s.lastIndexOf("\n") + 1);
+    return (last.split("**").length - 1) % 2 ? s.trimEnd() + "**" : s;
+  }
+
+  const api = { fixTex, autoWrap, toPlain, partial, VN };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MathText = api;
 })(this);

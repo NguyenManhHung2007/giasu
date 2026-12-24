@@ -5,6 +5,7 @@
 # - test_qtypes: chấm câu trắc nghiệm, đúng/sai, trả lời ngắn; mọi câu trong kho tự chấm đúng đáp án của mình
 # - test_mix: đề Toán cấp 3 do máy ghép luôn đủ 12 + 4 + 6 câu, không trùng
 # - test_wrong: sổ lỗi sai ghi, hẹn, xoá câu đúng lúc và lấy lại được mọi câu trong đề; đếm ngược ngày thi
+# - test_ai: gọi AI (Gemini giả): đổi model khi lỗi hoặc chậm, trả lời dần, nhớ câu trả lời, đọc ảnh rồi mới chấm
 # - build_khtn: file nguồn KHTN đúng cách viết và đã build lại sau khi sửa
 name: Kiểm tra công thức
 on:
@@ -24,4 +25,5 @@ jobs:
       - run: node scripts/test_qtypes.mjs
       - run: node scripts/test_mix.mjs
       - run: node scripts/test_wrong.mjs
+      - run: node scripts/test_ai.mjs
       - run: python3 scripts/build_khtn.py && git diff --exit-code -- public/kt functions/_data

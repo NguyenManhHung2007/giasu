@@ -1,4 +1,4 @@
-import { gemini, tutorStyle, BEST_MODELS, THPT_THINK } from "./_lib.js";
+import { gemini, tutorStyle } from "./_lib.js";
 import { subjOf, isTHPT } from "./_grades.js";
 import { isAuto, normAns, autoGrade } from "./_qtype.js";
 
@@ -6,13 +6,14 @@ import { isAuto, normAns, autoGrade } from "./_qtype.js";
 const RULES =
   "CÁCH CHẤM (chấm nghiêm như giáo viên chấm thi THCS theo hướng dẫn chấm):\n" +
   "1. Lập thang điểm theo ý (rubric) cho từng câu, tổng điểm các ý đúng bằng điểm tối đa của câu. Nếu lời giải tham khảo đã ghi điểm từng ý thì dùng đúng thang đó. " +
-  "Nếu chưa có thì TỰ CHIA theo độ khó: các bước then chốt/khó (lập phương trình, chứng minh ý chính, biến đổi chính) nhiều điểm hơn, bước dễ (thay số, kết luận) ít điểm hơn; mỗi ý là bội của 0,25 (nếu điểm tối đa nhỏ hơn 0,5 thì chỉ 1–2 ý).\n" +
+  "Nếu chưa có thì TỰ CHIA theo độ khó: các bước then chốt/khó (lập phương trình, chứng minh ý chính, biến đổi chính) nhiều điểm hơn, bước dễ (thay số, kết luận) ít điểm hơn; quy tắc trọng tâm mà câu muốn kiểm tra (vd đổi chiều khi chia bất phương trình cho số âm, loại nghiệm theo điều kiện, viết đủ họ nghiệm) là một ý riêng chiếm khoảng một nửa số điểm; mỗi ý là bội của 0,25 (nếu điểm tối đa nhỏ hơn 0,5 thì chỉ 1–2 ý).\n" +
   "2. Chỉ cho điểm một ý khi bài làm VIẾT RA đủ và đúng ý đó. Không cho điểm vì 'đúng hướng' nếu chưa có bước nào đúng. Không suy đoán thay học sinh, chữ không đọc được coi như không có.\n" +
   "3. Chỉ ghi đáp số, không có lập luận/biến đổi: tối đa 25% điểm câu. Sai ở bước nào thì các bước sau phụ thuộc vào kết quả sai không được điểm (bước độc lập vẫn chấm).\n" +
   "4. Trừ điểm (thường 0,25 mỗi lỗi, đưa vào rubric thành ý riêng hoặc trừ vào ý liên quan) khi: thiếu điều kiện xác định hoặc không đối chiếu điều kiện; giải bài toán bằng cách lập phương trình/hệ mà không đặt ẩn kèm đơn vị và điều kiện của ẩn; thiếu hoặc sai đơn vị ở kết quả; không có câu trả lời/kết luận ('Vậy …'); thiếu nghiệm hoặc thừa nghiệm; làm tròn sai yêu cầu. Khi phân vân giữa hai mức điểm thì cho mức thấp hơn.\n" +
   "5. Hình học: khẳng định không nêu căn cứ (vì…, theo định lí…) thì không được điểm ý đó; chứng minh vòng hoặc dùng điều phải chứng minh: 0 điểm ý đó.\n" +
   "6. Cách giải khác đúng vẫn cho đủ điểm. Đáp án tham khảo có thể sai do trích tự động: hãy tự giải lại để kiểm tra.\n" +
-  "Trả về rubric = danh sách ý [{y: mô tả ngắn ý cần có, max: điểm tối đa của ý, got: điểm học sinh đạt}], score = tổng got / điểm tối đa (0..1), correct = kết quả cuối đúng và lập luận đủ. " +
+  "7. TRƯỚC KHI CHO ĐIỂM, soát bài làm từ dòng đầu đến dòng cuối: tính lại từng phép tính, từng biến đổi (cộng trừ phân số, chuyển vế đổi dấu, khai triển) và so đáp số cuối của học sinh với đáp số đúng. Ghi kết quả soát vào soat: bước SAI hoặc THIẾU đầu tiên và kết quả đúng của bước đó, ví dụ 'dòng 5: 1/12 - 1/30 = 1/20, em ghi 1/15'; đúng hết thì ghi 'đúng hết'. Điểm phải khớp với soat: đã có bước sai thì không cho đủ điểm.\n" +
+  "Trả về soat, rubric = danh sách ý [{y: mô tả ngắn ý cần có, max: điểm tối đa của ý, got: điểm học sinh đạt}], score = tổng got / điểm tối đa (0..1), correct = kết quả cuối đúng và lập luận đủ. " +
   "Viết y và feedback bằng tiếng Việt CÓ DẤU. feedback: 2-4 câu, không chào hỏi, không ghi lại tổng điểm, nêu rõ ý nào thiếu/sai, vì sao bị trừ, và gợi ý sửa (LaTeX trong $...$).";
 // Môn KHTN: giữ khung chấm theo ý, thay các lỗi trừ điểm và mục 5 (hình học) bằng quy tắc của Lí, Hoá, Sinh.
 const RULES_KHTN = RULES
@@ -30,8 +31,7 @@ const subjIn = (questions) => (questions.some((q) => subjOf(q) === "khtn") ? "kh
 const RUBRIC = { type: "ARRAY", items: { type: "OBJECT", properties: {
   y: { type: "STRING", description: "Ý cần có, viết tiếng Việt có dấu, vd: 'Tìm điều kiện xác định'" },
   max: { type: "NUMBER", description: "Điểm tối đa của ý, bội của 0,25" }, got: { type: "NUMBER", description: "Điểm học sinh đạt ở ý này" } }, required: ["y", "max", "got"] } };
-// Model chấm: ưu tiên model mạnh nhất còn lượt miễn phí (Flash), hết thì tự lùi về Flash Lite.
-const GRADER = BEST_MODELS;
+const SOAT = { type: "STRING", description: "Kết quả soát từng dòng: bước sai hoặc thiếu đầu tiên và kết quả đúng, hoặc 'đúng hết'" };
 const fmt = (x) => String(Math.round(x * 100) / 100).replace(".", ",");
 const snap = (x) => Math.round(x * 4) / 4;
 // Tính điểm từ rubric (không tin con số score AI tự cộng), thêm bảng điểm từng ý vào nhận xét.
@@ -90,16 +90,16 @@ export async function gradeAnswers(env, questions, answers) {
       const out = await gemini(env, {
         system: tutorStyle(subj, thpt ? 12 : 9),
         contents: [{ role: "user", parts }],
-        prefer: GRADER,
-        temperature: 0,
-        ...(thpt ? THPT_THINK : {}),
+        level: "high", // "medium" thỉnh thoảng bỏ qua phần suy nghĩ rồi chấm sai 1–2 câu (đo 24/12/2026)
+        maxTokens: 32768, // gồm cả phần AI suy nghĩ; để thấp thì bài nhiều câu bị cắt giữa chừng rồi phải chấm lại từ đầu
+        hedge: Math.min(18e3, 8500 + 1500 * free.length), timeout: 90e3, // một câu thường xong trong 4–9 giây, 8 câu 8–15 giây
         schema: {
           type: "ARRAY",
           items: {
             type: "OBJECT",
-            properties: { index: { type: "INTEGER" }, rubric: RUBRIC, score: { type: "NUMBER" }, correct: { type: "BOOLEAN" }, feedback: { type: "STRING" } },
-            required: ["index", "rubric", "score", "correct", "feedback"],
-            propertyOrdering: ["index", "rubric", "score", "correct", "feedback"],
+            properties: { index: { type: "INTEGER" }, soat: SOAT, rubric: RUBRIC, score: { type: "NUMBER" }, correct: { type: "BOOLEAN" }, feedback: { type: "STRING" } },
+            required: ["index", "soat", "rubric", "score", "correct", "feedback"],
+            propertyOrdering: ["index", "soat", "rubric", "score", "correct", "feedback"],
           },
         },
       });
@@ -129,8 +129,9 @@ const toPart = (url) => {
   return { inline_data: { mime_type: meta.slice(5, meta.indexOf(";")), data } };
 };
 
-/* "Nộp cả bài": học sinh chụp/tải lên toàn bộ bài làm (nhiều trang). Gemini đọc tất cả các trang,
-   tách phần bài làm của từng câu (chép lại bằng chữ + LaTeX, ghi trang), và nếu score=true thì chấm luôn.
+/* "Nộp cả bài": học sinh chụp/tải lên toàn bộ bài làm (nhiều trang). Làm hai bước, mỗi bước một việc cho chắc:
+   (1) Gemini đọc tất cả các trang, tách và chép lại bài làm của từng câu (chữ + LaTeX, ghi trang);
+   (2) nếu score=true thì chấm trên bài đã chép. Gộp hai việc vào một lần gọi thì AI hay bỏ sót lỗi tính của học sinh.
    Trả về { answers, grading } cùng độ dài với questions. Các câu học sinh đã làm trên web (chọn đáp án / gõ chữ) được giữ nguyên. */
 export async function gradeWhole(env, questions, answers, pages, { score = true } = {}) {
   const subj = subjIn(questions), thpt = thptIn(questions);
@@ -139,7 +140,6 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
     const auto = isAuto(q);
     let s = `\n### index ${i} – Câu ${i + 1}${auto ? KIND[q.type] : ` (tự luận, điểm tối đa ${q.points || 1})`}\nĐề: ${q.question}${q.figureNote ? "\nHình vẽ của đề: " + q.figureNote : ""}`;
     if (auto && q.type !== "tra_loi_ngan") s += `\n${q.type === "dung_sai" ? "Các ý" : "Các lựa chọn"}: ${q.choices.map((c, k) => (q.type === "dung_sai" ? "abcd"[k] + ") " : "ABCD"[k] + ". ") + c).join("   ")}`;
-    if (score && !auto) s += `\nĐáp án tham khảo: ${q.answer || "(không có, hãy tự giải)"}\nLời giải tham khảo: ${q.solution || ""}`;
     return s;
   }).join("\n");
   const prompt =
@@ -150,28 +150,24 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
     "Trong work, MỌI công thức, ký hiệu toán (kể cả BC^2, \\frac, \\widehat, \\cdot, ^\\circ, \\sin; công thức hoá học viết \\ce{...}) phải nằm trong cặp dấu $...$, chữ tiếng Việt để ngoài; " +
     "ví dụ đúng: 'Ta có $BC^2 = AB^2 + AC^2 = 169$, suy ra $BC = 13$ (cm). Vì $\\tan \\widehat{ACB} = \\frac{AB}{AC}$ nên…'; ví dụ SAI (không được viết): 'BC^2 = 169, \\tan \\widehat{ACB} = \\frac{AB}{AC}'. " +
     "choice = câu trắc nghiệm: chữ cái A/B/C/D học sinh chọn; câu đúng/sai: đúng 4 ký tự theo thứ tự ý a, b, c, d, mỗi ký tự là D (học sinh ghi Đúng), S (ghi Sai) hoặc - (bỏ trống), vd DS-D; câu trả lời ngắn: con số học sinh ghi làm đáp số, vd -2,5; câu tự luận hoặc không tìm thấy thì để trống. " +
-    (score
-      ? "Sau đó chấm từng câu tự luận dựa trên đúng phần bài làm đã chép (work).\n" + rulesOf(subj, thpt) + "\n"
-      : "KHÔNG chấm điểm (giáo viên sẽ chấm); để rubric = [], score = 0, correct = false, feedback = ''. ") +
+    "Nếu bài làm có hình vẽ, sơ đồ thì thêm một dòng '[Hình vẽ: mô tả ngắn các điểm, đường, kí hiệu học sinh đã vẽ]'. KHÔNG chấm điểm, không nhận xét. " +
     "Trả về đúng một phần tử cho mỗi index.\n\nĐỀ BÀI:" + list;
   const parts = [...pages.map(toPart), { text: prompt }];
   const out = await gemini(env, {
     system: tutorStyle(subj, thpt ? 12 : 9),
     contents: [{ role: "user", parts }],
-    prefer: score ? GRADER : undefined,
-    temperature: 0,
-    maxTokens: 24576,
-    ...(thpt && score ? THPT_THINK : {}),
+    maxTokens: 32768,
+    hedge: 15e3, timeout: 90e3,
     schema: {
       type: "ARRAY",
       items: {
         type: "OBJECT",
         properties: {
           index: { type: "INTEGER" }, found: { type: "BOOLEAN" }, pages: { type: "ARRAY", items: { type: "INTEGER" } },
-          work: { type: "STRING" }, choice: { type: "STRING" }, rubric: RUBRIC, score: { type: "NUMBER" }, correct: { type: "BOOLEAN" }, feedback: { type: "STRING" },
+          work: { type: "STRING" }, choice: { type: "STRING" },
         },
-        required: ["index", "found", "work", "rubric", "score", "correct", "feedback"],
-        propertyOrdering: ["index", "found", "pages", "work", "choice", "rubric", "score", "correct", "feedback"],
+        required: ["index", "found", "work"],
+        propertyOrdering: ["index", "found", "pages", "work", "choice"],
       },
     },
   });
@@ -188,14 +184,8 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
     }
     return a;
   });
-  const grading = score
-    ? questions.map((q, i) => {
-        const a = newAnswers[i], r = byIdx[i];
-        if (isAuto(q)) return autoGrade(q, a.choice);
-        if (!a.text?.trim() && !a.image) return { score: 0, correct: false, feedback: "Không tìm thấy bài làm câu này trong ảnh." };
-        if (!r) return { score: 0, correct: false, feedback: "AI chưa chấm được câu này. Giáo viên sẽ chấm sau.", pending: true };
-        return { ...fromRubric(r, q.points || 1), correct: !!r.correct, ai: true };
-      })
-    : gradeLocalOnly(questions, newAnswers);
+  if (!score) return { answers: newAnswers, grading: gradeLocalOnly(questions, newAnswers) };
+  const grading = await gradeAnswers(env, questions, newAnswers);
+  newAnswers.forEach((a, i) => { if (!isAuto(questions[i]) && !a.text?.trim() && !a.image) grading[i].feedback = "Không tìm thấy bài làm câu này trong ảnh."; });
   return { answers: newAnswers, grading };
 }
