@@ -1,4 +1,4 @@
-// Xuất PDF môn KHTN từ dữ liệu trên web: 16 đề kèm đáp án, tóm tắt kiến thức và bài tập từng bài mỗi khối.
+// Xuất PDF môn KHTN từ dữ liệu trên web: các đề kèm đáp án, tóm tắt kiến thức và bài tập từng bài mỗi khối.
 // Kết quả: public/tl/khtn/<lớp>/*.pdf, đồng thời cập nhật các dòng "tự soạn" (nguồn w: 1) trong index.json, giữ nguyên dòng khác.
 // Cách chạy: npx wrangler pages dev public --kv DB   rồi   node scripts/khtn_pdf.mjs [http://localhost:8788]
 // (dùng chính hàm md() của web nên công thức in ra giống hệt trên trang)
@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, statSync, existsSync } from "fs
 const require = createRequire(import.meta.url), ROOT = new URL("..", import.meta.url).pathname, BASE = process.argv[2] || "http://localhost:8788";
 const { chromium } = require("playwright");
 const EXAMS = (await import(ROOT + "functions/_data/exams_khtn.js")).default, BANK = (await import(ROOT + "functions/_data/bank_khtn.js")).default;
-const KIND = { gk1: "Đề giữa học kì 1", ck1: "Đề cuối học kì 1", gk2: "Đề giữa học kì 2", ck2: "Đề cuối học kì 2" };
+const KIND = { gk1: "Đề giữa học kì 1", ck1: "Đề cuối học kì 1", gk2: "Đề giữa học kì 2", ck2: "Đề cuối học kì 2", hsg: "Đề học sinh giỏi" };
 const CSS = `
   @page { size: A4; margin: 15mm 15mm 16mm; }
   html, body { background: #fff !important; }
@@ -49,7 +49,7 @@ async function pdf(g, file, title, kind, fn, data) {
 const examHTML = (d) => {
   const pt = (x) => String(x).replace(".", ","), e = d.e;
   const cols = (c) => { const m = Math.max(...c.map((x) => x.replace(/\$|\\ce|[{}\\]/g, "").length)); return m <= 17 ? 4 : m <= 40 ? 2 : 1; };
-  let h = `<div class="hd"><div><small>Dạy Tốt Học Tốt</small><h1>${esc(d.kind)}</h1><div>Khoa học tự nhiên ${e.grade}, sách Kết nối tri thức</div></div><div><div>Thời gian: <b>${e.duration} phút</b></div><div>Tổng: <b>${pt(e.totalPoints)} điểm</b></div></div></div><p class="ten">Họ và tên: ……………………………………………………… Lớp: …………………</p>`;
+  let h = `<div class="hd"><div><small>Dạy Tốt Học Tốt</small><h1>${esc(d.kind)}</h1><div>Khoa học tự nhiên ${e.grade}, sách Kết nối tri thức${d.so ? ". Đề tự soạn" : ""}</div></div><div><div>Thời gian: <b>${e.duration} phút</b></div><div>Tổng: <b>${pt(e.totalPoints)} điểm</b></div></div></div><p class="ten">Họ và tên: ……………………………………………………… Lớp: …………………</p>`;
   for (const s of e.sections) h += `<h2>${esc(s.title)}</h2>` + s.questions.map((q) => `<div class="pq"><div class="md"><b>Câu ${q.num}</b> <span class="sub">(${pt(q.points)} điểm)</span>. ${md(q.stem || "")}</div>${q.choices?.length ? `<div class="ch" style="--c:${cols(q.choices)}">${q.choices.map((c, i) => `<div><b>${"ABCD"[i]}.</b> ${mdi(c)}</div>`).join("")}</div>` : ""}${(q.parts || []).map((p) => `<div class="md" style="padding-left:12pt"><b>${p.label})</b> ${md(p.text)}${p.points ? ` <span class="sub">(${pt(p.points)} điểm)</span>` : ""}</div>`).join("")}</div>`).join("");
   h += `<p style="text-align:center;margin-top:10pt">Hết</p><div class="pb"><h1>Đáp án và hướng dẫn chấm</h1>`;
   for (const s of e.sections) {
@@ -73,7 +73,11 @@ for (const g of [6, 7, 8, 9]) {
   const chs = JSON.parse(readFileSync(`${ROOT}public/kt/khtn/${g}.json`, "utf8"));
   await pdf(g, `kien-thuc-khtn-${g}.pdf`, `Kiến thức cần nhớ KHTN ${g}, tóm tắt từng bài`, "tlk", ktHTML, { g, chs });
   await pdf(g, `bai-tap-khtn-${g}.pdf`, `Bài tập KHTN ${g} theo từng bài, có đáp án và lời giải`, "tl", btHTML, { g, chs, qs: BANK.filter((q) => q.grade === g) });
-  for (const e of EXAMS.filter((x) => x.grade === g)) { const k = e.id.slice(2); await pdf(g, `${k}-khtn-${g}.pdf`, `${KIND[k]} KHTN ${g}, có đáp án và hướng dẫn chấm`, k, examHTML, { e, kind: KIND[k] }); }
+  for (const e of EXAMS.filter((x) => x.grade === g)) {
+    // mã đề: k6ck2 (đề số 1), k6ck2b, k6ck2c (đề số 2, 3), k7hsg1, k7hsg2...
+    const [, k, x] = e.id.match(/^k\d(gk1|ck1|gk2|ck2|hsg)(\w?)$/), so = k === "hsg" ? +x : x ? "abc".indexOf(x) + 1 : 0, kind = KIND[k] + (so ? `, đề số ${so}` : "");
+    await pdf(g, `${k}${so ? `-de-${so}` : ""}-khtn-${g}.pdf`, `${KIND[k]} KHTN ${g}${so ? `, đề số ${so} (tự soạn)` : ""}, có đáp án và hướng dẫn chấm`, k === "hsg" ? "hsgs" : k, examHTML, { e, kind, so });
+  }
   const f = `${ROOT}public/tl/khtn/${g}/index.json`, old = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).filter((x) => !x.w) : [];
   writeFileSync(f, "[\n" + [...made[g], ...old].map((x) => JSON.stringify(x)).join(",\n") + "\n]\n");
   console.log(`Lớp ${g}: ${made[g].map((x) => `${x.f.split("/").pop()} ${x.n} trang ${x.s} MB`).join("; ")}`);
