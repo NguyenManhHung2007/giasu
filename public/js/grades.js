@@ -34,6 +34,18 @@ function curGrade() {
 }
 function setGrade(g) { localStorage.setItem("grade", g); }
 
+// ---------- Đếm ngược ngày thi ----------
+// Bộ GD&ĐT dự kiến thi tốt nghiệp THPT ngày 11–12/6 hằng năm, năm 2027 cũng vậy. Có lịch chính thức khác thì sửa ở đây.
+const EXAM_DAY = { 12: { name: "Thi tốt nghiệp THPT", m: 6, d: 11, n: 2 } };
+function examDay(g, now = Date.now()) {
+  const x = EXAM_DAY[g];
+  if (!x) return null;
+  const vn = new Date(now + 7 * 3600e3), today = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate()); // ngày theo giờ Việt Nam
+  let y = vn.getUTCFullYear();
+  if (today > Date.UTC(y, x.m - 1, x.d + x.n - 1)) y++;
+  return { left: Math.max(0, Math.round((Date.UTC(y, x.m - 1, x.d) - today) / 864e5)), name: x.name, days: `${x.d}–${x.d + x.n - 1}/${x.m}/${y}` };
+}
+
 // ---------- Thư viện đề thi và tài liệu (file PDF lưu ngay trên web) ----------
 // Danh mục mỗi khối ở /tl/<lớp>/index.json (Toán) và /tl/khtn/<lớp>/index.json, mỗi dòng: g lớp, k loại, r vùng (hcm/hn/tinh/all), p tỉnh, y năm học bắt đầu (0 = không rõ), t tên, f đường dẫn, n số trang, s MB.
 const REGIONS = [["hcm", "TP.HCM"], ["hn", "Hà Nội"], ["tinh", "Tỉnh khác"], ["tl", "Tài liệu"]];

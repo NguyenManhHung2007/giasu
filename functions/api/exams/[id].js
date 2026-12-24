@@ -5,6 +5,7 @@ import { EXAMS } from "../../_data/all.js";
 import { subjOf } from "../../_grades.js";
 import { isAuto, normAns, autoGrade } from "../../_qtype.js";
 import { isMix, mixExam, mixIds } from "../../_mix.js";
+import { noteAll, slotId } from "../../_wrong.js";
 
 const hide = (e) => ({ ...e, sections: e.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, solution, parts, solFigure, ...q }) => ({ ...q, parts: parts.map(({ answer, solution, ...p }) => p) })) })) });
 // Các ô chấm điểm: mỗi ý (hoặc cả câu nếu không có ý) là một ô, khoá "s.q" hoặc "s.q.p"
@@ -51,14 +52,16 @@ async function aiGrade(env, e, S, answers, pages, score = true) {
   });
   return out;
 }
+const noteWrong = (st, e, att) => noteAll(st, slots(e).map((s) => ({ id: slotId(e, s), s: subjOf(e), q: s.q, ans: att.answers[s.key] })));
 async function finish(env, sid, e, att) {
   const atts = await getJSON(env, `examatt:${sid}`, []);
   await putJSON(env, `examatt:${sid}`, atts.some((a) => a.id === att.id) ? atts.map((a) => (a.id === att.id ? att : a)) : [att, ...atts].slice(0, 60));
   if (att.status !== "done" || att.xpGiven) return { xp: 0, newBadges: [] };
   att.xpGiven = true;
-  await putJSON(env, `examatt:${sid}`, (await getJSON(env, `examatt:${sid}`, [])).map((a) => (a.id === att.id ? att : a)));
   const xp = Math.round(30 + (att.score / att.total) * 70);
   const st = await addXP(env, sid, xp, `Luyện đề: ${e.title}`);
+  att.noted = noteWrong(st, e, att); // câu chấm tự động làm sai: ghi vào sổ lỗi sai
+  await putJSON(env, `examatt:${sid}`, (await getJSON(env, `examatt:${sid}`, [])).map((a) => (a.id === att.id ? att : a)));
   st.exams = (st.exams || 0) + 1;
   if (att.score >= att.total) st.perfect = true;
   const newBadges = awardBadges(st);
@@ -218,10 +221,11 @@ export async function onRequestPost({ request, env, params }) {
     att.finishedAt = Date.now();
     let newBadges = [], xp = 0;
     if (sess.role === "student") {
-      const atts = await getJSON(env, `examatt:${sess.id}`, []);
-      await putJSON(env, `examatt:${sess.id}`, atts.map((a) => (a.id === att.id ? att : a)));
       xp = Math.round(30 + (att.score / att.total) * 70);
       const st = await addXP(env, sess.id, xp, `Luyện đề: ${e.title}`);
+      att.noted = noteWrong(st, e, att);
+      const atts = await getJSON(env, `examatt:${sess.id}`, []);
+      await putJSON(env, `examatt:${sess.id}`, atts.map((a) => (a.id === att.id ? att : a)));
       st.exams = (st.exams || 0) + 1;
       if (att.score >= att.total) st.perfect = true;
       newBadges = awardBadges(st);

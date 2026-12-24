@@ -1,6 +1,8 @@
 import { json, bad, readBody, getJSON, putJSON, getSession, addXP, awardBadges } from "../_lib.js";
 import { allQuestions } from "./bank.js";
 import { gradeAnswers } from "../_grade.js";
+import { subjOf } from "../_grades.js";
+import { noteAnswer, examQuestion } from "../_wrong.js";
 
 // Học sinh (hoặc GV thử) nộp 1 câu luyện tập → chấm + nhận XP
 export async function onRequestPost({ request, env }) {
@@ -10,6 +12,8 @@ export async function onRequestPost({ request, env }) {
   let q = (await allQuestions(env)).find((x) => x.id === b.qid);
   // Bài do Gemini vừa tạo (chưa lưu vào kho) được gửi kèm nguyên câu hỏi
   if (!q && b.q && String(b.q.id || "").startsWith("g_")) q = { ...b.q, difficulty: Math.min(3, +b.q.difficulty || 1) };
+  // Câu lẻ của đề gõ sẵn: chỉ mở khi câu đó nằm trong sổ lỗi sai của em (để không lộ đáp án đề chưa làm)
+  if (!q && sess.role === "student" && String(b.qid).startsWith("x:") && (await getJSON(env, `stats:${sess.id}`, {})).wrong?.some((w) => w.id === b.qid)) q = examQuestion(b.qid);
   if (!q) return bad("Không tìm thấy câu hỏi.", 404);
   const [r] = await gradeAnswers(env, [q], [{ text: b.text, choice: b.choice, image: b.image }]);
   let stats = null, newBadges = [];
@@ -19,8 +23,11 @@ export async function onRequestPost({ request, env }) {
     stats.practiced++;
     if (r.correct) stats.correct++;
     stats.topics = stats.topics || {};
-    const t = (stats.topics[q.topic] ||= { n: 0, c: 0 });
-    t.n++; if (r.correct) t.c++;
+    if (q.topic) {
+      const t = (stats.topics[q.topic] ||= { n: 0, c: 0 });
+      t.n++; if (r.correct) t.c++;
+    }
+    if (!String(q.id).startsWith("g_")) r.book = noteAnswer(stats, q.id, subjOf(q), r.correct); // câu AI vừa soạn, chưa lưu vào kho thì không ghi sổ
     newBadges = awardBadges(stats);
     await putJSON(env, `stats:${sess.id}`, stats);
     r.xp = gained;
