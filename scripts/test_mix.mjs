@@ -6,7 +6,7 @@ const by = new Map(BANK.map((q) => [q.id, q])); let bad = 0; const no = (...a) =
 for (const k of Object.keys(MIXES)) {
   const all = new Set();
   for (let i = 0; i < 60; i++) {
-    const id = `mix-${k}-t${(i * 7919).toString(36).padStart(4, "0")}`, e = mixExam(id), n = e.sections.map((s) => s.questions.length);
+    const id = `mix-${k}-2t${(i * 7919).toString(36).padStart(5, "0")}`, e = mixExam(id), n = e.sections.map((s) => s.questions.length);
     if (!isMix(id)) no(id, "mã không hợp lệ");
     if (n.join() !== "12,4,6" || e.totalPoints !== 10) no(id, n, e.totalPoints);
     const ids = mixIds(id).flat(), t = ids.map((x) => by.get(x).tpl).filter(Boolean);
@@ -17,5 +17,6 @@ for (const k of Object.keys(MIXES)) {
   }
   console.log(`  ${k}: 60 đề dùng ${all.size} câu khác nhau`);
 }
+for (const k of Object.keys(MIXES).filter((k) => !/[cd]$/.test(k))) for (let i = 0; i < 20; i++) if (mixIds(`mix-${k}-t${1e4 + i}`).flat().some((x) => by.get(x).v > 1)) no(k, "đề mã cũ dùng câu đợt mới");
 if (isMix("mix-xx-abcd") || isMix("mix-tn-") || isMix("dp1")) no("nhận mã sai");
 console.log(bad ? `${bad} lỗi` : "Không có lỗi"); process.exit(bad ? 1 : 0);

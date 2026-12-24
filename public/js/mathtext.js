@@ -179,7 +179,7 @@
   function fixTex(s) {
     s = String(s ?? "")
       .replace(/\x08/g, "\\b").replace(/\x0c/g, "\\f").replace(/\r(?=[a-zA-Z])/g, "\\r").replace(/\t(?=[a-zA-Z])/g, "\\t")
-      .replace(new RegExp("\\\\\\\\(?=(" + TEXCMD + ")(?![a-zA-Z]))", "g"), "\\")
+      .replace(new RegExp("\\\\+(?=(" + TEXCMD + ")(?![a-zA-Z]))", "g"), (m) => (m.length % 2 ? m : m.slice(1)))
       .replace(/\\n(?!(Rightarrow|Leftarrow|Leftrightarrow))(?=\*\*|\s|$|\$|[A-ZĐ0-9(\-]|[a-h]\))/g, "\n");
     if (!s.includes("$") && !/\\\(|\\\[/.test(s) && /\\[a-zA-Z]+|\^\{|_\{/.test(s) && !VN.test(s) && !/\n/.test(s.trim())) return "$" + mend(s) + "$";
     return autoWrap(s);

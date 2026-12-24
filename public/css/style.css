@@ -837,11 +837,11 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
 }
 
 /* Tạo đề mới theo cấu trúc thi (Toán cấp 3) */
-.mixcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 24px; align-items: center; }
+.mixcard { display: grid; gap: 14px; }
 .mixcard h2 { margin: 0 0 4px; }
 .mixcard p { margin: 0; }
 .mixcard .row > * { flex: 0 0 auto; min-width: 0; }
-@media (max-width: 760px) { .mixcard { grid-template-columns: minmax(0, 1fr); } .mixcard .row > * { flex: 1 1 auto; } }
+@media (max-width: 760px) { .mixcard .row > * { flex: 1 1 auto; } }
 
 /* Mô phỏng Toán cấp 3 (js/thptsims.js): hình không gian xoay được, dải dấu, lưới 1000 ô */
 .plot svg.orbit { cursor: grab; touch-action: pan-y; outline: none; border-radius: 8px; }

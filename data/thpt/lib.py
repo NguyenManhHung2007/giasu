@@ -57,3 +57,7 @@ def tln(topic, diff, q, ans, sol, check=None, fig=None, note=""):
         r = check() if callable(check) else check
         return True if abs(sp.N(r - num(ans), 30)) < sp.Rational(1, 10**9) else f"{r} = {sp.N(r, 8)} khác {ans}"
     _add("tra_loi_ngan", topic, diff, q, [], ans, sol, c if check is not None else None, fig, note)
+def tna(topic, diff, q, choices, key, sol, check=None, fig=None, note=""):
+    """Trắc nghiệm giữ nguyên thứ tự phương án (đề thi thật)"""
+    assert len(set(choices)) == 4 and key in "ABCD", q[:80]
+    _add("trac_nghiem", topic, diff, q, choices, key, sol, check, fig, note)
