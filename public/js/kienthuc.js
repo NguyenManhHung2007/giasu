@@ -38,7 +38,7 @@ async function bindLessons(box, g, q = "") {
 // Trong ứng dụng: #/kienthuc
 async function lessonsPage() {
   const g = curGrade();
-  view().innerHTML = `<div class="top"><div><h1>Kiến thức từng bài KHTN ${g}</h1><div class="top-sub">Đủ các bài theo <a href="${SGK_KHTN[g]}" target="_blank" rel="noopener">SGK Kết nối tri thức</a>, tóm tắt để xem lại trước khi làm bài.</div></div><input type="text" id="ks" placeholder="Tìm bài, khái niệm…" aria-label="Tìm bài" style="max-width:260px"></div><div class="card" id="ktl">${loading()}</div>`;
+  view().innerHTML = `<div class="top"><div><h1>Kiến thức từng bài KHTN ${g}</h1><div class="top-sub">Đủ các bài theo <a href="${SGK_KHTN[g]}" target="_blank" rel="noopener">SGK Kết nối tri thức</a>, tóm tắt để xem lại trước khi làm bài.</div></div><input type="text" id="ks" placeholder="Tìm bài, khái niệm…" aria-label="Tìm bài" class="topfind"></div><div class="card" id="ktl">${loading()}</div>`;
   await bindLessons($("#ktl"), g);
   let tm;
   $("#ks").oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => bindLessons($("#ktl"), g, e.target.value), 150); };
