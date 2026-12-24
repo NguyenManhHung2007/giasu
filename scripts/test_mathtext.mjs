@@ -56,6 +56,7 @@ noRaw("thiếu dấu $ đóng", R`Ta có $A = |\sqrt{3} - 2| + 2 = 4.`);
 noRaw("thừa dấu $", R`Cho tam giác ABC có góc \widehat{A} = 30^\circ, AB = 6\text{ cm}$. Vẽ tia Bt sao cho \widehat{tBC} = 30^\circ.`, (r) => r.ok.length === 3 && r.ok.every((m) => !M.VN.test(m.replace(/\\text\{[^}]*\}/g, ""))));
 // 5. "\\" và "\n" bị ghi thành chữ
 noRaw("xuống dòng viết thành chữ", R`Ta có $x = 2$.\\Do đó $y = 3$.\nb) Tính tiếp`, (r) => r.fixed.includes("\nDo đó") && r.fixed.includes("\nb) Tính"));
+noRaw("xuống dòng rồi tới lệnh trong hệ", R`$\begin{cases}a>0\\\Delta<0\end{cases}$`, (r) => r.fixed.includes("\\\\\\Delta"));
 // 6. % trong công thức
 noRaw("phần trăm", R`được $60%$ công việc`, (r) => r.ok.includes("60\\%"));
 // 7. Công thức sai cú pháp: không vẽ được thì hiện dạng chữ dễ đọc

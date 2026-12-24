@@ -1,11 +1,18 @@
 // Đề Toán cấp 3 do máy ghép từ kho câu theo đúng khuôn đề tốt nghiệp THPT từ năm 2025: 12 trắc nghiệm, 4 đúng/sai, 6 trả lời ngắn, 90 phút.
 // Mã đề: mix-<loại>-<hạt giống>. Cùng một mã luôn ra cùng một đề; bài đã nộp còn lưu danh sách câu (qids) nên sau này kho thay đổi vẫn xem lại đúng đề đã làm.
+// Hạt giống 7 ký tự trở lên có chữ số đầu là đợt kho câu (vd 2abc123: dùng câu đợt 1 và 2). Thêm câu mới vào kho thì ghi "v" cho câu và tăng số này ở public/js/exams.js, đề đã giao trước đó giữ nguyên.
 import { BANK } from "./_data/all.js";
 import { GRADES } from "./_grades.js";
 
 // ch: {lớp: trọng số từng chương}; đề tốt nghiệp nghiêng về lớp 12 theo tỉ lệ các đề của Bộ
 export const MIXES = {
   tn: { name: "Thi tốt nghiệp THPT", grade: 12, ch: { 12: [5, 2.5, 1.5, 4, 4.5, 3], 11: [0.8, 0.8, 0, 0, 0, 1.2, 2, 0, 0], 10: [0, 0, 0, 0, 0, 0, 0, 0.5, 0.4] } },
+  "12c": { name: "Giữa kì 1 lớp 12", grade: 12, ch: { 12: [4, 2.5] } },
+  "12d": { name: "Giữa kì 2 lớp 12", grade: 12, ch: { 12: [0, 0, 0, 3, 3] } },
+  "11c": { name: "Giữa kì 1 lớp 11", grade: 11, ch: { 11: [3, 3, 1.5] } },
+  "11d": { name: "Giữa kì 2 lớp 11", grade: 11, ch: { 11: [0, 0, 0, 0, 0, 3, 3] } },
+  "10c": { name: "Giữa kì 1 lớp 10", grade: 10, ch: { 10: [2, 2, 2.5] } },
+  "10d": { name: "Giữa kì 2 lớp 10", grade: 10, ch: { 10: [0, 0, 0, 0, 0, 3, 3] } },
   "12a": { name: "Cuối kì 1 lớp 12", grade: 12, ch: { 12: [3, 2, 1.5] } },
   "12b": { name: "Cuối kì 2 lớp 12", grade: 12, ch: { 12: [0, 0, 0, 3, 3, 2] } },
   "11a": { name: "Cuối kì 1 lớp 11", grade: 11, ch: { 11: [2, 2, 1, 1.5, 2] } },
@@ -21,6 +28,7 @@ const PARTS = [
 export const isMix = (id) => /^mix-[a-z0-9]{2,3}-[a-z0-9]{4,10}$/.test(String(id)) && !!MIXES[String(id).split("-")[1]];
 
 const THPT = BANK.filter((q) => (q.grade || 9) >= 10);
+const verOf = (seed) => (seed.length > 6 && +seed[0]) || 1;
 const byId = new Map(THPT.map((q) => [q.id, q]));
 function rng(s) { // mulberry32 với hạt giống băm từ chuỗi
   let h = 1779033703; for (const c of s) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = (h << 13) | (h >>> 19); }
@@ -29,17 +37,17 @@ function rng(s) { // mulberry32 với hạt giống băm từ chuỗi
 const shuffle = (a, r) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // Chọn n câu một dạng: rải đều các chương, không lấy hai câu cùng khuôn (tpl), dễ xếp trước
-function pick(chs, type, n, r, used) {
-  const pools = chs.map(({ topic, grade, w }) => ({ w, got: 0, at: r(), list: shuffle(THPT.filter((q) => q.type === type && q.topic === topic && q.grade === grade && !used.has(q.id)), r) }));
+function pick(chs, type, n, r, used, ver) {
+  const pools = chs.map(({ topic, grade, w }) => ({ w, got: 0, at: r(), list: shuffle(THPT.filter((q) => (q.v || 1) <= ver && q.type === type && q.topic === topic && q.grade === grade && !used.has(q.id)), r) }));
   const out = [];
   while (out.length < n) {
     pools.sort((a, b) => (a.got + a.at) / a.w - (b.got + b.at) / b.w); // chương nào đang thiếu so với trọng số thì lấy trước
     let ok = false;
     for (const p of pools) {
-      const k = p.list.findIndex((q) => !q.tpl || !used.has(q.tpl));
+      const k = p.list.findIndex((q) => (!q.tpl || !used.has(q.tpl)) && (ver < 2 || !used.has(q.question)));
       if (k < 0) continue;
       const q = p.list.splice(k, 1)[0];
-      out.push(q); used.add(q.id); if (q.tpl) used.add(q.tpl); p.got++; ok = true; break;
+      out.push(q); used.add(q.id); used.add(q.question); if (q.tpl) used.add(q.tpl); p.got++; ok = true; break;
     }
     if (!ok) break;
   }
@@ -49,7 +57,7 @@ function pick(chs, type, n, r, used) {
 export function mixIds(id) {
   const [, kind, seed] = id.split("-"), m = MIXES[kind], r = rng(id + seed), used = new Set();
   const chs = Object.entries(m.ch).flatMap(([g, ws]) => ws.map((w, i) => ({ topic: GRADES[g].topics[i], grade: +g, w })).filter((c) => c.w));
-  return PARTS.map(([type, n]) => pick(chs, type, n, r, used).map((q) => q.id));
+  return PARTS.map(([type, n]) => pick(chs, type, n, r, used, verOf(seed)).map((q) => q.id));
 }
 export function mixExam(id, qids) {
   const [, kind, seed] = id.split("-"), m = MIXES[kind];
