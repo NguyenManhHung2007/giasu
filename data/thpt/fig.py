@@ -34,7 +34,7 @@ def bbt(x, d, y, name="y", col=92):
     r1, r2, r3 = 30, 60, 150
     b = f'<rect x="1" y="1" width="{W-2}" height="{r3}" fill="#fff" stroke="{INK}" stroke-width="1.2"/>'
     b += line(1, r1, W - 1, r1) + line(1, r2, W - 1, r2) + line(L, 1, L, r3 + 1)
-    b += text(L / 2, 21, "x") + text(L / 2, 51, name + "′") + text(L / 2, 110, name)
+    b += text(L / 2, 21, "x") + text(L / 2, 51, name.replace("(x)", "") + "′" + ("(x)" if "(x)" in name else "")) + text(L / 2, 110, name)
     for i in range(n): b += text(X[i], 21, x[i])
     inc = [d[2 * i] == "+" for i in range(n - 1)]
     for i in range(n - 1): b += text((X[i] + X[i + 1]) / 2, 51, "+" if inc[i] else "−")
