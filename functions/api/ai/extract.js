@@ -1,4 +1,4 @@
-import { json, bad, readBody, getSession, requireRole, gemini, tutorStyle, BEST_MODELS, THPT_MODELS } from "../../_lib.js";
+import { json, bad, readBody, getSession, requireRole, gemini, tutorStyle, STRONG_MODELS, streamReply, meter } from "../../_lib.js";
 import { gradeOf, subjOf, topicsOf, isTHPT } from "../../_grades.js";
 import { QTYPES, normDS, badAnswer } from "../../_qtype.js";
 
@@ -17,7 +17,8 @@ const toPart = (url) => {
   return { inline_data: { mime_type: meta.slice(5, meta.indexOf(";")), data } };
 };
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   const sess = await getSession(request, env);
   if (!requireRole(sess, "teacher")) return bad("Chỉ giáo viên.", 403);
   const b = await readBody(request);
@@ -50,14 +51,15 @@ export async function onRequestPost({ request, env }) {
     "Nếu các trang chứa nhiều MÃ ĐỀ của cùng một bài kiểm tra (vd Đề A và Đề B, mã đề 101 và 102, nội dung gần giống nhau) thì chỉ lấy mã đề đầu tiên.\n" +
     "Xuống dòng bằng ký tự xuống dòng thật trong chuỗi JSON, không viết chữ \\n. " +
     "Bỏ qua phần không phải câu hỏi (tiêu đề trường, ma trận đề, bảng đặc tả, thông tin học sinh, hướng dẫn chung, số điện thoại, quảng cáo). Giữ đúng thứ tự câu trong đề.";
-  try {
+  const work = async (watch) => {
     const { data: out, model } = await gemini(env, {
       system: tutorStyle(subj, grade),
       contents: [{ role: "user", parts: [...pages.map(toPart), { text: prompt }] }],
-      temperature: 0.2,
-      maxTokens: 32768,
-      prefer: BEST_MODELS, // model mạnh nhất còn lượt đọc đề và tự giải
-      ...(thpt ? { level: "high", maxTokens: 65536, prefer: THPT_MODELS, timeout: 240e3 } : {}), // đề cấp 3 dài và khó: cho nghĩ kĩ
+      maxTokens: 65536,
+      prefer: STRONG_MODELS, // model Lite đọc nhầm hình và nhầm cột trong bảng đáp án nhiều mã đề nên không dùng ở đây
+      level: thpt ? "high" : "medium", // đề cấp 3 dài và khó: cho nghĩ kĩ
+      hedge: 65e3, timeout: 240e3, // model đầu thường xong trong 60 giây; chạy dự phòng sớm hơn chỉ tốn thêm lượt miễn phí
+      ...watch,
       withModel: true,
       schema: {
         type: "ARRAY",
@@ -97,8 +99,12 @@ export async function onRequestPost({ request, env }) {
         source: name ? `${name} – Câu ${i + 1}` : "Tải lên từ file đề",
       };
     });
-    if (!items.length) return bad("AI không tìm thấy câu hỏi nào trong file. Thầy cô thử ảnh rõ hơn nhé.", 422);
-    return json({ items, model });
+    if (!items.length) throw new Error("AI không tìm thấy câu hỏi nào trong file. Thầy cô thử ảnh rõ hơn nhé.");
+    return { items, model };
+  };
+  if (b.stream) return streamReply(ctx, (send) => work(meter(send, "question")));
+  try {
+    return json(await work());
   } catch (e) {
     return bad(e.message, 502);
   }

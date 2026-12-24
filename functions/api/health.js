@@ -15,7 +15,7 @@ export async function onRequestGet({ env }) {
     out.keyLength = k.length;
     out.keyHadSpaces = k !== env.GEMINI_API_KEY || /\s/.test(k);
     try {
-      out.gemini = (await gemini(env, { prompt: "Trả lời đúng một chữ: OK", maxTokens: 10 })).trim().slice(0, 20);
+      out.gemini = (await gemini(env, { prompt: "Trả lời đúng một chữ: OK", maxTokens: 512, level: "low" })).trim().slice(0, 20);
     } catch (e) {
       out.geminiError = e.message.slice(0, 400);
     }
