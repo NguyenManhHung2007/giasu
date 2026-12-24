@@ -155,7 +155,7 @@ Tổng: $\dfrac{${v.a}}{${v.b}} + \dfrac{${v.c}}{${v.d}} = \dfrac{${sn}}{${L}}${
       g.fillStyle = "rgba(99,102,241,.15)"; g.beginPath(); g.moveTo(O.x, O.y); g.arc(O.x, O.y, 80, 0, t, true); g.fill();
       // thước đo góc
       g.strokeStyle = "#cbd5e1"; g.lineWidth = 1; g.beginPath(); g.arc(O.x, O.y, 200, Math.PI, 0); g.stroke();
-      for (let d = 0; d <= 180; d += 10) { const a = (-d * Math.PI) / 180; g.beginPath(); g.moveTo(O.x + 190 * Math.cos(a), O.y + 190 * Math.sin(a)); g.lineTo(O.x + 200 * Math.cos(a), O.y + 200 * Math.sin(a)); g.stroke(); if (d % 30 === 0) label(g, d, O.x + 215 * Math.cos(a) - 10, O.y + 215 * Math.sin(a) + 5, "#94a3b8", 12); }
+      for (let d = 0; d <= 180; d += 10) { const a = (-d * Math.PI) / 180; g.beginPath(); g.moveTo(O.x + 190 * Math.cos(a), O.y + 190 * Math.sin(a)); g.lineTo(O.x + 200 * Math.cos(a), O.y + 200 * Math.sin(a)); g.stroke(); if (d % 30 === 0) label(g, d, O.x + 215 * Math.cos(a) - 10, O.y + 215 * Math.sin(a) + 5, "#475569", 12); }
       g.strokeStyle = "#111827"; g.lineWidth = 3; g.beginPath(); g.moveTo(O.x, O.y); g.lineTo(O.x + r, O.y); g.moveTo(O.x, O.y); g.lineTo(O.x + r * Math.cos(t), O.y + r * Math.sin(t)); g.stroke();
       dot(g, O.x, O.y, "#111", "O"); label(g, "x", O.x + r + 8, O.y + 5); label(g, "y", O.x + r * Math.cos(t) + 8, O.y + r * Math.sin(t));
       if (v.a === 90) { g.strokeStyle = "#c52f29"; g.strokeRect(O.x, O.y - 22, 22, 22); }

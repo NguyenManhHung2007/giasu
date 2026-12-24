@@ -127,7 +127,9 @@
       const r = 40, cx = 309, cy = 116, c = Math.cos((e * Math.PI) / 180), wax = e <= 180, rx = n2(Math.abs(c) * r);
       const side = wax ? 1 : 0, back = c > 0 ? 1 - side : side;
       const lit = `<path d="M${cx} ${cy - r}A${r} ${r} 0 0 ${side} ${cx} ${cy + r}A${rx} ${r} 0 0 ${back} ${cx} ${cy - r}Z" fill="#fff1b8"/>`;
-      const view = rect(244, 0, 130, H, INK) + tx(cx, 40, "Từ Trái Đất nhìn lên", "sm", "middle", "#c8d0dc") + circ(cx, cy, r, "#2b3a5c") + lit + tx(cx, 186, phase(e)[0].toUpperCase() + phase(e).slice(1), "sm", "middle", "#fff") + tx(cx, 206, ((d) => (d <= 10 ? `khoảng mùng ${d}` : `khoảng ngày ${d}`))(Math.max(1, Math.round((e / 360) * 29.5))), "sm", "middle", "#c8d0dc");
+      const d = Math.max(1, Math.round((e / 360) * 29.5)), ten = phase(e)[0].toUpperCase() + phase(e).slice(1);
+      const view = rect(244, 0, 130, H, INK) + circ(cx, cy, r, "#2b3a5c") + lit
+        + `<g class="onk">${tx(cx, 40, "Nhìn từ Trái Đất", "sm", "middle", "#fff") + tx(cx, 188, ten, "sm hl", "middle", "#fff1b8") + tx(cx, 209, d <= 10 ? `khoảng mùng ${d}` : `khoảng ngày ${d}`, "sm", "middle", "#fff")}</g>`;
       return {
         svg: space + view, top: row([`Thấy <b>${phase(e)}</b>`, "fA"]),
         note: `Mặt Trời luôn chiếu sáng một nửa Mặt Trăng. Mặt Trăng quay quanh Trái Đất nên ta thấy phần sáng đó nhiều hay ít khác nhau: ${e === 180 ? "lúc này Mặt Trăng ở phía đối diện Mặt Trời, cả nửa sáng quay về phía ta" : phase(e) === "không trăng" ? "lúc này nửa sáng quay hẳn về phía Mặt Trời, ta không thấy gì" : wax ? "đang tròn dần, phần sáng ở bên phải" : "đang khuyết dần, phần sáng ở bên trái"}. Cả vòng mất khoảng một tháng âm lịch.`,

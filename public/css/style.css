@@ -854,7 +854,11 @@ a.db-cta:hover{border-color:var(--pri)}
   .plot.app .fig:has(.fig-hint) { grid-template-rows: auto auto auto auto 1fr; }
   .plot.app .fig:has(.fig-hint) > svg { grid-row: 1 / 6; }
 }
-.plot svg.orbit text, .plot .pv text.sm { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+/* Viền chữ cho dễ đọc khi đè lên nét vẽ; chữ sáng trên nền tối màu mực thì bọc trong <g class="onk"> để viền cũng tối */
+.plot svg.orbit text, .plot .pv text.sm { paint-order: stroke; stroke: var(--halo, var(--paper)); stroke-width: 3.5px; stroke-linejoin: round; }
+.plot .onk { --halo: var(--ink); }
+.plot .pv .onk text.sm { font-size: 14px; }
+.plot .pv .onk text.hl { font-size: 14.5px; font-weight: 600; }
 .plot-ctrl > .fig-seg + *, .plot-ctrl > * + .fig-seg { margin-top: 8px; }
 .simgrp .btn { white-space: normal; text-align: left; line-height: 1.35; flex: 0 1 auto; max-width: 100%; }
 #fl .btn { white-space: normal; line-height: 1.35; margin-top: 4px; }
