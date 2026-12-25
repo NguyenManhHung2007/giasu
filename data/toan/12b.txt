@@ -1,0 +1,166 @@
+@@ Nguyên hàm và tích phân
+@ 11 | Nguyên hàm
+- $F(x)$ là một **nguyên hàm** của $f(x)$ trên $K$ nếu $F'(x) = f(x)$ với mọi $x \in K$. Họ tất cả các nguyên hàm: $\displaystyle\int f(x)\,dx = F(x) + C$.
+- Nguyên hàm của tổng, hiệu bằng tổng, hiệu các nguyên hàm; hằng số nhân đưa ra ngoài dấu nguyên hàm.
+* Hàm luỹ thừa :: $\displaystyle\int x^\alpha\,dx = \dfrac{x^{\alpha+1}}{\alpha + 1} + C$ ($\alpha \ne -1$); $\ \displaystyle\int\dfrac{1}{x}\,dx = \ln|x| + C$
+* Hàm lượng giác :: $\displaystyle\int\cos x\,dx = \sin x + C$; $\ \displaystyle\int\sin x\,dx = -\cos x + C$; $\ \displaystyle\int\dfrac{dx}{\cos^2 x} = \tan x + C$; $\ \displaystyle\int\dfrac{dx}{\sin^2 x} = -\cot x + C$
+* Hàm mũ :: $\displaystyle\int e^x\,dx = e^x + C$; $\ \displaystyle\int a^x\,dx = \dfrac{a^x}{\ln a} + C$
+& Tìm nguyên hàm
+> Biến đổi tích, thương thành **tổng** các hàm cơ bản rồi mới lấy nguyên hàm.
+: Tìm: a) $\displaystyle\int\left(3x^2 - \dfrac{2}{x} + \sqrt{x}\right)dx$ trên $(0; +\infty)$; b) $\displaystyle\int\dfrac{x^2 + 2x + 3}{x}\,dx$ trên $(0; +\infty)$; c) $\displaystyle\int\sin^2\dfrac{x}{2}\,dx$.
+= a) $x^3 - 2\ln x + \dfrac{2}{3}x\sqrt{x} + C$.
+b) $\displaystyle\int\left(x + 2 + \dfrac{3}{x}\right)dx = \dfrac{x^2}{2} + 2x + 3\ln x + C$.
+c) $\displaystyle\int\dfrac{1 - \cos x}{2}\,dx = \dfrac{x}{2} - \dfrac{\sin x}{2} + C$.
+=? near(diff(x**3-2*log(x)+R(2,3)*x**R(3,2),x).subs(x,2.0)-(12-1+2**0.5),0,1e-9)
+& Tìm nguyên hàm thoả mãn điều kiện
+: Tìm nguyên hàm $F(x)$ của $f(x) = 2x + e^x$ biết $F(0) = 3$.
+= $F(x) = x^2 + e^x + C$. $F(0) = 1 + C = 3$ nên $C = 2$. Vậy $F(x) = x^2 + e^x + 2$.
+& Bài toán vận tốc, quãng đường
+> $v(t) = \displaystyle\int a(t)\,dt$; $s(t) = \displaystyle\int v(t)\,dt$. Dùng điều kiện ban đầu để tìm $C$.
+: Ô tô đang chạy 20 m/s thì phanh, gia tốc $a = -5$ m/s². Sau bao lâu xe dừng, quãng đường phanh dài bao nhiêu?
+= $v(t) = -5t + 20$, $v = 0$ khi $t = 4$ (giây). $s(t) = -2{,}5t^2 + 20t$, $s(4) = 40$ (m).
+=? -2.5*16+80 == 40
+! Quên $+ C$ bị trừ điểm.
+! $\displaystyle\int f \cdot g \ne \int f \cdot \int g$: không có công thức nguyên hàm của tích.
+% Kiểm tra: lấy đạo hàm kết quả, phải ra đúng $f(x)$.
+@ 12 | Tích phân
+- $\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$ với $F$ là một nguyên hàm của $f$ liên tục trên $[a; b]$.
+- Nếu $f(x) \ge 0$ trên $[a; b]$ thì tích phân là **diện tích hình thang cong** giới hạn bởi đồ thị $f$, trục hoành và hai đường $x = a$, $x = b$.
+* Tính chất :: $\displaystyle\int_a^b kf = k\int_a^b f$; $\ \displaystyle\int_a^b(f \pm g) = \int_a^b f \pm \int_a^b g$; $\ \displaystyle\int_a^b f = \int_a^c f + \int_c^b f$
+* Đổi cận, cận bằng nhau :: $\displaystyle\int_b^a f = -\int_a^b f$; $\ \displaystyle\int_a^a f = 0$
+[ hinh_thang_cong | Tích phân là diện tích hình thang cong
+& Tính tích phân
+: Tính: a) $\displaystyle\int_1^2\left(3x^2 - \dfrac{1}{x}\right)dx$; b) $\displaystyle\int_0^{\frac{\pi}{2}}(2\cos x - 1)\,dx$.
+= a) $\left(x^3 - \ln|x|\right)\Big|_1^2 = (8 - \ln 2) - 1 = 7 - \ln 2$.
+b) $\left(2\sin x - x\right)\Big|_0^{\frac{\pi}{2}} = 2 - \dfrac{\pi}{2}$.
+=? eq(tich_phan(3*x**2-1/x,1,2),7-log(2)) and eq(tich_phan(2*cos(x)-1,0,pi/2),2-pi/2)
+& Tích phân có dấu giá trị tuyệt đối
+> Tìm nghiệm của biểu thức trong dấu giá trị tuyệt đối, chia đoạn rồi tính từng phần.
+: Tính $\displaystyle\int_0^3|x - 1|\,dx$.
+= $= \displaystyle\int_0^1(1 - x)\,dx + \int_1^3(x - 1)\,dx = \dfrac{1}{2} + 2 = \dfrac{5}{2}$.
+=? R(1,2)+tich_phan(x-1,1,3) == R(5,2)
+& Dùng tính chất
+: Cho $\displaystyle\int_0^2 f(x)\,dx = 3$, $\displaystyle\int_0^5 f(x)\,dx = 10$. Tính $\displaystyle\int_2^5[2f(x) + 1]\,dx$.
+= $\displaystyle\int_2^5 f = 10 - 3 = 7$. Kết quả: $2 \cdot 7 + (5 - 2) = 17$.
+=? 2*7+3 == 17
+^ riemann12
+! $F(b) - F(a)$: lấy cận **trên** trừ cận **dưới**. Nhớ đặt ngoặc khi $F(a)$ có nhiều số hạng.
+% Bấm máy tích phân để kiểm tra; với hàm lượng giác phải chuyển máy sang radian (R).
+@ 13 | Ứng dụng hình học của tích phân
+* Diện tích giới hạn bởi $y = f(x)$, trục hoành, $x = a$, $x = b$ :: $S = \displaystyle\int_a^b|f(x)|\,dx$
+* Diện tích giới hạn bởi hai đồ thị $f$, $g$ và $x = a$, $x = b$ :: $S = \displaystyle\int_a^b|f(x) - g(x)|\,dx$
+* Thể tích theo diện tích thiết diện :: $V = \displaystyle\int_a^b S(x)\,dx$
+* Thể tích khối tròn xoay (quay quanh $Ox$) :: $V = \pi\displaystyle\int_a^b f^2(x)\,dx$
+[ dien_tich_hai_dt | Hình phẳng giới hạn bởi hai đồ thị
+& Tính diện tích hình phẳng
+> Giải $f(x) = g(x)$ để tìm cận. Trong mỗi khoảng xem đồ thị nào nằm trên để bỏ dấu giá trị tuyệt đối.
+: Tính diện tích hình phẳng giới hạn bởi $y = x^2$ và $y = x + 2$.
+= $x^2 = x + 2$ khi $x = -1$, $x = 2$. Trên $[-1; 2]$: $x + 2 \ge x^2$.
+$S = \displaystyle\int_{-1}^2(x + 2 - x^2)\,dx = \left(\dfrac{x^2}{2} + 2x - \dfrac{x^3}{3}\right)\Big|_{-1}^2 = \dfrac{10}{3} + \dfrac{7}{6} = \dfrac{9}{2}$.
+=? tich_phan(x+2-x**2,-1,2) == R(9,2)
+& Tính thể tích khối tròn xoay
+: Cho hình phẳng giới hạn bởi $y = \sqrt{x}$, trục hoành, $x = 0$, $x = 4$ quay quanh $Ox$. Tính thể tích.
+= $V = \pi\displaystyle\int_0^4 x\,dx = \pi \cdot \dfrac{x^2}{2}\Big|_0^4 = 8\pi$.
+=? tich_phan(x,0,4) == 8
+^ revolve12
+! Hàm số đổi dấu trong đoạn thì phải **tách đoạn**: $\left|\displaystyle\int f\right|$ khác $\displaystyle\int|f|$.
+! Thể tích khối tròn xoay có $\pi$ và có **bình phương**.
+% Bài toán thực tế (cổng parabol, bình hoa): đặt hệ trục sao cho đỉnh nằm trên $Oy$, viết hàm số, rồi tính tích phân.
+@@ Phương pháp tọa độ trong không gian
+@ 14 | Phương trình mặt phẳng
+- Mặt phẳng xác định khi biết **một điểm** và **một vectơ pháp tuyến** $\overrightarrow{n} \ne \overrightarrow{0}$ (vuông góc với mặt phẳng). Nếu $\overrightarrow{u}$, $\overrightarrow{v}$ không cùng phương, có giá song song hoặc nằm trong $(P)$ thì $\overrightarrow{n} = [\overrightarrow{u}, \overrightarrow{v}]$.
+- $(\alpha)\colon Ax + By + Cz + D = 0$ và $(\beta)\colon A'x + B'y + C'z + D' = 0$: **song song** khi $(A'; B'; C') = k(A; B; C)$ và $D' \ne kD$; **vuông góc** khi $AA' + BB' + CC' = 0$.
+* Phương trình tổng quát qua $M(x_0; y_0; z_0)$ :: $A(x - x_0) + B(y - y_0) + C(z - z_0) = 0$
+* Tích có hướng :: $[\overrightarrow{u}, \overrightarrow{v}] = (y_1z_2 - y_2z_1;\ z_1x_2 - z_2x_1;\ x_1y_2 - x_2y_1)$ với $\overrightarrow{u} = (x_1; y_1; z_1)$, $\overrightarrow{v} = (x_2; y_2; z_2)$
+* Mặt phẳng theo đoạn chắn ($abc \ne 0$) :: $\dfrac{x}{a} + \dfrac{y}{b} + \dfrac{z}{c} = 1$
+* Khoảng cách từ $M(x_0; y_0; z_0)$ đến $(P)$ :: $d(M, (P)) = \dfrac{|Ax_0 + By_0 + Cz_0 + D|}{\sqrt{A^2 + B^2 + C^2}}$
+[ mat_phang_n | Vectơ pháp tuyến vuông góc với mặt phẳng
+& Viết phương trình mặt phẳng
+> Qua ba điểm: $\overrightarrow{n} = [\overrightarrow{AB}, \overrightarrow{AC}]$. Song song với $(Q)$: dùng lại $\overrightarrow{n}_Q$. Vuông góc với đường thẳng $d$: $\overrightarrow{n} = \overrightarrow{u}_d$. Trung trực của $AB$: qua trung điểm, $\overrightarrow{n} = \overrightarrow{AB}$.
+: Viết phương trình mặt phẳng qua $A(1; 0; 0)$, $B(0; 2; 0)$, $C(1; 1; 2)$ và tính khoảng cách từ gốc $O$ đến mặt phẳng đó.
+= $\overrightarrow{AB} = (-1; 2; 0)$, $\overrightarrow{AC} = (0; 1; 2)$. $[\overrightarrow{AB}, \overrightarrow{AC}] = (4; 2; -1)$.
+$4(x - 1) + 2y - z = 0$, tức là $4x + 2y - z - 4 = 0$.
+$d(O, (ABC)) = \dfrac{|-4|}{\sqrt{16 + 4 + 1}} = \dfrac{4}{\sqrt{21}}$.
+=? list(V(-1,2,0).cross(V(0,1,2))) == [4,2,-1] and 2*2-4 == 0 and 4+2-2-4 == 0
+^ plane12, cross12
+! Tính tích có hướng xong nên kiểm tra: tích vô hướng của kết quả với từng vectơ phải bằng 0.
+% Máy fx-580VN X: Menu 5 (Vector), nhập VctA, VctB, bấm VctA × VctB.
+@ 15 | Phương trình đường thẳng trong không gian
+- Đường thẳng xác định khi biết **một điểm** và **một vectơ chỉ phương** $\overrightarrow{u} \ne \overrightarrow{0}$.
+- Vị trí tương đối của $\Delta_1$ (qua $A_1$, $\overrightarrow{u_1}$) và $\Delta_2$ (qua $A_2$, $\overrightarrow{u_2}$): **song song** hoặc trùng nếu $\overrightarrow{u_1}$, $\overrightarrow{u_2}$ cùng phương; **chéo nhau** nếu $\overrightarrow{A_1A_2} \cdot [\overrightarrow{u_1}, \overrightarrow{u_2}] \ne 0$; **cắt nhau** nếu không cùng phương và tích đó bằng 0. **Vuông góc** khi $\overrightarrow{u_1} \cdot \overrightarrow{u_2} = 0$.
+* Phương trình tham số :: $\begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases}$
+* Phương trình chính tắc ($abc \ne 0$) :: $\dfrac{x - x_0}{a} = \dfrac{y - y_0}{b} = \dfrac{z - z_0}{c}$
+& Viết phương trình đường thẳng
+> Qua hai điểm: $\overrightarrow{u} = \overrightarrow{AB}$. Vuông góc với $(P)$: $\overrightarrow{u} = \overrightarrow{n}_P$. Song song với $d$: $\overrightarrow{u} = \overrightarrow{u}_d$. Là giao tuyến của $(P)$, $(Q)$: $\overrightarrow{u} = [\overrightarrow{n}_P, \overrightarrow{n}_Q]$.
+: Viết phương trình đường thẳng qua $A(1; 2; -1)$ và vuông góc với $(P)\colon 2x - y + 3z - 5 = 0$; tìm giao điểm với $(P)$.
+= $\overrightarrow{u} = (2; -1; 3)$: $\begin{cases} x = 1 + 2t \\ y = 2 - t \\ z = -1 + 3t \end{cases}$. Thay vào $(P)$: $2(1 + 2t) - (2 - t) + 3(-1 + 3t) - 5 = 0$, $14t = 8$, $t = \dfrac{4}{7}$.
+Giao điểm $H\left(\dfrac{15}{7}; \dfrac{10}{7}; \dfrac{5}{7}\right)$, cũng là hình chiếu của $A$ trên $(P)$.
+=? eq(2*R(15,7)-R(10,7)+3*R(5,7),5)
+& Xét vị trí tương đối
+: Xét vị trí tương đối của $\Delta_1\colon \dfrac{x - 1}{2} = \dfrac{y}{1} = \dfrac{z + 1}{-1}$ và $\Delta_2\colon \begin{cases} x = 1 + t \\ y = 2 - t \\ z = 3 \end{cases}$.
+= $\overrightarrow{u_1} = (2; 1; -1)$, $\overrightarrow{u_2} = (1; -1; 0)$ không cùng phương. $A_1(1; 0; -1)$, $A_2(1; 2; 3)$, $\overrightarrow{A_1A_2} = (0; 2; 4)$.
+$[\overrightarrow{u_1}, \overrightarrow{u_2}] = (-1; -1; -3)$. Tích vô hướng với $\overrightarrow{A_1A_2}$: $-2 - 12 = -14 \ne 0$. Hai đường thẳng chéo nhau.
+=? list(V(2,1,-1).cross(V(1,-1,0))) == [-1,-1,-3]
+! Khi xét giao điểm của hai đường thẳng dạng tham số, phải dùng **hai chữ tham số khác nhau** ($t$ và $s$).
+! $\dfrac{x + 2}{3}$ nghĩa là đi qua điểm có hoành độ $-2$.
+@ 16 | Công thức tính góc trong không gian
+* Góc giữa hai đường thẳng :: $\cos(\Delta, \Delta') = \dfrac{|\overrightarrow{u} \cdot \overrightarrow{u'}|}{|\overrightarrow{u}| \cdot |\overrightarrow{u'}|}$
+* Góc giữa đường thẳng và mặt phẳng :: $\sin(\Delta, (P)) = \dfrac{|\overrightarrow{u} \cdot \overrightarrow{n}|}{|\overrightarrow{u}| \cdot |\overrightarrow{n}|}$
+* Góc giữa hai mặt phẳng :: $\cos((P), (Q)) = \dfrac{|\overrightarrow{n} \cdot \overrightarrow{n'}|}{|\overrightarrow{n}| \cdot |\overrightarrow{n'}|}$
+- Các góc này đều từ $0^\circ$ đến $90^\circ$ nên luôn có giá trị tuyệt đối trên tử.
+& Tính góc
+: Cho $\Delta$ có $\overrightarrow{u} = (1; 2; 2)$ và $(P)\colon x - y + z = 0$, $(Oxy)$. Tính góc giữa $\Delta$ và $(P)$; giữa $(P)$ và $(Oxy)$ (làm tròn đến hàng phần mười của độ).
+= $\sin(\Delta, (P)) = \dfrac{|1 - 2 + 2|}{3\sqrt{3}} = \dfrac{1}{3\sqrt{3}}$, góc khoảng $11{,}1^\circ$.
+$(Oxy)$ có $\overrightarrow{k} = (0; 0; 1)$: $\cos = \dfrac{1}{\sqrt{3}}$, góc khoảng $54{,}7^\circ$.
+=? near(arcdo(asin(1/(3*sqrt(3)))),11.1,0.05) and near(arcdo(acos(1/sqrt(3))),54.7,0.05)
+! Đường thẳng với mặt phẳng dùng **sin**; hai góc còn lại dùng **cos**.
+@ 17 | Phương trình mặt cầu
+- Phương trình $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ là phương trình mặt cầu khi $a^2 + b^2 + c^2 - d > 0$.
+- Vị trí với mặt phẳng: $d(I, (P)) > R$ không cắt; $= R$ tiếp xúc; $< R$ cắt theo đường tròn bán kính $r = \sqrt{R^2 - d^2}$.
+* Mặt cầu tâm $I(a; b; c)$, bán kính $R$ :: $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$
+* Từ dạng khai triển :: $I(a; b; c)$, $R = \sqrt{a^2 + b^2 + c^2 - d}$
+[ mat_cau_cat | Mặt phẳng cắt mặt cầu theo một đường tròn: r² = R² − d²
+& Tìm tâm, bán kính; viết phương trình
+: a) Tìm tâm, bán kính của $x^2 + y^2 + z^2 - 2x + 4y - 6z + 5 = 0$. b) Viết phương trình mặt cầu đường kính $AB$ với $A(1; 2; 3)$, $B(3; -2; 5)$.
+= a) $I(1; -2; 3)$, $R = \sqrt{1 + 4 + 9 - 5} = 3$.
+b) Tâm là trung điểm $I(2; 0; 4)$, $R^2 = IA^2 = 1 + 4 + 1 = 6$: $(x - 2)^2 + y^2 + (z - 4)^2 = 6$.
+=? 1+4+9-5 == 9 and (1-2)**2+4+(3-4)**2 == 6
+& Bài toán thực tế: vùng phủ sóng
+> Vùng phủ sóng bán kính $R$ là hình cầu; điểm $M$ nằm trong vùng khi $IM \le R$.
+: Trạm phát sóng đặt tại $I(2; 3; 1)$ (đơn vị km), phủ sóng bán kính 4 km. Người dùng ở $M(5; 1; 0)$ có bắt được sóng không?
+= $IM = \sqrt{9 + 4 + 1} = \sqrt{14} \approx 3{,}74 < 4$. Bắt được sóng.
+=? near(sqrt(14),3.74,0.005)
+^ sphere12
+! Toạ độ tâm **đổi dấu** so với số trong ngoặc: $(y + 2)^2$ cho $b = -2$.
+@@ Xác suất có điều kiện
+@ 18 | Xác suất có điều kiện
+- $P(A \mid B)$ là xác suất của $A$ **khi biết $B$ đã xảy ra**. Biết $B$ xảy ra nghĩa là không gian mẫu thu lại chỉ còn $B$.
+- $A$, $B$ độc lập khi và chỉ khi $P(A \mid B) = P(A)$ (với $P(B) > 0$).
+* Định nghĩa ($P(B) > 0$) :: $P(A \mid B) = \dfrac{P(AB)}{P(B)} = \dfrac{n(AB)}{n(B)}$
+* Công thức nhân :: $P(AB) = P(B) \cdot P(A \mid B) = P(A) \cdot P(B \mid A)$
+* Biến cố đối :: $P(\overline{A} \mid B) = 1 - P(A \mid B)$
+& Tính xác suất có điều kiện
+> Xác định rõ đâu là điều **đã biết** (đứng sau dấu gạch đứng). Có bảng số liệu: chỉ nhìn vào hàng hoặc cột ứng với điều đã biết.
+: Lớp có 40 học sinh: 24 nữ, trong đó 15 bạn đeo kính; 16 nam, trong đó 9 bạn đeo kính. Chọn ngẫu nhiên một bạn. Tính xác suất bạn đó là nữ, biết rằng bạn đó đeo kính.
+= Có $15 + 9 = 24$ bạn đeo kính, trong đó 15 nữ. $P(\text{nữ} \mid \text{kính}) = \dfrac{15}{24} = \dfrac{5}{8}$.
+=? R(15,24) == R(5,8)
+& Lấy lần lượt không trả lại
+: Hộp có 6 bi đỏ, 4 bi xanh. Lấy lần lượt hai bi không trả lại. Tính xác suất cả hai bi đỏ.
+= $P = \dfrac{6}{10} \cdot \dfrac{5}{9} = \dfrac{1}{3}$.
+=? R(6,10)*R(5,9) == R(1,3)
+! $P(A \mid B)$ khác $P(B \mid A)$ và khác $P(AB)$. "Biết rằng", "nếu", "trong số" là dấu hiệu của xác suất có điều kiện.
+@ 19 | Công thức xác suất toàn phần và công thức Bayes
+- **Toàn phần**: tính $P(A)$ khi $A$ có thể xảy ra theo hai con đường $B$ và $\overline{B}$. **Bayes**: đã biết $A$ xảy ra, tính lại xác suất của "nguyên nhân" $B$.
+* Công thức xác suất toàn phần :: $P(A) = P(B) \cdot P(A \mid B) + P(\overline{B}) \cdot P(A \mid \overline{B})$
+* Công thức Bayes ($P(A) > 0$) :: $P(B \mid A) = \dfrac{P(B) \cdot P(A \mid B)}{P(B) \cdot P(A \mid B) + P(\overline{B}) \cdot P(A \mid \overline{B})}$
+[ so_do_cay_bayes | Sơ đồ cây: nhân dọc nhánh, cộng các nhánh dẫn đến A
+& Giải bằng sơ đồ cây
+> Tầng 1: $B$ và $\overline{B}$. Tầng 2: $A$ và $\overline{A}$ với xác suất có điều kiện. Tổng các nhánh xuất phát từ một nút bằng 1.
+: Một bệnh có tỉ lệ người mắc là 1 %. Xét nghiệm cho kết quả dương tính với 95 % người mắc bệnh và 4 % người không mắc bệnh. Một người có kết quả dương tính. Tính xác suất người đó mắc bệnh (làm tròn đến hàng phần nghìn).
+= Gọi $B$: "mắc bệnh", $A$: "dương tính". $P(B) = 0{,}01$, $P(A \mid B) = 0{,}95$, $P(A \mid \overline{B}) = 0{,}04$.
+$P(A) = 0{,}01 \cdot 0{,}95 + 0{,}99 \cdot 0{,}04 = 0{,}0491$.
+$P(B \mid A) = \dfrac{0{,}0095}{0{,}0491} \approx 0{,}193$.
+=? near(0.01*0.95+0.99*0.04,0.0491,1e-9) and near(0.0095/0.0491,0.193,0.0005)
+^ bayes12
+! Kết quả xét nghiệm dương tính 95 % **không** có nghĩa xác suất mắc bệnh là 95 %: đó là $P(A \mid B)$ chứ không phải $P(B \mid A)$.
+% Cách kiểm tra: tưởng tượng 10 000 người, tính số người ở từng nhánh (100 mắc bệnh, 95 dương tính; 9 900 không mắc, 396 dương tính) rồi lập tỉ số $\dfrac{95}{95 + 396}$.

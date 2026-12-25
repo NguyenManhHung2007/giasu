@@ -1,0 +1,245 @@
+@@ Hàm số mũ và hàm số lôgarit
+@ 18 | Lũy thừa với số mũ thực
+- $a^0 = 1$, $a^{-n} = \dfrac{1}{a^n}$ với $a \ne 0$. Số mũ hữu tỉ: $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ với $a > 0$, $m \in \mathbb{Z}$, $n \in \mathbb{N}^*$.
+- Số mũ nguyên âm hoặc 0: cơ số khác 0. Số mũ hữu tỉ không nguyên, số mũ thực: cơ số phải **dương**.
+- $\sqrt[n]{a^n} = |a|$ khi $n$ chẵn, $= a$ khi $n$ lẻ.
+* Tính chất ($a, b > 0$) :: $a^m \cdot a^n = a^{m+n}$; $\ \dfrac{a^m}{a^n} = a^{m-n}$; $\ (a^m)^n = a^{mn}$; $\ (ab)^m = a^mb^m$; $\ \left(\dfrac{a}{b}\right)^m = \dfrac{a^m}{b^m}$
+* So sánh :: $a > 1$: $a^m > a^n \Leftrightarrow m > n$; $\ 0 < a < 1$: $a^m > a^n \Leftrightarrow m < n$
+* Lãi kép :: $A = P(1 + r)^N$ ($r$ là lãi suất một kì, $N$ là số kì)
+& Rút gọn biểu thức luỹ thừa
+> Đổi hết căn thành luỹ thừa số mũ hữu tỉ rồi cộng, trừ số mũ.
+: Rút gọn $A = \dfrac{a^{\frac{4}{3}} \cdot \sqrt[3]{a^2}}{a \cdot \sqrt{a}}$ với $a > 0$.
+= $A = \dfrac{a^{\frac{4}{3} + \frac{2}{3}}}{a^{1 + \frac{1}{2}}} = \dfrac{a^2}{a^{\frac{3}{2}}} = a^{\frac{1}{2}} = \sqrt{a}$.
+=? R(4,3)+R(2,3)-R(3,2) == R(1,2)
+& Bài toán lãi kép
+: Gửi 200 triệu đồng, kì hạn 6 tháng, lãi suất 5 % một năm, lãi nhập vốn. Sau 3 năm nhận được bao nhiêu triệu đồng (làm tròn đến hàng phần trăm)?
+= Mỗi kì lãi suất $\dfrac{5\,\%}{2} = 2{,}5\,\%$, có $3 \cdot 2 = 6$ kì. $A = 200 \cdot (1 + 0{,}025)^6 \approx 231{,}94$ (triệu đồng).
+=? near(200*1.025**6,231.94,0.005)
+! Cơ số nằm giữa 0 và 1 thì so sánh **ngược chiều** số mũ: $0{,}5^3 < 0{,}5^2$.
+@ 19 | Lôgarit
+- $\log_a b = c \Leftrightarrow a^c = b$ với $a > 0$, $a \ne 1$, $b > 0$. Lôgarit thập phân $\log b = \log_{10} b$, lôgarit tự nhiên $\ln b = \log_e b$.
+* Giá trị cơ bản :: $\log_a 1 = 0$; $\ \log_a a = 1$; $\ a^{\log_a b} = b$; $\ \log_a a^c = c$
+* Lôgarit của tích, thương, luỹ thừa :: $\log_a(MN) = \log_a M + \log_a N$; $\ \log_a\dfrac{M}{N} = \log_a M - \log_a N$; $\ \log_a M^\alpha = \alpha\log_a M$
+* Đổi cơ số :: $\log_a M = \dfrac{\log_b M}{\log_b a}$; $\ \log_a b = \dfrac{1}{\log_b a}$; $\ \log_{a^\alpha} M = \dfrac{1}{\alpha}\log_a M$
+& Tính giá trị biểu thức
+: Tính: a) $\log_2 12 - \log_2 3$; b) $\log_8 32$; c) $9^{\log_3 5}$.
+= a) $\log_2\dfrac{12}{3} = \log_2 4 = 2$. b) $\log_{2^3} 2^5 = \dfrac{5}{3}$. c) $\left(3^{\log_3 5}\right)^2 = 25$.
+=? near(log(32)/log(8),5/3,1e-9)
+& Biểu diễn lôgarit theo lôgarit khác
+> Đổi về cùng một cơ số, phân tích số ra thừa số nguyên tố.
+: Cho $\log_2 3 = a$, $\log_2 5 = b$. Tính $\log_6 45$ theo $a$, $b$.
+= $\log_6 45 = \dfrac{\log_2(3^2 \cdot 5)}{\log_2(2 \cdot 3)} = \dfrac{2a + b}{1 + a}$.
+=? near(log(45)/log(6)-(2*log(3)/log(2)+log(5)/log(2))/(1+log(3)/log(2)),0,1e-9)
+& Bài toán thực tế: độ pH, mức cường độ âm, độ Richter
+: Độ pH của dung dịch là $\text{pH} = -\log[\text{H}^+]$. Tính pH của dung dịch có $[\text{H}^+] = 2{,}5 \cdot 10^{-4}$ (làm tròn đến hàng phần mười).
+= $\text{pH} = -\log(2{,}5 \cdot 10^{-4}) \approx 3{,}6$.
+=? near(-log(2.5e-4)/log(10),3.6,0.05)
+! $\log_a(M + N) \ne \log_a M + \log_a N$. Chỉ có công thức cho tích và thương.
+! $\log_a M^2 = 2\log_a|M|$: khi $M$ có thể âm thì phải có dấu giá trị tuyệt đối.
+@ 20 | Hàm số mũ và hàm số lôgarit
+- **Hàm số mũ** $y = a^x$ ($a > 0$, $a \ne 1$): tập xác định $\mathbb{R}$, tập giá trị $(0; +\infty)$, đồ thị luôn nằm phía trên $Ox$, đi qua $(0; 1)$ và $(1; a)$.
+- **Hàm số lôgarit** $y = \log_a x$: tập xác định $(0; +\infty)$, tập giá trị $\mathbb{R}$, đồ thị nằm bên phải $Oy$, đi qua $(1; 0)$ và $(a; 1)$.
+- Cả hai: $a > 1$ thì **đồng biến**, $0 < a < 1$ thì **nghịch biến** trên tập xác định.
+[ mu_loga | Đồ thị y = 2ˣ và y = log₂x đối xứng qua đường thẳng y = x
+& Tìm tập xác định của hàm số lôgarit
+> Biểu thức trong lôgarit phải **dương**.
+: Tìm tập xác định của $y = \log_2(x^2 - 3x)$ và $y = \ln(4 - 2x)$.
+= $x^2 - 3x > 0$ khi $x < 0$ hoặc $x > 3$. $D = (-\infty; 0) \cup (3; +\infty)$.
+$4 - 2x > 0$ khi $x < 2$. $D = (-\infty; 2)$.
+=? nghiem(x**2-3*x>0,Union(Interval.open(-oo,0),Interval.open(3,oo)))
+& So sánh nhờ tính đơn điệu
+: So sánh $\log_{0{,}5} 3$ và $\log_{0{,}5} 5$; $1{,}2^{0{,}7}$ và $1{,}2^{0{,}9}$.
+= $0 < 0{,}5 < 1$ nên hàm $\log_{0{,}5} x$ nghịch biến: $\log_{0{,}5} 3 > \log_{0{,}5} 5$.
+$1{,}2 > 1$ nên hàm $1{,}2^x$ đồng biến: $1{,}2^{0{,}7} < 1{,}2^{0{,}9}$.
+^ explog11
+! Hàm mũ luôn **dương**; phương trình $2^x = -3$ vô nghiệm.
+@ 21 | Phương trình, bất phương trình mũ và lôgarit
+- $a^x = b$: có nghiệm $x = \log_a b$ khi $b > 0$, vô nghiệm khi $b \le 0$. $\log_a x = b$ có nghiệm $x = a^b$.
+* Cùng cơ số :: $a^{u} = a^{v} \Leftrightarrow u = v$; $\ \log_a u = \log_a v \Leftrightarrow u = v$ với $u > 0$ (hoặc $v > 0$)
+* Bất phương trình mũ :: $a > 1$: $a^u > a^v \Leftrightarrow u > v$; $\ 0 < a < 1$: $a^u > a^v \Leftrightarrow u < v$
+* Bất phương trình lôgarit :: $a > 1$: $\log_a u > \log_a v \Leftrightarrow u > v > 0$; $\ 0 < a < 1$: $\log_a u > \log_a v \Leftrightarrow 0 < u < v$
+& Giải phương trình mũ
+> Đưa về cùng cơ số; không được thì lấy lôgarit hai vế hoặc đặt $t = a^x$ ($t > 0$).
+: Giải: a) $3^{2x-1} = 27$; b) $4^x - 6 \cdot 2^x + 8 = 0$.
+= a) $3^{2x-1} = 3^3$ nên $2x - 1 = 3$, $x = 2$.
+b) Đặt $t = 2^x > 0$: $t^2 - 6t + 8 = 0$, $t = 2$ hoặc $t = 4$, suy ra $x = 1$ hoặc $x = 2$.
+=? 4**1-6*2+8 == 0 and 4**2-6*4+8 == 0
+& Giải phương trình lôgarit
+> Đặt **điều kiện** biểu thức trong lôgarit dương, đưa về cùng cơ số, giải rồi đối chiếu.
+: Giải $\log_2 x + \log_2(x - 2) = 3$.
+= Điều kiện: $x > 2$. $\log_2[x(x - 2)] = 3$, $x^2 - 2x - 8 = 0$, $x = 4$ (thoả mãn) hoặc $x = -2$ (loại). Vậy $x = 4$.
+=? nghiem(x**2-2*x-8,[4,-2])
+& Giải bất phương trình
+: Giải: a) $\left(\dfrac{1}{2}\right)^{x+1} > 4$; b) $\log_{0{,}5}(x - 1) \ge -2$.
+= a) $\left(\dfrac{1}{2}\right)^{x+1} > \left(\dfrac{1}{2}\right)^{-2}$ nên $x + 1 < -2$, $x < -3$.
+b) Điều kiện $x > 1$. Cơ số $0{,}5 < 1$ nên $x - 1 \le 0{,}5^{-2} = 4$, $x \le 5$. Nghiệm: $1 < x \le 5$.
+=? near(0.5**(-2),4,1e-9) and near(0.5**(-3+1),4,1e-9)
+! Cơ số nhỏ hơn 1 thì **đổi chiều** bất phương trình.
+! Quên điều kiện của lôgarit: $\log_{0{,}5}(x - 1) \ge -2$ nếu chỉ viết $x \le 5$ là sai.
+@@ Quan hệ vuông góc trong không gian
+@ 22 | Hai đường thẳng vuông góc
+- **Góc giữa hai đường thẳng** $a$, $b$ trong không gian là góc giữa hai đường thẳng $a'$, $b'$ cùng đi qua một điểm và lần lượt song song (hoặc trùng) với $a$, $b$. Góc này từ $0^\circ$ đến $90^\circ$.
+- $a \perp b$ khi góc giữa chúng bằng $90^\circ$. Hai đường thẳng vuông góc có thể cắt nhau hoặc **chéo nhau**.
+- $a \parallel b$ và $c \perp a$ thì $c \perp b$.
+& Tính góc giữa hai đường thẳng chéo nhau
+> Tìm đường thẳng song song với một đường và cắt đường kia, đưa góc vào một tam giác.
+: Hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa $AC$ và $A'D$.
+= $A'D \parallel B'C$ ($A'B'CD$ là hình bình hành) nên góc cần tìm là góc giữa $AC$ và $B'C$. Tam giác $AB'C$ có $AC = B'C = AB'$ (đường chéo các mặt) nên là tam giác đều. Góc bằng $60^\circ$.
+=? eq(acos(abs((V(1,1,0).T*V(0,1,-1))[0])/2),pi/3)
+! Góc giữa hai đường thẳng không bao giờ tù: tính ra $120^\circ$ thì lấy $60^\circ$.
+@ 23 | Đường thẳng vuông góc với mặt phẳng
+- $d \perp (P)$ nếu $d$ vuông góc với **mọi** đường thẳng nằm trong $(P)$.
+- **Dấu hiệu**: $d$ vuông góc với **hai đường thẳng cắt nhau** nằm trong $(P)$ thì $d \perp (P)$.
+- Liên hệ: $a \parallel b$, $a \perp (P)$ thì $b \perp (P)$; hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song; $(P) \parallel (Q)$, $a \perp (P)$ thì $a \perp (Q)$.
+[ chop_vuong | SA ⊥ (ABCD): các góc vuông hay gặp trong hình chóp
+& Chứng minh đường thẳng vuông góc với mặt phẳng
+: Hình chóp $S.ABCD$ có đáy là hình vuông, $SA \perp (ABCD)$. Chứng minh: a) $BC \perp (SAB)$; b) $BD \perp (SAC)$; c) tam giác $SBC$ vuông.
+= a) $BC \perp AB$ ($ABCD$ là hình vuông), $BC \perp SA$ (vì $SA \perp (ABCD)$). $AB$, $SA$ cắt nhau trong $(SAB)$ nên $BC \perp (SAB)$.
+b) $BD \perp AC$ (hai đường chéo hình vuông), $BD \perp SA$. $AC$, $SA$ cắt nhau trong $(SAC)$ nên $BD \perp (SAC)$.
+c) $BC \perp (SAB)$, $SB \subset (SAB)$ nên $BC \perp SB$. Tam giác $SBC$ vuông tại $B$.
+! Phải có **hai đường thẳng cắt nhau**. Vuông góc với một đường thì chưa đủ.
+% Hình chóp có $SA \perp$ đáy: mỗi cặp cạnh vuông góc trong đáy cho thêm một mặt bên là tam giác vuông.
+@ 24 | Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+- **Định lí ba đường vuông góc**: $a \subset (P)$, $b$ không vuông góc với $(P)$, $b'$ là hình chiếu của $b$ trên $(P)$. Khi đó $a \perp b \Leftrightarrow a \perp b'$.
+- **Góc giữa đường thẳng $a$ và mặt phẳng $(P)$** là góc giữa $a$ và **hình chiếu vuông góc** $a'$ của $a$ trên $(P)$; bằng $90^\circ$ nếu $a \perp (P)$.
+& Tính góc giữa đường thẳng và mặt phẳng
+> Tìm giao điểm $A$ của đường thẳng với mặt phẳng. Từ một điểm $S$ trên đường thẳng, hạ $SH \perp (P)$. Góc cần tìm là $\widehat{SAH}$, dùng tan hoặc sin trong tam giác vuông $SHA$.
+: Hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA \perp (ABCD)$, $SA = a\sqrt{6}$. Tính góc giữa $SC$ và $(ABCD)$; góc giữa $SC$ và $(SAB)$.
+= $AC$ là hình chiếu của $SC$ trên $(ABCD)$. $\tan\widehat{SCA} = \dfrac{a\sqrt{6}}{a\sqrt{2}} = \sqrt{3}$ nên góc bằng $60^\circ$.
+$BC \perp (SAB)$ nên $SB$ là hình chiếu của $SC$ trên $(SAB)$. $\tan\widehat{CSB} = \dfrac{BC}{SB} = \dfrac{a}{a\sqrt{7}} = \dfrac{1}{\sqrt{7}}$ nên góc khoảng $20{,}7^\circ$.
+=? eq(sqrt(6)/sqrt(2),sqrt(3)) and near(arcdo(atan(1/sqrt(7))),20.7,0.05)
+^ pyr11
+! Góc phải tính với **hình chiếu**, không phải với một đường thẳng bất kì của mặt phẳng.
+@ 25 | Hai mặt phẳng vuông góc
+- **Góc giữa hai mặt phẳng** là góc giữa hai đường thẳng lần lượt vuông góc với hai mặt phẳng đó. Nếu hai mặt phẳng cắt nhau theo $\Delta$: lấy $O \in \Delta$, kẻ $a \subset (P)$, $b \subset (Q)$ cùng vuông góc với $\Delta$ tại $O$, góc giữa $a$ và $b$ là góc cần tìm.
+- **Dấu hiệu**: $(P)$ chứa một đường thẳng vuông góc với $(Q)$ thì $(P) \perp (Q)$.
+- $(P) \perp (Q)$: đường thẳng nằm trong $(P)$ và vuông góc với **giao tuyến** thì vuông góc với $(Q)$. Hai mặt phẳng cắt nhau cùng vuông góc với $(R)$ thì giao tuyến vuông góc với $(R)$.
+- **Lăng trụ đều**: đáy là đa giác đều, cạnh bên vuông góc với đáy. **Hình chóp đều**: đáy là đa giác đều, các cạnh bên bằng nhau, chân đường cao là tâm của đáy.
+& Tính góc giữa mặt bên và mặt đáy
+> Từ chân đường cao $H$, kẻ $HK$ vuông góc với giao tuyến tại $K$. Góc là $\widehat{SKH}$.
+: Hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $2a$, chiều cao $a\sqrt{3}$. Tính góc giữa $(SCD)$ và $(ABCD)$.
+= Gọi $O$ là tâm đáy, $K$ là trung điểm của $CD$. $OK \perp CD$, $SK \perp CD$ nên góc cần tìm là $\widehat{SKO}$.
+$OK = a$, $\tan\widehat{SKO} = \dfrac{a\sqrt{3}}{a} = \sqrt{3}$. Góc bằng $60^\circ$.
+=? eq(tan(pi/3),sqrt(3))
+& Chứng minh hai mặt phẳng vuông góc
+: Hình chóp $S.ABCD$ có đáy là hình vuông, $SA \perp (ABCD)$. Chứng minh $(SBD) \perp (SAC)$.
+= $BD \perp AC$, $BD \perp SA$ nên $BD \perp (SAC)$. $BD \subset (SBD)$ nên $(SBD) \perp (SAC)$.
+^ pyr11
+! Hai mặt phẳng cùng vuông góc với mặt phẳng thứ ba **chưa chắc** song song, chúng có thể cắt nhau.
+! Đường thẳng nằm trong $(P)$ phải vuông góc với **giao tuyến** mới suy ra vuông góc với $(Q)$.
+@ 26 | Khoảng cách
+- Khoảng cách từ điểm $M$ đến $(P)$ là $MH$ với $H$ là hình chiếu của $M$ trên $(P)$.
+- Đường thẳng song song với mặt phẳng, hai mặt phẳng song song: khoảng cách từ một điểm bất kì của đối tượng này đến đối tượng kia.
+- Hai đường thẳng **chéo nhau** $a$, $b$: độ dài **đoạn vuông góc chung**; bằng khoảng cách từ $a$ đến mặt phẳng chứa $b$ và song song với $a$.
+* Đường cao trong tam giác vuông (hai cạnh góc vuông $x$, $y$) :: $\dfrac{1}{h^2} = \dfrac{1}{x^2} + \dfrac{1}{y^2}$, $\ h = \dfrac{xy}{\sqrt{x^2 + y^2}}$
+* Đổi điểm ($MN$ cắt $(P)$ tại $I$) :: $\dfrac{d(M, (P))}{d(N, (P))} = \dfrac{MI}{NI}$
+* Dùng thể tích :: $d(S, (ABC)) = \dfrac{3V_{S.ABC}}{S_{ABC}}$
+& Tính khoảng cách từ chân đường cao đến mặt bên
+> Từ chân đường cao $A$, kẻ $AK$ vuông góc với giao tuyến của mặt bên và đáy, rồi kẻ $AH \perp SK$. Khoảng cách là $AH$.
+: Hình chóp $S.ABC$ có đáy là tam giác vuông tại $B$, $AB = a$, $SA \perp (ABC)$, $SA = a\sqrt{3}$. Tính $d(A, (SBC))$.
+= $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$. Kẻ $AH \perp SB$ thì $AH \perp BC$, do đó $AH \perp (SBC)$.
+$AH = \dfrac{a \cdot a\sqrt{3}}{\sqrt{a^2 + 3a^2}} = \dfrac{a\sqrt{3}}{2}$.
+=? eq(sqrt(3)/sqrt(1+3),sqrt(3)/2)
+& Tính khoảng cách giữa hai đường thẳng chéo nhau
+: Hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA \perp (ABCD)$, $SA = a$. Tính khoảng cách giữa $AB$ và $SC$.
+= $AB \parallel CD$ nên $AB \parallel (SCD)$, $d(AB, SC) = d(AB, (SCD)) = d(A, (SCD))$.
+$CD \perp (SAD)$. Kẻ $AH \perp SD$ thì $AH \perp (SCD)$. Tam giác $SAD$ vuông cân tại $A$ nên $AH = \dfrac{a\sqrt{2}}{2}$.
+=? eq(1/sqrt(2),sqrt(2)/2)
+^ skew11, pyr11
+! Tính khoảng cách từ $B$ hay $C$ thì nên **đổi về chân đường cao** rồi nhân tỉ số.
+! Hai đường thẳng $AB$, $SC$ chéo nhau thì không có "đoạn nối ngắn nhất" nhìn thấy ngay trên hình, phải qua mặt phẳng song song.
+@ 27 | Thể tích
+* Khối chóp :: $V = \dfrac{1}{3}Bh$ ($B$ là diện tích đáy, $h$ là chiều cao)
+* Khối lăng trụ, khối hộp chữ nhật, khối lập phương :: $V = Bh$; $\ V = abc$; $\ V = a^3$
+* Khối chóp cụt (hai đáy $S$, $S'$) :: $V = \dfrac{1}{3}h\left(S + S' + \sqrt{SS'}\right)$
+* Diện tích hay dùng :: Tam giác đều cạnh $a$: $\dfrac{a^2\sqrt{3}}{4}$; hình thoi: $\dfrac{1}{2}d_1d_2$; tam giác: $\dfrac{1}{2}ab\sin C$
+& Tính thể tích khối chóp, lăng trụ
+> Xác định đáy và **chiều cao vuông góc với đáy**. Chóp đều: chân đường cao là tâm đáy. Mặt bên vuông góc với đáy: chiều cao là đường cao của mặt bên đó.
+: Hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy. Tính thể tích.
+= Gọi $H$ là trung điểm của $AB$, $SH \perp AB$ nên $SH \perp (ABCD)$. $SH = \dfrac{a\sqrt{3}}{2}$.
+$V = \dfrac{1}{3} \cdot a^2 \cdot \dfrac{a\sqrt{3}}{2} = \dfrac{a^3\sqrt{3}}{6}$.
+=? eq(sqrt(3)/2/3,sqrt(3)/6)
+& Tính thể tích khối chóp cụt đều
+: Một chậu hình chóp cụt tứ giác đều có cạnh đáy lớn 40 cm, cạnh đáy nhỏ 30 cm, cao 24 cm. Tính thể tích theo lít.
+= $V = \dfrac{1}{3} \cdot 24 \cdot \left(1\,600 + 900 + \sqrt{1\,600 \cdot 900}\right) = 8 \cdot 3\,700 = 29\,600$ (cm³) $= 29{,}6$ lít.
+=? 8*(1600+900+1200) == 29600
+^ pyr11
+! Quên hệ số $\dfrac{1}{3}$ của khối chóp là lỗi rất hay gặp.
+! Cạnh bên của hình chóp đều **không** phải là chiều cao.
+@@ Các quy tắc tính xác suất
+@ 28 | Biến cố hợp, biến cố giao, biến cố độc lập
+- **Biến cố hợp** $A \cup B$: "$A$ hoặc $B$ xảy ra" (ít nhất một). **Biến cố giao** $AB$: "cả $A$ và $B$ đều xảy ra".
+- $A$, $B$ **độc lập** nếu việc xảy ra hay không xảy ra của biến cố này **không ảnh hưởng** đến xác suất của biến cố kia. Khi đó $A$ và $\overline{B}$, $\overline{A}$ và $B$, $\overline{A}$ và $\overline{B}$ cũng độc lập.
+& Mô tả biến cố
+: Gieo một xúc xắc. $A$: "Số chấm chẵn", $B$: "Số chấm lớn hơn 3". Mô tả $A \cup B$ và $AB$.
+= $A = \{2; 4; 6\}$, $B = \{4; 5; 6\}$. $A \cup B = \{2; 4; 5; 6\}$; $AB = \{4; 6\}$.
+=? {2,4,6}|{4,5,6} == {2,4,5,6} and {2,4,6}&{4,5,6} == {4,6}
+! **Độc lập** khác **xung khắc**: xung khắc là không đồng thời xảy ra, độc lập là không ảnh hưởng xác suất của nhau.
+% Lấy bi có **trả lại**: các lần lấy độc lập. Lấy **không trả lại**: không độc lập.
+@ 29 | Công thức cộng xác suất
+- $A$, $B$ **xung khắc** nếu không đồng thời xảy ra, $A \cap B = \varnothing$. Hai biến cố đối luôn xung khắc.
+* Công thức cộng (xung khắc) :: $P(A \cup B) = P(A) + P(B)$
+* Công thức cộng (tổng quát) :: $P(A \cup B) = P(A) + P(B) - P(AB)$
+& Tính xác suất của biến cố hợp
+: Lớp có 40 học sinh, 24 bạn thích bóng đá, 16 bạn thích cầu lông, 10 bạn thích cả hai. Chọn ngẫu nhiên một bạn. Tính xác suất bạn đó thích ít nhất một môn; không thích môn nào.
+= $P(A \cup B) = \dfrac{24}{40} + \dfrac{16}{40} - \dfrac{10}{40} = \dfrac{30}{40} = \dfrac{3}{4}$. Không thích môn nào: $1 - \dfrac{3}{4} = \dfrac{1}{4}$.
+=? R(24+16-10,40) == R(3,4)
+! Hai biến cố không xung khắc mà quên trừ $P(AB)$ thì xác suất bị tính thừa.
+@ 30 | Công thức nhân xác suất cho hai biến cố độc lập
+* Công thức nhân ($A$, $B$ độc lập) :: $P(AB) = P(A) \cdot P(B)$
+* Không độc lập khi :: $P(AB) \ne P(A) \cdot P(B)$
+& Tính xác suất nhờ công thức nhân
+> Viết biến cố cần tính thành hợp của các trường hợp xung khắc, mỗi trường hợp là giao của các biến cố độc lập. Hoặc dùng biến cố đối.
+: Hai xạ thủ bắn độc lập vào một bia, xác suất trúng lần lượt 0,8 và 0,7. Tính xác suất: a) cả hai trúng; b) đúng một người trúng; c) ít nhất một người trúng.
+= a) $0{,}8 \cdot 0{,}7 = 0{,}56$. b) $0{,}8 \cdot 0{,}3 + 0{,}2 \cdot 0{,}7 = 0{,}38$. c) $1 - 0{,}2 \cdot 0{,}3 = 0{,}94$.
+=? near(0.8*0.3+0.2*0.7,0.38,1e-9) and near(0.56+0.38,0.94,1e-9)
+! Chỉ nhân xác suất khi hai biến cố **độc lập**; phải nêu rõ lí do độc lập.
+% Vẽ sơ đồ cây: nhân dọc theo nhánh, cộng các nhánh thoả mãn.
+@@ Đạo hàm
+@ 31 | Định nghĩa và ý nghĩa của đạo hàm
+- **Đạo hàm tại $x_0$**: $f'(x_0) = \lim\limits_{x \to x_0}\dfrac{f(x) - f(x_0)}{x - x_0}$ (nếu giới hạn hữu hạn).
+- **Ý nghĩa vật lí**: vận tốc tức thời $v(t_0) = s'(t_0)$. **Ý nghĩa hình học**: $f'(x_0)$ là **hệ số góc của tiếp tuyến** tại $M(x_0; f(x_0))$.
+* Phương trình tiếp tuyến tại $M(x_0; y_0)$ :: $y - y_0 = f'(x_0)(x - x_0)$
+[ tiep_tuyen_dt | Tiếp tuyến tại M có hệ số góc f′(x₀)
+& Tính đạo hàm bằng định nghĩa
+: Tính $f'(2)$ với $f(x) = x^2 + 1$ bằng định nghĩa.
+= $f'(2) = \lim\limits_{x \to 2}\dfrac{x^2 + 1 - 5}{x - 2} = \lim\limits_{x \to 2}\dfrac{(x - 2)(x + 2)}{x - 2} = \lim\limits_{x \to 2}(x + 2) = 4$.
+=? limit((x**2-4)/(x-2),x,2) == 4
+& Viết phương trình tiếp tuyến
+> Cần ba thứ: $x_0$, $y_0$, $f'(x_0)$. Biết hệ số góc $k$: giải $f'(x_0) = k$ tìm $x_0$.
+: Viết phương trình tiếp tuyến của $(C)\colon y = x^3 - 3x + 1$: a) tại điểm có hoành độ 2; b) song song với $y = 9x + 5$.
+= $y' = 3x^2 - 3$.
+a) $x_0 = 2$, $y_0 = 3$, $y'(2) = 9$: $y = 9(x - 2) + 3 = 9x - 15$.
+b) $3x_0^2 - 3 = 9$ nên $x_0 = \pm 2$. $x_0 = 2$: $y = 9x - 15$. $x_0 = -2$, $y_0 = -1$: $y = 9(x + 2) - 1 = 9x + 17$. Cả hai đều song song với đường đã cho.
+=? 8-6+1 == 3 and -8+6+1 == -1 and 3*4-3 == 9
+^ sec11
+! Tiếp tuyến **tại** điểm $M$ khác với tiếp tuyến **đi qua** điểm $M$ (điểm $M$ có thể không phải tiếp điểm).
+! Song song thì phải kiểm tra tiếp tuyến tìm được không trùng với đường đã cho.
+@ 32 | Các quy tắc tính đạo hàm
+* Hàm luỹ thừa :: $(x^n)' = nx^{n-1}$; $\ (\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$; $\ \left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$; $\ (C)' = 0$
+* Tổng, hiệu, tích, thương :: $(u \pm v)' = u' \pm v'$; $\ (uv)' = u'v + uv'$; $\ \left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$
+* Hàm hợp :: $y = f(u)$, $u = g(x)$: $y'_x = y'_u \cdot u'_x$. Ví dụ $(u^n)' = nu^{n-1}u'$; $\ (\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$
+* Hàm lượng giác :: $(\sin x)' = \cos x$; $\ (\cos x)' = -\sin x$; $\ (\tan x)' = \dfrac{1}{\cos^2 x}$; $\ (\cot x)' = -\dfrac{1}{\sin^2 x}$
+* Hàm mũ, lôgarit :: $(e^x)' = e^x$; $\ (a^x)' = a^x\ln a$; $\ (\ln x)' = \dfrac{1}{x}$; $\ (\log_a x)' = \dfrac{1}{x\ln a}$
+& Tính đạo hàm
+> Nhận dạng phép toán ngoài cùng (tổng, tích, thương hay hàm hợp) rồi áp dụng quy tắc từ ngoài vào trong.
+: Tính đạo hàm: a) $y = (x^2 + 1)(3x - 2)$; b) $y = \dfrac{2x + 1}{x - 3}$; c) $y = \sin(3x + 1)$; d) $y = e^{x^2}$; e) $y = \ln(x^2 + 1)$.
+= a) $y' = 2x(3x - 2) + 3(x^2 + 1) = 9x^2 - 4x + 3$.
+b) $y' = \dfrac{2(x - 3) - (2x + 1)}{(x - 3)^2} = \dfrac{-7}{(x - 3)^2}$.
+c) $y' = 3\cos(3x + 1)$. d) $y' = 2xe^{x^2}$. e) $y' = \dfrac{2x}{x^2 + 1}$.
+=? eq(diff((x**2+1)*(3*x-2),x),9*x**2-4*x+3) and eq(diff((2*x+1)/(x-3),x),-7/(x-3)**2)
+! Quên nhân với $u'$ khi tính đạo hàm của hàm hợp: $(\sin 3x)' = 3\cos 3x$.
+! Đạo hàm của tích **không** bằng tích các đạo hàm.
+% Công thức nhanh: $\left(\dfrac{ax + b}{cx + d}\right)' = \dfrac{ad - bc}{(cx + d)^2}$. Kiểm tra bằng máy: SHIFT, $\int$ để tính đạo hàm tại một điểm.
+@ 33 | Đạo hàm cấp hai
+- Đạo hàm của $f'(x)$ là **đạo hàm cấp hai** $f''(x)$.
+- **Ý nghĩa cơ học**: gia tốc tức thời $a(t) = s''(t) = v'(t)$.
+& Tính đạo hàm cấp hai
+: Tính $y''$: a) $y = x^4 - 3x^2$; b) $y = x\ln x$.
+= a) $y' = 4x^3 - 6x$, $y'' = 12x^2 - 6$. b) $y' = \ln x + 1$, $y'' = \dfrac{1}{x}$.
+=? eq(diff(x**4-3*x**2,x,2),12*x**2-6)
+& Bài toán chuyển động
+: Một vật chuyển động theo $s(t) = t^3 - 6t^2 + 9t$ ($s$ tính bằng mét, $t$ bằng giây). Tính gia tốc tại thời điểm vận tốc bằng 0.
+= $v(t) = 3t^2 - 12t + 9 = 0$ khi $t = 1$ hoặc $t = 3$. $a(t) = 6t - 12$: $a(1) = -6$ m/s², $a(3) = 6$ m/s².
+=? nghiem(3*t**2-12*t+9,[1,3],t)
+! Tính đạo hàm cấp hai phải đạo hàm $y'$, không phải bình phương $y'$.

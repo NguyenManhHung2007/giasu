@@ -1,0 +1,284 @@
+@@ Mệnh đề và tập hợp
+@ 1 | Mệnh đề
+- **Mệnh đề** là câu khẳng định đúng hoặc khẳng định sai; không thể vừa đúng vừa sai. Câu hỏi, câu cảm thán, câu mệnh lệnh không phải là mệnh đề. "$x + 2 > 5$" là **mệnh đề chứa biến**.
+- **Mệnh đề phủ định** $\overline{P}$ đúng khi $P$ sai và sai khi $P$ đúng.
+- **Mệnh đề kéo theo** $P \Rightarrow Q$ chỉ **sai khi $P$ đúng và $Q$ sai**. Khi $P \Rightarrow Q$ là định lí: $P$ là **điều kiện đủ** để có $Q$, $Q$ là **điều kiện cần** để có $P$.
+- **Mệnh đề đảo** của $P \Rightarrow Q$ là $Q \Rightarrow P$. Nếu cả hai đều đúng thì $P \Leftrightarrow Q$: $P$ là **điều kiện cần và đủ** để có $Q$.
+* Phủ định mệnh đề có kí hiệu $\forall$, $\exists$ :: $\overline{\forall x \in X, P(x)}$ là $\exists x \in X, \overline{P(x)}$; $\ \overline{\exists x \in X, P(x)}$ là $\forall x \in X, \overline{P(x)}$
+& Xét tính đúng sai của mệnh đề
+> Muốn khẳng định mệnh đề "$\forall$" **sai**, chỉ cần một phản ví dụ. Muốn khẳng định mệnh đề "$\exists$" **đúng**, chỉ cần một ví dụ.
+: Xét tính đúng sai: a) "$\forall x \in \mathbb{R}, x^2 > 0$"; b) "$\exists n \in \mathbb{N}, n^2 = 2n$"; c) "$\forall x \in \mathbb{R}, x > 1 \Rightarrow x^2 > 1$".
+= a) Sai, vì $x = 0$ thì $0^2 = 0$ không lớn hơn 0.
+b) Đúng, vì $n = 2$ thì $2^2 = 2 \cdot 2$.
+c) Đúng, vì $x > 1 > 0$ nên $x^2 > x > 1$.
+=? 2**2 == 2*2
+& Lập mệnh đề phủ định
+> Đổi $\forall$ thành $\exists$ (và ngược lại), đổi quan hệ thành quan hệ đối lập: $=$ thành $\ne$; $>$ thành $\le$; $<$ thành $\ge$; "chia hết" thành "không chia hết".
+: Phủ định mệnh đề $P$: "$\forall x \in \mathbb{R}, x^2 - x + 1 > 0$" và xét tính đúng sai của $\overline{P}$.
+= $\overline{P}$: "$\exists x \in \mathbb{R}, x^2 - x + 1 \le 0$".
+Vì $x^2 - x + 1 = \left(x - \dfrac{1}{2}\right)^2 + \dfrac{3}{4} > 0$ với mọi $x$ nên $P$ đúng, $\overline{P}$ sai.
+=? eq((x-R(1,2))**2+R(3,4),x**2-x+1)
+& Phát biểu bằng điều kiện cần, điều kiện đủ
+: Định lí: "Nếu một tứ giác là hình thoi thì hai đường chéo của nó vuông góc". Phát biểu bằng "điều kiện đủ", "điều kiện cần". Mệnh đề đảo có đúng không?
+= Tứ giác là hình thoi là **điều kiện đủ** để hai đường chéo của nó vuông góc.
+Hai đường chéo vuông góc là **điều kiện cần** để tứ giác là hình thoi.
+Mệnh đề đảo sai: hình thoi còn cần hai đường chéo cắt nhau tại trung điểm mỗi đường.
+! Phủ định của "$>$" là "$\le$", không phải "$<$".
+! $P$ sai thì $P \Rightarrow Q$ luôn **đúng**, dù $Q$ đúng hay sai.
+% Trong mệnh đề "Nếu $P$ thì $Q$": vế đứng sau "nếu" là **đủ**, vế đứng sau "thì" là **cần**.
+@ 2 | Tập hợp và các phép toán trên tập hợp
+- Tập hợp cho bằng cách **liệt kê** phần tử hoặc chỉ ra **tính chất đặc trưng**. Tập rỗng $\varnothing$ không có phần tử nào.
+- $A \subset B$ nếu mọi phần tử của $A$ đều thuộc $B$. $A = B$ khi $A \subset B$ và $B \subset A$. Tập rỗng là tập con của mọi tập hợp.
+- Các tập số: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$.
+- Khoảng $(a; b)$ không lấy hai đầu mút, đoạn $[a; b]$ lấy cả hai đầu mút, nửa khoảng $[a; b)$, $(a; b]$ lấy một đầu mút. Tại $\pm\infty$ luôn dùng ngoặc tròn.
+* Giao, hợp, hiệu :: $A \cap B$: thuộc cả $A$ **và** $B$; $\ A \cup B$: thuộc $A$ **hoặc** $B$; $\ A \setminus B$: thuộc $A$ nhưng không thuộc $B$
+* Phần bù (khi $A \subset E$) :: $C_E A = E \setminus A$
+* Số phần tử của hợp :: $n(A \cup B) = n(A) + n(B) - n(A \cap B)$
+* Số tập con của tập có $n$ phần tử :: $2^n$
+[ ven | Biểu đồ Ven: A ∩ B là phần chung của hai hình
+& Phép toán trên các khoảng, đoạn
+> Vẽ hai tập trên cùng một trục số. Giao là phần được giữ lại ở **cả hai**, hợp là phần có ở **ít nhất một**.
+: Cho $A = [-3; 2)$, $B = (0; 5]$. Tìm $A \cap B$, $A \cup B$, $A \setminus B$, $C_{\mathbb{R}}A$.
+= $A \cap B = (0; 2)$; $A \cup B = [-3; 5]$.
+$A \setminus B = [-3; 0]$ (số 0 không thuộc $B$ nên được giữ lại).
+$C_{\mathbb{R}}A = (-\infty; -3) \cup [2; +\infty)$.
+=? Interval(-3,2,False,True)-Interval(0,5,True,False) == Interval(-3,0) and Interval(-3,2,False,True).union(Interval(0,5,True,False)) == Interval(-3,5)
+& Bài toán đếm bằng biểu đồ Ven
+: Lớp 10A có 40 học sinh, 22 bạn thích Toán, 18 bạn thích Văn, 7 bạn thích cả hai môn. Có bao nhiêu bạn không thích môn nào?
+= Số bạn thích ít nhất một môn: $22 + 18 - 7 = 33$. Số bạn không thích môn nào: $40 - 33 = 7$.
+=? 40-(22+18-7) == 7
+& Tìm tham số để hai tập có giao, là tập con
+> Vẽ trục số, viết điều kiện cho đầu mút, xét kĩ trường hợp **bằng nhau** của đầu mút.
+: Cho $A = [m; m + 2]$, $B = [1; 6)$. Tìm $m$ để $A \subset B$.
+= $A \subset B$ khi $m \ge 1$ và $m + 2 < 6$ (không được bằng 6 vì $6 \notin B$), tức là $1 \le m < 4$.
+=? nghiem([m>=1,m+2<6][1],Interval.open(-oo,4),m)
+! Khi lấy hiệu $A \setminus B$, đầu mút **đổi ngoặc**: $B$ không chứa 0 thì 0 vẫn nằm trong $A \setminus B$.
+! $x \in \{1; 2\}$ và $\{1\} \subset \{1; 2\}$: phần tử dùng $\in$, tập con dùng $\subset$.
+@@ Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+@ 3 | Bất phương trình bậc nhất hai ẩn
+- Bất phương trình bậc nhất hai ẩn có dạng $ax + by \le c$ (hoặc $\ge$, $<$, $>$) với $a$, $b$ không đồng thời bằng 0. Mỗi cặp $(x_0; y_0)$ thoả mãn là một nghiệm; bất phương trình có vô số nghiệm.
+- Miền nghiệm là một **nửa mặt phẳng** có bờ là đường thẳng $ax + by = c$. Dấu $\le$, $\ge$: **kể cả bờ**; dấu $<$, $>$: **không kể bờ** (vẽ nét đứt).
+[ mien_nghiem_1 | Miền nghiệm của x + 2y ≤ 4 (phần không gạch)
+& Biểu diễn miền nghiệm
+> Vẽ đường thẳng $d\colon ax + by = c$ (tìm hai điểm, thường là giao với hai trục).
+> Lấy một điểm không thuộc $d$, thường là $O(0; 0)$, thay vào bất phương trình.
+> Đúng: miền nghiệm là nửa mặt phẳng **chứa** điểm đó. Sai: là nửa còn lại. Gạch bỏ phần không là nghiệm.
+: Xác định miền nghiệm của $2x - y > 4$.
+= Vẽ $d\colon 2x - y = 4$ qua $(2; 0)$ và $(0; -4)$, nét đứt.
+Thay $O(0; 0)$: $0 > 4$ sai. Miền nghiệm là nửa mặt phẳng bờ $d$ **không** chứa $O$, không kể bờ $d$.
+=? 2*2-0 == 4 and 2*0-(-4) == 4
+& Lập bất phương trình từ tình huống
+: Bạn An có 200 nghìn đồng, mua $x$ quyển vở giá 8 nghìn đồng và $y$ bút giá 5 nghìn đồng. Viết bất phương trình biểu thị điều kiện và kiểm tra An có mua được 15 vở, 18 bút không.
+= $8x + 5y \le 200$. Với $x = 15$, $y = 18$: $120 + 90 = 210 > 200$. An không mua được.
+=? 8*15+5*18 == 210
+! Đường thẳng đi qua gốc toạ độ ($c = 0$) thì không thử điểm $O$ được, hãy thử điểm $(1; 0)$ hoặc $(0; 1)$.
+@ 4 | Hệ bất phương trình bậc nhất hai ẩn
+- Miền nghiệm của hệ là **giao** các miền nghiệm của từng bất phương trình.
+- Nếu miền nghiệm là miền đa giác thì $F(x; y) = ax + by$ đạt giá trị lớn nhất, nhỏ nhất tại **một trong các đỉnh** của đa giác.
+[ mien_da_giac | Miền đa giác của một hệ: thử F tại các đỉnh
+& Bài toán tối ưu (quy hoạch tuyến tính)
+> Đặt hai ẩn $x$, $y$ kèm điều kiện ($x \ge 0$, $y \ge 0$).
+> Viết hệ bất phương trình từ các giới hạn (nguyên liệu, thời gian, tiền), viết biểu thức $F(x; y)$ cần tối ưu.
+> Vẽ miền nghiệm, tìm toạ độ các đỉnh, tính $F$ tại từng đỉnh rồi so sánh.
+: Một xưởng làm bàn và ghế. Mỗi bàn cần 2 giờ cưa, 1 giờ sơn, lãi 300 nghìn đồng. Mỗi ghế cần 1 giờ cưa, 1 giờ sơn, lãi 200 nghìn đồng. Mỗi ngày có tối đa 16 giờ cưa và 10 giờ sơn. Làm bao nhiêu bàn, ghế để lãi nhiều nhất?
+= Gọi số bàn là $x$, số ghế là $y$ ($x, y \ge 0$, nguyên). $\begin{cases} 2x + y \le 16 \\ x + y \le 10 \end{cases}$. Lãi $F = 300x + 200y$ (nghìn đồng).
+Các đỉnh của miền nghiệm: $O(0; 0)$, $A(8; 0)$, $B(6; 4)$, $C(0; 10)$.
+$F(O) = 0$; $F(A) = 2\,400$; $F(B) = 1\,800 + 800 = 2\,600$; $F(C) = 2\,000$.
+Vậy làm 6 bàn và 4 ghế thì lãi nhiều nhất, 2 600 nghìn đồng.
+=? he([2*x+y-16,x+y-10],[6,4]) and 300*6+200*4 == 2600
+^ lp10
+! Quên điều kiện $x \ge 0$, $y \ge 0$ sẽ làm sai miền nghiệm.
+! Đọc kĩ đơn vị: đổi hết về cùng giờ, kg, nghìn đồng trước khi lập hệ.
+% Đây là dạng hay gặp ở phần trả lời ngắn. Tìm đỉnh bằng cách giải hệ hai đường thẳng cắt nhau, và loại các giao điểm nằm ngoài miền.
+@@ Hệ thức lượng trong tam giác
+@ 5 | Giá trị lượng giác của một góc từ 0° đến 180°
+- Trên nửa đường tròn đơn vị, lấy $M(x_0; y_0)$ sao cho $\widehat{xOM} = \alpha$: $\cos\alpha = x_0$, $\sin\alpha = y_0$, $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$ ($\alpha \ne 90^\circ$), $\cot\alpha = \dfrac{\cos\alpha}{\sin\alpha}$ ($\alpha \ne 0^\circ, 180^\circ$).
+- Với $0^\circ \le \alpha \le 180^\circ$: $\sin\alpha \ge 0$; góc **tù** có $\cos\alpha$, $\tan\alpha$, $\cot\alpha$ **âm**.
+* Hai góc bù nhau :: $\sin(180^\circ - \alpha) = \sin\alpha$; $\ \cos(180^\circ - \alpha) = -\cos\alpha$; $\ \tan(180^\circ - \alpha) = -\tan\alpha$
+* Hai góc phụ nhau :: $\sin(90^\circ - \alpha) = \cos\alpha$; $\ \tan(90^\circ - \alpha) = \cot\alpha$
+* Hệ thức cơ bản :: $\sin^2\alpha + \cos^2\alpha = 1$; $\ 1 + \tan^2\alpha = \dfrac{1}{\cos^2\alpha}$; $\ 1 + \cot^2\alpha = \dfrac{1}{\sin^2\alpha}$; $\ \tan\alpha \cdot \cot\alpha = 1$
+[ nua_duong_tron_dv | Nửa đường tròn đơn vị: hoành độ là cos, tung độ là sin
+& Tính các giá trị lượng giác còn lại
+> Dùng $\sin^2\alpha + \cos^2\alpha = 1$ rồi xét **dấu** theo góc nhọn hay góc tù.
+: Cho $\sin\alpha = \dfrac{3}{5}$, $90^\circ < \alpha < 180^\circ$. Tính $\cos\alpha$, $\tan\alpha$.
+= $\cos^2\alpha = 1 - \dfrac{9}{25} = \dfrac{16}{25}$. Vì $\alpha$ là góc tù nên $\cos\alpha = -\dfrac{4}{5}$. $\tan\alpha = -\dfrac{3}{4}$.
+=? eq(R(3,5)**2+R(4,5)**2,1)
+& Tính giá trị biểu thức
+> Biểu thức đẳng cấp theo $\sin$, $\cos$: chia tử và mẫu cho $\cos\alpha$ để đưa về $\tan\alpha$.
+: Cho $\tan\alpha = 2$. Tính $A = \dfrac{3\sin\alpha - \cos\alpha}{\sin\alpha + 2\cos\alpha}$.
+= Chia tử và mẫu cho $\cos\alpha \ne 0$: $A = \dfrac{3\tan\alpha - 1}{\tan\alpha + 2} = \dfrac{5}{4}$.
+=? R(3*2-1,2+2) == R(5,4)
+! $\sin\alpha = \dfrac{1}{2}$ thì $\alpha = 30^\circ$ **hoặc** $\alpha = 150^\circ$. Máy tính chỉ hiện $30^\circ$.
+@ 6 | Hệ thức lượng trong tam giác
+- Kí hiệu trong tam giác $ABC$: $a = BC$, $b = CA$, $c = AB$; $R$, $r$ là bán kính đường tròn ngoại tiếp, nội tiếp; $p = \dfrac{a + b + c}{2}$.
+- **Giải tam giác** là tính các cạnh, các góc còn lại khi biết một số yếu tố.
+* Định lí côsin :: $a^2 = b^2 + c^2 - 2bc\cos A$
+* Tính góc :: $\cos A = \dfrac{b^2 + c^2 - a^2}{2bc}$
+* Định lí sin :: $\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C} = 2R$
+* Diện tích :: $S = \dfrac{1}{2}ah_a = \dfrac{1}{2}bc\sin A = \dfrac{abc}{4R} = pr = \sqrt{p(p - a)(p - b)(p - c)}$
+* Độ dài đường trung tuyến :: $m_a^2 = \dfrac{2(b^2 + c^2) - a^2}{4}$
+[ tam_giac_abc | Kí hiệu cạnh a, b, c đối diện với các góc A, B, C
+& Chọn định lí để giải tam giác
+> Biết hai cạnh và góc xen giữa, hoặc biết ba cạnh: dùng **định lí côsin**.
+> Biết một cạnh và hai góc: dùng **định lí sin** (tính góc thứ ba trước).
+: Tam giác $ABC$ có $b = 8$, $c = 5$, $\widehat{A} = 60^\circ$. Tính $a$, $S$, $R$, $r$.
+= $a^2 = 64 + 25 - 2 \cdot 8 \cdot 5 \cdot \dfrac{1}{2} = 49$ nên $a = 7$.
+$S = \dfrac{1}{2} \cdot 8 \cdot 5 \cdot \sin 60^\circ = 10\sqrt{3}$.
+$R = \dfrac{a}{2\sin A} = \dfrac{7}{\sqrt{3}} = \dfrac{7\sqrt{3}}{3}$.
+$p = \dfrac{7 + 8 + 5}{2} = 10$ nên $r = \dfrac{S}{p} = \sqrt{3}$.
+=? 64+25-40 == 49 and eq(sqrt(10*3*2*5),10*sqrt(3)) and eq(7*8*5/(4*10*sqrt(3)),7*sqrt(3)/3)
+& Bài toán đo đạc thực tế
+> Vẽ hình, ghi các số đo, đưa đoạn cần tính vào một tam giác giải được.
+: Muốn đo khoảng cách từ $A$ trên bờ đến gốc cây $C$ ở bên kia sông, người ta chọn điểm $B$ cùng bờ với $AB = 40$ m, đo được $\widehat{CAB} = 45^\circ$, $\widehat{CBA} = 70^\circ$. Tính $AC$ (làm tròn đến hàng phần mười).
+= $\widehat{C} = 180^\circ - 45^\circ - 70^\circ = 65^\circ$.
+$\dfrac{AC}{\sin B} = \dfrac{AB}{\sin C}$ nên $AC = \dfrac{40\sin 70^\circ}{\sin 65^\circ} \approx 41{,}5$ (m).
+=? near(40*sin(do(70))/sin(do(65)),41.5,0.05)
+^ cos10
+! Cạnh trong định lí sin phải đi với góc **đối diện**: $a$ với $A$.
+! Dùng định lí sin để tìm góc có thể ra hai góc bù nhau. Tìm góc bằng định lí côsin thì không bị nhầm.
+% Dấu của $\cos A$ cho biết ngay loại góc: $b^2 + c^2 > a^2$ thì $A$ nhọn, $= a^2$ thì vuông, $< a^2$ thì tù.
+@@ Vectơ
+@ 7 | Các khái niệm mở đầu
+- **Vectơ** là đoạn thẳng có hướng. $\overrightarrow{AB}$ có điểm đầu $A$, điểm cuối $B$; độ dài $|\overrightarrow{AB}| = AB$.
+- **Giá** của vectơ là đường thẳng đi qua điểm đầu và điểm cuối. Hai vectơ **cùng phương** nếu giá song song hoặc trùng nhau. Hai vectơ cùng phương thì **cùng hướng** hoặc **ngược hướng**.
+- Hai vectơ **bằng nhau** nếu cùng hướng và cùng độ dài. **Vectơ-không** $\overrightarrow{0}$ có điểm đầu trùng điểm cuối, cùng phương, cùng hướng với mọi vectơ.
+* Ba điểm thẳng hàng :: $A$, $B$, $C$ phân biệt thẳng hàng $\Leftrightarrow \overrightarrow{AB}$ và $\overrightarrow{AC}$ cùng phương
+* Hình bình hành :: $ABCD$ là hình bình hành $\Leftrightarrow \overrightarrow{AB} = \overrightarrow{DC}$ ($A$, $B$, $D$ không thẳng hàng)
+[ vecto_bang_nhau | Hình bình hành ABCD: vectơ AB bằng vectơ DC
+& Tìm vectơ bằng nhau, cùng phương
+: Lục giác đều $ABCDEF$ tâm $O$. Tìm các vectơ (khác $\overrightarrow{0}$, có điểm đầu, điểm cuối trong các điểm đã cho) bằng $\overrightarrow{AB}$.
+= $AB \parallel FC \parallel ED$ và $AB = FO = OC = ED$, cùng hướng nên $\overrightarrow{AB} = \overrightarrow{FO} = \overrightarrow{OC} = \overrightarrow{ED}$.
+Có ba vectơ: $\overrightarrow{FO}$, $\overrightarrow{OC}$, $\overrightarrow{ED}$.
+! $AB = CD$ (độ dài) **không** suy ra $\overrightarrow{AB} = \overrightarrow{CD}$.
+! Hình bình hành $ABCD$: $\overrightarrow{AB} = \overrightarrow{DC}$, không phải $\overrightarrow{CD}$.
+@ 8 | Tổng và hiệu của hai vectơ
+- **Vectơ đối** của $\overrightarrow{a}$ là $-\overrightarrow{a}$: cùng độ dài, ngược hướng. $-\overrightarrow{AB} = \overrightarrow{BA}$.
+- Phép cộng vectơ có tính giao hoán, kết hợp, cộng với $\overrightarrow{0}$ như phép cộng số.
+* Quy tắc ba điểm :: $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$
+* Quy tắc hình bình hành :: $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$ ($ABCD$ là hình bình hành)
+* Quy tắc hiệu :: $\overrightarrow{OB} - \overrightarrow{OA} = \overrightarrow{AB}$
+* Trung điểm $I$ của $AB$, trọng tâm $G$ của tam giác $ABC$ :: $\overrightarrow{IA} + \overrightarrow{IB} = \overrightarrow{0}$; $\ \overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} = \overrightarrow{0}$
+[ quy_tac_hbh | Quy tắc hình bình hành
+& Chứng minh đẳng thức vectơ
+> Chèn thêm điểm theo quy tắc ba điểm, hoặc chuyển vế rồi dùng quy tắc hiệu.
+: Cho bốn điểm $A$, $B$, $C$, $D$. Chứng minh $\overrightarrow{AB} + \overrightarrow{CD} = \overrightarrow{AD} + \overrightarrow{CB}$.
+= $\overrightarrow{AB} + \overrightarrow{CD} = (\overrightarrow{AD} + \overrightarrow{DB}) + (\overrightarrow{CB} + \overrightarrow{BD}) = \overrightarrow{AD} + \overrightarrow{CB} + (\overrightarrow{DB} + \overrightarrow{BD}) = \overrightarrow{AD} + \overrightarrow{CB}$.
+& Tính độ dài của tổng, hiệu hai vectơ
+> Biến tổng, hiệu thành **một** vectơ rồi tính độ dài đoạn thẳng tương ứng.
+: Tam giác $ABC$ đều cạnh $a$. Tính $|\overrightarrow{AB} + \overrightarrow{AC}|$ và $|\overrightarrow{AB} - \overrightarrow{AC}|$.
+= Dựng hình bình hành $ABDC$, $\overrightarrow{AB} + \overrightarrow{AC} = \overrightarrow{AD}$ với $AD = 2 \cdot \dfrac{a\sqrt{3}}{2} = a\sqrt{3}$.
+$\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CB}$ nên độ dài bằng $a$.
+=? eq(sqrt(1+1+2*cos(pi/3)),sqrt(3))
+& Bài toán về lực
+: Hai lực $\overrightarrow{F_1}$, $\overrightarrow{F_2}$ cùng tác dụng lên một vật, vuông góc với nhau, có độ lớn 30 N và 40 N. Tính độ lớn hợp lực.
+= Hợp lực là đường chéo hình chữ nhật: $\sqrt{30^2 + 40^2} = 50$ (N).
+=? sqrt(2500) == 50
+! $|\overrightarrow{a} + \overrightarrow{b}|$ **không** bằng $|\overrightarrow{a}| + |\overrightarrow{b}|$, trừ khi hai vectơ cùng hướng.
+% Quy tắc hiệu: "chung điểm đầu, đảo thứ tự", $\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CB}$ (lấy điểm cuối của vectơ trừ làm điểm đầu).
+@ 9 | Tích của một vectơ với một số
+- $k\overrightarrow{a}$ cùng hướng với $\overrightarrow{a}$ nếu $k > 0$, ngược hướng nếu $k < 0$; độ dài $|k\overrightarrow{a}| = |k||\overrightarrow{a}|$.
+- $\overrightarrow{a}$ và $\overrightarrow{b} \ne \overrightarrow{0}$ cùng phương khi và chỉ khi có số $k$ để $\overrightarrow{a} = k\overrightarrow{b}$.
+- Cho $\overrightarrow{a}$, $\overrightarrow{b}$ **không cùng phương**, mọi vectơ $\overrightarrow{u}$ của mặt phẳng đều viết được **duy nhất** dưới dạng $\overrightarrow{u} = x\overrightarrow{a} + y\overrightarrow{b}$.
+* Trung điểm $I$ của $AB$, mọi điểm $M$ :: $\overrightarrow{MA} + \overrightarrow{MB} = 2\overrightarrow{MI}$
+* Trọng tâm $G$ của tam giác $ABC$, mọi điểm $M$ :: $\overrightarrow{MA} + \overrightarrow{MB} + \overrightarrow{MC} = 3\overrightarrow{MG}$
+* Ba điểm $A$, $B$, $C$ thẳng hàng :: $\overrightarrow{AB} = k\overrightarrow{AC}$
+& Phân tích một vectơ theo hai vectơ
+> Đi từ điểm đầu đến điểm cuối theo quy tắc ba điểm, qua những đoạn biểu diễn được theo hai vectơ đã cho.
+: Tam giác $ABC$, $M$ thuộc cạnh $BC$ sao cho $BM = 2MC$. Biểu diễn $\overrightarrow{AM}$ theo $\overrightarrow{AB}$, $\overrightarrow{AC}$.
+= $\overrightarrow{AM} = \overrightarrow{AB} + \overrightarrow{BM} = \overrightarrow{AB} + \dfrac{2}{3}\overrightarrow{BC} = \overrightarrow{AB} + \dfrac{2}{3}(\overrightarrow{AC} - \overrightarrow{AB}) = \dfrac{1}{3}\overrightarrow{AB} + \dfrac{2}{3}\overrightarrow{AC}$.
+=? eq(1-R(2,3),R(1,3))
+& Chứng minh ba điểm thẳng hàng
+: Tam giác $ABC$ có trung tuyến $AM$, $I$ là trung điểm của $AM$, $K$ thuộc cạnh $AC$ với $AK = \dfrac{1}{3}AC$. Chứng minh $B$, $I$, $K$ thẳng hàng.
+= $\overrightarrow{BK} = \overrightarrow{AK} - \overrightarrow{AB} = \dfrac{1}{3}\overrightarrow{AC} - \overrightarrow{AB}$.
+$\overrightarrow{AI} = \dfrac{1}{2}\overrightarrow{AM} = \dfrac{1}{4}\overrightarrow{AB} + \dfrac{1}{4}\overrightarrow{AC}$ nên $\overrightarrow{BI} = \overrightarrow{AI} - \overrightarrow{AB} = \dfrac{1}{4}\overrightarrow{AC} - \dfrac{3}{4}\overrightarrow{AB} = \dfrac{3}{4}\overrightarrow{BK}$.
+Vậy $B$, $I$, $K$ thẳng hàng.
+=? eq(R(3,4)*R(1,3),R(1,4))
+! $BM = 2MC$ thì $BM = \dfrac{2}{3}BC$, không phải $\dfrac{1}{2}BC$.
+@ 10 | Vectơ trong mặt phẳng tọa độ
+- $\overrightarrow{u} = x\overrightarrow{i} + y\overrightarrow{j} \Leftrightarrow \overrightarrow{u} = (x; y)$. Toạ độ của $\overrightarrow{OM}$ chính là toạ độ điểm $M$.
+- Hai vectơ bằng nhau khi hoành độ bằng nhau và tung độ bằng nhau.
+* Phép toán với $\overrightarrow{u} = (x; y)$, $\overrightarrow{v} = (x'; y')$ :: $\overrightarrow{u} \pm \overrightarrow{v} = (x \pm x'; y \pm y')$; $\ k\overrightarrow{u} = (kx; ky)$
+* Vectơ và khoảng cách hai điểm :: $\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$; $\ AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$
+* Trung điểm $I$ của $AB$ :: $I\left(\dfrac{x_A + x_B}{2}; \dfrac{y_A + y_B}{2}\right)$
+* Trọng tâm $G$ :: $G\left(\dfrac{x_A + x_B + x_C}{3}; \dfrac{y_A + y_B + y_C}{3}\right)$
+* Cùng phương :: $xy' - x'y = 0$
+& Tìm toạ độ điểm thoả mãn điều kiện
+> Gọi toạ độ điểm cần tìm là $(x; y)$, viết điều kiện thành hai vectơ bằng nhau, cho từng toạ độ bằng nhau.
+: Cho $A(1; 2)$, $B(4; 3)$, $C(3; -1)$. a) Chứng minh $A$, $B$, $C$ không thẳng hàng. b) Tìm $D$ để $ABCD$ là hình bình hành.
+= a) $\overrightarrow{AB} = (3; 1)$, $\overrightarrow{AC} = (2; -3)$. $3 \cdot (-3) - 2 \cdot 1 = -11 \ne 0$ nên hai vectơ không cùng phương, ba điểm không thẳng hàng.
+b) $\overrightarrow{AB} = \overrightarrow{DC}$: $(3; 1) = (3 - x_D; -1 - y_D)$ nên $x_D = 0$, $y_D = -2$. Vậy $D(0; -2)$.
+=? 3*(-3)-2*1 == -11 and (3-0,-1+2) == (3,1)
+! $\overrightarrow{AB}$ lấy toạ độ **điểm cuối trừ điểm đầu**.
+! Hình bình hành $ABCD$ dùng $\overrightarrow{AB} = \overrightarrow{DC}$; viết nhầm $\overrightarrow{CD}$ sẽ ra điểm khác.
+@ 11 | Tích vô hướng của hai vectơ
+- Góc giữa hai vectơ khác $\overrightarrow{0}$ là góc tạo bởi hai vectơ khi đặt **chung điểm đầu**, từ $0^\circ$ đến $180^\circ$.
+- Tích vô hướng là một **số**. Nếu góc nhọn thì tích dương, góc tù thì tích âm.
+* Định nghĩa :: $\overrightarrow{u} \cdot \overrightarrow{v} = |\overrightarrow{u}| \cdot |\overrightarrow{v}| \cdot \cos(\overrightarrow{u}, \overrightarrow{v})$; $\ \overrightarrow{u}^2 = |\overrightarrow{u}|^2$
+* Biểu thức toạ độ :: $\overrightarrow{u} \cdot \overrightarrow{v} = xx' + yy'$
+* Vuông góc :: $\overrightarrow{u} \perp \overrightarrow{v} \Leftrightarrow \overrightarrow{u} \cdot \overrightarrow{v} = 0 \Leftrightarrow xx' + yy' = 0$
+* Góc giữa hai vectơ :: $\cos(\overrightarrow{u}, \overrightarrow{v}) = \dfrac{xx' + yy'}{\sqrt{x^2 + y^2} \cdot \sqrt{x'^2 + y'^2}}$
+& Tính tích vô hướng, tính góc
+: Cho $A(1; 1)$, $B(4; 5)$, $C(8; 2)$. Tính $\overrightarrow{BA} \cdot \overrightarrow{BC}$, cho biết tam giác $ABC$ là tam giác gì.
+= $\overrightarrow{BA} = (-3; -4)$, $\overrightarrow{BC} = (4; -3)$. $\overrightarrow{BA} \cdot \overrightarrow{BC} = -12 + 12 = 0$ nên $\widehat{B} = 90^\circ$.
+$BA = 5$, $BC = 5$. Tam giác $ABC$ vuông cân tại $B$.
+=? -3*4+(-4)*(-3) == 0
+& Tính độ dài qua bình phương vô hướng
+: Cho $|\overrightarrow{a}| = 3$, $|\overrightarrow{b}| = 2$, góc giữa chúng là $120^\circ$. Tính $|\overrightarrow{a} + 2\overrightarrow{b}|$.
+= $|\overrightarrow{a} + 2\overrightarrow{b}|^2 = 9 + 4 \cdot 3 \cdot 2 \cdot \cos 120^\circ + 4 \cdot 4 = 9 - 12 + 16 = 13$. Độ dài bằng $\sqrt{13}$.
+=? eq(9+4*3*2*cos(do(120))+16,13)
+& Công sinh ra bởi lực
+> $A = \overrightarrow{F} \cdot \overrightarrow{s} = |\overrightarrow{F}| \cdot |\overrightarrow{s}| \cdot \cos(\overrightarrow{F}, \overrightarrow{s})$, đơn vị J.
+: Kéo một xe trượt đi 50 m bằng lực 100 N hợp với phương ngang góc $30^\circ$. Tính công của lực (làm tròn đến hàng đơn vị).
+= $A = 100 \cdot 50 \cdot \cos 30^\circ \approx 4\,330$ (J).
+=? near(5000*cos(pi/6),4330,0.5)
+^ dot10
+! $(\overrightarrow{AB}, \overrightarrow{BC})$ **không** phải là góc $B$ mà là $180^\circ - \widehat{B}$, vì hai vectơ chưa chung điểm đầu.
+! Kết quả tích vô hướng là số, không viết mũi tên trên kết quả.
+@@ Các số đặc trưng của mẫu số liệu không ghép nhóm
+@ 12 | Số gần đúng và sai số
+- **Sai số tuyệt đối** $\Delta_a = |\overline{a} - a|$ với $\overline{a}$ là số đúng, $a$ là số gần đúng. Nếu $\Delta_a \le d$ thì viết $\overline{a} = a \pm d$, $d$ là **độ chính xác**.
+- **Sai số tương đối** $\delta_a = \dfrac{\Delta_a}{|a|}$, càng nhỏ thì phép đo càng chính xác.
+- **Quy tròn theo độ chính xác $d$**: quy tròn đến hàng **gấp 10 lần** hàng của chữ số khác 0 đầu tiên của $d$.
+* Ước lượng sai số tương đối :: $\delta_a \le \dfrac{d}{|a|}$
+& Quy tròn số gần đúng
+: Cho $\overline{a} = 28\,372 \pm 60$. Viết số quy tròn của $a = 28\,372$.
+= $d = 60$, chữ số khác 0 đầu tiên ở hàng chục nên quy tròn đến hàng trăm: $a \approx 28\,400$.
+=? round(28372/100)*100 == 28400
+& So sánh độ chính xác của hai phép đo
+: Đo chiều dài cầu được $152 \pm 0{,}2$ (m), đo chiều dài bút được $15 \pm 0{,}1$ (cm). Phép đo nào chính xác hơn?
+= $\delta_1 \le \dfrac{0{,}2}{152} \approx 0{,}13\,\%$; $\delta_2 \le \dfrac{0{,}1}{15} \approx 0{,}67\,\%$. Phép đo chiều dài cầu chính xác hơn.
+=? near(20/152,0.13,0.005) and near(10/15,0.67,0.005)
+! So sánh phép đo bằng sai số **tương đối**, không so sánh bằng sai số tuyệt đối.
+@ 13 | Các số đặc trưng đo xu thế trung tâm
+- **Số trung bình** dùng khi số liệu không có giá trị bất thường; **trung vị** không bị ảnh hưởng bởi giá trị bất thường; **mốt** là giá trị xuất hiện nhiều nhất (có thể có nhiều mốt).
+- **Trung vị $M_e$**: sắp thứ tự không giảm; $n$ lẻ thì lấy số chính giữa, $n$ chẵn thì lấy trung bình cộng hai số chính giữa.
+- **Tứ phân vị**: $Q_2 = M_e$; $Q_1$ là trung vị của nửa số liệu bên trái $Q_2$, $Q_3$ là trung vị của nửa bên phải (**không tính $Q_2$ nếu $n$ lẻ**).
+* Số trung bình :: $\overline{x} = \dfrac{x_1 + x_2 + \dots + x_n}{n} = \dfrac{m_1x_1 + \dots + m_kx_k}{n}$
+& Tìm trung bình, trung vị, tứ phân vị, mốt
+> **Sắp xếp** trước khi tìm trung vị, tứ phân vị.
+: Số giờ tự học trong tuần của 9 bạn: 5; 7; 3; 9; 12; 7; 8; 4; 8. Tìm $\overline{x}$, $M_e$, $Q_1$, $Q_3$, mốt.
+= Sắp xếp: 3; 4; 5; 7; 7; 8; 8; 9; 12. $\overline{x} = \dfrac{63}{9} = 7$. $M_e = Q_2 = 7$ (số thứ 5).
+Nửa trái: 3; 4; 5; 7 nên $Q_1 = \dfrac{4 + 5}{2} = 4{,}5$. Nửa phải: 8; 8; 9; 12 nên $Q_3 = \dfrac{8 + 9}{2} = 8{,}5$.
+Mốt: 7 và 8.
+=? sum([5,7,3,9,12,7,8,4,8]) == 63
+! Tìm trung vị khi chưa sắp xếp là lỗi hay gặp nhất.
+! Mốt là **giá trị**, không phải tần số.
+@ 14 | Các số đặc trưng đo độ phân tán
+- Các số đo độ phân tán: khoảng biến thiên $R$, khoảng tứ phân vị $\Delta_Q$, phương sai $s^2$, độ lệch chuẩn $s$. Số đo càng **lớn** thì số liệu càng **phân tán**, càng nhỏ thì càng đồng đều, ổn định.
+* Khoảng biến thiên, khoảng tứ phân vị :: $R = x_{\max} - x_{\min}$; $\ \Delta_Q = Q_3 - Q_1$
+* Phương sai, độ lệch chuẩn :: $s^2 = \dfrac{(x_1 - \overline{x})^2 + \dots + (x_n - \overline{x})^2}{n}$; $\ s = \sqrt{s^2}$
+* Giá trị bất thường :: $x > Q_3 + 1{,}5\Delta_Q$ hoặc $x < Q_1 - 1{,}5\Delta_Q$
+[ hop_rau | Biểu đồ hộp: từ Q₁ đến Q₃ chứa một nửa số liệu
+& Tính phương sai, so sánh độ ổn định
+: Điểm 5 lần kiểm tra của An: 7; 8; 8; 9; 8. Của Bình: 6; 10; 7; 9; 8. Ai học ổn định hơn?
+= Cả hai có trung bình bằng 8.
+An: $s^2 = \dfrac{1 + 0 + 0 + 1 + 0}{5} = 0{,}4$. Bình: $s^2 = \dfrac{4 + 4 + 1 + 1 + 0}{5} = 2$.
+Phương sai của An nhỏ hơn nên An học ổn định hơn.
+=? sum([7,8,8,9,8]) == 40 and sum([6,10,7,9,8]) == 40 and sum([(i-8)**2 for i in [6,10,7,9,8]])/5 == 2
+& Tìm giá trị bất thường
+: Mẫu số liệu: 2; 5; 6; 7; 7; 8; 9; 20. Tìm giá trị bất thường.
+= $Q_1 = \dfrac{5 + 6}{2} = 5{,}5$; $Q_3 = \dfrac{8 + 9}{2} = 8{,}5$; $\Delta_Q = 3$.
+$Q_1 - 1{,}5 \cdot 3 = 1$; $Q_3 + 1{,}5 \cdot 3 = 13$. Vì $20 > 13$ nên 20 là giá trị bất thường.
+=? 5.5-4.5 == 1 and 8.5+4.5 == 13
+! Độ lệch chuẩn $s$ cùng đơn vị với số liệu, phương sai $s^2$ thì không.
+% Máy fx-580VN X: Menu, 6 (Statistics), 1 (1-Variable), nhập số liệu rồi OPTN để xem kết quả. Lấy $\sigma x$, **không** lấy $sx$ (vì $sx$ chia cho $n - 1$).
