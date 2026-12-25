@@ -164,14 +164,14 @@ $= 80 - 66 = 14$.
 @@ Tính chia hết trong tập hợp các số tự nhiên
 @ 8 | Quan hệ chia hết và tính chất
 - Nếu có số tự nhiên $k$ sao cho $a = k \cdot b$ ($b \ne 0$) thì $a$ **chia hết cho** $b$, viết $a \,\vdots\, b$; khi đó $b$ là **ước** của $a$ và $a$ là **bội** của $b$.
-- Kí hiệu: $Ư(a)$ là tập hợp các ước của $a$; $B(b)$ là tập hợp các bội của $b$.
+- Kí hiệu: $\text{Ư}(a)$ là tập hợp các ước của $a$; $\text{B}(b)$ là tập hợp các bội của $b$.
 * Tính chất 1 :: Nếu $a \,\vdots\, m$ và $b \,\vdots\, m$ thì $(a + b) \,\vdots\, m$ và $(a - b) \,\vdots\, m$
 * Tính chất 2 :: Nếu $a \not\vdots\, m$ và $b \,\vdots\, m$ thì $(a + b) \not\vdots\, m$ và $(a - b) \not\vdots\, m$
 & Tìm ước, tìm bội
 > Tìm ước của $a$: chia $a$ lần lượt cho 1; 2; 3; … Mỗi lần chia hết được **một cặp** ước.
 > Tìm bội của $b$: nhân $b$ lần lượt với 0; 1; 2; 3; …
 : Tìm tập hợp các ước của 18 và các bội nhỏ hơn 30 của 7.
-= $18 = 1 \cdot 18 = 2 \cdot 9 = 3 \cdot 6$ nên $Ư(18) = \{1; 2; 3; 6; 9; 18\}$.
+= $18 = 1 \cdot 18 = 2 \cdot 9 = 3 \cdot 6$ nên $\text{Ư}(18) = \{1; 2; 3; 6; 9; 18\}$.
 Các bội nhỏ hơn 30 của 7 là 0; 7; 14; 21; 28.
 =? [d for d in range(1,19) if 18%d==0] == [1,2,3,6,9,18]
 & Xét một tổng, một hiệu có chia hết không
@@ -231,21 +231,21 @@ Vậy $360 = 2^3 \cdot 3^2 \cdot 5$.
 - **Ước chung** của hai hay nhiều số là ước của tất cả các số đó. **ƯCLN** là số lớn nhất trong các ước chung.
 - Tìm được ƯCLN thì các ước chung chính là **các ước của ƯCLN**.
 - Hai số có ƯCLN bằng 1 gọi là hai số **nguyên tố cùng nhau**. Phân số có tử và mẫu nguyên tố cùng nhau là **phân số tối giản**.
-- Nếu $a \,\vdots\, b$ thì $ƯCLN(a, b) = b$; $ƯCLN(a, 1) = 1$.
+- Nếu $a \,\vdots\, b$ thì $\text{ƯCLN}(a, b) = b$; $\text{ƯCLN}(a, 1) = 1$.
 & Tìm ƯCLN
 > Phân tích mỗi số ra thừa số nguyên tố.
 > Chọn các thừa số nguyên tố **chung**.
 > Lập tích các thừa số đã chọn, mỗi thừa số lấy với **số mũ nhỏ nhất**.
-: Tìm $ƯCLN(84, 120)$ rồi tìm $ƯC(84, 120)$.
+: Tìm $\text{ƯCLN}(84, 120)$ rồi tìm $\text{ƯC}(84, 120)$.
 = $84 = 2^2 \cdot 3 \cdot 7$; $120 = 2^3 \cdot 3 \cdot 5$.
-Thừa số chung là 2 và 3. $ƯCLN(84, 120) = 2^2 \cdot 3 = 12$.
-$ƯC(84, 120) = Ư(12) = \{1; 2; 3; 4; 6; 12\}$.
+Thừa số chung là 2 và 3. $\text{ƯCLN}(84, 120) = 2^2 \cdot 3 = 12$.
+$\text{ƯC}(84, 120) = \text{Ư}(12) = \{1; 2; 3; 4; 6; 12\}$.
 =? gcd(84,120) == 12
 & Toán thực tế: chia đều, chia nhiều nhất, cạnh lớn nhất
 > Gọi số cần tìm là $x$. "Chia đều" nghĩa là các số lượng đều chia hết cho $x$, nên $x$ là ước chung.
 > "Nhiều nhất", "lớn nhất" thì $x$ là ƯCLN.
 : Có 48 quyển vở và 36 cái bút, chia đều vào các phần thưởng như nhau. Chia được nhiều nhất bao nhiêu phần? Mỗi phần có mấy vở, mấy bút?
-= Gọi số phần là $x$. Ta có $48 \,\vdots\, x$, $36 \,\vdots\, x$ và $x$ lớn nhất nên $x = ƯCLN(48, 36)$.
+= Gọi số phần là $x$. Ta có $48 \,\vdots\, x$, $36 \,\vdots\, x$ và $x$ lớn nhất nên $x = \text{ƯCLN}(48, 36)$.
 $48 = 2^4 \cdot 3$; $36 = 2^2 \cdot 3^2$ nên $x = 2^2 \cdot 3 = 12$.
 Mỗi phần có $48 : 12 = 4$ quyển vở và $36 : 12 = 3$ cái bút.
 =? gcd(48,36) == 12
@@ -256,32 +256,32 @@ Mỗi phần có $48 : 12 = 4$ quyển vở và $36 : 12 = 3$ cái bút.
 - **Bội chung** của hai hay nhiều số là bội của tất cả các số đó. **BCNN** là số nhỏ nhất khác 0 trong các bội chung.
 - Mọi bội chung đều là **bội của BCNN**.
 - Quy đồng mẫu các phân số: chọn mẫu chung là BCNN của các mẫu.
-* Liên hệ ƯCLN và BCNN của hai số :: $ƯCLN(a, b) \cdot BCNN(a, b) = a \cdot b$
+* Liên hệ ƯCLN và BCNN của hai số :: $\text{ƯCLN}(a, b) \cdot \text{BCNN}(a, b) = a \cdot b$
 & Tìm BCNN
 > Phân tích mỗi số ra thừa số nguyên tố.
 > Chọn các thừa số nguyên tố **chung và riêng**.
 > Lập tích các thừa số đã chọn, mỗi thừa số lấy với **số mũ lớn nhất**.
-: Tìm $BCNN(12, 18, 30)$.
+: Tìm $\text{BCNN}(12, 18, 30)$.
 = $12 = 2^2 \cdot 3$; $18 = 2 \cdot 3^2$; $30 = 2 \cdot 3 \cdot 5$.
-$BCNN(12, 18, 30) = 2^2 \cdot 3^2 \cdot 5 = 180$.
+$\text{BCNN}(12, 18, 30) = 2^2 \cdot 3^2 \cdot 5 = 180$.
 =? ilcm(12,18,30) == 180
 & Toán thực tế: gặp lại nhau, xếp hàng vừa đủ
 > Gọi số cần tìm là $x$. "Xếp hàng 4, hàng 6 đều vừa đủ", "cứ 4 ngày, 6 ngày lại đến" thì $x$ là bội chung.
 > "Ít nhất", "lần đầu tiên" thì $x$ là BCNN; nếu đề cho khoảng thì viết các bội của BCNN rồi chọn.
 : Số học sinh khối 6 của một trường trong khoảng từ 200 đến 280, xếp hàng 10, hàng 12, hàng 15 đều vừa đủ. Tính số học sinh.
-= Gọi số học sinh là $x$ ($200 \le x \le 280$). Ta có $x \in BC(10, 12, 15)$.
-$10 = 2 \cdot 5$; $12 = 2^2 \cdot 3$; $15 = 3 \cdot 5$ nên $BCNN(10, 12, 15) = 2^2 \cdot 3 \cdot 5 = 60$.
-$BC(10, 12, 15) = \{0; 60; 120; 180; 240; 300; \ldots\}$.
+= Gọi số học sinh là $x$ ($200 \le x \le 280$). Ta có $x \in \text{BC}(10, 12, 15)$.
+$10 = 2 \cdot 5$; $12 = 2^2 \cdot 3$; $15 = 3 \cdot 5$ nên $\text{BCNN}(10, 12, 15) = 2^2 \cdot 3 \cdot 5 = 60$.
+$\text{BC}(10, 12, 15) = \{0; 60; 120; 180; 240; 300; \ldots\}$.
 Trong khoảng từ 200 đến 280 chỉ có số 240. Vậy khối 6 có 240 học sinh.
 =? ilcm(10,12,15) == 60
 : Một số học sinh khi xếp hàng 4, hàng 5, hàng 6 đều thừa 1 em. Tìm số học sinh, biết số đó nhỏ hơn 100.
-= Gọi số học sinh là $x$. Khi bớt 1 em thì xếp vừa đủ, nên $x - 1 \in BC(4, 5, 6)$.
-$BCNN(4, 5, 6) = 60$ nên $x - 1 \in \{0; 60; 120; \ldots\}$.
+= Gọi số học sinh là $x$. Khi bớt 1 em thì xếp vừa đủ, nên $x - 1 \in \text{BC}(4, 5, 6)$.
+$\text{BCNN}(4, 5, 6) = 60$ nên $x - 1 \in \{0; 60; 120; \ldots\}$.
 $x < 100$ nên $x - 1 = 60$ (loại $x - 1 = 0$ vì khi đó chỉ có 1 em), suy ra $x = 61$.
 =? [i for i in range(2,100) if i%4==1 and i%5==1 and i%6==1] == [61]
 ! "Thừa 1" thì xét $x - 1$; "thiếu 1" thì xét $x + 1$.
 ! Khi tìm bội chung, đừng quên điều kiện của đề (khoảng cho trước, số người khác 0).
-% Các số đôi một nguyên tố cùng nhau thì BCNN là tích của chúng: $BCNN(5, 7, 8) = 280$. Số lớn nhất chia hết cho các số còn lại thì BCNN là số đó: $BCNN(12, 16, 48) = 48$.
+% Các số đôi một nguyên tố cùng nhau thì BCNN là tích của chúng: $\text{BCNN}(5, 7, 8) = 280$. Số lớn nhất chia hết cho các số còn lại thì BCNN là số đó: $\text{BCNN}(12, 16, 48) = 48$.
 @@ Số nguyên
 @ 13 | Tập hợp các số nguyên
 - **Số nguyên âm** là số $-1; -2; -3; \ldots$ Tập hợp số nguyên $\mathbb{Z} = \{\ldots; -3; -2; -1; 0; 1; 2; 3; \ldots\}$. Số 0 không là số nguyên âm, cũng không là số nguyên dương.

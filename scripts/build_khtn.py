@@ -2,6 +2,7 @@
 """Dựng dữ liệu môn Khoa học tự nhiên từ data/khtn.
 
   data/khtn/<lớp><a|b>.txt  kiến thức từng bài + câu hỏi  ->  public/kt/khtn/<lớp>.json, functions/_data/bank_khtn.js
+  data/khtn/cach-lam/<lớp>.txt  các dạng bài và cách làm, mẹo từng bài  ->  ghép vào public/kt/khtn/<lớp>.json
   data/khtn/de/<lớp>.txt    đề giữa kì, cuối kì           ->  functions/_data/exams_khtn.js
 
 Chạy: python3 scripts/build_khtn.py   (cách viết file nguồn: xem data/khtn/README.md)
@@ -103,12 +104,26 @@ def lessons(g, checks):
         c["no"] = i if chapters[0]["t"] == "Mở đầu" else i + 1
         for l in c["ls"]:
             l["p"] = pages[l["n"] - 1]
+    how(g, {l["n"]: l for c in chapters for l in c["ls"]}, checks)
     for c in chapters:
         for l in c["ls"]:
-            if not l["k"] or not l["q"]:
-                die(f"lớp {g} bài {l['n']}", "thiếu kiến thức hoặc câu hỏi")
+            if not l["k"] or not l["q"] or not l.get("d"):
+                die(f"lớp {g} bài {l['n']}", "thiếu kiến thức, câu hỏi hoặc dạng bài")
             check_lesson(f"lớp {g} bài {l['n']}", l)
     return chapters, bank
+
+
+def how(g, by, checks):
+    """Ghép phần cách làm bài (data/khtn/cach-lam/<lớp>.txt) vào từng bài: mỗi mục mở đầu bằng "@ số bài"."""
+    r = Reader(os.path.join(SRC, "cach-lam", f"{g}.txt"))
+    le = None
+    while (s := r.next()) is not None:
+        if s.startswith("@ "):
+            le = by.get(int(s[2:]))
+            if not le:
+                die(r.where(), f"không có bài {s[2:]}")
+        elif not knowledge(r, s, le, checks):
+            die(r.where(), f"dòng không hiểu: {s[:80]}")
 
 
 def exams(g):

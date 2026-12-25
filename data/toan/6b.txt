@@ -9,7 +9,7 @@
 > Đưa dấu "$-$" ở mẫu (nếu có) lên tử.
 > Chia cả tử và mẫu cho ƯCLN, hoặc chia dần cho các ước chung nhỏ.
 : Rút gọn: a) $\dfrac{-24}{60}$; b) $\dfrac{45}{-75}$.
-= a) $ƯCLN(24, 60) = 12$ nên $\dfrac{-24}{60} = \dfrac{-24 : 12}{60 : 12} = \dfrac{-2}{5}$.
+= a) $\text{ƯCLN}(24, 60) = 12$ nên $\dfrac{-24}{60} = \dfrac{-24 : 12}{60 : 12} = \dfrac{-2}{5}$.
 b) $\dfrac{45}{-75} = \dfrac{-45}{75} = \dfrac{-45 : 15}{75 : 15} = \dfrac{-3}{5}$.
 =? eq(R(-24,60), R(-2,5)) and eq(R(-45,75), R(-3,5))
 & Tìm số chưa biết trong hai phân số bằng nhau
@@ -31,7 +31,7 @@ $x = -60 : 15 = -4$.
 > Nhìn nhanh: một phân số âm, một phân số dương thì so với 0; một phân số lớn hơn 1, một phân số nhỏ hơn 1 thì so với 1.
 > Nếu không thì quy đồng mẫu và so sánh tử.
 : So sánh: a) $\dfrac{-5}{12}$ và $\dfrac{-7}{18}$; b) $\dfrac{15}{14}$ và $\dfrac{29}{30}$.
-= a) $BCNN(12, 18) = 36$. $\dfrac{-5}{12} = \dfrac{-15}{36}$; $\dfrac{-7}{18} = \dfrac{-14}{36}$.
+= a) $\text{BCNN}(12, 18) = 36$. $\dfrac{-5}{12} = \dfrac{-15}{36}$; $\dfrac{-7}{18} = \dfrac{-14}{36}$.
 Vì $-15 < -14$ nên $\dfrac{-5}{12} < \dfrac{-7}{18}$.
 b) $\dfrac{15}{14} > 1$ và $\dfrac{29}{30} < 1$ nên $\dfrac{15}{14} > \dfrac{29}{30}$.
 =? R(-5,12) < R(-7,18) and R(15,14) > R(29,30)
