@@ -5,9 +5,14 @@ import { canSeeAssignment } from "../../_accounts.js";
 import { subjOf } from "../../_grades.js";
 import { BANK } from "../../_data/all.js";
 import { noteAll } from "../../_wrong.js";
+import { levelOf } from "../../_level.js";
 
 let bankIds = null;
 const inBank = (q) => !q.image && !q.hasFigure && (String(q.id).startsWith("c_") || (bankIds ||= new Set(BANK.map((x) => x.id))).has(q.id)); // chỉ ghi sổ lỗi sai những câu lấy lại được đủ đề bài từ kho
+
+// Bài giao trước 25/12/2026 lưu mức cũ của câu: câu còn trong kho thì lấy mức mới của kho
+let bankLevel = null;
+const levels = (a) => ({ ...a, questions: a.questions.map(({ difficulty, ...q }) => ({ ...q, level: q.level || (bankLevel ||= new Map(BANK.map((x) => [x.id, x.level]))).get(q.id) || levelOf({ ...q, difficulty }) || undefined })) });
 
 const findA = async (env, id) => (await getJSON(env, "assignments", [])).find((a) => a.id === id);
 const total = (a, grading) => {
@@ -35,8 +40,9 @@ const cleanPages = (pages) => (Array.isArray(pages) ? pages : [])
 export async function onRequestGet({ request, env, params }) {
   const sess = await getSession(request, env);
   if (!sess) return bad("Cần đăng nhập.", 401);
-  const a = await findA(env, params.id);
+  let a = await findA(env, params.id);
   if (!a) return bad("Không tìm thấy bài.", 404);
+  a = levels(a);
   if (sess.role === "teacher") {
     if (!canSeeAssignment(sess, a)) return bad("Bài này do giáo viên khác giao.", 403);
     const sid = new URL(request.url).searchParams.get("student");

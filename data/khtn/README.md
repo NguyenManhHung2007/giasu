@@ -15,7 +15,7 @@ Công thức viết trong `$...$` (KaTeX), chất và phản ứng viết `$\ce{
 * Tên công thức :: $W = \dfrac{1}{2}mv^2$
 ~ ví dụ
 ! chỗ dễ nhầm
-?1 câu trắc nghiệm mức 1 (nhận biết), ?2 thông hiểu, ?3 vận dụng
+?1 câu trắc nghiệm mức 1 (nhận biết), ?2 thông hiểu, ?3 vận dụng, ?4 vận dụng cao (tiêu chí từng mức ở README.md của web)
 + phương án đúng
 - phương án sai (đủ ba dòng)
 = lời giải ngắn

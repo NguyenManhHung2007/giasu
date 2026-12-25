@@ -1,7 +1,8 @@
 """Khung soạn câu Toán cấp 3. Mỗi câu kèm check=... để máy tính lại đáp số (sympy); sai thì build dừng.
   tn(chủ đề, mức, đề, đúng, [sai, sai, sai], lời giải)   trắc nghiệm, thứ tự phương án do máy xáo (keep=True: giữ nguyên, đúng ở vị trí đầu)
   ds(chủ đề, mức, đề, [(ý, True/False) x4], lời giải)     đúng/sai
-  tln(chủ đề, mức, đề, "đáp số", lời giải)                trả lời ngắn"""
+  tln(chủ đề, mức, đề, "đáp số", lời giải)                trả lời ngắn
+Mức 1–4: nhận biết, thông hiểu, vận dụng, vận dụng cao (tiêu chí ở README.md). Mức ghi trong các đề (de12, debo, deso) là thang cũ 1–3, không dùng đến."""
 import random, re, hashlib
 from fractions import Fraction
 import sympy as sp
@@ -30,7 +31,8 @@ def fixc(s):  # 1,5 trong công thức -> 1{,}5
 def _add(kind, topic, diff, q, choices, answer, sol, check, fig=None, figNote="", pts=None):
     n = len(Q); w = f"lớp {_ctx['grade']}, {topic}: {q[:90]}"
     assert ok(check, w), "thiếu check: " + w
-    it = {"type": kind, "topic": topic, "difficulty": diff, "question": fixc(q.strip()), "choices": [fixc(c) for c in choices], "answer": answer, "solution": fixc(sol.strip()), "grade": _ctx["grade"]}
+    assert diff in (1, 2, 3, 4), "mức phải từ 1 đến 4: " + w
+    it = {"type": kind, "topic": topic, "level": diff, "question": fixc(q.strip()), "choices": [fixc(c) for c in choices], "answer": answer, "solution": fixc(sol.strip()), "grade": _ctx["grade"]}
     if _ctx.get("tpl"): it["tpl"] = _ctx["tpl"]
     if fig: it["figure"] = {"svg": fig}; it["figureNote"] = figNote; assert figNote, "thiếu mô tả hình: " + w
     if _ctx["exam"] is not None: _ctx["exam"].append(it)

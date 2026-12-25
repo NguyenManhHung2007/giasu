@@ -52,7 +52,7 @@
 - cùng chiều chuyển động của electron
 - tuỳ người vẽ
 = Đây là quy ước dùng khi vẽ và phân tích mạch điện.
-?2 Thiết bị nào tự động ngắt mạch khi dòng điện quá lớn bằng cách nóng chảy dây dẫn?
+?1 Thiết bị nào tự động ngắt mạch khi dòng điện quá lớn bằng cách nóng chảy dây dẫn?
 + Cầu chì
 - Công tắc
 - Chuông điện
@@ -93,7 +93,7 @@
 - 3,5 mA
 - 3 500 mA
 = $0{,}35 \cdot 1\,000 = 350$ (mA).
-?2 Để đo cường độ dòng điện qua một bóng đèn, ampe kế phải được mắc
+?1 Để đo cường độ dòng điện qua một bóng đèn, ampe kế phải được mắc
 + nối tiếp với bóng đèn
 - song song với bóng đèn
 - vào hai cực của nguồn
@@ -151,7 +151,7 @@
 - đối lưu
 - dẫn nhiệt và đối lưu
 = Giữa Mặt Trời và Trái Đất là chân không, chỉ bức xạ nhiệt truyền qua được.
-?1 Vì sao xoong nồi làm bằng kim loại còn cán thường bọc nhựa, gỗ?
+?2 Vì sao xoong nồi làm bằng kim loại còn cán thường bọc nhựa, gỗ?
 + Kim loại dẫn nhiệt tốt, nhựa và gỗ dẫn nhiệt kém
 - Kim loại dẫn nhiệt kém, nhựa và gỗ dẫn nhiệt tốt
 - Kim loại rẻ hơn nhựa và gỗ
@@ -221,7 +221,7 @@
 - Khớp bất động
 - Không phải khớp
 = Khớp động cử động được nhiều, có sụn đầu khớp và dịch khớp.
-?2 Chất nào làm xương cứng chắc?
+?1 Chất nào làm xương cứng chắc?
 + Muối calcium
 - Protein collagen
 - Nước
@@ -246,13 +246,13 @@
 - ruột già
 - miệng
 = Ruột non dài, có nhiều nếp gấp, lông ruột làm diện tích hấp thụ rất lớn.
-?2 Enzyme trong nước bọt biến đổi chất nào?
+?1 Enzyme trong nước bọt biến đổi chất nào?
 + Tinh bột chín
 - Protein
 - Lipid
 - Vitamin
 = Amylase nước bọt biến đổi một phần tinh bột chín thành đường maltose.
-?2 Gan tiết dịch mật có vai trò chủ yếu trong tiêu hoá
+?1 Gan tiết dịch mật có vai trò chủ yếu trong tiêu hoá
 + lipid
 - tinh bột
 - vitamin C
@@ -353,7 +353,7 @@ Lượng máu mỗi ngày: $5{,}25 \cdot 1\,440 = 7\,560$ (L).
 - não và dây thần kinh
 - tuỷ sống và hạch thần kinh
 = Dây thần kinh và hạch thần kinh thuộc bộ phận ngoại biên.
-?2 Người cận thị cần đeo kính nào để nhìn rõ vật ở xa?
+?1 Người cận thị cần đeo kính nào để nhìn rõ vật ở xa?
 + Kính phân kì
 - Kính hội tụ
 - Kính lúp
@@ -410,7 +410,7 @@ Lượng máu mỗi ngày: $5{,}25 \cdot 1\,440 = 7\,560$ (L).
 - tử cung
 - âm đạo
 = Tinh trùng gặp trứng ở khoảng 1/3 phía ngoài ống dẫn trứng, sau đó hợp tử di chuyển về tử cung.
-?2 HIV KHÔNG lây qua con đường nào?
+?1 HIV KHÔNG lây qua con đường nào?
 + Bắt tay, ăn chung mâm
 - Đường máu
 - Từ mẹ sang con
@@ -439,13 +439,13 @@ Lượng máu mỗi ngày: $5{,}25 \cdot 1\,440 = 7\,560$ (L).
 - Đặc trưng: **kích thước** (số lượng cá thể), **mật độ** (số cá thể trên một đơn vị diện tích hoặc thể tích), **tỉ lệ giới tính**, **nhóm tuổi** (trước sinh sản, sinh sản, sau sinh sản), **kiểu phân bố** (đều, ngẫu nhiên, theo nhóm).
 - Tháp tuổi dạng **phát triển** (đáy rộng), **ổn định**, **suy giảm** (đáy hẹp).
 * Mật độ quần thể :: Mật độ $= \dfrac{\text{số cá thể}}{\text{diện tích (hoặc thể tích)}}$
-?1 Tập hợp nào là quần thể sinh vật?
+?2 Tập hợp nào là quần thể sinh vật?
 + Các cây thông trên một đồi thông
 - Các con cá trong một cái hồ
 - Các cây trong một khu vườn
 - Các con chim trong một khu rừng
 = Các cây thông cùng loài, cùng sống một nơi. Ba trường hợp còn lại gồm nhiều loài.
-?2 Trên khu đất 2 000 m² đếm được 4 000 cây lim. Mật độ quần thể lim là
+?1 Trên khu đất 2 000 m² đếm được 4 000 cây lim. Mật độ quần thể lim là
 + 2 cây/m²
 - 0,5 cây/m²
 - 4 000 cây/m²
@@ -462,7 +462,7 @@ Lượng máu mỗi ngày: $5{,}25 \cdot 1\,440 = 7\,560$ (L).
 - Đàn chim sẻ trong vườn
 - Các con cá chép trong ao
 = Quần xã gồm nhiều loài; ba trường hợp còn lại chỉ gồm một loài.
-?2 Loài ưu thế trong quần xã là loài
+?1 Loài ưu thế trong quần xã là loài
 + có số lượng nhiều, hoạt động mạnh, đóng vai trò quan trọng
 - chỉ có ở quần xã đó
 - có kích thước lớn nhất
@@ -487,7 +487,7 @@ Lượng máu mỗi ngày: $5{,}25 \cdot 1\,440 = 7\,560$ (L).
 - hổ, báo
 - trâu, bò
 = Chúng phân giải xác sinh vật, chất thải thành chất vô cơ trả lại môi trường.
-#2 Vẽ lưới thức ăn đơn giản gồm: cỏ, thỏ, chuột, cú mèo, rắn, đại bàng, vi khuẩn. Chỉ ra một chuỗi có bốn mắt xích.
+#3 Vẽ lưới thức ăn đơn giản gồm: cỏ, thỏ, chuột, cú mèo, rắn, đại bàng, vi khuẩn. Chỉ ra một chuỗi có bốn mắt xích.
 = Ví dụ chuỗi: cỏ → chuột → rắn → đại bàng → vi khuẩn (5 mắt xích), chuỗi 4 mắt xích: cỏ → thỏ → đại bàng → vi khuẩn.
 == Các quan hệ ăn: cỏ → thỏ; cỏ → chuột; thỏ → đại bàng; chuột → cú mèo; chuột → rắn; rắn → đại bàng; mọi sinh vật chết → vi khuẩn.
 Một chuỗi có bốn mắt xích: cỏ → thỏ → đại bàng → vi khuẩn.

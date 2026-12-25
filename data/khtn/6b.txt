@@ -41,7 +41,7 @@
 - nhân
 - tế bào chất
 = Lục lạp thực hiện quang hợp, chỉ có ở tế bào thực vật (và tảo).
-?2 Điểm khác nhau cơ bản giữa tế bào nhân sơ và tế bào nhân thực là
+?1 Điểm khác nhau cơ bản giữa tế bào nhân sơ và tế bào nhân thực là
 + tế bào nhân sơ chưa có màng nhân, tế bào nhân thực có nhân hoàn chỉnh
 - tế bào nhân sơ không có màng tế bào, tế bào nhân thực thì có
 - tế bào nhân sơ lớn hơn tế bào nhân thực
@@ -78,7 +78,7 @@ Nhờ có lục lạp, thực vật tự tổng hợp được chất hữu cơ 
 - máu đông biến thành da
 - da hấp thụ nước từ không khí
 = Sự sinh sản của tế bào tạo tế bào mới thay thế các tế bào bị tổn thương.
-#2 Một tế bào vi khuẩn cứ 20 phút phân chia một lần. Sau 2 giờ, từ 1 tế bào ban đầu có bao nhiêu tế bào (điều kiện thuận lợi, không có tế bào nào chết)?
+#3 Một tế bào vi khuẩn cứ 20 phút phân chia một lần. Sau 2 giờ, từ 1 tế bào ban đầu có bao nhiêu tế bào (điều kiện thuận lợi, không có tế bào nào chết)?
 = 64 tế bào
 == Đổi 2 giờ = 120 phút. Số lần phân chia: $120 : 20 = 6$ (lần).
 Số tế bào tạo thành: $2^6 = 64$ (tế bào).
@@ -117,7 +117,7 @@ Số tế bào tạo thành: $2^6 = 64$ (tế bào).
 - không có khả năng sinh sản
 - luôn có kích thước rất nhỏ, không nhìn thấy bằng mắt thường
 = Cơ thể đa bào có nhiều loại tế bào chuyên hoá, phối hợp với nhau.
-?2 Quá trình cơ thể lấy oxygen vào và thải carbon dioxide ra gọi là
+?1 Quá trình cơ thể lấy oxygen vào và thải carbon dioxide ra gọi là
 + hô hấp
 - bài tiết
 - cảm ứng
@@ -140,7 +140,7 @@ Số tế bào tạo thành: $2^6 = 64$ (tế bào).
 - Tế bào
 - Hệ cơ quan
 = Mỗi bộ phận này được tạo nên từ nhiều mô khác nhau cùng thực hiện một chức năng, nên là cơ quan.
-?2 Bộ phận nào của cây thuộc hệ chồi?
+?1 Bộ phận nào của cây thuộc hệ chồi?
 + Thân, lá, hoa
 - Rễ chính
 - Rễ con
@@ -179,7 +179,7 @@ Chức năng: đưa không khí vào phổi để lấy oxygen cho cơ thể và
 - Nấm
 - Thực vật
 = Vi khuẩn có cấu tạo tế bào nhân sơ, thuộc giới Khởi sinh.
-?2 Tên khoa học của loài hổ là *Panthera tigris*. Từ *Panthera* chỉ
+?1 Tên khoa học của loài hổ là *Panthera tigris*. Từ *Panthera* chỉ
 + tên chi (giống)
 - tên loài
 - tên họ
@@ -201,7 +201,7 @@ Chức năng: đưa không khí vào phổi để lấy oxygen cho cơ thể và
 - Màu trắng / biết chạy
 - Sống trên cạn / biết kêu
 = Hai đặc điểm phải đối lập nhau và phân biệt được hai con vật. Bồ câu có lông vũ, mèo thì không.
-#2 Xây dựng khoá lưỡng phân để phân loại: cá rô phi, ếch, chim sẻ, chó.
+#3 Xây dựng khoá lưỡng phân để phân loại: cá rô phi, ếch, chim sẻ, chó.
 = Ví dụ: (1) hô hấp bằng mang suốt đời → cá rô phi; (2) có lông vũ → chim sẻ; (3) có lông mao → chó, không có lông → ếch.
 == Một cách làm:
 - Bước 1: Sống hoàn toàn dưới nước, thở bằng mang → **cá rô phi**; không như vậy → bước 2.
@@ -266,7 +266,7 @@ Có thể dùng cặp đặc điểm khác miễn là đối lập và rõ ràng
 - uống nhiều nước ngọt
 - phơi nắng cả ngày
 = Vaccine giúp cơ thể tạo miễn dịch chủ động chống lại virus.
-?2 Bệnh nào sau đây do virus gây ra và lây truyền qua muỗi vằn?
+?1 Bệnh nào sau đây do virus gây ra và lây truyền qua muỗi vằn?
 + Sốt xuất huyết
 - Sốt rét
 - Bệnh tả
@@ -519,7 +519,7 @@ Có thể dùng cặp đặc điểm khác miễn là đối lập và rõ ràng
 - 21 cm
 - 6 cm
 = Treo 100 g dãn 3 cm, treo 200 g dãn 6 cm, chiều dài lò xo là $12 + 6 = 18$ cm.
-#2 Một lò xo có chiều dài tự nhiên 20 cm. Treo vật 150 g thì lò xo dài 23 cm. Hỏi phải treo vật bao nhiêu gam để lò xo dài 28 cm?
+#3 Một lò xo có chiều dài tự nhiên 20 cm. Treo vật 150 g thì lò xo dài 23 cm. Hỏi phải treo vật bao nhiêu gam để lò xo dài 28 cm?
 = 400 g
 == Khi treo 150 g, lò xo dãn: $23 - 20 = 3$ (cm).
 Khi lò xo dài 28 cm, độ dãn là: $28 - 20 = 8$ (cm).
@@ -627,7 +627,7 @@ Trọng lượng của ô tô: $P = 10m = 10 \times 2\,800 = 28\,000$ (N).
 - thế năng đàn hồi
 - động năng
 = Thức ăn, nhiên liệu, pin lưu trữ năng lượng hoá học.
-?2 Vật nào có thế năng đàn hồi?
+?1 Vật nào có thế năng đàn hồi?
 + Lò xo đang bị nén
 - Quả bóng đang nằm yên trên mặt đất
 - Viên đá lăn trên sàn
@@ -678,7 +678,7 @@ Phần này biến thành nhiệt làm nóng vỏ ấm và toả ra môi trườ
 - Dầu mỏ
 - Khí tự nhiên
 = Gió luôn được thiên nhiên bổ sung; than, dầu, khí mất hàng triệu năm mới hình thành.
-?2 Nhà máy điện nào dùng nguồn năng lượng không tái tạo?
+?1 Nhà máy điện nào dùng nguồn năng lượng không tái tạo?
 + Nhà máy nhiệt điện chạy than
 - Nhà máy thuỷ điện
 - Nhà máy điện gió
@@ -694,7 +694,7 @@ Phần này biến thành nhiệt làm nóng vỏ ấm và toả ra môi trườ
 - Bật điều hoà và mở cửa sổ cùng lúc
 - Để máy tính chạy suốt đêm khi không dùng
 = Tắt thiết bị khi không dùng giúp giảm điện năng lãng phí.
-#2 Một bóng đèn 60 W được thay bằng đèn LED 10 W có độ sáng tương đương, mỗi ngày dùng 5 giờ. Trong 30 ngày tiết kiệm được bao nhiêu kW·h điện?
+#3 Một bóng đèn 60 W được thay bằng đèn LED 10 W có độ sáng tương đương, mỗi ngày dùng 5 giờ. Trong 30 ngày tiết kiệm được bao nhiêu kW·h điện?
 = $7{,}5$ kW·h
 == Công suất giảm được: $60 - 10 = 50$ (W) $= 0{,}05$ (kW).
 Thời gian dùng: $5 \times 30 = 150$ (giờ).
@@ -716,7 +716,7 @@ Thời gian dùng: $5 \times 30 = 150$ (giờ).
 - Trái Đất
 - Hoả tinh
 = Mặt Trời là một ngôi sao, tự phát sáng. Các thiên thể còn lại chỉ phản xạ ánh sáng Mặt Trời.
-?2 Mặt Trời mọc ở phía đông vì Trái Đất tự quay theo chiều
+?1 Mặt Trời mọc ở phía đông vì Trái Đất tự quay theo chiều
 + từ tây sang đông
 - từ đông sang tây
 - từ bắc xuống nam

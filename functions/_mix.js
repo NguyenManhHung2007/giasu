@@ -1,7 +1,9 @@
 // Đề Toán cấp 3 do máy ghép từ kho câu theo đúng khuôn đề tốt nghiệp THPT từ năm 2025: 12 trắc nghiệm, 4 đúng/sai, 6 trả lời ngắn, 90 phút.
 // Mã đề: mix-<loại>-<hạt giống>. Cùng một mã luôn ra cùng một đề; bài đã nộp còn lưu danh sách câu (qids) nên sau này kho thay đổi vẫn xem lại đúng đề đã làm.
 // Hạt giống 7 ký tự trở lên có chữ số đầu là đợt kho câu (vd 2abc123: dùng câu đợt 1 và 2). Thêm câu mới vào kho thì ghi "v" cho câu và tăng số này ở public/js/exams.js, đề đã giao trước đó giữ nguyên.
+// Đợt 3 chưa có câu mới (câu thêm tiếp theo ghi "v": 4 và đổi chữ số đầu thành 4), chỉ xếp câu theo mức độ chia lại (level); đợt 1 và 2 vẫn xếp theo mức cũ (_data/muc_cu.js) nên thứ tự câu không đổi.
 import { BANK } from "./_data/all.js";
+import MUC_CU from "./_data/muc_cu.js";
 import { GRADES } from "./_grades.js";
 
 // ch: {lớp: trọng số từng chương}; đề tốt nghiệp nghiêng về lớp 12 theo tỉ lệ các đề của Bộ
@@ -51,7 +53,8 @@ function pick(chs, type, n, r, used, ver) {
     }
     if (!ok) break;
   }
-  return out.sort((a, b) => a.difficulty - b.difficulty);
+  const lv = (q) => (ver < 3 ? MUC_CU.get(q.id) : q.level);
+  return out.sort((a, b) => lv(a) - lv(b));
 }
 
 export function mixIds(id) {
@@ -63,6 +66,6 @@ export function mixExam(id, qids) {
   const [, kind, seed] = id.split("-"), m = MIXES[kind];
   const ids = qids || mixIds(id);
   const sections = PARTS.map(([type, , points, title, note], i) => ({ title, note, questions: (ids[i] || []).map((qid) => byId.get(qid)).filter(Boolean).map((q, k) => ({
-    num: k + 1, points, type, stem: q.question, choices: q.choices, answer: q.answer, solution: q.solution, topic: q.topic, bankId: q.id, parts: [], figure: q.figure || null, solFigure: null, figureNote: q.figureNote || null })) })).filter((s) => s.questions.length);
+    num: k + 1, points, type, stem: q.question, choices: q.choices, answer: q.answer, solution: q.solution, topic: q.topic, level: q.level, bankId: q.id, parts: [], figure: q.figure || null, solFigure: null, figureNote: q.figureNote || null })) })).filter((s) => s.questions.length);
   return { id, subj: "toan", grade: m.grade, mix: kind, title: `${m.name}, đề số ${seed.toUpperCase()}`, group: "Đề máy ghép từ kho câu", source: "", url: null, duration: 90, totalPoints: Math.round(sections.reduce((s, x) => s + x.questions.length * x.questions[0].points, 0) * 100) / 100, sections };
 }

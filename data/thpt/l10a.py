@@ -27,7 +27,7 @@ ds(T1, 2, r"Cho hai tập hợp $A=\{x\in\mathbb{Z}\mid-2\le x<3\}$ và $B=\{x\i
    lambda: (lambda A, B: [len(A) == 5, B <= A, A & B == {1, 2, 3}, A-B == {-2, -1, 0}])(set(range(-2, 3)), {int(v) for v in solve(x**2-3*x+2)}))
 tln(T1, 2, r"Lớp 10A có 45 học sinh, trong đó 25 em thích môn Toán, 20 em thích môn Tiếng Anh, 9 em không thích môn nào trong hai môn này. Có bao nhiêu em thích cả hai môn?", "9",
     r"Số em thích ít nhất một môn: $45-9=36$. Số em thích cả hai môn: $25+20-36=9$.", lambda: 25+20-(45-9))
-tln(T1, 2, r"Cho $A=[m;\,m+2]$ và $B=[1;\,6]$. Có bao nhiêu số nguyên $m$ để $A\subset B$?", "4",
+tln(T1, 3, r"Cho $A=[m;\,m+2]$ và $B=[1;\,6]$. Có bao nhiêu số nguyên $m$ để $A\subset B$?", "4",
     r"$A\subset B\Leftrightarrow m\ge1$ và $m+2\le6\Leftrightarrow1\le m\le4$: có 4 số nguyên.", lambda: sum(1 for m in range(-20, 21) if Interval(m, m+2).is_subset(Interval(1, 6))))
 
 # ---------- Bất phương trình bậc nhất hai ẩn ----------
@@ -66,9 +66,9 @@ ds(T3, 2, r"Cho tam giác $ABC$ có $AB=6$, $AC=10$, $\widehat A=120^\circ$.",
    [(r"$BC=14$.", True), (r"Diện tích tam giác $ABC$ bằng $15\sqrt3$.", True), (r"Bán kính đường tròn ngoại tiếp tam giác bằng $14$.", False), (r"$\cos B=\dfrac{11}{14}$.", True)],
    r"a) $BC^2=36+100+60=196\Rightarrow BC=14$: **đúng**." "\n\n" r"b) $S=\dfrac12\cdot6\cdot10\cdot\sin120^\circ=15\sqrt3$: **đúng**." "\n\n" r"c) $R=\dfrac{14}{2\sin120^\circ}=\dfrac{14}{\sqrt3}\approx8{,}1$: **sai**." "\n\n" r"d) $\cos B=\dfrac{6^2+14^2-10^2}{2\cdot6\cdot14}=\dfrac{132}{168}=\dfrac{11}{14}$: **đúng**.",
    lambda: [sqrt(36+100-120*cos(2*pi/3)) == 14, R_(1, 2)*60*sin(2*pi/3) == 15*sqrt(3), 14/(2*sin(2*pi/3)) == 14, cosA(10, 6, 14) == R_(11, 14)])
-tln(T3, 3, r"Để đo khoảng cách từ $A$ đến một gốc cây $C$ bên kia sông, người ta chọn điểm $B$ cùng bờ với $A$, $AB=50$ m, và đo được $\widehat{CAB}=45^\circ$, $\widehat{CBA}=70^\circ$. Tính $AC$ (đơn vị mét, làm tròn đến hàng đơn vị).", "52",
+tln(T3, 2, r"Để đo khoảng cách từ $A$ đến một gốc cây $C$ bên kia sông, người ta chọn điểm $B$ cùng bờ với $A$, $AB=50$ m, và đo được $\widehat{CAB}=45^\circ$, $\widehat{CBA}=70^\circ$. Tính $AC$ (đơn vị mét, làm tròn đến hàng đơn vị).", "52",
     r"$\widehat C=180^\circ-45^\circ-70^\circ=65^\circ$. Định lí sin: $AC=\dfrac{AB\sin B}{\sin C}=\dfrac{50\sin70^\circ}{\sin65^\circ}\approx52$ (m).", lambda: rnd(50*sin(70*pi/180)/sin(65*pi/180)))
-tln(T3, 3, r"Hai tàu cùng xuất phát từ một cảng, đi theo hai hướng tạo với nhau góc $60^\circ$ với tốc độ lần lượt là 30 km/h và 40 km/h. Sau 2 giờ hai tàu cách nhau bao nhiêu km (làm tròn đến hàng đơn vị)?", "72",
+tln(T3, 2, r"Hai tàu cùng xuất phát từ một cảng, đi theo hai hướng tạo với nhau góc $60^\circ$ với tốc độ lần lượt là 30 km/h và 40 km/h. Sau 2 giờ hai tàu cách nhau bao nhiêu km (làm tròn đến hàng đơn vị)?", "72",
     r"Quãng đường đi được: 60 km và 80 km. $d^2=60^2+80^2-2\cdot60\cdot80\cos60^\circ=5200\Rightarrow d\approx72$ (km).", lambda: rnd(sqrt(60**2+80**2-2*60*80*cos(pi/3))))
 tln(T3, 3, r"Từ hai điểm $A$, $B$ trên mặt đất cách nhau 30 m và thẳng hàng với chân tháp, người ta nhìn đỉnh tháp dưới các góc nâng $35^\circ$ (tại $A$) và $50^\circ$ (tại $B$, gần tháp hơn). Bỏ qua chiều cao người đo, tháp cao bao nhiêu mét (làm tròn đến hàng đơn vị)?", "51",
     r"Gọi $D$ là đỉnh tháp: $\widehat{ADB}=50^\circ-35^\circ=15^\circ$. $BD=\dfrac{30\sin35^\circ}{\sin15^\circ}\approx66{,}48$ (m)." "\n\n" r"$h=BD\sin50^\circ\approx51$ (m).", lambda: rnd(30*sin(35*pi/180)/sin(15*pi/180)*sin(50*pi/180)))
@@ -87,9 +87,9 @@ ds(T4, 2, r"Trong mặt phẳng $Oxy$, cho ba điểm $A(1;\,3)$, $B(-1;\,-1)$, 
    r"a) $(-1-1;\,-1-3)=(-2;-4)$: **đúng**." "\n\n" r"b) $\overrightarrow{AC}=(4;-2)$, $\overrightarrow{AB}\cdot\overrightarrow{AC}=-8+8=0$: **đúng**." "\n\n" r"c) $\left(\dfrac{1-1+5}3;\dfrac{3-1+1}3\right)$: **đúng**." "\n\n" r"d) $ABDC$ là hình bình hành khi $\overrightarrow{AB}=\overrightarrow{CD}$, suy ra $D(3;\,-3)$: **sai**.",
    lambda: (lambda A, B, C: [B-A == V(-2, -4), (B-A).dot(C-A) == 0, (A+B+C)/3 == V(R_(5, 3), 1), C+B-A == V(7, 5)])(V(1, 3), V(-1, -1), V(5, 1)))
 tln(T4, 2, r"Tìm $m$ để hai vectơ $\vec a=(m;\,4)$ và $\vec b=(2;\,-3)$ vuông góc với nhau.", "6", r"$\vec a\cdot\vec b=2m-12=0\Leftrightarrow m=6$.", lambda: solve(2*x-12)[0])
-tln(T4, 3, r"Hai lực $\overrightarrow{F_1}$, $\overrightarrow{F_2}$ cùng tác dụng vào một vật, có độ lớn lần lượt là 6 N và 10 N, góc giữa hai lực bằng $60^\circ$. Tính độ lớn của hợp lực (đơn vị N).", "14",
+tln(T4, 2, r"Hai lực $\overrightarrow{F_1}$, $\overrightarrow{F_2}$ cùng tác dụng vào một vật, có độ lớn lần lượt là 6 N và 10 N, góc giữa hai lực bằng $60^\circ$. Tính độ lớn của hợp lực (đơn vị N).", "14",
     r"$|\overrightarrow{F_1}+\overrightarrow{F_2}|^2=6^2+10^2+2\cdot6\cdot10\cos60^\circ=196\Rightarrow$ hợp lực có độ lớn 14 N.", lambda: sqrt(36+100+120*cos(pi/3)))
-tln(T4, 3, r"Một lực có độ lớn 50 N kéo một vật đi được 8 m trên mặt sàn nằm ngang, phương của lực hợp với phương chuyển động góc $60^\circ$. Công sinh bởi lực đó là bao nhiêu jun?", "200",
+tln(T4, 2, r"Một lực có độ lớn 50 N kéo một vật đi được 8 m trên mặt sàn nằm ngang, phương của lực hợp với phương chuyển động góc $60^\circ$. Công sinh bởi lực đó là bao nhiêu jun?", "200",
     r"$A=\vec F\cdot\vec s=50\cdot8\cdot\cos60^\circ=200$ (J).", lambda: 400*cos(pi/3))
 
 # ---------- Số đặc trưng (không ghép nhóm) ----------
@@ -98,7 +98,7 @@ def med(a):
 def quart(a):
     a = sorted(a); k = len(a); return med(a[:k//2]), med(a), med(a[(k+1)//2:])
 def var(a): m = R_(sum(a), len(a)); return sum((v-m)**2 for v in a)/len(a)
-tn(T5, 1, r"Viết số quy tròn của $a=2\,841\,275$ với độ chính xác $d=300$.", r"$2\,841\,000$", [r"$2\,841\,300$", r"$2\,840\,000$", r"$2\,842\,000$"], r"Độ chính xác $d=300$ đến hàng trăm nên quy tròn đến hàng nghìn: $2\,841\,000$.", lambda: round(2841275, -3) == 2841000)
+tn(T5, 2, r"Viết số quy tròn của $a=2\,841\,275$ với độ chính xác $d=300$.", r"$2\,841\,000$", [r"$2\,841\,300$", r"$2\,840\,000$", r"$2\,842\,000$"], r"Độ chính xác $d=300$ đến hàng trăm nên quy tròn đến hàng nghìn: $2\,841\,000$.", lambda: round(2841275, -3) == 2841000)
 tn(T5, 1, r"Mẫu số liệu 3; 5; 6; 7; 9; 10; 12 có trung vị bằng", r"$7$", [r"$6$", r"$8$", r"$7{,}4$"], r"Mẫu có 7 số liệu đã sắp xếp, trung vị là số ở vị trí thứ 4: $M_e=7$.", lambda: med([3, 5, 6, 7, 9, 10, 12]) == 7)
 tn(T5, 2, r"Mẫu số liệu 2; 4; 5; 7; 8; 9; 11; 14 có khoảng tứ phân vị bằng", r"$5{,}5$", [r"$12$", r"$7{,}5$", r"$4{,}5$"], r"$Q_1=\dfrac{4+5}2=4{,}5$; $Q_3=\dfrac{9+11}2=10$. $\Delta_Q=10-4{,}5=5{,}5$.", lambda: (lambda q: q[2]-q[0] == R_(11, 2))(quart([2, 4, 5, 7, 8, 9, 11, 14])))
 tn(T5, 2, r"Phương sai của mẫu số liệu 4; 6; 8; 10; 12 là", r"$8$", [r"$2\sqrt2$", r"$10$", r"$40$"], r"$\overline x=8$; $s^2=\dfrac{16+4+0+4+16}5=8$.", lambda: var([4, 6, 8, 10, 12]) == 8)
@@ -107,6 +107,6 @@ ds(T5, 2, r"Điểm kiểm tra của 10 học sinh: 5; 6; 6; 7; 7; 7; 8; 8; 9; 1
    r"a) Tổng bằng 73, trung bình $7{,}3$: **đúng**." "\n\n" r"b) Số 7 xuất hiện nhiều nhất (3 lần): **đúng**." "\n\n" r"c) $R=10-5=5$: **sai**." "\n\n" r"d) $Q_1=6$, $Q_3=8$, $\Delta_Q=2$: **đúng**.",
    lambda: (lambda a: [R_(sum(a), 10) == R_(73, 10), max(set(a), key=a.count) == 7, max(a)-min(a) == 4, quart(a)[2]-quart(a)[0] == 2])([5, 6, 6, 7, 7, 7, 8, 8, 9, 10]))
 tln(T5, 2, r"Mẫu số liệu 10; 12; $x$; 15; 18 (đã sắp xếp không giảm) có số trung bình bằng 13,8. Tìm $x$.", "14", r"$10+12+x+15+18=5\cdot13{,}8=69\Rightarrow x=14$ (thỏa mãn $12\le x\le15$).", lambda: 5*R_(138, 10)-55)
-tln(T5, 3, r"Mẫu số liệu 1; 12; 13; 14; 14; 15; 16; 17; 30 có bao nhiêu giá trị ngoại lệ (nhỏ hơn $Q_1-1{,}5\Delta_Q$ hoặc lớn hơn $Q_3+1{,}5\Delta_Q$)?", "2",
+tln(T5, 2, r"Mẫu số liệu 1; 12; 13; 14; 14; 15; 16; 17; 30 có bao nhiêu giá trị ngoại lệ (nhỏ hơn $Q_1-1{,}5\Delta_Q$ hoặc lớn hơn $Q_3+1{,}5\Delta_Q$)?", "2",
     r"$Q_2=14$; $Q_1=\dfrac{12+13}2=12{,}5$; $Q_3=\dfrac{16+17}2=16{,}5$; $\Delta_Q=4$." "\n\n" r"$Q_1-1{,}5\Delta_Q=6{,}5$; $Q_3+1{,}5\Delta_Q=22{,}5$. Các giá trị ngoại lệ: 1 và 30.",
     lambda: (lambda a: (lambda q: Integer(sum(1 for v in a if v < q[0]-R_(3, 2)*(q[2]-q[0]) or v > q[2]+R_(3, 2)*(q[2]-q[0]))))(quart(a)))([1, 12, 13, 14, 14, 15, 16, 17, 30]))

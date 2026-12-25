@@ -18,7 +18,7 @@ def nghiem(f, a, b):
 # ---------- Lượng giác ----------
 tn(T1, 1, r"Đổi số đo góc $150^\circ$ sang radian ta được", r"$\dfrac{5\pi}6$", [r"$\dfrac{2\pi}3$", r"$\dfrac{3\pi}4$", r"$\dfrac{5\pi}{12}$"],
    r"$150^\circ=150\cdot\dfrac{\pi}{180}=\dfrac{5\pi}6$ (rad).", lambda: 150*pi/180 == 5*pi/6)
-tn(T1, 1, r"Cho $\sin\alpha=\dfrac35$ và $\dfrac\pi2<\alpha<\pi$. Giá trị của $\cos\alpha$ là", r"$-\dfrac45$", [r"$\dfrac45$", r"$-\dfrac34$", r"$\dfrac{16}{25}$"],
+tn(T1, 2, r"Cho $\sin\alpha=\dfrac35$ và $\dfrac\pi2<\alpha<\pi$. Giá trị của $\cos\alpha$ là", r"$-\dfrac45$", [r"$\dfrac45$", r"$-\dfrac34$", r"$\dfrac{16}{25}$"],
    r"$\cos^2\alpha=1-\dfrac9{25}=\dfrac{16}{25}$. Vì $\dfrac\pi2<\alpha<\pi$ nên $\cos\alpha<0$, do đó $\cos\alpha=-\dfrac45$.", lambda: cos(pi-asin(R_(3, 5))) == -R_(4, 5))
 tn(T1, 1, r"Tập xác định của hàm số $y=\tan x$ là", r"$\mathbb{R}\setminus\left\{\dfrac\pi2+k\pi\mid k\in\mathbb{Z}\right\}$",
    [r"$\mathbb{R}\setminus\{k\pi\mid k\in\mathbb{Z}\}$", r"$\mathbb{R}\setminus\left\{\dfrac\pi2+k2\pi\mid k\in\mathbb{Z}\right\}$", r"$\mathbb{R}$"],
@@ -36,7 +36,7 @@ ds(T1, 2, r"Cho phương trình $2\sin x-1=0$.",
    [(r"Phương trình tương đương với $\sin x=\sin\dfrac\pi6$.", True), (r"$x=\dfrac\pi6+k\pi$, $k\in\mathbb{Z}$ là tất cả các nghiệm của phương trình.", False), (r"Trên đoạn $[0;\,2\pi]$ phương trình có đúng hai nghiệm.", True), (r"Tổng các nghiệm của phương trình trên đoạn $[0;\,2\pi]$ bằng $\pi$.", True)],
    r"a) $\sin x=\dfrac12=\sin\dfrac\pi6$: **đúng**." "\n\n" r"b) Các nghiệm là $x=\dfrac\pi6+k2\pi$ và $x=\dfrac{5\pi}6+k2\pi$: **sai**, vd $x=\dfrac{7\pi}6$ không là nghiệm." "\n\n" r"c) Hai nghiệm $\dfrac\pi6$ và $\dfrac{5\pi}6$: **đúng**." "\n\n" r"d) $\dfrac\pi6+\dfrac{5\pi}6=\pi$: **đúng**.",
    lambda: (lambda s: [sin(pi/6) == R_(1, 2), sin(7*pi/6) == R_(1, 2), len(s) == 2, sum(s) == pi])(list(solveset(2*sin(x)-1, x, Interval(0, 2*pi)))))
-ds(T1, 3, r"Mực nước ở một cảng biển thay đổi theo giờ trong ngày, được mô tả bởi $h(t)=8+3\cos\left(\dfrac{\pi t}6\right)$ (mét), với $t$ là số giờ tính từ 0 giờ, $0\le t\le24$.",
+ds(T1, 2, r"Mực nước ở một cảng biển thay đổi theo giờ trong ngày, được mô tả bởi $h(t)=8+3\cos\left(\dfrac{\pi t}6\right)$ (mét), với $t$ là số giờ tính từ 0 giờ, $0\le t\le24$.",
    [(r"Lúc 0 giờ mực nước cao 11 m.", True), (r"Mực nước thấp nhất trong ngày là 5 m.", True), (r"Trong một ngày có đúng một thời điểm mực nước thấp nhất.", False), (r"Lúc 4 giờ mực nước cao 6,5 m.", True)],
    r"a) $h(0)=8+3=11$: **đúng**." "\n\n" r"b) $\cos\ge-1$ nên $h\ge5$: **đúng**." "\n\n" r"c) $\cos\dfrac{\pi t}6=-1\Leftrightarrow t=6+12k$, trong ngày có $t=6$ và $t=18$: **sai**." "\n\n" r"d) $h(4)=8+3\cos\dfrac{2\pi}3=8-1{,}5=6{,}5$: **đúng**.",
    lambda: (lambda h: [h(0) == 11, h(6) == 5, sum(1 for k in range(0, 25) if h(k) == 5) == 1, h(4) == R_(13, 2)])(lambda k: 8+3*cos(pi*Integer(k)/6)))
@@ -92,7 +92,7 @@ tn(T3, 1, r"Chiều cao (cm) của 40 học sinh được cho trong bảng." + b
 tn(T3, 1, r"Giá trị đại diện của nhóm $[20;\,35)$ là", r"$27{,}5$", [r"$20$", r"$15$", r"$55$"], r"$\dfrac{20+35}2=27{,}5$.", lambda: R_(55, 2) == R_(275, 10))
 tn(T3, 2, r"Thời gian (phút) làm bài của 30 học sinh được cho trong bảng." + bang("Thời gian", [r"$[10;\,20)$", r"$[20;\,30)$", r"$[30;\,40)$", r"$[40;\,50)$"], [4, 9, 12, 5], "Số học sinh") + r"Thời gian trung bình (làm tròn đến hàng phần mười) là", r"$31{,}0$ phút", [r"$30{,}0$ phút", r"$32{,}5$ phút", r"$26{,}0$ phút"],
    r"$\overline x=\dfrac{4\cdot15+9\cdot25+12\cdot35+5\cdot45}{30}=\dfrac{930}{30}=31$ (phút).", lambda: gmean([10, 20, 30, 40, 50], [4, 9, 12, 5]) == 31)
-tn(T3, 2, r"Trung vị của mẫu số liệu ghép nhóm cho biết điều gì?", r"Khoảng 50% số liệu nhỏ hơn trung vị và khoảng 50% số liệu lớn hơn trung vị.",
+tn(T3, 1, r"Trung vị của mẫu số liệu ghép nhóm cho biết điều gì?", r"Khoảng 50% số liệu nhỏ hơn trung vị và khoảng 50% số liệu lớn hơn trung vị.",
    [r"Giá trị xuất hiện nhiều nhất trong mẫu.", r"Mức độ phân tán của mẫu số liệu.", r"Khoảng 75% số liệu nhỏ hơn trung vị."], r"Trung vị (cũng là $Q_2$) chia mẫu số liệu thành hai phần có số lượng xấp xỉ bằng nhau.", True)
 ds(T3, 2, r"Tiền điện (nghìn đồng) trong một tháng của 50 hộ gia đình được cho trong bảng." + bang("Tiền điện", [r"$[200;\,300)$", r"$[300;\,400)$", r"$[400;\,500)$", r"$[500;\,600)$"], [8, 16, 20, 6], "Số hộ"),
    [(r"Có 24 hộ trả dưới 400 nghìn đồng.", True), (r"Số trung bình của mẫu số liệu là 398 nghìn đồng.", True), (r"Trung vị của mẫu số liệu là 405 nghìn đồng.", True), (r"Mốt của mẫu số liệu nhỏ hơn 420 nghìn đồng.", False)],
@@ -123,13 +123,13 @@ ds(T4, 3, r"Cho hình lăng trụ $ABC.A'B'C'$. Gọi $M$, $M'$ lần lượt l�
    [True, True, True, False])
 tln(T4, 3, r"Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $M$ là điểm trên cạnh $SA$ sao cho $SM=2MA$. Mặt phẳng qua $M$ và song song với đáy cắt $SB$, $SC$, $SD$ tại $N$, $P$, $Q$. Tỉ số diện tích của tứ giác $MNPQ$ và $ABCD$ bằng bao nhiêu (làm tròn đến hàng phần trăm)?", "0,44",
     r"$MNPQ$ đồng dạng với $ABCD$ theo tỉ số $k=\dfrac{SM}{SA}=\dfrac23$. Tỉ số diện tích bằng $k^2=\dfrac49\approx0{,}44$.", lambda: rnd(R_(4, 9), 2))
-tln(T4, 2, r"Cho tứ diện $ABCD$ có $AB=6$, $CD=8$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AC$, $BC$, $BD$. Biết $AB$ vuông góc với $CD$. Tính độ dài $MP$.", "5",
+tln(T4, 3, r"Cho tứ diện $ABCD$ có $AB=6$, $CD=8$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AC$, $BC$, $BD$. Biết $AB$ vuông góc với $CD$. Tính độ dài $MP$.", "5",
     r"$MN$ là đường trung bình của tam giác $ABC$: $MN\parallel AB$, $MN=3$. $NP$ là đường trung bình của tam giác $BCD$: $NP\parallel CD$, $NP=4$." "\n\n" r"$AB\perp CD$ nên $MN\perp NP$. Vậy $MP=\sqrt{3^2+4^2}=5$.", lambda: sqrt(9+16))
 
 # ---------- Giới hạn ----------
 tn(T5, 1, r"$\lim\limits_{n\to+\infty}\dfrac{3n^2-n+1}{2n^2+5}$ bằng", r"$\dfrac32$", [r"$0$", r"$+\infty$", r"$\dfrac15$"],
    r"Chia tử và mẫu cho $n^2$: $\lim\dfrac{3-\frac1n+\frac1{n^2}}{2+\frac5{n^2}}=\dfrac32$.", lambda: limit((3*x**2-x+1)/(2*x**2+5), x, oo) == R_(3, 2))
-tn(T5, 1, r"$\lim\limits_{x\to2}\dfrac{x^2-4}{x-2}$ bằng", r"$4$", [r"$0$", r"$2$", r"$+\infty$"],
+tn(T5, 2, r"$\lim\limits_{x\to2}\dfrac{x^2-4}{x-2}$ bằng", r"$4$", [r"$0$", r"$2$", r"$+\infty$"],
    r"$\dfrac{x^2-4}{x-2}=x+2$ với $x\ne2$ nên giới hạn bằng $2+2=4$.", lambda: limit((x**2-4)/(x-2), x, 2) == 4)
 tn(T5, 2, r"$\lim\limits_{x\to1^+}\dfrac{2x-5}{x-1}$ bằng", r"$-\infty$", [r"$+\infty$", r"$2$", r"$-3$"],
    r"Khi $x\to1^+$: tử tiến đến $-3<0$, mẫu tiến đến 0 và $x-1>0$. Vậy giới hạn là $-\infty$.", lambda: limit((2*x-5)/(x-1), x, 1, "+") == -oo)
@@ -146,5 +146,5 @@ tln(T5, 2, r"Tính $\lim\limits_{x\to3}\dfrac{\sqrt{x+1}-2}{x-3}$.", "0,25",
 tln(T5, 3, r"Biết $\lim\limits_{x\to1}\dfrac{x^2+ax+b}{x-1}=5$ với $a,b$ là các số thực. Tính $a-b$.", "7",
     r"Giới hạn hữu hạn nên tử bằng 0 khi $x=1$: $1+a+b=0\Rightarrow b=-1-a$." "\n\n" r"$x^2+ax-1-a=(x-1)(x+1+a)$, giới hạn bằng $2+a=5\Rightarrow a=3$, $b=-4$. Vậy $a-b=7$.",
     lambda: 7 if limit((x**2+3*x-4)/(x-1), x, 1) == 5 else 0)
-tln(T5, 3, r"Một bể chứa 1000 lít nước ngọt. Người ta bơm nước muối nồng độ 30 g/lít vào bể với tốc độ 25 lít/phút. Nồng độ muối trong bể sau $t$ phút là $C(t)=\dfrac{30t}{40+t}$ (g/lít). Khi $t$ càng lớn, nồng độ muối trong bể tiến dần đến bao nhiêu gam trên lít?", "30",
+tln(T5, 2, r"Một bể chứa 1000 lít nước ngọt. Người ta bơm nước muối nồng độ 30 g/lít vào bể với tốc độ 25 lít/phút. Nồng độ muối trong bể sau $t$ phút là $C(t)=\dfrac{30t}{40+t}$ (g/lít). Khi $t$ càng lớn, nồng độ muối trong bể tiến dần đến bao nhiêu gam trên lít?", "30",
     r"$\lim\limits_{t\to+\infty}\dfrac{30t}{40+t}=\lim\limits_{t\to+\infty}\dfrac{30}{\frac{40}t+1}=30$ (g/lít), đúng bằng nồng độ nước muối bơm vào.", lambda: limit(30*x/(40+x), x, oo))

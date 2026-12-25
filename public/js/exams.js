@@ -132,7 +132,7 @@
     }
     if (exams.length) html += `<details class="card"><summary style="cursor:pointer"><b>${M === "khtn" ? `Thêm đề thi, tài liệu ${ML}` : ctx.isTHPT(G) ? `Đề thi thử, đề các trường và tài liệu Toán ${G}` : `Thêm đề thi lớp ${G} của TP.HCM, Hà Nội và các tỉnh`}</b> <span class="small muted">(file PDF, xem và tải ngay)</span></summary><div style="margin-top:10px">${ctx.docsHTML(G).replace('class="card docs"', 'class="docs"')}</div></details>`;
     view().innerHTML = html;
-    view().querySelectorAll("[data-mix]").forEach((b) => (b.onclick = () => { location.hash = `#/exam/mix-${b.dataset.mix}-2${Math.random().toString(36).slice(2, 8).padEnd(6, "0")}`; }));
+    view().querySelectorAll("[data-mix]").forEach((b) => (b.onclick = () => { location.hash = `#/exam/mix-${b.dataset.mix}-3${Math.random().toString(36).slice(2, 8).padEnd(6, "0")}`; }));
     if (document.getElementById("docs")) ctx.bindDocs(G);
   }
 

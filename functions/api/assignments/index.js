@@ -1,6 +1,7 @@
 import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole } from "../../_lib.js";
 import { canSeeAssignment, canSeeStudent } from "../../_accounts.js";
 import { subjOf } from "../../_grades.js";
+import { levelOf } from "../../_level.js";
 
 // Cách chấm: "ai" | "teacher" | "both" (AI chấm ngay + giáo viên chấm lại, lưu cả hai điểm)
 const modeOf = (a) => (a.grading === "teacher" || a.grading === "both" ? a.grading : "ai");
@@ -54,7 +55,7 @@ export async function onRequestPost({ request, env }) {
     dueAt: b.dueAt || null, createdAt: Date.now(), teacherId: sess.uid, studentIds: b.studentIds, grading: ["teacher", "both"].includes(b.grading) ? b.grading : "ai",
     questions: b.questions.slice(0, 50).map((q) => ({
       id: q.id || uid(6), question: q.question, type: q.type, choices: q.choices || [], answer: q.answer || "", solution: q.solution || "",
-      topic: q.topic || "", subj: subjOf(q), grade: +q.grade || undefined, bai: +q.bai || undefined, difficulty: q.difficulty || 1, hasFigure: !!q.hasFigure, source: q.source || "", points: +q.points || 1,
+      topic: q.topic || "", subj: subjOf(q), grade: +q.grade || undefined, bai: +q.bai || undefined, level: levelOf(q) || undefined, hasFigure: !!q.hasFigure, source: q.source || "", points: +q.points || 1,
       image: cleanImg(q.image) || undefined, figureNote: q.figureNote ? String(q.figureNote).slice(0, 1000) : undefined,
     })),
   };

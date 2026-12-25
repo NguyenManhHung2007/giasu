@@ -5,6 +5,7 @@
 # - test_qtypes: chấm câu trắc nghiệm, đúng/sai, trả lời ngắn; mọi câu trong kho tự chấm đúng đáp án của mình
 # - test_mix: đề Toán cấp 3 do máy ghép luôn đủ 12 + 4 + 6 câu, không trùng
 # - test_wrong: sổ lỗi sai ghi, hẹn, xoá câu đúng lúc và lấy lại được mọi câu trong đề; đếm ngược ngày thi
+# - test_level: câu nào cũng có mức độ 1–4 (nhận biết, thông hiểu, vận dụng, vận dụng cao), dữ liệu cũ vẫn hiện đúng mức
 # - test_ai: gọi AI (Gemini giả): đổi model khi lỗi hoặc chậm, trả lời dần, nhớ câu trả lời, đọc ảnh rồi mới chấm
 # - test_kienthuc: nút Kiến thức dưới mỗi câu mở đúng bài, mô phỏng và link SGK của mọi bài đều có
 # - build_khtn, build_toan: file nguồn đúng cách viết, tính lại mọi đáp số ví dụ đều đúng, đã build lại sau khi sửa
@@ -26,6 +27,7 @@ jobs:
       - run: node scripts/test_qtypes.mjs
       - run: node scripts/test_mix.mjs
       - run: node scripts/test_wrong.mjs
+      - run: node scripts/test_level.mjs
       - run: node scripts/test_ai.mjs
       - run: node scripts/test_kienthuc.mjs
       - run: pip install sympy

@@ -18,7 +18,7 @@
 - đổ đầy chất lỏng đến miệng ống
 - cầm trực tiếp ống bằng tay
 = Hơ nóng đều tránh vỡ ống; hướng miệng ống ra chỗ không có người tránh hoá chất trào ra gây bỏng.
-?2 Thiết bị dùng để đo cường độ dòng điện là
+?1 Thiết bị dùng để đo cường độ dòng điện là
 + ampe kế
 - vôn kế
 - huyết áp kế
@@ -85,7 +85,7 @@
 - $\ce{O2}$ (M = 32)
 - $\ce{SO2}$ (M = 64)
 = $d_{\ce{CH4}/kk} = 16 : 29 \approx 0{,}55 < 1$ nên methane nhẹ hơn không khí.
-?2 Tỉ khối của khí oxygen so với khí hydrogen là
+?1 Tỉ khối của khí oxygen so với khí hydrogen là
 + 16
 - 8
 - 32
@@ -107,13 +107,13 @@ Thể tích ở đkc: $V = 0{,}1 \cdot 24{,}79 = 2{,}479$ (L).
 * Nồng độ mol :: $C_M = \dfrac{n}{V}$ ($V$ tính bằng lít)
 ~ Hoà tan 10 g muối vào 190 g nước: $m_{dd} = 200$ g, $C\% = \dfrac{10}{200} \cdot 100\% = 5\%$.
 ! Mẫu số của $C\%$ là khối lượng **dung dịch**, không phải khối lượng nước.
-?1 Hoà tan 20 g đường vào 180 g nước. Nồng độ phần trăm của dung dịch là
+?2 Hoà tan 20 g đường vào 180 g nước. Nồng độ phần trăm của dung dịch là
 + 10%
 - 11,1%
 - 20%
 - 9%
 = $m_{dd} = 200$ g; $C\% = \dfrac{20}{200} \cdot 100\% = 10\%$.
-?1 Hoà tan 0,5 mol $\ce{NaCl}$ vào nước được 250 mL dung dịch. Nồng độ mol là
+?2 Hoà tan 0,5 mol $\ce{NaCl}$ vào nước được 250 mL dung dịch. Nồng độ mol là
 + 2 M
 - 0,5 M
 - 0,002 M
@@ -125,7 +125,7 @@ Thể tích ở đkc: $V = 0{,}1 \cdot 24{,}79 = 2{,}479$ (L).
 - 64%
 - 56,3%
 = $C\% = \dfrac{36}{136} \cdot 100\% \approx 26{,}5\%$.
-?2 Khối lượng $\ce{NaOH}$ có trong 200 g dung dịch $\ce{NaOH}$ 8% là
+?1 Khối lượng $\ce{NaOH}$ có trong 200 g dung dịch $\ce{NaOH}$ 8% là
 + 16 g
 - 8 g
 - 25 g
@@ -162,7 +162,7 @@ Cách pha: cân 60 g đường cho vào cốc, thêm 440 g nước (khoảng 440
 - $\ce{Fe + O2 -> Fe3O4}$
 - $\ce{Al + 2HCl -> AlCl3 + H2}$
 = Vế trái và vế phải đều có 4 H và 2 O.
-?3 Tổng hệ số (nguyên, tối giản) của các chất trong phương trình $\ce{Al + H2SO4 -> Al2(SO4)3 + H2}$ sau khi cân bằng là
+?2 Tổng hệ số (nguyên, tối giản) của các chất trong phương trình $\ce{Al + H2SO4 -> Al2(SO4)3 + H2}$ sau khi cân bằng là
 + 9
 - 4
 - 8
@@ -313,7 +313,7 @@ $m_{\ce{NaCl}} = 0{,}1 \cdot 58{,}5 = 5{,}85$ (g).
 - $\ce{CO2}$
 - $\ce{P2O5}$
 = Oxide của kim loại magnesium là oxide base; ba chất kia là oxide acid.
-?2 Khí nào làm đục nước vôi trong?
+?1 Khí nào làm đục nước vôi trong?
 + $\ce{CO2}$
 - $\ce{O2}$
 - $\ce{N2}$
@@ -325,7 +325,7 @@ $m_{\ce{NaCl}} = 0{,}1 \cdot 58{,}5 = 5{,}85$ (g).
 - $\ce{CO2}$
 - $\ce{CO}$
 = $\ce{Al2O3}$ là oxide lưỡng tính.
-#2 Cho 8 g $\ce{CuO}$ tác dụng vừa đủ với dung dịch $\ce{H2SO4}$ 9,8%. Tính khối lượng dung dịch acid cần dùng (Cu = 64, S = 32, O = 16, H = 1).
+#3 Cho 8 g $\ce{CuO}$ tác dụng vừa đủ với dung dịch $\ce{H2SO4}$ 9,8%. Tính khối lượng dung dịch acid cần dùng (Cu = 64, S = 32, O = 16, H = 1).
 = 100 g
 == $\ce{CuO + H2SO4 -> CuSO4 + H2O}$
 $n_{\ce{CuO}} = \dfrac{8}{80} = 0{,}1$ (mol), suy ra $n_{\ce{H2SO4}} = 0{,}1$ (mol).
@@ -408,7 +408,7 @@ Khối lượng N: $50 \cdot 46{,}67\% \approx 23{,}3$ (kg).
 - 0,37 g/cm³
 - 27 g/cm³
 = $D = 27 : 10 = 2{,}7$ (g/cm³).
-?2 Khối lượng của 0,5 m³ nước ($D$ = 1 000 kg/m³) là
+?1 Khối lượng của 0,5 m³ nước ($D$ = 1 000 kg/m³) là
 + 500 kg
 - 2 000 kg
 - 50 kg
@@ -442,7 +442,7 @@ Giá trị này bằng khối lượng riêng của vàng nên chiếc nhẫn l�
 - kg/m³
 - N·m
 = Áp suất bằng lực chia diện tích nên có đơn vị N/m².
-?2 Một thùng hàng nặng 600 N, diện tích đáy 0,3 m². Áp suất thùng gây ra trên sàn nằm ngang là
+?1 Một thùng hàng nặng 600 N, diện tích đáy 0,3 m². Áp suất thùng gây ra trên sàn nằm ngang là
 + 2 000 Pa
 - 180 Pa
 - 200 Pa
@@ -472,7 +472,7 @@ Tỉ số $\dfrac{p_2}{p_1} = 4{,}5$. Vì vậy xe tăng đi được trên đ�
 - không đổi
 - tăng rồi giảm
 = Lên cao lớp không khí phía trên mỏng hơn và loãng hơn nên áp suất giảm.
-?2 Áp suất do nước gây ra ở độ sâu 5 m là ($d$ = 10 000 N/m³)
+?1 Áp suất do nước gây ra ở độ sâu 5 m là ($d$ = 10 000 N/m³)
 + 50 000 Pa
 - 2 000 Pa
 - 5 000 Pa

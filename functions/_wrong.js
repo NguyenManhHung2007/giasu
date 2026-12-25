@@ -41,7 +41,7 @@ export function examQuestion(id) {
   const e = EXAMS.find((y) => y.id === eid), [si, qi] = String(key).split(".");
   const q = e?.sections[si]?.questions[qi];
   if (!q) return null;
-  return { id, question: q.stem || "", type: q.type, choices: q.choices || [], answer: q.answer, solution: q.solution || "", topic: q.topic || "", difficulty: q.difficulty || 2,
+  return { id, question: q.stem || "", type: q.type, choices: q.choices || [], answer: q.answer, solution: q.solution || "", topic: q.topic || "",
     figure: q.figure || null, figureNote: q.figureNote || null, hasFigure: !q.figure && !!q.figureNote, grade: e.grade || 9, subj: subjOf(e), from: `Câu ${q.num}, ${e.title}` };
 }
 export const slotId = (e, s) => s.q.bankId || `x:${e.id}:${s.key}`;

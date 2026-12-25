@@ -78,9 +78,9 @@ def lessons(g, checks):
             elif knowledge(r, s, le, checks):
                 pass
             elif s[0] in "?#":
-                m = re.match(r"([?#])([123])\s+(.*)", s)
+                m = re.match(r"([?#])([1-4])\s+(.*)", s)
                 if not m:
-                    die(r.where(), f"thiếu độ khó: {s[:60]}")
+                    die(r.where(), f"thiếu mức độ: {s[:60]}")
                 if m[1] == "?":
                     q = r.mcq(m[3])
                 else:
@@ -89,7 +89,7 @@ def lessons(g, checks):
                         die(r.where(), f"câu tự luận thiếu đáp án: {s[:60]}")
                     q = {"question": m[3], "type": "tu_luan", "choices": [], "answer": ans, "solution": sol}
                 le["q"] += 1
-                bank.append({"id": f"k{g}-{le['n']}-{le['q']}", **q, "topic": ch["t"], "bai": le["n"], "difficulty": int(m[2]),
+                bank.append({"id": f"k{g}-{le['n']}-{le['q']}", **q, "topic": ch["t"], "bai": le["n"], "level": int(m[2]),
                              "hasFigure": False, "source": f"KHTN {g}, bài {le['n']}", "grade": g, "subj": "khtn"})
             else:
                 die(r.where(), f"dòng không hiểu: {s[:80]}")

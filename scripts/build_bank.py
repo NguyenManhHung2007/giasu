@@ -44,7 +44,7 @@ for f in sorted(glob.glob(os.path.join(src, "*.json"))):
             "id": "b" + hashlib.md5(key.encode()).hexdigest()[:8],
             "question": text, "type": t, "choices": choices if t == "trac_nghiem" else [],
             "answer": ans, "solution": (q.get("solution") or "").strip(),
-            "topic": q.get("topic") or "Khác", "difficulty": max(1, min(3, int(q.get("difficulty") or 1))),
+            "topic": q.get("topic") or "Khác", "level": max(1, min(4, int(q.get("level") or 2))),
             "hasFigure": bool(q.get("hasFigure")), "source": NAMES.get(src_name, src_name),
         })
 out = "functions/_data/bank.js"
