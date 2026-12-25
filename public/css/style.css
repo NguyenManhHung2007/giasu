@@ -1163,6 +1163,7 @@ a.db-cta:hover{border-color:var(--pri)}
   .topics, .ktc ol { grid-template-columns: minmax(0, 1fr); }
   .topic, .ktc li a, .lesside a { min-height: 44px; align-items: center; }
   .ktc ol, .ktp { padding-left: 0; }
+  .ktp .btn { max-width: 100%; white-space: normal; text-align: left; } /* tên chủ đề dài thì xuống dòng trong nút */
   .lesson h1 { font-size: 23px; }
   .ltoc { gap: 0 18px; padding-bottom: 6px; }
   .ltoc button { min-height: 40px; }
