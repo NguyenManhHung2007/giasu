@@ -47,6 +47,7 @@ b) $\left(2\sin x - x\right)\Big|_0^{\frac{\pi}{2}} = 2 - \dfrac{\pi}{2}$.
 ! $F(b) - F(a)$: lấy cận **trên** trừ cận **dưới**. Nhớ đặt ngoặc khi $F(a)$ có nhiều số hạng.
 % Bấm máy tích phân để kiểm tra; với hàm lượng giác phải chuyển máy sang radian (R).
 @ 13 | Ứng dụng hình học của tích phân
+- Tích phân dùng để tính **diện tích hình phẳng** và **thể tích vật thể**. Diện tích luôn có dấu giá trị tuyệt đối vì không âm.
 * Diện tích giới hạn bởi $y = f(x)$, trục hoành, $x = a$, $x = b$ :: $S = \displaystyle\int_a^b|f(x)|\,dx$
 * Diện tích giới hạn bởi hai đồ thị $f$, $g$ và $x = a$, $x = b$ :: $S = \displaystyle\int_a^b|f(x) - g(x)|\,dx$
 * Thể tích theo diện tích thiết diện :: $V = \displaystyle\int_a^b S(x)\,dx$

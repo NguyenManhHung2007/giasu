@@ -149,6 +149,8 @@ $CD \perp (SAD)$. Kẻ $AH \perp SD$ thì $AH \perp (SCD)$. Tam giác $SAD$ vuô
 ! Tính khoảng cách từ $B$ hay $C$ thì nên **đổi về chân đường cao** rồi nhân tỉ số.
 ! Hai đường thẳng $AB$, $SC$ chéo nhau thì không có "đoạn nối ngắn nhất" nhìn thấy ngay trên hình, phải qua mặt phẳng song song.
 @ 27 | Thể tích
+- Chiều cao của khối chóp là khoảng cách từ đỉnh đến mặt đáy; chiều cao của khối lăng trụ là khoảng cách giữa hai đáy. Lăng trụ đứng có chiều cao bằng cạnh bên.
+- Tỉ số thể tích hai khối chóp chung đỉnh $S$, $A' \in SA$, $B' \in SB$, $C' \in SC$ là $\dfrac{SA'}{SA} \cdot \dfrac{SB'}{SB} \cdot \dfrac{SC'}{SC}$ (chỉ dùng cho chóp **tam giác**; bài tự luận cần chứng minh lại).
 * Khối chóp :: $V = \dfrac{1}{3}Bh$ ($B$ là diện tích đáy, $h$ là chiều cao)
 * Khối lăng trụ, khối hộp chữ nhật, khối lập phương :: $V = Bh$; $\ V = abc$; $\ V = a^3$
 * Khối chóp cụt (hai đáy $S$, $S'$) :: $V = \dfrac{1}{3}h\left(S + S' + \sqrt{SS'}\right)$
@@ -186,6 +188,7 @@ $V = \dfrac{1}{3} \cdot a^2 \cdot \dfrac{a\sqrt{3}}{2} = \dfrac{a^3\sqrt{3}}{6}$
 =? R(24+16-10,40) == R(3,4)
 ! Hai biến cố không xung khắc mà quên trừ $P(AB)$ thì xác suất bị tính thừa.
 @ 30 | Công thức nhân xác suất cho hai biến cố độc lập
+- Muốn biết hai biến cố độc lập: xét xem việc này xảy ra có làm đổi khả năng xảy ra của việc kia không (hai người bắn riêng, hai xúc xắc, lấy có trả lại, …).
 * Công thức nhân ($A$, $B$ độc lập) :: $P(AB) = P(A) \cdot P(B)$
 * Không độc lập khi :: $P(AB) \ne P(A) \cdot P(B)$
 & Tính xác suất nhờ công thức nhân
@@ -216,6 +219,8 @@ b) $3x_0^2 - 3 = 9$ nên $x_0 = \pm 2$. $x_0 = 2$: $y = 9x - 15$. $x_0 = -2$, $y
 ! Tiếp tuyến **tại** điểm $M$ khác với tiếp tuyến **đi qua** điểm $M$ (điểm $M$ có thể không phải tiếp điểm).
 ! Song song thì phải kiểm tra tiếp tuyến tìm được không trùng với đường đã cho.
 @ 32 | Các quy tắc tính đạo hàm
+- Thuộc bảng đạo hàm của các hàm cơ bản, rồi dùng quy tắc tổng, hiệu, tích, thương và hàm hợp để tính đạo hàm của mọi hàm số trong chương trình.
+- Với hàm hợp $y = f(u)$: đạo hàm theo $u$ trước, rồi **nhân với $u'$**.
 * Hàm luỹ thừa :: $(x^n)' = nx^{n-1}$; $\ (\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$; $\ \left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$; $\ (C)' = 0$
 * Tổng, hiệu, tích, thương :: $(u \pm v)' = u' \pm v'$; $\ (uv)' = u'v + uv'$; $\ \left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$
 * Hàm hợp :: $y = f(u)$, $u = g(x)$: $y'_x = y'_u \cdot u'_x$. Ví dụ $(u^n)' = nu^{n-1}u'$; $\ (\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$
