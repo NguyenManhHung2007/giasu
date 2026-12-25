@@ -1,0 +1,286 @@
+@@ Hàm số lượng giác và phương trình lượng giác
+@ 1 | Giá trị lượng giác của góc lượng giác
+- Góc lượng giác $(Ou, Ov)$ có vô số số đo, hơn kém nhau **bội của $360^\circ$** ($2\pi$). Quay ngược chiều kim đồng hồ là chiều **dương**.
+- Trên đường tròn lượng giác, điểm $M(x; y)$ biểu diễn góc $\alpha$: $\cos\alpha = x$, $\sin\alpha = y$, $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$, $\cot\alpha = \dfrac{\cos\alpha}{\sin\alpha}$.
+- Dấu theo góc phần tư: I: tất cả dương; II: chỉ sin dương; III: tan, cot dương; IV: chỉ cos dương.
+* Đổi độ và radian :: $a^\circ = \dfrac{\pi a}{180}$ rad; $\ \alpha\ \text{rad} = \left(\dfrac{180\alpha}{\pi}\right)^\circ$
+* Độ dài cung tròn ($\alpha$ tính bằng rad) :: $l = R\alpha$
+* Hệ thức cơ bản :: $\sin^2\alpha + \cos^2\alpha = 1$; $\ 1 + \tan^2\alpha = \dfrac{1}{\cos^2\alpha}$; $\ 1 + \cot^2\alpha = \dfrac{1}{\sin^2\alpha}$; $\ \tan\alpha\cot\alpha = 1$
+* Góc đối, bù, phụ :: $\cos(-\alpha) = \cos\alpha$; $\ \sin(\pi - \alpha) = \sin\alpha$; $\ \sin\left(\dfrac{\pi}{2} - \alpha\right) = \cos\alpha$
+* Góc hơn kém $\pi$ :: $\sin(\alpha + \pi) = -\sin\alpha$; $\ \cos(\alpha + \pi) = -\cos\alpha$; $\ \tan(\alpha + \pi) = \tan\alpha$
+[ duong_tron_luong_giac | Đường tròn lượng giác và dấu của sin, cos ở bốn góc phần tư
+& Tính các giá trị lượng giác còn lại
+> Dùng hệ thức cơ bản, sau đó xác định **dấu** theo góc phần tư.
+: Cho $\cos\alpha = -\dfrac{5}{13}$, $\pi < \alpha < \dfrac{3\pi}{2}$. Tính $\sin\alpha$, $\tan\alpha$.
+= $\sin^2\alpha = 1 - \dfrac{25}{169} = \dfrac{144}{169}$. Vì $\pi < \alpha < \dfrac{3\pi}{2}$ nên $\sin\alpha < 0$, $\sin\alpha = -\dfrac{12}{13}$. $\tan\alpha = \dfrac{12}{5}$.
+=? eq(R(5,13)**2+R(12,13)**2,1)
+& Tính quãng đường, góc quay
+: Bánh xe đạp bán kính 34 cm quay được 3 vòng mỗi giây. Trong 10 giây xe đi được bao nhiêu mét (làm tròn đến hàng phần mười)?
+= Góc quay: $3 \cdot 10 \cdot 2\pi = 60\pi$ (rad). Quãng đường: $0{,}34 \cdot 60\pi \approx 64{,}1$ (m).
+=? near(0.34*60*pi,64.1,0.05)
+^ unit11
+! Công thức $l = R\alpha$ chỉ đúng khi $\alpha$ đo bằng **radian**.
+! Đổi chế độ máy tính: tính theo $\pi$ thì để R, tính theo độ thì để D.
+% Câu nhớ: "Cos đối, sin bù, phụ chéo, khác $\pi$ tan và cot".
+@ 2 | Công thức lượng giác
+* Công thức cộng :: $\sin(a \pm b) = \sin a\cos b \pm \cos a\sin b$; $\ \cos(a \pm b) = \cos a\cos b \mp \sin a\sin b$; $\ \tan(a \pm b) = \dfrac{\tan a \pm \tan b}{1 \mp \tan a\tan b}$
+* Công thức nhân đôi :: $\sin 2a = 2\sin a\cos a$; $\ \cos 2a = \cos^2 a - \sin^2 a = 2\cos^2 a - 1 = 1 - 2\sin^2 a$; $\ \tan 2a = \dfrac{2\tan a}{1 - \tan^2 a}$
+* Công thức hạ bậc :: $\cos^2 a = \dfrac{1 + \cos 2a}{2}$; $\ \sin^2 a = \dfrac{1 - \cos 2a}{2}$
+* Tích thành tổng :: $\cos a\cos b = \dfrac{1}{2}[\cos(a - b) + \cos(a + b)]$; $\ \sin a\sin b = \dfrac{1}{2}[\cos(a - b) - \cos(a + b)]$; $\ \sin a\cos b = \dfrac{1}{2}[\sin(a - b) + \sin(a + b)]$
+* Tổng thành tích (sin) :: $\sin u + \sin v = 2\sin\dfrac{u + v}{2}\cos\dfrac{u - v}{2}$; $\ \sin u - \sin v = 2\cos\dfrac{u + v}{2}\sin\dfrac{u - v}{2}$
+* Tổng thành tích (cos) :: $\cos u + \cos v = 2\cos\dfrac{u + v}{2}\cos\dfrac{u - v}{2}$; $\ \cos u - \cos v = -2\sin\dfrac{u + v}{2}\sin\dfrac{u - v}{2}$
+- Dùng để tính giá trị của góc không đặc biệt (tách thành tổng, hiệu hai góc đặc biệt), rút gọn, chứng minh và giải phương trình.
+& Tính giá trị lượng giác bằng công thức cộng, nhân đôi
+: Cho $\sin a = \dfrac{3}{5}$, $\dfrac{\pi}{2} < a < \pi$. Tính $\sin 2a$, $\cos 2a$, $\cos\left(a + \dfrac{\pi}{3}\right)$.
+= $\cos a = -\dfrac{4}{5}$ (góc phần tư thứ II).
+$\sin 2a = 2 \cdot \dfrac{3}{5} \cdot \left(-\dfrac{4}{5}\right) = -\dfrac{24}{25}$; $\cos 2a = 1 - 2 \cdot \dfrac{9}{25} = \dfrac{7}{25}$.
+$\cos\left(a + \dfrac{\pi}{3}\right) = -\dfrac{4}{5} \cdot \dfrac{1}{2} - \dfrac{3}{5} \cdot \dfrac{\sqrt{3}}{2} = -\dfrac{4 + 3\sqrt{3}}{10}$.
+=? eq(cos(pi-asin(R(3,5))+pi/3),-(4+3*sqrt(3))/10)
+& Rút gọn, chứng minh đẳng thức
+: Rút gọn $A = \dfrac{\sin a + \sin 3a}{\cos a + \cos 3a}$ (với điều kiện mẫu khác 0).
+= $A = \dfrac{2\sin 2a\cos a}{2\cos 2a\cos a} = \tan 2a$.
+=? near(((sin(x)+sin(3*x))/(cos(x)+cos(3*x))-tan(2*x)).subs(x,0.3),0,1e-9)
+! $\sin(a + b) \ne \sin a + \sin b$; $\sin 2a \ne 2\sin a$.
+! Công thức $\cos(a + b)$ có dấu **trừ**, $\cos(a - b)$ có dấu **cộng**.
+% Câu nhớ: "Sin thì sin cos cos sin, cos thì cos cos sin sin dấu trừ".
+@ 3 | Hàm số lượng giác
+- $f(x)$ **chẵn** nếu $f(-x) = f(x)$ (đồ thị đối xứng qua $Oy$); **lẻ** nếu $f(-x) = -f(x)$ (đối xứng qua gốc $O$), với $D$ là tập đối xứng.
+- $y = \sin x$: lẻ, chu kì $2\pi$, tập giá trị $[-1; 1]$. $y = \cos x$: **chẵn**, chu kì $2\pi$, tập giá trị $[-1; 1]$.
+- $y = \tan x$: lẻ, chu kì $\pi$, $x \ne \dfrac{\pi}{2} + k\pi$, tập giá trị $\mathbb{R}$. $y = \cot x$: lẻ, chu kì $\pi$, $x \ne k\pi$, tập giá trị $\mathbb{R}$.
+- $\sin x$ đồng biến trên $\left(-\dfrac{\pi}{2} + k2\pi; \dfrac{\pi}{2} + k2\pi\right)$; $\cos x$ đồng biến trên $(-\pi + k2\pi; k2\pi)$, nghịch biến trên $(k2\pi; \pi + k2\pi)$ ($k \in \mathbb{Z}$).
+* Chu kì :: $y = A\sin(\omega x + \varphi)$ và $y = A\cos(\omega x + \varphi)$: $T = \dfrac{2\pi}{|\omega|}$; $\ y = A\tan(\omega x + \varphi)$: $T = \dfrac{\pi}{|\omega|}$
+[ do_thi_sin | Đồ thị y = sin x
+[ do_thi_cos | Đồ thị y = cos x
+& Tìm tập xác định
+: Tìm tập xác định của $y = \dfrac{1}{\sin x}$ và $y = \tan\left(x - \dfrac{\pi}{4}\right)$.
+= $\sin x \ne 0$ khi $x \ne k\pi$. $D = \mathbb{R} \setminus \{k\pi \mid k \in \mathbb{Z}\}$.
+$x - \dfrac{\pi}{4} \ne \dfrac{\pi}{2} + k\pi$ khi $x \ne \dfrac{3\pi}{4} + k\pi$. $D = \mathbb{R} \setminus \left\{\dfrac{3\pi}{4} + k\pi \mid k \in \mathbb{Z}\right\}$.
+& Tìm giá trị lớn nhất, nhỏ nhất
+> Xuất phát từ $-1 \le \sin u \le 1$ rồi nhân, cộng để được biểu thức cần tìm.
+: Độ sâu của mực nước ở cảng là $h(t) = 2\cos\left(\dfrac{\pi t}{6}\right) + 9$ (m), $t$ tính bằng giờ, $0 \le t < 24$. Tìm độ sâu lớn nhất và các thời điểm đạt độ sâu đó.
+= $-1 \le \cos\dfrac{\pi t}{6} \le 1$ nên $7 \le h(t) \le 11$. Độ sâu lớn nhất là 11 m khi $\dfrac{\pi t}{6} = k2\pi$, tức là $t = 12k$. Với $0 \le t < 24$: $t = 0$ và $t = 12$ giờ.
+=? eq(cos(pi*12/6),1)
+^ unit11
+! Hàm số $y = \cos x + x$ không chẵn không lẻ: phải kiểm tra $f(-x)$, không đoán theo hàm $\cos$.
+@ 4 | Phương trình lượng giác cơ bản
+- $\sin x = m$ và $\cos x = m$ **vô nghiệm** khi $|m| > 1$. $\tan x = m$, $\cot x = m$ luôn có nghiệm.
+* $\sin x = \sin\alpha$ :: $x = \alpha + k2\pi$ hoặc $x = \pi - \alpha + k2\pi$ ($k \in \mathbb{Z}$)
+* $\cos x = \cos\alpha$ :: $x = \alpha + k2\pi$ hoặc $x = -\alpha + k2\pi$ ($k \in \mathbb{Z}$)
+* $\tan x = \tan\alpha$; $\cot x = \cot\alpha$ :: $x = \alpha + k\pi$ ($k \in \mathbb{Z}$)
+* Đặc biệt :: $\sin x = 0 \Leftrightarrow x = k\pi$; $\ \cos x = 0 \Leftrightarrow x = \dfrac{\pi}{2} + k\pi$; $\ \sin x = 1 \Leftrightarrow x = \dfrac{\pi}{2} + k2\pi$; $\ \cos x = 1 \Leftrightarrow x = k2\pi$
+& Giải phương trình cơ bản
+> Viết $m$ thành $\sin\alpha$ hoặc $\cos\alpha$, dùng công thức nghiệm cho **cả biểu thức** $ax + b$ rồi mới rút $x$.
+: Giải: a) $2\sin\left(2x - \dfrac{\pi}{6}\right) = 1$; b) $\sqrt{3}\tan x + 1 = 0$.
+= a) $\sin\left(2x - \dfrac{\pi}{6}\right) = \sin\dfrac{\pi}{6}$
+$2x - \dfrac{\pi}{6} = \dfrac{\pi}{6} + k2\pi$ hoặc $2x - \dfrac{\pi}{6} = \pi - \dfrac{\pi}{6} + k2\pi$
+$x = \dfrac{\pi}{6} + k\pi$ hoặc $x = \dfrac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$).
+b) $\tan x = -\dfrac{1}{\sqrt{3}} = \tan\left(-\dfrac{\pi}{6}\right)$ nên $x = -\dfrac{\pi}{6} + k\pi$ ($k \in \mathbb{Z}$).
+=? eq(2*sin(2*pi/6-pi/6),1) and eq(2*sin(pi-pi/6),1) and eq(sqrt(3)*tan(-pi/6)+1,0)
+& Tìm nghiệm trong một khoảng
+> Có công thức nghiệm, thay vào khoảng để chặn $k$, chọn các $k$ nguyên.
+: Phương trình $\cos x = -\dfrac{1}{2}$ có bao nhiêu nghiệm thuộc $[0; 3\pi]$?
+= $x = \pm\dfrac{2\pi}{3} + k2\pi$. Trong $[0; 3\pi]$: $\dfrac{2\pi}{3}$; $\dfrac{8\pi}{3}$; $\dfrac{4\pi}{3}$. Có 3 nghiệm.
+=? eq(cos(8*pi/3),-R(1,2)) and eq(cos(4*pi/3),-R(1,2))
+^ trigeq11
+! Chia hệ số của $x$ thì phải chia **cả $k2\pi$**: $2x = \alpha + k2\pi$ cho $x = \dfrac{\alpha}{2} + k\pi$.
+! Không trộn độ và radian trong một công thức nghiệm ($x = 30^\circ + k2\pi$ là sai).
+% Máy tính chỉ cho một nghiệm $\alpha$; nghiệm thứ hai phải tự viết: $\pi - \alpha$ với sin, $-\alpha$ với cos.
+@@ Dãy số. Cấp số cộng và cấp số nhân
+@ 5 | Dãy số
+- Dãy số $(u_n)$ là hàm số xác định trên $\mathbb{N}^*$. Cho dãy số bằng cách liệt kê, công thức số hạng tổng quát, **hệ thức truy hồi** hoặc mô tả.
+- **Dãy tăng**: $u_{n+1} > u_n$ với mọi $n$. **Dãy giảm**: $u_{n+1} < u_n$ với mọi $n$.
+- **Bị chặn trên** nếu có $M$ để $u_n \le M$; **bị chặn dưới** nếu có $m$ để $u_n \ge m$; **bị chặn** nếu vừa bị chặn trên vừa bị chặn dưới.
+& Xét tính tăng, giảm
+> Xét dấu hiệu $u_{n+1} - u_n$. Nếu $u_n > 0$ với mọi $n$ thì có thể so sánh $\dfrac{u_{n+1}}{u_n}$ với 1.
+: Xét tính tăng, giảm và bị chặn của $u_n = \dfrac{2n - 1}{n + 1}$.
+= $u_n = 2 - \dfrac{3}{n + 1}$. $u_{n+1} - u_n = \dfrac{3}{n + 1} - \dfrac{3}{n + 2} = \dfrac{3}{(n + 1)(n + 2)} > 0$ nên dãy tăng.
+$u_1 = \dfrac{1}{2} \le u_n < 2$ nên dãy bị chặn.
+=? eq((2*n-1)/(n+1),2-3/(n+1))
+& Tính số hạng theo hệ thức truy hồi
+: Cho $u_1 = 2$, $u_{n+1} = 3u_n - 1$. Tính $u_4$.
+= $u_2 = 5$, $u_3 = 14$, $u_4 = 41$.
+=? 3*(3*(3*2-1)-1)-1 == 41
+! $u_{n+1}$ là thay $n$ bởi $n + 1$ ở **mọi chỗ**, khác với $u_n + 1$.
+% Bấm máy dãy truy hồi: nhập $2$ rồi bấm $=$, nhập $3\text{Ans} - 1$, mỗi lần bấm $=$ được số hạng tiếp theo.
+@ 6 | Cấp số cộng
+- **Cấp số cộng**: mỗi số hạng (từ số hạng thứ hai) bằng số hạng đứng trước cộng với **công sai** $d$ không đổi.
+* Số hạng tổng quát :: $u_n = u_1 + (n - 1)d$
+* Tổng $n$ số hạng đầu :: $S_n = \dfrac{n(u_1 + u_n)}{2} = \dfrac{n[2u_1 + (n - 1)d]}{2}$
+* Tính chất :: $a$, $b$, $c$ theo thứ tự lập thành cấp số cộng $\Leftrightarrow a + c = 2b$
+& Tìm $u_1$, $d$ và các yếu tố
+> Đưa mọi dữ kiện về hai ẩn $u_1$ và $d$, giải hệ.
+: Cấp số cộng có $u_3 = 7$, $u_8 = 22$. Tìm $u_1$, $d$, $u_{20}$, $S_{20}$.
+= $\begin{cases} u_1 + 2d = 7 \\ u_1 + 7d = 22 \end{cases}$ nên $d = 3$, $u_1 = 1$. $u_{20} = 1 + 19 \cdot 3 = 58$. $S_{20} = \dfrac{20(1 + 58)}{2} = 590$.
+=? he([a+2*b-7,a+7*b-22],[1,3],[a,b]) and sum(1+3*i for i in range(20)) == 590
+& Bài toán thực tế
+: Một rạp hát có 25 hàng ghế, hàng đầu có 20 ghế, mỗi hàng sau nhiều hơn hàng trước 2 ghế. Rạp có bao nhiêu ghế?
+= Cấp số cộng $u_1 = 20$, $d = 2$, $n = 25$: $S_{25} = \dfrac{25(2 \cdot 20 + 24 \cdot 2)}{2} = 1\,100$ (ghế).
+=? sum(20+2*i for i in range(25)) == 1100
+! Số hạng thứ $n$ cộng $(n - 1)$ lần $d$, không phải $n$ lần.
+% Đếm số số hạng: $n = \dfrac{u_n - u_1}{d} + 1$.
+@ 7 | Cấp số nhân
+- **Cấp số nhân**: mỗi số hạng (từ số hạng thứ hai) bằng số hạng đứng trước nhân với **công bội** $q$ không đổi.
+* Số hạng tổng quát :: $u_n = u_1 \cdot q^{n-1}$
+* Tổng $n$ số hạng đầu ($q \ne 1$) :: $S_n = \dfrac{u_1(1 - q^n)}{1 - q}$
+* Tính chất :: $a$, $b$, $c$ (khác 0) theo thứ tự lập thành cấp số nhân $\Leftrightarrow b^2 = ac$
+& Tìm $u_1$, $q$
+> Chia hai phương trình cho nhau để khử $u_1$.
+: Cấp số nhân có $u_2 = 6$, $u_5 = 48$. Tìm $u_1$, $q$, $S_8$.
+= $\dfrac{u_5}{u_2} = q^3 = 8$ nên $q = 2$, $u_1 = 3$. $S_8 = \dfrac{3(1 - 2^8)}{1 - 2} = 765$.
+=? sum(3*2**i for i in range(8)) == 765 and 3*2**4 == 48
+& Bài toán tăng trưởng, lãi kép, trả góp
+> Tăng $r\,\%$ mỗi kì: nhân với $q = 1 + r\,\%$. Sau $n$ kì được $A(1 + r)^n$.
+: Dân số một xã là 8 000 người, tăng 1,2 % mỗi năm. Sau 10 năm dân số khoảng bao nhiêu (làm tròn đến hàng đơn vị)?
+= $8\,000 \cdot 1{,}012^{10} \approx 9\,014$ (người).
+=? near(8000*1.012**10,9014,0.5)
+! Sau 10 năm thì nhân $q^{10}$; còn "số hạng thứ 10" thì $q^9$. Xác định rõ mốc ban đầu là $u_1$ hay $u_0$.
+! $u_2$, $u_4$ cùng dấu, $q$ có thể **âm**: $q^2 = 4$ cho $q = \pm 2$.
+@@ Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm
+@ 8 | Mẫu số liệu ghép nhóm
+- Mẫu số liệu **ghép nhóm** cho dưới dạng bảng tần số của các nhóm $[a_1; a_2)$, $[a_2; a_3)$, … Nhóm $[a; b)$ có **độ dài** $b - a$, **giá trị đại diện** $\dfrac{a + b}{2}$.
+- Ghép nhóm giúp trình bày gọn khi có nhiều số liệu, nhưng mất thông tin chi tiết nên các số đặc trưng tính được là **gần đúng**.
+& Ghép nhóm số liệu
+> Chọn số nhóm từ 5 đến 20, các nhóm có độ dài bằng nhau, bao hết số liệu.
+: Thời gian chạy (giây) của các bạn từ 12,3 đến 17,8. Hãy chia thành các nhóm có độ dài bằng 1, nhóm đầu là $[12; 13)$.
+= Các nhóm: $[12; 13)$, $[13; 14)$, $[14; 15)$, $[15; 16)$, $[16; 17)$, $[17; 18)$, có 6 nhóm.
+! Số liệu nguyên, nhóm "10 – 19", "20 – 29" phải hiệu chỉnh thành $[9{,}5; 19{,}5)$, $[19{,}5; 29{,}5)$ để các nhóm liền nhau.
+@ 9 | Các số đặc trưng đo xu thế trung tâm
+- Với mẫu ghép nhóm có $n$ số liệu: tìm trung vị, tứ phân vị qua **tần số tích luỹ**.
+* Số trung bình ($x_i$ là giá trị đại diện) :: $\overline{x} = \dfrac{m_1x_1 + \dots + m_kx_k}{n}$
+* Trung vị (nhóm $p$ chứa trung vị) :: $M_e = a_p + \dfrac{\frac{n}{2} - (m_1 + \dots + m_{p-1})}{m_p}(a_{p+1} - a_p)$
+* Tứ phân vị :: $Q_1$: thay $\dfrac{n}{2}$ bởi $\dfrac{n}{4}$; $\ Q_3$: thay $\dfrac{n}{2}$ bởi $\dfrac{3n}{4}$
+* Mốt (nhóm $j$ có tần số lớn nhất, độ dài $h$) :: $M_o = a_j + \dfrac{m_j - m_{j-1}}{(m_j - m_{j-1}) + (m_j - m_{j+1})} \cdot h$
+& Tính các số đặc trưng
+> Lập thêm hai hàng: giá trị đại diện và tần số tích luỹ. Tìm nhóm chứa trung vị, tứ phân vị theo $\dfrac{n}{2}$, $\dfrac{n}{4}$, $\dfrac{3n}{4}$.
+: Thời gian tự học (giờ) của 40 học sinh: $[0; 5)$: 4 bạn; $[5; 10)$: 10 bạn; $[10; 15)$: 16 bạn; $[15; 20)$: 10 bạn. Tính trung bình, trung vị, $Q_1$, $Q_3$, mốt.
+= Giá trị đại diện: 2,5; 7,5; 12,5; 17,5. $\overline{x} = \dfrac{4 \cdot 2{,}5 + 10 \cdot 7{,}5 + 16 \cdot 12{,}5 + 10 \cdot 17{,}5}{40} = \dfrac{460}{40} = 11{,}5$.
+Tần số tích luỹ: 4; 14; 30; 40. $\dfrac{n}{2} = 20$ nên trung vị thuộc $[10; 15)$: $M_e = 10 + \dfrac{20 - 14}{16} \cdot 5 = 11{,}875$.
+$\dfrac{n}{4} = 10$, nhóm $[5; 10)$: $Q_1 = 5 + \dfrac{10 - 4}{10} \cdot 5 = 8$. $\dfrac{3n}{4} = 30$, nhóm $[10; 15)$: $Q_3 = 10 + \dfrac{30 - 14}{16} \cdot 5 = 15$.
+$M_o = 10 + \dfrac{16 - 10}{(16 - 10) + (16 - 10)} \cdot 5 = 12{,}5$.
+=? 4*2.5+10*7.5+16*12.5+10*17.5 == 460 and 10+6/16*5 == 11.875 and 5+0.6*5 == 8 and 10+6/12*5 == 12.5
+! Công thức trừ **tổng tần số các nhóm đứng trước**, không trừ cả tần số của nhóm đang xét.
+! Ở nhóm đầu tiên $m_0 = 0$, ở nhóm cuối cùng $m_{k+1} = 0$ khi tính mốt.
+@@ Quan hệ song song trong không gian
+@ 10 | Đường thẳng và mặt phẳng trong không gian
+- **Xác định một mặt phẳng**: ba điểm không thẳng hàng; một điểm và một đường thẳng không qua điểm đó; hai đường thẳng cắt nhau; hai đường thẳng song song.
+- Hai mặt phẳng phân biệt có một điểm chung thì chúng có một **đường thẳng chung duy nhất** (giao tuyến) chứa tất cả các điểm chung.
+- Vẽ hình không gian: đường khuất vẽ **nét đứt**; giữ quan hệ song song, tỉ lệ trên cùng một phương.
+[ chop_giao_tuyen | Giao tuyến của (SAC) và (SBD) là SO
+& Tìm giao tuyến của hai mặt phẳng
+> Tìm **hai điểm chung** của hai mặt phẳng. Điểm thứ hai thường là giao điểm của hai đường thẳng cùng nằm trong một mặt phẳng, mỗi đường thuộc một mặt phẳng đã cho.
+: Hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, $AB \parallel CD$, $AB > CD$. Tìm giao tuyến của: a) $(SAC)$ và $(SBD)$; b) $(SAD)$ và $(SBC)$.
+= a) $S$ là điểm chung. Trong $(ABCD)$ gọi $O = AC \cap BD$ thì $O$ thuộc cả hai mặt phẳng. Giao tuyến là $SO$.
+b) $S$ là điểm chung. $AD$ và $BC$ không song song, trong $(ABCD)$ gọi $I = AD \cap BC$. Giao tuyến là $SI$.
+& Tìm giao điểm của đường thẳng $d$ và mặt phẳng $(P)$
+> Tìm trong $(P)$ một đường thẳng $a$ cắt $d$. Nếu chưa có: chọn mặt phẳng $(Q)$ chứa $d$, tìm giao tuyến $a = (P) \cap (Q)$, giao điểm là $d \cap a$.
+: Hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là trung điểm của $SC$. Tìm giao điểm của $AM$ và $(SBD)$.
+= $AM \subset (SAC)$, $(SAC) \cap (SBD) = SO$. Trong $(SAC)$ gọi $G = AM \cap SO$. Vì $SO \subset (SBD)$ nên $G$ là giao điểm của $AM$ và $(SBD)$ ($G$ là trọng tâm tam giác $SAC$).
+& Chứng minh ba điểm thẳng hàng
+> Chỉ ra ba điểm cùng thuộc **hai mặt phẳng phân biệt**, tức là cùng nằm trên giao tuyến.
+^ section11
+! Hai đường thẳng trông như cắt nhau trên hình vẽ chưa chắc cắt nhau: phải chúng **cùng nằm trong một mặt phẳng**.
+@ 11 | Hai đường thẳng song song
+- Hai đường thẳng trong không gian: cắt nhau, song song, trùng nhau (đồng phẳng) hoặc **chéo nhau** (không đồng phẳng).
+- Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.
+- **Định lí ba đường giao tuyến**: ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến đó đồng quy hoặc đôi một song song.
+- **Hệ quả**: hai mặt phẳng lần lượt chứa hai đường thẳng song song thì giao tuyến của chúng (nếu có) song song với hai đường thẳng đó hoặc trùng với một trong hai.
+& Tìm giao tuyến nhờ quan hệ song song
+> Có một điểm chung và hai đường thẳng song song lần lượt nằm trong hai mặt phẳng: giao tuyến đi qua điểm chung và song song với hai đường đó.
+: Hình chóp $S.ABCD$ có đáy là hình bình hành. Tìm giao tuyến của $(SAB)$ và $(SCD)$.
+= $S$ là điểm chung, $AB \subset (SAB)$, $CD \subset (SCD)$, $AB \parallel CD$. Giao tuyến là đường thẳng $d$ đi qua $S$ và song song với $AB$, $CD$.
+& Chứng minh hai đường thẳng song song
+: Hình chóp $S.ABC$ có $M$, $N$ là trung điểm của $SA$, $SB$; $P$, $Q$ là trung điểm của $CA$, $CB$. Chứng minh $MN \parallel PQ$.
+= $MN$ là đường trung bình của $\Delta SAB$ nên $MN \parallel AB$. $PQ$ là đường trung bình của $\Delta CAB$ nên $PQ \parallel AB$. $MN$ và $PQ$ phân biệt nên $MN \parallel PQ$.
+! "Không cắt nhau" trong không gian **chưa** suy ra song song, vì có thể chéo nhau.
+@ 12 | Đường thẳng và mặt phẳng song song
+- **Dấu hiệu**: $a \not\subset (P)$, $a \parallel b$ và $b \subset (P)$ thì $a \parallel (P)$.
+- **Tính chất**: $a \parallel (P)$, mặt phẳng $(Q)$ chứa $a$ và cắt $(P)$ theo giao tuyến $b$ thì $a \parallel b$.
+- Hai mặt phẳng cắt nhau cùng song song với một đường thẳng thì giao tuyến của chúng song song với đường thẳng đó.
+& Chứng minh đường thẳng song song với mặt phẳng
+> Tìm trong mặt phẳng một đường thẳng song song với đường đã cho (đường trung bình, định lí Thalès, hình bình hành).
+: Hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là trung điểm của $SD$. Chứng minh $SB \parallel (MAC)$.
+= $O$ là trung điểm của $BD$, $M$ là trung điểm của $SD$ nên $MO$ là đường trung bình của $\Delta SBD$, $MO \parallel SB$.
+$MO \subset (MAC)$, $SB \not\subset (MAC)$. Vậy $SB \parallel (MAC)$.
+! Đừng quên ghi $a \not\subset (P)$ trong bài chứng minh.
+@ 13 | Hai mặt phẳng song song
+- **Dấu hiệu**: $(P)$ chứa **hai đường thẳng cắt nhau** và hai đường này cùng song song với $(Q)$ thì $(P) \parallel (Q)$.
+- **Tính chất**: $(P) \parallel (Q)$, mặt phẳng $(R)$ cắt $(P)$ thì cũng cắt $(Q)$ và hai giao tuyến song song với nhau.
+- **Định lí Thalès trong không gian**: ba mặt phẳng đôi một song song chắn trên hai cát tuyến phân biệt các đoạn thẳng tương ứng tỉ lệ.
+- **Hình lăng trụ**: hai đáy song song, các cạnh bên song song và bằng nhau, mặt bên là hình bình hành. **Hình hộp** là lăng trụ có đáy là hình bình hành.
+[ hinh_hop | Hình hộp ABCD.A′B′C′D′
+& Chứng minh hai mặt phẳng song song
+: Hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$; $M$, $N$ là trung điểm của $SA$, $SD$. Chứng minh $(OMN) \parallel (SBC)$.
+= $ON$ là đường trung bình của $\Delta SBD$ nên $ON \parallel SB$, $ON \parallel (SBC)$.
+$OM$ là đường trung bình của $\Delta SAC$ nên $OM \parallel SC$, $OM \parallel (SBC)$.
+$OM$, $ON$ cắt nhau tại $O$ và nằm trong $(OMN)$. Vậy $(OMN) \parallel (SBC)$.
+^ section11
+! Hai đường thẳng trong $(P)$ phải **cắt nhau**. Hai đường song song với nhau thì chưa đủ để kết luận.
+@ 14 | Phép chiếu song song
+- Phép chiếu song song biến ba điểm thẳng hàng thành ba điểm thẳng hàng và **không đổi thứ tự**; biến đường thẳng thành đường thẳng, tia thành tia, đoạn thẳng thành đoạn thẳng (nếu không song song với phương chiếu).
+- Biến hai đường thẳng song song thành hai đường thẳng **song song hoặc trùng nhau**; giữ nguyên tỉ số độ dài của hai đoạn thẳng cùng nằm trên một đường thẳng hoặc trên hai đường thẳng song song.
+- Hình biểu diễn: tam giác bất kì biểu diễn mọi tam giác; hình bình hành biểu diễn hình vuông, hình chữ nhật, hình thoi; elip biểu diễn hình tròn.
+& Vẽ hình biểu diễn
+: Vẽ hình biểu diễn của tam giác đều $ABC$ cùng trọng tâm $G$ và đường cao $AH$.
+= Vẽ tam giác $ABC$ bất kì. Trong tam giác đều, $H$ là trung điểm của $BC$ và $G$ thuộc $AH$ với $AG = \dfrac{2}{3}AH$. Phép chiếu giữ nguyên tỉ số nên trên hình vẽ lấy $H$ là trung điểm của $BC$, $G$ thuộc $AH$ sao cho $AG = \dfrac{2}{3}AH$.
+! Phép chiếu song song **không** giữ nguyên độ dài, góc, quan hệ vuông góc.
+@@ Giới hạn. Hàm số liên tục
+@ 15 | Giới hạn của dãy số
+- $\lim\limits_{n \to +\infty} u_n = 0$ nếu $|u_n|$ nhỏ hơn một số dương bé tuỳ ý, kể từ một số hạng nào đó trở đi.
+- $\lim u_n = +\infty$ nếu $u_n$ lớn hơn một số bất kì, kể từ một số hạng nào đó trở đi.
+* Giới hạn cơ bản :: $\lim\dfrac{1}{n^k} = 0$ ($k > 0$); $\ \lim q^n = 0$ ($|q| < 1$); $\ \lim n^k = +\infty$ ($k > 0$); $\ \lim q^n = +\infty$ ($q > 1$)
+* Tổng cấp số nhân lùi vô hạn ($|q| < 1$) :: $S = \dfrac{u_1}{1 - q}$
+& Giới hạn của phân thức theo $n$
+> Chia cả tử và mẫu cho **luỹ thừa bậc cao nhất** của $n$ (hoặc luỹ thừa có cơ số lớn nhất).
+: Tính: a) $\lim\dfrac{3n^2 - 2n + 1}{2n^2 + 5}$; b) $\lim\dfrac{2^n + 3^{n+1}}{4 \cdot 3^n - 1}$.
+= a) $\lim\dfrac{3 - \frac{2}{n} + \frac{1}{n^2}}{2 + \frac{5}{n^2}} = \dfrac{3}{2}$.
+b) Chia cho $3^n$: $\lim\dfrac{\left(\frac{2}{3}\right)^n + 3}{4 - \left(\frac{1}{3}\right)^n} = \dfrac{3}{4}$.
+=? limit((3*x**2-2*x+1)/(2*x**2+5),x,oo) == R(3,2)
+& Giới hạn chứa căn (dạng $\infty - \infty$)
+> Nhân và chia với biểu thức **liên hợp**.
+: Tính $\lim\left(\sqrt{n^2 + 4n} - n\right)$.
+= $= \lim\dfrac{4n}{\sqrt{n^2 + 4n} + n} = \lim\dfrac{4}{\sqrt{1 + \frac{4}{n}} + 1} = 2$.
+=? limit(sqrt(x**2+4*x)-x,x,oo) == 2
+& Đổi số thập phân vô hạn tuần hoàn thành phân số
+: Viết $0{,}(27)$ dưới dạng phân số.
+= $0{,}27 + 0{,}0027 + \dots$ là tổng cấp số nhân lùi vô hạn có $u_1 = 0{,}27$, $q = 0{,}01$: $S = \dfrac{0{,}27}{0{,}99} = \dfrac{3}{11}$.
+=? R(27,99) == R(3,11)
+! $+\infty - (+\infty)$ là dạng vô định, **không** bằng 0.
+% Nhẩm nhanh: bậc tử bằng bậc mẫu thì giới hạn bằng tỉ số hệ số cao nhất; bậc tử nhỏ hơn thì bằng 0; bậc tử lớn hơn thì vô cực.
+@ 16 | Giới hạn của hàm số
+- Giới hạn tại $x_0$ tồn tại khi và chỉ khi **giới hạn trái bằng giới hạn phải**: $\lim\limits_{x \to x_0^-} f(x) = \lim\limits_{x \to x_0^+} f(x) = L$.
+- Khi tính giới hạn tại $x_0$, thay $x_0$ vào trước. Nếu ra số xác định thì đó là kết quả; ra $\dfrac{0}{0}$, $\dfrac{\infty}{\infty}$, $\infty - \infty$ thì phải khử dạng vô định.
+* Giới hạn hay dùng :: $\lim\limits_{x \to \pm\infty}\dfrac{c}{x^k} = 0$ ($k$ nguyên dương); $\ \lim\limits_{x \to 0^+}\dfrac{1}{x} = +\infty$; $\ \lim\limits_{x \to 0^-}\dfrac{1}{x} = -\infty$
+& Dạng $\dfrac{0}{0}$ tại một điểm
+> Đa thức: phân tích thành nhân tử có $(x - x_0)$ rồi rút gọn. Có căn: nhân liên hợp trước.
+: Tính: a) $\lim\limits_{x \to 2}\dfrac{x^2 - 5x + 6}{x^2 - 4}$; b) $\lim\limits_{x \to 3}\dfrac{\sqrt{x + 1} - 2}{x - 3}$.
+= a) $= \lim\limits_{x \to 2}\dfrac{(x - 2)(x - 3)}{(x - 2)(x + 2)} = \lim\limits_{x \to 2}\dfrac{x - 3}{x + 2} = -\dfrac{1}{4}$.
+b) $= \lim\limits_{x \to 3}\dfrac{x - 3}{(x - 3)(\sqrt{x + 1} + 2)} = \lim\limits_{x \to 3}\dfrac{1}{\sqrt{x + 1} + 2} = \dfrac{1}{4}$.
+=? limit((x**2-5*x+6)/(x**2-4),x,2) == -R(1,4) and limit((sqrt(x+1)-2)/(x-3),x,3) == R(1,4)
+& Giới hạn tại vô cực
+> Chia cho luỹ thừa bậc cao nhất của $x$. Khi $x \to -\infty$ thì $\sqrt{x^2} = |x| = -x$.
+: Tính $\lim\limits_{x \to -\infty}\dfrac{\sqrt{4x^2 + 1}}{x - 3}$.
+= $= \lim\limits_{x \to -\infty}\dfrac{-x\sqrt{4 + \frac{1}{x^2}}}{x\left(1 - \frac{3}{x}\right)} = \lim\limits_{x \to -\infty}\dfrac{-\sqrt{4 + \frac{1}{x^2}}}{1 - \frac{3}{x}} = -2$.
+=? limit(sqrt(4*x**2+1)/(x-3),x,-oo) == -2
+& Giới hạn một bên dạng $\dfrac{L}{0}$
+> Xét dấu của mẫu khi $x$ ở bên trái hoặc bên phải $x_0$.
+: Tính $\lim\limits_{x \to 1^-}\dfrac{2x + 1}{x - 1}$.
+= $\lim\limits_{x \to 1^-}(2x + 1) = 3 > 0$; $\lim\limits_{x \to 1^-}(x - 1) = 0$ và $x - 1 < 0$ khi $x < 1$. Vậy giới hạn bằng $-\infty$.
+=? limit((2*x+1)/(x-1),x,1,'-') == -oo
+! Khi $x \to -\infty$, quên dấu "$-$" của $\sqrt{x^2} = -x$ là lỗi mất điểm nhiều nhất.
+% Kiểm tra bằng máy: nhập biểu thức, bấm CALC, thay $x_0 + 10^{-6}$ (hoặc $x = \pm 10^6$ khi $x \to \pm\infty$).
+@ 17 | Hàm số liên tục
+- $f(x)$ **liên tục tại $x_0$** khi $\lim\limits_{x \to x_0} f(x) = f(x_0)$. Muốn có điều này phải đủ: $f(x_0)$ xác định, giới hạn tồn tại, hai giá trị bằng nhau.
+- Hàm đa thức, $\sin x$, $\cos x$ liên tục trên $\mathbb{R}$; hàm phân thức, $\tan x$, $\cot x$, $\sqrt{x}$ liên tục trên **từng khoảng của tập xác định** ($\sqrt{x}$ trên $[0; +\infty)$).
+- **Giá trị trung gian**: $f$ liên tục trên $[a; b]$ và $f(a) \cdot f(b) < 0$ thì phương trình $f(x) = 0$ có **ít nhất một nghiệm** thuộc $(a; b)$.
+& Xét tính liên tục, tìm tham số
+> Tính giới hạn trái, giới hạn phải tại điểm nối, cho bằng giá trị của hàm số tại điểm đó.
+: Tìm $m$ để $f(x) = \begin{cases} \dfrac{x^2 - 9}{x - 3} & \text{khi } x \ne 3 \\ 2m & \text{khi } x = 3 \end{cases}$ liên tục tại $x = 3$.
+= $\lim\limits_{x \to 3}\dfrac{(x - 3)(x + 3)}{x - 3} = \lim\limits_{x \to 3}(x + 3) = 6$. $f(3) = 2m$. Liên tục khi $2m = 6$, $m = 3$.
+=? limit((x**2-9)/(x-3),x,3) == 6
+& Chứng minh phương trình có nghiệm
+: Chứng minh phương trình $x^3 - 3x + 1 = 0$ có ba nghiệm phân biệt.
+= $f(x) = x^3 - 3x + 1$ là hàm đa thức nên liên tục trên $\mathbb{R}$.
+$f(-2) = -1$, $f(0) = 1$, $f(1) = -1$, $f(2) = 3$. Do đó $f(x) = 0$ có ít nhất một nghiệm thuộc mỗi khoảng $(-2; 0)$, $(0; 1)$, $(1; 2)$.
+Phương trình bậc ba có tối đa ba nghiệm nên có đúng ba nghiệm phân biệt.
+=? (-8+6+1, 1, 1-3+1, 8-6+1) == (-1,1,-1,3)
+! Phải nêu rõ $f$ **liên tục trên đoạn** trước khi dùng tính chất $f(a) \cdot f(b) < 0$.

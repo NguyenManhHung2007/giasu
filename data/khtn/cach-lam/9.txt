@@ -1,0 +1,591 @@
+@ 1
+& Chọn dụng cụ, hoá chất cho thí nghiệm
+> Xác định thí nghiệm thuộc phần nào (quang, điện, hoá, sinh) rồi liệt kê: dụng cụ tạo ra hiện tượng, dụng cụ đo, vật mẫu, đồ bảo hộ.
+: Cần chọn dụng cụ gì để kiểm tra định luật khúc xạ ánh sáng?
+= Nguồn sáng tạo tia sáng hẹp (đèn laser, đèn có khe), bản bán trụ bằng thuỷ tinh, bảng thép có chia độ để đo góc tới và góc khúc xạ. Không chiếu laser vào mắt.
+& Lập dàn ý bài báo cáo khoa học
+> Tiêu đề, mục tiêu, giả thuyết, vật liệu và phương pháp, kết quả (bảng, đồ thị), thảo luận, kết luận, tài liệu tham khảo.
+: Một bài thuyết trình 5 phút về "pin mặt trời" nên có những phần nào?
+= Mở đầu: vì sao chọn đề tài. Nội dung: cấu tạo, cách hoạt động, ưu và nhược điểm, ví dụ ở Việt Nam. Kết luận: ý chính cần nhớ. Mỗi trang chiếu ít chữ, có hình, số liệu ghi rõ nguồn.
+@ 2
+& Tính động năng, thế năng
+> Đổi khối lượng ra kg, tốc độ ra m/s, độ cao ra m. Thế năng tính so với **mốc** đã chọn (thường là mặt đất).
+: Ô tô 1,2 tấn chạy 54 km/h. Tính động năng. Vật 3 kg ở độ cao 4 m có thế năng bao nhiêu?
+= $m = 1\,200$ kg, $v = 15$ m/s: $W_đ = \dfrac{1}{2} \cdot 1\,200 \cdot 15^2 = 135\,000$ (J). $W_t = 10 \cdot 3 \cdot 4 = 120$ (J).
+=? 0.5*1200*15**2 == 135000 and 10*3*4 == 120
+& Tìm tốc độ, độ cao, khối lượng
+> Biến đổi: $v = \sqrt{\dfrac{2W_đ}{m}}$, $h = \dfrac{W_t}{10m}$.
+: Quả bóng 0,4 kg có động năng 20 J. Tính tốc độ.
+= $v = \sqrt{\dfrac{2 \cdot 20}{0{,}4}} = \sqrt{100} = 10$ (m/s).
+=? near((2*20/0.4)**0.5,10,1e-9)
+& So sánh động năng khi khối lượng, tốc độ thay đổi
+> Động năng tỉ lệ thuận với $m$ và với $v^2$.
+: Khối lượng giảm một nửa, tốc độ tăng gấp 3 thì động năng thay đổi thế nào?
+= Động năng tăng $\dfrac{1}{2} \cdot 3^2 = 4{,}5$ (lần).
+=? 0.5*9 == 4.5
+@ 3
+& Dùng bảo toàn cơ năng
+> Chọn mốc thế năng ở mặt đất. Viết cơ năng ở vị trí đã biết và vị trí cần tìm, cho bằng nhau. Khối lượng thường triệt tiêu.
+: Thả rơi vật từ độ cao 20 m, bỏ qua lực cản. Tính tốc độ khi chạm đất và tốc độ khi ở độ cao 15 m.
+= Chạm đất: $\dfrac{1}{2}mv^2 = 10m \cdot 20$ nên $v = \sqrt{400} = 20$ (m/s).
+Ở độ cao 15 m: $\dfrac{1}{2}v^2 = 10 \cdot (20 - 15) = 50$ nên $v = 10$ (m/s).
+=? (2*10*20)**0.5 == 20 and (2*10*5)**0.5 == 10
+& Tìm vị trí động năng bằng thế năng
+: Vật rơi từ độ cao 12 m. Ở độ cao nào động năng bằng thế năng?
+= $W = W_đ + W_t = 2W_t$ nên $10m \cdot 12 = 2 \cdot 10m \cdot h$, $h = 6$ (m).
+=? 12/2 == 6
+& Tính phần cơ năng hao phí
+: Vật 2 kg rơi từ độ cao 5 m, chạm đất với tốc độ 9 m/s. Tính cơ năng đã chuyển thành nhiệt.
+= Lúc đầu $W_1 = 10 \cdot 2 \cdot 5 = 100$ (J), lúc sau $W_2 = \dfrac{1}{2} \cdot 2 \cdot 81 = 81$ (J). Hao phí 19 J.
+=? 100-81 == 19
+! Có ma sát, lực cản thì cơ năng **không** bảo toàn, phần giảm đi biến thành nhiệt.
+@ 4
+& Tính công, công suất
+> Nâng vật lên đều: $F = P = 10m$, $A = P \cdot h$. Thời gian đổi ra giây.
+: Cần cẩu nâng 600 kg lên cao 8 m trong 40 s. Tính công và công suất.
+= $A = 6\,000 \cdot 8 = 48\,000$ (J). $\mathcal{P} = \dfrac{48\,000}{40} = 1\,200$ (W).
+=? 6000*8/40 == 1200
+& Dùng $\mathcal{P} = F \cdot v$
+: Ô tô chạy đều 72 km/h, lực kéo 800 N. Tính công suất động cơ và công trong 5 phút.
+= $v = 20$ m/s, $\mathcal{P} = 800 \cdot 20 = 16\,000$ (W). $A = 16\,000 \cdot 300 = 4\,800\,000$ (J) $= 4{,}8$ MJ.
+=? 800*20 == 16000 and 16000*300 == 4800000
+& So sánh ai làm việc khoẻ hơn
+> So **công suất**, không so công.
+: An kéo 20 kg lên 4 m hết 10 s, Bình kéo 30 kg lên 4 m hết 20 s. Ai làm việc khoẻ hơn?
+= $\mathcal{P}_A = \dfrac{200 \cdot 4}{10} = 80$ (W), $\mathcal{P}_B = \dfrac{300 \cdot 4}{20} = 60$ (W). An khoẻ hơn.
+=? 200*4/10 == 80 and 300*4/20 == 60
+% 1 kW $= 1\,000$ W, 1 mã lực (HP) $\approx 746$ W, 1 kWh $= 3{,}6 \cdot 10^6$ J.
+@ 5
+& Tính góc khúc xạ, chiết suất
+> Viết $n_1 \sin i = n_2 \sin r$, thay số rồi dùng máy tính (phím $\sin^{-1}$).
+: Tia sáng từ không khí vào nước ($n = \dfrac{4}{3}$) với góc tới $60^\circ$. Tính góc khúc xạ và góc lệch của tia sáng.
+= $\sin r = \dfrac{\sin 60^\circ}{4/3} \approx 0{,}6495$, $r \approx 40{,}5^\circ$. Góc lệch: $60^\circ - 40{,}5^\circ = 19{,}5^\circ$.
+=? near(sin(do(60))/(4/3),0.6495,1e-4) and near(asin(0.6495)*180/pi,40.5,0.01)
+& Xác định tia sáng gãy về phía nào
+> Vào môi trường chiết suất **lớn hơn**: tia khúc xạ gần pháp tuyến hơn ($r < i$). Vào môi trường chiết suất nhỏ hơn: xa pháp tuyến hơn ($r > i$).
+: Vì sao nhìn đáy bể nước ta thấy nông hơn thật?
+= Ánh sáng từ đáy bể ra không khí bị khúc xạ, lệch xa pháp tuyến. Mắt thấy tia sáng như đi theo đường thẳng từ điểm cao hơn, nên thấy đáy được nâng lên.
+& Tính tốc độ ánh sáng trong môi trường
+: Thuỷ tinh có chiết suất 1,5. Tính tốc độ ánh sáng trong thuỷ tinh.
+= $v = \dfrac{3 \cdot 10^8}{1{,}5} = 2 \cdot 10^8$ (m/s).
+=? 3/1.5 == 2
+! Góc tới, góc khúc xạ tính với **pháp tuyến**. Đề cho góc với mặt nước thì lấy $90^\circ$ trừ đi.
+@ 6
+& Tính góc tới hạn, xét có phản xạ toàn phần không
+> Hai điều kiện: ánh sáng đi từ chiết suất **lớn sang nhỏ**; góc tới $i \geq i_{th}$.
+: Tia sáng từ nước ($n = 1{,}33$) ra không khí với góc tới $50^\circ$. Có phản xạ toàn phần không?
+= $\sin i_{th} = \dfrac{1}{1{,}33} \approx 0{,}752$, $i_{th} \approx 48{,}8^\circ$. $50^\circ > 48{,}8^\circ$ nên có phản xạ toàn phần.
+=? near(asin(1/1.33)*180/pi,48.8,0.05)
+& Giải thích ứng dụng
+: Vì sao sợi quang truyền được ánh sáng đi xa, uốn cong vẫn truyền được?
+= Lõi sợi quang có chiết suất lớn hơn lớp vỏ, ánh sáng phản xạ toàn phần liên tiếp ở mặt trong nên đi theo sợi quang mà ít bị mất.
+@ 7
+& Giải thích sự tán sắc, nhận biết màu
+> Ánh sáng trắng gồm nhiều ánh sáng màu. Qua lăng kính, **đỏ lệch ít nhất, tím lệch nhiều nhất**.
+: Vì sao sau cơn mưa có cầu vồng?
+= Giọt nước nhỏ trong không khí như lăng kính, làm ánh sáng Mặt Trời bị khúc xạ, phản xạ và tán sắc thành dải nhiều màu từ đỏ đến tím.
+& Giải thích màu sắc của vật
+> Vật màu nào phản xạ mạnh ánh sáng màu đó, hấp thụ các màu khác. Vật đen hấp thụ gần hết, vật trắng phản xạ gần hết.
+: Chiếu ánh sáng đỏ vào chiếc lá xanh lục và tờ giấy trắng trong phòng tối. Ta thấy chúng màu gì?
+= Lá hấp thụ ánh sáng đỏ, gần như không có ánh sáng phản xạ nên có màu đen. Giấy trắng phản xạ ánh sáng đỏ nên có màu đỏ.
+% Ánh sáng đơn sắc qua lăng kính chỉ bị lệch, không bị tách màu.
+@ 8
+& Vẽ ảnh qua thấu kính
+> Dùng hai trong ba tia đặc biệt: qua quang tâm truyền thẳng; song song trục chính thì đi qua (hoặc kéo dài qua) tiêu điểm; qua tiêu điểm thì tia ló song song trục chính. Tia ló cắt nhau thật: ảnh thật (vẽ nét liền). Phải kéo dài: ảnh ảo (nét đứt).
+: Vật cách thấu kính hội tụ tiêu cự 12 cm một đoạn 8 cm. Nêu tính chất ảnh.
+= $8 < 12$ nên vật nằm trong khoảng tiêu cự: ảnh ảo, cùng chiều, lớn hơn vật.
+& Tính vị trí, độ cao ảnh
+> Trình bày bằng hai cặp tam giác đồng dạng. Kiểm tra nhanh: thấu kính hội tụ, ảnh thật $\dfrac{1}{f} = \dfrac{1}{d} + \dfrac{1}{d'}$; ảnh ảo $\dfrac{1}{f} = \dfrac{1}{d} - \dfrac{1}{d'}$; $\dfrac{h'}{h} = \dfrac{d'}{d}$.
+: Vật cao 2 cm, cách thấu kính hội tụ $f = 10$ cm một đoạn 15 cm. Tìm vị trí, độ cao, tính chất ảnh.
+= $\dfrac{1}{d'} = \dfrac{1}{10} - \dfrac{1}{15} = \dfrac{1}{30}$, $d' = 30$ cm. $h' = 2 \cdot \dfrac{30}{15} = 4$ (cm). Ảnh thật, ngược chiều, lớn hơn vật.
+=? R(1,10)-R(1,15) == R(1,30)
+: Vật cao 3 cm đặt trước thấu kính phân kì $f = 20$ cm, cách 20 cm. Ảnh ở đâu, cao bao nhiêu?
+= Thấu kính phân kì luôn cho ảnh ảo: $\dfrac{1}{d'} = \dfrac{1}{f} + \dfrac{1}{d} = \dfrac{1}{10}$, $d' = 10$ cm. $h' = 3 \cdot \dfrac{10}{20} = 1{,}5$ (cm).
+=? R(1,20)+R(1,20) == R(1,10)
+& Nhận biết loại thấu kính từ ảnh
+: Một thấu kính cho ảnh cùng chiều, nhỏ hơn vật. Đó là thấu kính gì?
+= Thấu kính phân kì (thấu kính hội tụ nếu cho ảnh cùng chiều thì ảnh lớn hơn vật).
+% Vật đặt cách thấu kính hội tụ đúng $2f$: ảnh thật, ngược chiều, **bằng vật**, cách thấu kính $2f$.
+@ 9
+& Tính tiêu cự từ kết quả đo
+> Dịch vật và màn đến khi ảnh rõ và **bằng vật**. Đo khoảng cách $L$ từ vật đến màn, $f = \dfrac{L}{4}$. Đo vài lần, lấy trung bình.
+: Ba lần đo được $L$ là 40,4 cm; 39,6 cm; 40,0 cm. Tính tiêu cự.
+= $f_1 = 10{,}1$ cm; $f_2 = 9{,}9$ cm; $f_3 = 10{,}0$ cm. Trung bình $f = 10{,}0$ cm.
+=? near((40.4+39.6+40)/12,10,1e-9)
+& Giải thích cơ sở của phép đo
+: Vì sao khi ảnh cao bằng vật thì $L = 4f$?
+= Khi $h' = h$ thì $d' = d$. Thay vào công thức: $\dfrac{1}{f} = \dfrac{2}{d}$ nên $d = 2f$, $L = d + d' = 4f$.
+@ 10
+& Tính số bội giác, tiêu cự của kính lúp
+> $G = \dfrac{25}{f}$, $f$ tính bằng cm. Số ghi 5x trên kính nghĩa là $G = 5$.
+: Kính lúp ghi 5x có tiêu cự bao nhiêu? Phải đặt vật cách kính trong khoảng nào?
+= $f = \dfrac{25}{5} = 5$ (cm). Đặt vật cách kính **nhỏ hơn 5 cm** để có ảnh ảo, cùng chiều, lớn hơn vật.
+=? 25/5 == 5
+& Bài tập dựng và tính ảnh qua kính lúp
+: Vật cao 1 mm đặt cách kính lúp $f = 6$ cm một đoạn 4 cm. Ảnh cao bao nhiêu, cách kính bao nhiêu?
+= Ảnh ảo: $\dfrac{1}{d'} = \dfrac{1}{4} - \dfrac{1}{6} = \dfrac{1}{12}$, $d' = 12$ cm. $h' = 1 \cdot \dfrac{12}{4} = 3$ (mm).
+=? R(1,4)-R(1,6) == R(1,12)
+% Tiêu cự càng **ngắn** thì số bội giác càng lớn, kính phóng đại càng mạnh.
+@ 11
+& Dùng định luật Ohm
+> Đổi mA ra A trước khi tính. Điện trở của dây không đổi khi thay đổi $U$, nên $\dfrac{U_1}{I_1} = \dfrac{U_2}{I_2}$.
+: Đặt 6 V vào hai đầu điện trở thì có dòng 300 mA. Muốn dòng điện 0,5 A phải đặt hiệu điện thế bao nhiêu?
+= $R = \dfrac{6}{0{,}3} = 20$ (Ω). $U = 0{,}5 \cdot 20 = 10$ (V).
+=? near(6/0.3,20,1e-9) and 0.5*20 == 10
+& Tính điện trở dây dẫn
+> $S$ đổi ra m²: $1\ \text{mm}^2 = 10^{-6}\ \text{m}^2$. Dây tròn: $S = \pi r^2$.
+: Tính điện trở của dây đồng dài 200 m, tiết diện 1 mm², $\rho = 1{,}7 \cdot 10^{-8}$ Ω·m.
+= $R = 1{,}7 \cdot 10^{-8} \cdot \dfrac{200}{10^{-6}} = 3{,}4$ (Ω).
+=? near(1.7e-8*200/1e-6,3.4,1e-9)
+& So sánh điện trở khi thay đổi dây
+> $R$ tỉ lệ thuận với $l$, tỉ lệ nghịch với $S$. Đường kính gấp 2 thì $S$ gấp 4.
+: Dây thứ hai cùng chất, dài gấp 3, đường kính gấp 2 dây thứ nhất (12 Ω). Tính điện trở dây thứ hai.
+= $R_2 = 12 \cdot \dfrac{3}{4} = 9$ (Ω).
+=? 12*3/4 == 9
+! Đồ thị $I$ theo $U$ là đường thẳng qua gốc toạ độ. Đường nào **dốc hơn** (trục đứng là $I$) thì điện trở nhỏ hơn.
+@ 12
+& Tính trong mạch nối tiếp, song song
+> Bốn bước: nhận dạng mạch; tính $R_{tđ}$; dùng định luật Ohm tính $I$ mạch chính; suy ra $U$, $I$ từng điện trở.
+: $R_1 = 6$ Ω, $R_2 = 12$ Ω mắc song song vào 12 V. Tính $R_{tđ}$ và các dòng điện.
+= $R_{tđ} = \dfrac{6 \cdot 12}{6 + 12} = 4$ (Ω). $I = \dfrac{12}{4} = 3$ (A), $I_1 = \dfrac{12}{6} = 2$ (A), $I_2 = \dfrac{12}{12} = 1$ (A).
+=? 72/18 == 4 and 12/6+12/12 == 3
+& Mạch hỗn hợp
+> Tìm cụm song song, tính điện trở cụm trước rồi cộng với phần nối tiếp.
+: $R_1 = 5$ Ω nối tiếp với cụm ($R_2 = 10$ Ω song song $R_3 = 10$ Ω), đặt vào 20 V. Tính dòng điện qua từng điện trở.
+= $R_{23} = 5$ Ω, $R_{tđ} = 10$ Ω, $I = I_1 = 2$ A. $U_{23} = 2 \cdot 5 = 10$ (V), $I_2 = I_3 = 1$ A.
+=? 20/(5+5) == 2 and 2*5/10 == 1
+& Tìm điện trở cần mắc thêm
+: Đèn 6 V, 0,5 A mắc nối tiếp với điện trở $R$ vào nguồn 9 V. Tính $R$ để đèn sáng bình thường.
+= $U_R = 9 - 6 = 3$ (V), $I = 0{,}5$ A, $R = \dfrac{3}{0{,}5} = 6$ (Ω).
+=? 3/0.5 == 6
+% Nối tiếp thì "cùng $I$, chia $U$"; song song thì "cùng $U$, chia $I$". $n$ điện trở $R$ giống nhau song song: $\dfrac{R}{n}$.
+@ 13
+& Tính điện năng, tiền điện
+> Công suất đổi ra kW, thời gian ra giờ thì điện năng tính bằng kWh (số điện).
+: Một điều hoà 1 200 W dùng 6 giờ mỗi ngày trong 30 ngày. Tính điện năng và tiền điện nếu giá 2 500 đồng/kWh.
+= $W = 1{,}2 \cdot 6 \cdot 30 = 216$ (kWh). Tiền: $216 \cdot 2\,500 = 540\,000$ (đồng).
+=? near(1.2*6*30,216,1e-9) and 216*2500 == 540000
+& Dùng số ghi trên đèn
+> $U$ định mức, $\mathcal{P}$ định mức cho $I = \dfrac{\mathcal{P}}{U}$, $R = \dfrac{U^2}{\mathcal{P}}$. Mắc sai hiệu điện thế thì coi $R$ không đổi rồi tính lại công suất.
+: Đèn ghi 12 V – 6 W. Tính điện trở và công suất khi mắc vào 9 V.
+= $R = \dfrac{144}{6} = 24$ (Ω). $\mathcal{P}' = \dfrac{81}{24} = 3{,}375$ (W), đèn sáng yếu.
+=? 144/6 == 24 and 81/24 == 3.375
+& Tính nhiệt lượng toả ra, thời gian đun nước
+: Ấm điện 220 V – 1 000 W đun 2 kg nước từ $25\,^\circ\text{C}$ đến $100\,^\circ\text{C}$, hiệu suất 90 %. Tính thời gian (c = 4 200 J/(kg·K)).
+= $Q = 2 \cdot 4\,200 \cdot 75 = 630\,000$ (J). Điện năng: $\dfrac{630\,000}{0{,}9} = 700\,000$ (J). $t = 700$ (s), khoảng 11 phút 40 giây.
+=? near(2*4200*75/0.9/1000,700,1e-9) and 11*60+40 == 700
+@ 14
+& Xét có dòng điện cảm ứng hay không
+> Điều kiện: số đường sức từ xuyên qua tiết diện cuộn dây kín **biến thiên** (tăng hoặc giảm).
+: Trường hợp nào có dòng điện cảm ứng: (1) đưa nam châm lại gần cuộn dây kín; (2) cuộn dây và nam châm chuyển động cùng tốc độ, cùng hướng; (3) quay cuộn dây trong từ trường?
+= (1) và (3) có, vì số đường sức từ thay đổi. (2) không, vì khoảng cách giữa hai vật không đổi.
+& Giải thích hoạt động của máy phát điện xoay chiều
+: Vì sao khi roto quay đều thì dòng điện đổi chiều liên tục?
+= Khi quay, số đường sức từ xuyên qua cuộn dây lúc tăng lúc giảm. Mỗi lần chuyển từ tăng sang giảm thì dòng điện cảm ứng đổi chiều.
+% Muốn dòng điện cảm ứng lớn hơn: tăng số vòng dây, dùng nam châm mạnh hơn, cho chuyển động nhanh hơn.
+@ 15
+& Nhận biết tác dụng của dòng điện xoay chiều
+> Nhiệt (bàn là), phát sáng (đèn LED, đèn huỳnh quang), từ (quạt, máy bơm, chuông), sinh lí (giật cơ).
+: Đặt nam châm gần dây dẫn có dòng điện xoay chiều. Kim nam châm nhẹ có hiện tượng gì?
+= Lực từ đổi chiều liên tục theo dòng điện nên kim nam châm dao động (rung) rất nhanh.
+& Đo dòng điện, hiệu điện thế xoay chiều
+> Dùng ampe kế, vôn kế có kí hiệu AC hoặc dấu $\sim$, không cần phân biệt chốt dương, âm.
+: Mạng điện nhà 220 V, tần số 50 Hz. Mỗi giây dòng điện đổi chiều mấy lần?
+= Mỗi dao động đổi chiều 2 lần, vậy 1 giây đổi chiều $2 \cdot 50 = 100$ (lần).
+=? 2*50 == 100
+@ 16
+& Trình bày vòng năng lượng
+> Mặt Trời cung cấp năng lượng cho hầu hết các dòng năng lượng: vòng tuần hoàn nước, dòng không khí, chuỗi thức ăn.
+: Vì sao nói năng lượng của gió, của nước chảy có nguồn gốc từ Mặt Trời?
+= Mặt Trời làm nóng không khí không đều sinh ra gió, làm nước bốc hơi thành mây, mưa xuống tạo dòng nước chảy.
+& Nêu ưu, nhược điểm của năng lượng hoá thạch
+: Nêu hai ưu điểm và hai nhược điểm của nhiên liệu hoá thạch.
+= Ưu điểm: toả nhiều nhiệt, dễ vận chuyển, cất giữ. Nhược điểm: thải $\ce{CO2}$ và khí độc gây ô nhiễm, không tái tạo được, sẽ cạn kiệt.
+@ 17
+& Tính công suất của tấm pin mặt trời
+> $\mathcal{P} = H \cdot E \cdot S$. Có thể tính ngược diện tích cần dùng.
+: Cần nguồn điện 3 kW từ pin mặt trời hiệu suất 20 %, nơi có $E = 1\,000$ W/m². Diện tích tấm pin là bao nhiêu?
+= $S = \dfrac{3\,000}{0{,}2 \cdot 1\,000} = 15$ (m²).
+=? near(3000/(0.2*1000),15,1e-9)
+& So sánh các dạng năng lượng tái tạo
+: Vì sao Việt Nam phát triển được điện gió và điện mặt trời? Nêu một khó khăn.
+= Việt Nam có bờ biển dài, nhiều gió và số giờ nắng cao, đặc biệt ở Nam Trung Bộ. Khó khăn: phụ thuộc thời tiết, chi phí ban đầu cao, phải có hệ thống tích trữ điện.
+@ 18
+& Viết phương trình phản ứng của kim loại
+> Kim loại $+$ $\ce{O2}$: oxide. Kim loại $+$ phi kim: muối. Kim loại (trước H) $+$ acid loãng: muối $+$ $\ce{H2}$. Kim loại $+$ muối: muối mới $+$ kim loại mới (yếu hơn).
+: Viết phương trình của $\ce{Fe}$ với $\ce{Cl2}$, $\ce{S}$, dung dịch $\ce{HCl}$, dung dịch $\ce{AgNO3}$ (vừa đủ).
+= $\ce{2Fe + 3Cl2 ->[t^o] 2FeCl3}$; $\ce{Fe + S ->[t^o] FeS}$; $\ce{Fe + 2HCl -> FeCl2 + H2 ^}$; $\ce{Fe + 2AgNO3 -> Fe(NO3)2 + 2Ag v}$.
+& Tìm tên kim loại
+> Gọi kim loại M, viết PTHH theo hoá trị $n$, tính số mol M rồi tính $M$.
+: Hoà tan 4,8 g kim loại hoá trị II bằng $\ce{HCl}$ dư, thu được 4,958 L $\ce{H2}$ (đkc). Tìm kim loại.
+= $n_{\ce{H2}} = \dfrac{4{,}958}{24{,}79} = 0{,}2$ (mol). $\ce{M + 2HCl -> MCl2 + H2}$ nên $n_M = 0{,}2$ mol. $M = \dfrac{4{,}8}{0{,}2} = 24$: magnesium.
+=? near(4.958/24.79,0.2,1e-9) and near(4.8/0.2,24,1e-9)
+& Bài toán hỗn hợp kim loại
+> Đặt ẩn số mol, lập hệ hai phương trình (khối lượng, số mol khí). Cu, Ag không phản ứng với $\ce{HCl}$.
+: Hoà tan 11 g hỗn hợp $\ce{Al}$, $\ce{Fe}$ bằng $\ce{HCl}$ dư, thu 0,4 mol $\ce{H2}$. Tính khối lượng mỗi kim loại. (Al = 27, Fe = 56)
+= $x$ mol Al, $y$ mol Fe: $27x + 56y = 11$ và $1{,}5x + y = 0{,}4$. Giải được $x = 0{,}2$, $y = 0{,}1$. $m_{\ce{Al}} = 5{,}4$ g, $m_{\ce{Fe}} = 5{,}6$ g.
+=? near(27*0.2+56*0.1,11,1e-9) and near(1.5*0.2+0.1,0.4,1e-9)
+@ 19
+& Dự đoán phản ứng theo dãy hoạt động
+> Dãy: K, Na, Ca, Mg, Al, Zn, Fe, Pb, (H), Cu, Ag, Au. Trái sang phải tính kim loại **giảm**. Trước H thì tác dụng với acid loãng. Đứng trước đẩy được kim loại đứng sau ra khỏi muối (từ Mg trở đi).
+: Phản ứng nào xảy ra: (1) $\ce{Zn + CuSO4}$; (2) $\ce{Ag + CuSO4}$; (3) $\ce{Cu + HCl}$; (4) $\ce{Mg + FeCl2}$?
+= (1): $\ce{Zn + CuSO4 -> ZnSO4 + Cu}$. (4): $\ce{Mg + FeCl2 -> MgCl2 + Fe}$. (2), (3) không xảy ra.
+& Sắp xếp độ hoạt động từ thí nghiệm
+: Kim loại X tác dụng với nước lạnh; Y đẩy được Z ra khỏi muối; Z không phản ứng với $\ce{HCl}$; Y phản ứng với $\ce{HCl}$ nhưng không với nước lạnh. Sắp xếp theo độ hoạt động giảm dần.
+= X, Y, Z.
+& Viết hiện tượng cho Na vào dung dịch muối
+: Cho Na vào dung dịch $\ce{CuSO4}$. Nêu hiện tượng, viết phương trình.
+= Na tan, có khí thoát ra, có kết tủa xanh: $\ce{2Na + 2H2O -> 2NaOH + H2 ^}$; $\ce{2NaOH + CuSO4 -> Cu(OH)2 v + Na2SO4}$.
+% Câu nhớ dãy: "Khi nào cần may áo giáp sắt phải hỏi cửa hàng á phi âu" (K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Hg, Ag, Pt, Au).
+@ 20
+& Chọn phương pháp tách kim loại
+> Kim loại mạnh (K, Na, Ca, Mg, Al): điện phân nóng chảy. Kim loại trung bình (Zn, Fe, Pb): dùng C, CO, $\ce{H2}$ khử oxide. Kim loại yếu (Cu, Ag): dùng kim loại mạnh hơn đẩy ra khỏi muối hoặc nhiệt luyện.
+: Nêu phương pháp điều chế Al, Fe, Cu và viết phương trình.
+= Al: $\ce{2Al2O3 ->[\text{điện phân nóng chảy}] 4Al + 3O2}$. Fe: $\ce{Fe2O3 + 3CO ->[t^o] 2Fe + 3CO2}$. Cu: $\ce{Fe + CuSO4 -> FeSO4 + Cu}$.
+& Tính khối lượng quặng, sản phẩm có hiệu suất
+> Khối lượng cần dùng $=$ khối lượng lí thuyết chia cho hiệu suất.
+: Cần bao nhiêu tấn quặng hematite chứa 80 % $\ce{Fe2O3}$ để sản xuất 5,6 tấn Fe, hiệu suất 100 %? (Fe = 56, O = 16)
+= $\ce{Fe2O3}$ cần: $5{,}6 \cdot \dfrac{160}{112} = 8$ (tấn). Quặng: $8 : 0{,}8 = 10$ (tấn).
+=? near(5.6*160/112,8,1e-9) and near(8/0.8,10,1e-9)
+& Phân biệt gang và thép
+: So sánh hàm lượng carbon và tính chất của gang, thép.
+= Gang: 2 % đến 5 % carbon, cứng, giòn, dùng đúc. Thép: dưới 2 % carbon, dẻo, đàn hồi, bền, dùng xây dựng, chế tạo máy.
+@ 21
+& So sánh kim loại và phi kim
+> So: dẫn điện, dẫn nhiệt, tính dẻo, khi phản ứng nhường hay nhận electron, sản phẩm với oxygen (oxide base hay oxide acid).
+: Đốt X trong oxygen tạo oxide, hoà tan oxide vào nước được dung dịch làm quỳ tím hoá đỏ. X là kim loại hay phi kim?
+= Phi kim, vì oxide của nó là oxide acid (ví dụ $\ce{S}$ tạo $\ce{SO2}$, $\ce{P}$ tạo $\ce{P2O5}$).
+& Nêu ứng dụng của phi kim
+: Kể ứng dụng của carbon, sulfur, chlorine.
+= Than chì làm ruột bút chì, điện cực; than hoạt tính lọc nước, khử mùi; kim cương làm trang sức, mũi khoan. Sulfur: sản xuất sulfuric acid, lưu hoá cao su. Chlorine: khử trùng nước, sản xuất $\ce{HCl}$, PVC.
+@ 22
+& Phân biệt hợp chất hữu cơ và vô cơ
+> Hợp chất của carbon là hữu cơ, trừ $\ce{CO}$, $\ce{CO2}$, $\ce{H2CO3}$, muối carbonate, hydrogencarbonate, carbide, cyanide.
+: Phân loại: $\ce{CH4}$, $\ce{CaCO3}$, $\ce{C2H5OH}$, $\ce{CO2}$, $\ce{CH3COOH}$, $\ce{CH3Cl}$.
+= Hữu cơ: $\ce{CH4}$, $\ce{C2H5OH}$, $\ce{CH3COOH}$, $\ce{CH3Cl}$. Vô cơ: $\ce{CaCO3}$, $\ce{CO2}$.
+& Phân loại hydrocarbon và dẫn xuất
+> Chỉ có C, H: hydrocarbon. Có thêm O, N, Cl…: dẫn xuất.
+: Viết công thức cấu tạo của $\ce{C2H6}$, $\ce{C2H4}$, $\ce{C2H6O}$ (hai cấu tạo).
+= $\ce{CH3-CH3}$; $\ce{CH2=CH2}$; $\ce{CH3-CH2-OH}$ (ethylic alcohol) và $\ce{CH3-O-CH3}$.
+& Lập công thức phân tử từ kết quả đốt cháy
+> $n_{\ce{C}} = n_{\ce{CO2}}$, $n_{\ce{H}} = 2n_{\ce{H2O}}$, rồi so khối lượng để tìm O. Lập tỉ lệ C : H : O, dùng khối lượng phân tử để tìm công thức.
+: Đốt 3 g hợp chất A thu được 4,4 g $\ce{CO2}$ và 1,8 g $\ce{H2O}$. $M_A = 60$. Tìm công thức phân tử.
+= $n_{\ce{C}} = 0{,}1$, $n_{\ce{H}} = 0{,}2$. $m_{\ce{O}} = 3 - 1{,}2 - 0{,}2 = 1{,}6$ (g), $n_{\ce{O}} = 0{,}1$. Tỉ lệ $1 : 2 : 1$, $(\ce{CH2O})_n$: $30n = 60$, $n = 2$. A là $\ce{C2H4O2}$.
+=? near(4.4/44,0.1,1e-9) and near(2*1.8/18,0.2,1e-9) and near(3-1.2-0.2,1.6,1e-9) and 60/30 == 2
+@ 23
+& Viết công thức, gọi tên alkane
+> $\ce{C_nH_{2n+2}}$. Tên: meth, eth, prop, but, pent, hex $+$ ane.
+: Viết công thức cấu tạo và gọi tên alkane có 3 nguyên tử C; tính số nguyên tử H trong alkane có 5 C.
+= $\ce{CH3-CH2-CH3}$: propane. Alkane 5 C: $2 \cdot 5 + 2 = 12$ nguyên tử H, $\ce{C5H12}$ (pentane).
+=? 2*5+2 == 12
+& Bài toán đốt cháy alkane
+> $n_{\text{alkane}} = n_{\ce{H2O}} - n_{\ce{CO2}}$.
+: Đốt alkane X thu 0,3 mol $\ce{CO2}$ và 0,4 mol $\ce{H2O}$. Tìm X, thể tích $\ce{O2}$ (đkc) đã dùng.
+= $n_X = 0{,}4 - 0{,}3 = 0{,}1$ (mol), số C $= \dfrac{0{,}3}{0{,}1} = 3$: $\ce{C3H8}$. $\ce{C3H8 + 5O2 ->[t^o] 3CO2 + 4H2O}$, $n_{\ce{O2}} = 0{,}5$ mol, $V = 12{,}395$ L.
+=? near(0.5*24.79,12.395,1e-9) and near(0.3/0.1,3,1e-9)
+% Biogas, khí thiên nhiên có thành phần chính là methane; gas nấu ăn chủ yếu là propane, butane.
+@ 24
+& Phân biệt alkane và alkene bằng nước bromine
+> Alkene có liên kết đôi $\ce{C=C}$, làm **mất màu** nước bromine. Alkane không làm mất màu.
+: Hai bình khí mất nhãn đựng methane và ethylene. Nêu cách nhận biết.
+= Dẫn từng khí qua nước bromine. Khí làm mất màu nâu đỏ của nước bromine là ethylene: $\ce{CH2=CH2 + Br2 -> CH2Br-CH2Br}$. Khí còn lại là methane.
+& Bài toán với nước bromine
+: Dẫn 7,437 L hỗn hợp $\ce{CH4}$, $\ce{C2H4}$ (đkc) qua nước bromine dư, có 32 g bromine phản ứng. Tính % thể tích mỗi khí. (Br = 80)
+= $n_{\text{hh}} = 0{,}3$ mol. $n_{\ce{C2H4}} = n_{\ce{Br2}} = \dfrac{32}{160} = 0{,}2$ (mol). $\%\ce{C2H4} = \dfrac{0{,}2}{0{,}3} \approx 66{,}67\,\%$, $\%\ce{CH4} \approx 33{,}33\,\%$.
+=? near(7.437/24.79,0.3,1e-9) and near(32/160,0.2,1e-9)
+& Viết phương trình trùng hợp
+: Viết phương trình tạo ra nhựa PE từ ethylene, nêu ứng dụng.
+= $n\,\ce{CH2=CH2} \xrightarrow{t^o,\, p,\, xt} (\ce{-CH2-CH2-})_n$. PE dùng làm túi nylon, màng bọc, chai lọ.
+@ 25
+& Nêu sản phẩm chế biến dầu mỏ
+> Chưng cất dầu mỏ theo nhiệt độ sôi tăng dần: khí hoá lỏng, xăng, dầu hoả, dầu diesel, dầu mazut, nhựa đường.
+: Vì sao không dùng nước để dập đám cháy xăng, dầu?
+= Xăng, dầu nhẹ hơn nước và không tan trong nước nên nổi lên, đám cháy lan theo nước. Phải phủ cát, chăn ướt, dùng bình chữa cháy.
+& Tính nhiệt lượng toả ra khi đốt
+> $Q = m \cdot q$ với $q$ là năng suất toả nhiệt (J/kg).
+: Gas nấu ăn có năng suất toả nhiệt $46 \cdot 10^6$ J/kg. Đốt 0,5 kg gas toả ra bao nhiêu nhiệt? Nếu hiệu suất bếp 60 % thì phần có ích là bao nhiêu?
+= $Q = 0{,}5 \cdot 46 \cdot 10^6 = 23 \cdot 10^6$ (J). Có ích: $0{,}6 \cdot 23 \cdot 10^6 = 13{,}8 \cdot 10^6$ (J).
+=? near(0.5*46,23,1e-9) and near(0.6*23,13.8,1e-9)
+@ 26
+& Tính độ cồn, pha rượu
+> Khi pha loãng, thể tích ethylic alcohol **nguyên chất** không đổi.
+: Pha 500 mL cồn $96^\circ$ thành cồn $70^\circ$ sát khuẩn được bao nhiêu mL?
+= Cồn nguyên chất: $500 \cdot \dfrac{96}{100} = 480$ (mL). Thể tích cồn $70^\circ$: $480 : 0{,}7 \approx 685{,}7$ (mL).
+=? near(480/0.7,685.7,0.05)
+& Bài toán có khối lượng riêng
+> $m = D \cdot V$, với ethylic alcohol $D \approx 0{,}8$ g/mL (0,789).
+: Cho Na dư vào 5,75 mL ethylic alcohol nguyên chất ($D = 0{,}8$ g/mL). Tính thể tích $\ce{H2}$ ở đkc.
+= $m = 5{,}75 \cdot 0{,}8 = 4{,}6$ (g), $n = \dfrac{4{,}6}{46} = 0{,}1$ (mol). $n_{\ce{H2}} = 0{,}05$ mol, $V = 0{,}05 \cdot 24{,}79 \approx 1{,}24$ (L).
+=? near(5.75*0.8/46,0.1,1e-9) and near(0.05*24.79,1.24,0.001)
+& Bài toán lên men có hiệu suất
+: Lên men 36 g glucose, hiệu suất 80 %. Tính khối lượng ethylic alcohol thu được.
+= $\ce{C6H12O6 ->[\text{men}] 2C2H5OH + 2CO2}$. $n = \dfrac{36}{180} = 0{,}2$ (mol). Lí thuyết: $0{,}4 \cdot 46 = 18{,}4$ (g). Thực tế: $18{,}4 \cdot 0{,}8 = 14{,}72$ (g).
+=? near(36/180*2*46*0.8,14.72,1e-9)
+! Rượu có nước thì Na phản ứng với cả **nước** nữa, phải tính cả hai phản ứng.
+@ 27
+& Viết phương trình của acetic acid
+> Có nhóm $\ce{-COOH}$ nên có đủ tính chất acid: đổi màu quỳ tím sang đỏ, tác dụng với kim loại, base, oxide base, muối carbonate; thêm phản ứng ester hoá.
+: Viết phương trình của $\ce{CH3COOH}$ với $\ce{NaOH}$, $\ce{Mg}$, $\ce{CuO}$, $\ce{Na2CO3}$.
+= $\ce{CH3COOH + NaOH -> CH3COONa + H2O}$; $\ce{2CH3COOH + Mg -> (CH3COO)2Mg + H2 ^}$; $\ce{2CH3COOH + CuO -> (CH3COO)2Cu + H2O}$; $\ce{2CH3COOH + Na2CO3 -> 2CH3COONa + CO2 ^ + H2O}$.
+& Nhận biết các chất hữu cơ
+: Nhận biết ba lọ: ethylic alcohol, acetic acid, nước cất.
+= Quỳ tím: lọ làm quỳ tím hoá đỏ là acetic acid. Hai lọ còn lại đem đốt: cháy được với ngọn lửa xanh là ethylic alcohol, không cháy là nước.
+& Bài toán hiệu suất ester hoá
+: Cho 12 g $\ce{CH3COOH}$ tác dụng với $\ce{C2H5OH}$ dư, thu 13,2 g ethyl acetate. Tính hiệu suất.
+= $n = \dfrac{12}{60} = 0{,}2$ (mol). Lí thuyết: $0{,}2 \cdot 88 = 17{,}6$ (g). $H = \dfrac{13{,}2}{17{,}6} \cdot 100\,\% = 75\,\%$.
+=? near(13.2/(12/60*88),0.75,1e-9)
+@ 28
+& Phân biệt dầu mỡ ăn và dầu mỏ
+> Dầu, mỡ ăn là chất béo (ester của glycerol với acid béo) gồm C, H, O. Dầu mỏ là hỗn hợp **hydrocarbon**.
+: Áo bị dính dầu ăn, giặt bằng nước lã không sạch. Vì sao? Làm thế nào để sạch?
+= Dầu ăn là chất béo, không tan trong nước nên nước lã không rửa trôi được. Dùng xà phòng, nước rửa chén, hoặc cồn, xăng (dầu ăn tan trong các dung môi này).
+& Bài toán xà phòng hoá
+> Bảo toàn khối lượng: $m_{\text{chất béo}} + m_{\ce{NaOH}} = m_{\text{xà phòng}} + m_{\text{glycerol}}$. $n_{\text{glycerol}} = \dfrac{1}{3} n_{\ce{NaOH}}$.
+: Xà phòng hoá 8,9 kg chất béo cần 1,2 kg $\ce{NaOH}$, thu 0,92 kg glycerol. Tính khối lượng xà phòng.
+= $m = 8{,}9 + 1{,}2 - 0{,}92 = 9{,}18$ (kg).
+=? near(8.9+1.2-0.92,9.18,1e-9) and near(1200/40/3*92,920,1e-6)
+% Ăn đủ chất béo để có năng lượng và hấp thụ vitamin A, D, E, K, nhưng ăn thừa dễ béo phì, bệnh tim mạch. Hạn chế đồ chiên rán lại nhiều lần.
+@ 29
+& Nhận biết glucose, saccharose
+> Glucose có phản ứng tráng bạc (tạo lớp Ag sáng), saccharose không.
+: Nhận biết hai cốc dung dịch glucose và saccharose.
+= Cho từng dung dịch vào $\ce{AgNO3}$ trong $\ce{NH3}$, đun nóng nhẹ. Cốc tạo lớp bạc sáng bám thành ống nghiệm là glucose, cốc còn lại là saccharose.
+& Bài toán tráng bạc
+> 1 mol glucose tạo 2 mol Ag.
+: Đun 18 g glucose với dung dịch $\ce{AgNO3}/\ce{NH3}$ dư, hiệu suất 75 %. Tính khối lượng Ag. (Ag = 108)
+= $n = 0{,}1$ mol. Lí thuyết $0{,}2 \cdot 108 = 21{,}6$ (g). Thực tế $21{,}6 \cdot 0{,}75 = 16{,}2$ (g).
+=? near(18/180*2*108*0.75,16.2,1e-9)
+& Vận dụng trong đời sống
+: Vì sao người ốm yếu được truyền dung dịch glucose, không truyền saccharose?
+= Glucose hấp thụ trực tiếp vào máu, cung cấp năng lượng ngay. Saccharose phải tiêu hoá thành glucose và fructose trước.
+@ 30
+& Nhận biết tinh bột, cellulose
+> Tinh bột gặp iodine có màu **xanh tím**. Cellulose không tan trong nước, kể cả nước nóng.
+: Nhận biết ba chất bột trắng: tinh bột, saccharose, cellulose.
+= Cho vào nước lạnh khuấy đều: chất tan là saccharose. Hai chất còn lại nhỏ dung dịch iodine: chất chuyển xanh tím là tinh bột, còn lại là cellulose.
+& Bài toán thuỷ phân tinh bột, lên men
+> Sơ đồ: $(\ce{C6H10O5})_n \rightarrow n\ce{C6H12O6} \rightarrow 2n\ce{C2H5OH}$. Cứ 162 g tinh bột cho 180 g glucose, cho 92 g alcohol.
+: Lên men từ 324 kg gạo chứa 75 % tinh bột, hiệu suất cả quá trình 80 %. Tính khối lượng ethylic alcohol.
+= Tinh bột: $324 \cdot 0{,}75 = 243$ (kg). Lí thuyết: $243 \cdot \dfrac{92}{162} = 138$ (kg). Thực tế: $138 \cdot 0{,}8 = 110{,}4$ (kg).
+=? near(324*0.75*92/162*0.8,110.4,1e-9)
+@ 31
+& Nhận biết protein, giải thích sự đông tụ
+> Đốt protein có mùi **khét** như tóc cháy. Đun nóng, thêm acid, cồn thì protein bị đông tụ.
+: Phân biệt sợi tơ tằm và sợi bông (cellulose) bằng cách đơn giản.
+= Đốt nhẹ hai sợi: tơ tằm (protein) cháy có mùi khét, sợi bông cháy như giấy.
+: Vì sao cho giấm vào sữa thì sữa vón cục?
+= Acid trong giấm làm protein trong sữa bị đông tụ, tách ra.
+& Tính số mắt xích amino acid
+> Phân tử khối trung bình của protein chia cho phân tử khối một amino acid trong mạch.
+: Protein có phân tử khối 50 000, trung bình mỗi amino acid trong mạch 100 amu. Có khoảng bao nhiêu amino acid?
+= $50\,000 : 100 = 500$ (amino acid).
+=? 50000/100 == 500
+@ 32
+& Viết công thức polymer từ monomer, và ngược lại
+> Monomer có liên kết đôi, khi trùng hợp liên kết đôi mở ra, các mắt xích nối với nhau: thay $\ce{=}$ bằng $\ce{-}$ rồi thêm $n$.
+: Viết công thức của PS từ $\ce{C6H5-CH=CH2}$ và tìm monomer của $(\ce{-CH2-CHCl-})_n$.
+= PS: $(\ce{-CH(C6H5)-CH2-})_n$. Monomer của $(\ce{-CH2-CHCl-})_n$ là $\ce{CH2=CHCl}$ (vinyl chloride), polymer là PVC.
+& Tính số mắt xích
+> $n = \dfrac{\text{phân tử khối polymer}}{\text{phân tử khối mắt xích}}$.
+: Một mạch PE có phân tử khối 56 000. Tính số mắt xích.
+= Mắt xích $\ce{-CH2-CH2-}$ có $M = 28$. $n = 56\,000 : 28 = 2\,000$.
+=? 56000/28 == 2000
+& Phân loại vật liệu polymer, bảo vệ môi trường
+: Xếp: túi nylon, tơ tằm, cao su Buna, sợi bông, chai PET.
+= Chất dẻo: túi nylon, chai PET. Tơ, sợi: tơ tằm, sợi bông. Cao su: cao su Buna. Túi nylon rất lâu phân huỷ nên cần giảm dùng, tái chế.
+@ 33
+& Nêu thành phần vỏ Trái Đất
+> Nguyên tố nhiều nhất: O (khoảng 46 %), Si (khoảng 28 %), Al (khoảng 8 %), Fe (khoảng 5 %).
+: Kể tên khoáng sản kim loại và khoáng sản phi kim loại ở nước ta, nêu một nơi có.
+= Kim loại: bauxite (Tây Nguyên), sắt (Thái Nguyên, Hà Tĩnh), titanium (Bình Thuận). Phi kim loại: apatite (Lào Cai), đá vôi (Ninh Bình, Thanh Hoá). Nhiên liệu: than (Quảng Ninh).
+& Nêu tác động của khai thác khoáng sản
+: Khai thác mỏ lộ thiên ảnh hưởng đến môi trường thế nào? Nêu biện pháp.
+= Mất rừng, đất bị xói mòn, bụi, nước thải làm ô nhiễm. Biện pháp: khai thác có quy hoạch, xử lí nước thải, phục hồi, trồng cây sau khai thác, tiết kiệm khoáng sản.
+@ 34
+& Bài toán nung vôi có hiệu suất, độ tinh khiết
+> Khối lượng $\ce{CaCO3}$ $=$ khối lượng đá $\times$ hàm lượng. Khối lượng $\ce{CaO}$ thực tế $=$ lí thuyết $\times$ $H$.
+: Nung 2 tấn đá vôi chứa 90 % $\ce{CaCO3}$, hiệu suất 85 %. Tính khối lượng $\ce{CaO}$.
+= $m_{\ce{CaCO3}} = 1{,}8$ tấn. Lí thuyết: $1{,}8 \cdot \dfrac{56}{100} = 1{,}008$ (tấn). Thực tế: $1{,}008 \cdot 0{,}85 \approx 0{,}857$ (tấn).
+=? near(1.8*0.56*0.85,0.857,0.0005)
+& Nêu nguyên liệu, công đoạn sản xuất
+: Kể nguyên liệu chính để sản xuất đồ gốm, thuỷ tinh, xi măng.
+= Đồ gốm: đất sét, cao lanh. Thuỷ tinh: cát thạch anh, đá vôi, soda. Xi măng: đá vôi, đất sét, quặng sắt. Đều là ngành công nghiệp silicate.
+@ 35
+& Mô tả chu trình carbon
+> $\ce{CO2}$ đi vào sinh vật nhờ quang hợp, trở lại không khí nhờ hô hấp, phân giải, đốt cháy.
+: Vì sao trồng rừng giúp giảm hiệu ứng nhà kính?
+= Cây quang hợp hấp thụ $\ce{CO2}$ và giữ carbon trong thân, lá, rễ, làm giảm khí nhà kính.
+& Tính lượng $\ce{CO2}$ thải ra khi đốt nhiên liệu
+: Đốt hoàn toàn 1 tấn than chứa 84 % carbon thải ra bao nhiêu tấn $\ce{CO2}$?
+= $\ce{C + O2 ->[t^o] CO2}$. $m_{\ce{C}} = 0{,}84$ tấn, $m_{\ce{CO2}} = 0{,}84 \cdot \dfrac{44}{12} = 3{,}08$ (tấn).
+=? near(0.84*44/12,3.08,1e-9)
+@ 36
+& Dùng đúng thuật ngữ di truyền
+> Gene kí hiệu chữ cái: trội viết hoa, lặn viết thường. Thể đồng hợp: hai allele giống nhau (AA, aa). Thể dị hợp: hai allele khác nhau (Aa).
+: Phân biệt kiểu gene và kiểu hình, lấy ví dụ ở đậu hà lan.
+= Kiểu gene là tổ hợp các gene (AA, Aa, aa). Kiểu hình là tính trạng biểu hiện ra ngoài (hoa tím, hoa trắng). AA và Aa có kiểu gene khác nhau nhưng cùng kiểu hình hoa tím.
+& Phân biệt tính trạng tương phản
+: Chọn cặp tính trạng tương phản: (1) hạt vàng, hạt xanh; (2) thân cao, hạt trơn; (3) tóc thẳng, mắt đen.
+= (1), vì là hai trạng thái khác nhau của **cùng một** tính trạng (màu hạt).
+@ 37
+& Xác định kết quả phép lai một cặp tính trạng
+> Xác định trội lặn; quy ước gene; viết giao tử; kẻ bảng Punnett; đếm kiểu gene, kiểu hình.
+: Cà chua đỏ (A) trội hoàn toàn so với vàng (a). Cho cây đỏ dị hợp lai với cây vàng. Viết sơ đồ lai.
+= P: Aa × aa. Giao tử: A, a và a. F₁: 1 Aa : 1 aa. Kiểu hình: 1 đỏ : 1 vàng.
+& Tìm kiểu gene bố mẹ từ kết quả
+> $3 : 1$ thì bố mẹ đều dị hợp Aa × Aa. $1 : 1$ thì Aa × aa. 100 % trội thì có một bên AA.
+: Đậu thân cao trội hoàn toàn so với thân thấp. Lai hai cây thân cao được 302 cây cao, 98 cây thấp. Tìm kiểu gene bố mẹ.
+= $302 : 98 \approx 3 : 1$ nên P: Aa × Aa.
+=? near(302/98,3.08,0.01)
+& Lai hai cặp tính trạng, tính tỉ lệ
+> Các cặp gene phân li độc lập: xét riêng từng cặp rồi **nhân** tỉ lệ.
+: P: AaBb × AaBb. Tính tỉ lệ cây có kiểu hình trội cả hai tính trạng và tỉ lệ kiểu gene aabb.
+= Trội cả hai: $\dfrac{3}{4} \cdot \dfrac{3}{4} = \dfrac{9}{16}$. aabb: $\dfrac{1}{4} \cdot \dfrac{1}{4} = \dfrac{1}{16}$.
+=? R(3,4)**2 == R(9,16) and R(1,4)**2 == R(1,16)
+& Dùng phép lai phân tích
+> Lai cá thể mang tính trạng trội với cá thể **lặn (aa)**. Đời con đồng tính thì cá thể đem lai là AA, phân tính $1 : 1$ thì là Aa.
+: Làm thế nào biết một cây đậu hoa tím có thuần chủng không?
+= Lai cây đó với cây hoa trắng (aa). Đời con toàn hoa tím: cây thuần chủng AA. Đời con có cả hoa trắng: cây dị hợp Aa.
+@ 38
+& Viết trình tự mạch bổ sung
+> A đi với T, G đi với C.
+: Một mạch DNA: 3′ T A C G G A T C 5′. Viết mạch bổ sung.
+= 5′ A T G C C T A G 3′.
+& Tính số nucleotide, chiều dài, liên kết hydrogen
+> $A = T$, $G = C$, $N = 2A + 2G$. $L = \dfrac{N}{2} \times 0{,}34$ nm. Số liên kết hydrogen: $H = 2A + 3G$.
+: Gene có 3 000 nucleotide, A chiếm 20 %. Tính số từng loại, chiều dài và số liên kết hydrogen.
+= $A = T = 600$, $G = C = 900$. $L = 1\,500 \cdot 0{,}34 = 510$ (nm). $H = 1\,200 + 2\,700 = 3\,900$.
+=? 3000*0.2 == 600 and 1500-600 == 900 and near(1500*0.34,510,1e-9) and 2*600+3*900 == 3900
+! DNA có T, RNA có **U** thay cho T. DNA thường hai mạch, RNA thường một mạch.
+@ 39
+& Viết trình tự mRNA từ mạch khuôn
+> Trên mạch khuôn: A thành U, T thành A, G thành C, C thành G. mRNA giống mạch mã hoá (mạch bổ sung với khuôn), chỉ thay T bằng U.
+: Mạch khuôn: 3′ T A C C G A T T A 5′. Viết mRNA.
+= 5′ A U G G C U A A U 3′.
+& Bài toán tái bản DNA
+> Sau $k$ lần: số DNA con $2^k$; số nucleotide môi trường cung cấp $N(2^k - 1)$; số DNA con chỉ gồm nucleotide mới hoàn toàn $2^k - 2$.
+: Gene có 2 400 nucleotide tái bản 3 lần. Tính số DNA con, số nucleotide môi trường cung cấp.
+= $2^3 = 8$ DNA con. $2\,400 \cdot (8 - 1) = 16\,800$ (nucleotide).
+=? 2**3 == 8 and 2400*7 == 16800
+@ 40
+& Dịch mã từ mRNA sang chuỗi amino acid
+> Đọc từng bộ ba từ 5′ đến 3′, bắt đầu từ AUG, dừng ở UAA, UAG, UGA (không mã hoá amino acid).
+: mRNA: 5′ AUG GCU UAC UAA 3′. Chuỗi có mấy amino acid?
+= Các codon AUG, GCU, UAC mã hoá 3 amino acid (Met, Ala, Tyr), UAA là codon kết thúc. Vậy chuỗi có 3 amino acid.
+=? 4-1 == 3
+& Tính số amino acid từ chiều dài gene
+> Số codon $= \dfrac{N}{6}$. Số amino acid trong chuỗi (kể cả amino acid mở đầu): $\dfrac{N}{6} - 1$.
+: Gene ở sinh vật nhân sơ có 1 500 nucleotide. Chuỗi polypeptide được tổng hợp có bao nhiêu amino acid?
+= $\dfrac{1\,500}{6} - 1 = 249$ (amino acid).
+=? 1500/6-1 == 249
+& Giải thích mối quan hệ từ gene đến tính trạng
+: Nêu sơ đồ từ gene đến tính trạng và giải thích.
+= Gene (DNA) $\rightarrow$ mRNA $\rightarrow$ protein $\rightarrow$ tính trạng. Trình tự nucleotide quy định trình tự amino acid, protein tạo nên cấu trúc, hoạt động của tế bào và biểu hiện thành tính trạng.
+@ 41
+& Xác định dạng đột biến gene
+> So số nucleotide và số liên kết hydrogen ($H = 2A + 3G$). $N$ không đổi: thay thế cặp. $N$ giảm hoặc tăng: mất hoặc thêm cặp.
+: Gene bình thường có $A = 600$, $G = 900$. Gene đột biến có $A = 601$, $G = 899$. Đột biến dạng gì, số liên kết hydrogen thay đổi thế nào?
+= Tổng số nucleotide không đổi, thay thế một cặp G–C bằng một cặp A–T. Liên kết hydrogen giảm 1 (từ 3 900 còn 3 899).
+=? 2*600+3*900 == 3900 and 2*601+3*899 == 3899
+& Đánh giá hậu quả
+: Vì sao mất một cặp nucleotide thường gây hậu quả lớn hơn thay thế một cặp?
+= Mất một cặp làm lệch khung đọc, mọi codon từ vị trí đột biến trở đi thay đổi. Thay thế một cặp chỉ làm thay đổi một codon.
+% Đột biến gene phần lớn có hại hoặc trung tính, một số có lợi, là nguyên liệu cho chọn giống và tiến hoá.
+@ 42
+& Tính số NST theo loại tế bào
+> Tế bào sinh dưỡng: $2n$. Giao tử: $n$. Mỗi NST kép gồm 2 chromatid.
+: Người có $2n = 46$. Tế bào da, tinh trùng, tế bào ở kì giữa nguyên phân có bao nhiêu NST?
+= Tế bào da: 46 NST. Tinh trùng: 23 NST. Kì giữa nguyên phân: 46 NST kép (92 chromatid).
+=? 46/2 == 23 and 46*2 == 92
+& Phân biệt bộ NST lưỡng bội và đơn bội
+: Tế bào có 8 NST xếp thành 4 cặp tương đồng thuộc loại bộ nào, có thể là tế bào loài gì?
+= Bộ lưỡng bội $2n = 8$, có thể là tế bào sinh dưỡng của ruồi giấm.
+! Số lượng NST nhiều không có nghĩa là loài tiến hoá hơn (gà $2n = 78$, người $2n = 46$).
+@ 43
+& Tính số tế bào, NST sau nguyên phân
+> Từ $a$ tế bào nguyên phân $k$ lần: $a \cdot 2^k$ tế bào con, tổng NST $a \cdot 2^k \cdot 2n$.
+: 3 tế bào ruồi giấm ($2n = 8$) nguyên phân 4 lần liên tiếp. Tính số tế bào con và tổng số NST trong chúng.
+= $3 \cdot 2^4 = 48$ (tế bào). Tổng NST: $48 \cdot 8 = 384$.
+=? 3*2**4 == 48 and 48*8 == 384
+& Tính số giao tử sau giảm phân
+> Một tế bào sinh tinh cho **4 tinh trùng**. Một tế bào sinh trứng cho **1 trứng** và 3 thể cực.
+: 10 tế bào sinh tinh và 10 tế bào sinh trứng của thỏ ($2n = 44$) giảm phân. Tính số tinh trùng, số trứng và số NST trong mỗi giao tử.
+= 40 tinh trùng, 10 trứng, mỗi giao tử có 22 NST.
+=? 10*4 == 40 and 44/2 == 22
+& Nhận biết kì phân bào
+> Kì giữa: NST xếp thành **một hàng** (nguyên phân, giảm phân II) hay **hai hàng** (giảm phân I). Kì sau: NST tách về hai cực.
+: Một tế bào có các NST kép xếp thành hai hàng ở mặt phẳng xích đạo. Tế bào đang ở kì nào?
+= Kì giữa của giảm phân I.
+@ 44
+& Giải thích tỉ lệ nam nữ
+> Bố cho hai loại tinh trùng X và Y với tỉ lệ ngang nhau, mẹ chỉ cho một loại trứng X.
+: Một cặp vợ chồng sinh con đầu là con gái. Xác suất con thứ hai là con trai là bao nhiêu?
+= $\dfrac{1}{2}$. Mỗi lần sinh là độc lập, không phụ thuộc giới tính của con trước.
+& Nêu yếu tố ảnh hưởng đến giới tính
+: Ở rùa, vì sao thay đổi nhiệt độ ấp trứng làm thay đổi tỉ lệ đực cái?
+= Một số loài có giới tính phụ thuộc môi trường như nhiệt độ. Con người dựa vào đó để điều chỉnh tỉ lệ đực cái trong chăn nuôi.
+@ 45
+& Phân biệt di truyền liên kết và phân li độc lập
+> Lai phân tích cơ thể dị hợp hai cặp gene: phân li độc lập cho $1 : 1 : 1 : 1$; liên kết hoàn toàn cho $1 : 1$.
+: Ruồi thân xám, cánh dài (dị hợp) lai với thân đen, cánh cụt cho 1 xám, dài : 1 đen, cụt. Giải thích.
+= Chỉ có 2 loại giao tử, chứng tỏ gene quy định màu thân và dạng cánh nằm trên cùng một NST và di truyền cùng nhau.
+& Nêu ý nghĩa
+: Vì sao di truyền liên kết có ý nghĩa trong chọn giống?
+= Các gene tốt nằm trên cùng NST luôn di truyền cùng nhau, giúp giữ được nhóm tính trạng tốt.
+@ 46
+& Tính số NST của thể đột biến
+> Lệch bội: $2n + 1$ (thể ba), $2n - 1$ (thể một). Đa bội: $3n$, $4n$.
+: Cà chua có $2n = 24$. Tính số NST của thể ba, thể một, thể tam bội, thể tứ bội.
+= Thể ba: 25. Thể một: 23. Tam bội ($3n$): 36. Tứ bội ($4n$): 48.
+=? 24+1 == 25 and 12*3 == 36 and 12*4 == 48
+& Xác định dạng đột biến cấu trúc
+> Mất đoạn, lặp đoạn, đảo đoạn, chuyển đoạn: so sánh trình tự các gene trước và sau.
+: NST có trình tự ABCDEGH bị biến thành ABCDCDEGH và ABEDCGH. Mỗi trường hợp là dạng gì?
+= ABCDCDEGH: lặp đoạn CD. ABEDCGH: đảo đoạn CDE.
+& Giải thích lợi ích của thể đa bội
+: Vì sao dưa hấu, nho không hạt được ưa chuộng?
+= Đó là thể tam bội (3n), khó tạo giao tử bình thường nên hầu như không có hạt, quả to, nhiều đường.
+@ 47
+& Đọc sơ đồ phả hệ
+> Bố mẹ bình thường sinh con bệnh: bệnh do gene **lặn**, bố mẹ đều dị hợp. Bệnh gặp ở cả nam, nữ với tỉ lệ gần nhau: gene nằm trên NST thường.
+: Bố mẹ bình thường sinh con gái bạch tạng (gene lặn trên NST thường). Tìm kiểu gene bố mẹ và xác suất sinh con tiếp theo bị bệnh.
+= Bố mẹ: Aa × Aa. Xác suất con bệnh (aa) là $\dfrac{1}{4} = 25\,\%$.
+=? R(1,2)*R(1,2) == R(1,4)
+& Giải thích quy định của Luật Hôn nhân và gia đình
+: Vì sao cấm kết hôn trong phạm vi ba đời?
+= Người cùng huyết thống dễ cùng mang gene lặn có hại, con dễ nhận hai gene lặn và biểu hiện bệnh di truyền.
+% Hội chứng Down: thừa một NST số 21 (47 NST). Hội chứng Turner: nữ chỉ có một NST X (45 NST).
+@ 48
+& Nêu ứng dụng công nghệ di truyền
+> Nông nghiệp (cây kháng sâu, chịu hạn), y học (sản xuất insulin, vaccine, liệu pháp gene), pháp y (giám định DNA), môi trường (vi khuẩn xử lí dầu tràn).
+: Vi khuẩn E. coli sản xuất insulin người được tạo ra như thế nào?
+= Tách gene quy định insulin của người, nối vào plasmid của vi khuẩn tạo DNA tái tổ hợp, đưa vào tế bào E. coli. Vi khuẩn sinh sản nhanh và tổng hợp insulin.
+& Nêu quan điểm về đạo đức sinh học
+: Nêu một lợi ích và một lo ngại khi trồng cây biến đổi gene.
+= Lợi ích: năng suất cao, giảm thuốc trừ sâu. Lo ngại: có thể ảnh hưởng đến sinh vật khác, lan truyền gene sang cây dại, cần kiểm tra an toàn và ghi nhãn.
+@ 49
+& Phân biệt chọn lọc tự nhiên và chọn lọc nhân tạo
+> So: động lực, đối tượng, kết quả. Tự nhiên: giữ lại cá thể **thích nghi**. Nhân tạo: giữ lại cá thể có **đặc điểm con người cần**.
+: Hình thành nhiều giống chó, giống cải là do chọn lọc nào? Sâu ăn lá có màu xanh là do chọn lọc nào?
+= Giống chó, giống cải: chọn lọc nhân tạo. Sâu màu xanh: chọn lọc tự nhiên, sâu có màu giống lá ít bị chim ăn, sống sót và sinh sản nhiều hơn.
+& Giải thích sự hình thành đặc điểm thích nghi
+: Vì sao vi khuẩn ngày càng kháng nhiều loại kháng sinh?
+= Trong quần thể có sẵn cá thể mang gene kháng thuốc. Dùng kháng sinh giết các cá thể bình thường, cá thể kháng thuốc sống sót, sinh sản nhanh và chiếm đa số.
+@ 50
+& Phân tích vai trò các nhân tố tiến hoá
+> Đột biến tạo gene mới, giao phối tạo biến dị tổ hợp (nguyên liệu); chọn lọc tự nhiên định hướng; di nhập gene, yếu tố ngẫu nhiên làm thay đổi tần số.
+: Vì sao nói đột biến là nguyên liệu sơ cấp của tiến hoá?
+= Đột biến tạo ra allele mới. Qua giao phối, các allele được tổ hợp lại thành nhiều kiểu gene khác nhau (nguyên liệu thứ cấp) để chọn lọc tự nhiên tác động.
+& Phân biệt tiến hoá nhỏ, tiến hoá lớn; bằng chứng tiến hoá
+> Tiến hoá nhỏ: trong quần thể, kết quả hình thành **loài mới**. Tiến hoá lớn: hình thành các nhóm **trên loài**.
+: Vì sao nói cánh dơi và tay người là bằng chứng tiến hoá?
+= Hai cơ quan có cùng cấu trúc xương cơ bản dù chức năng khác nhau, chứng tỏ có chung nguồn gốc (cơ quan tương đồng).
+@ 51
+& Sắp xếp các giai đoạn phát sinh sự sống
+> Tiến hoá hoá học, tiến hoá tiền sinh học, tiến hoá sinh học.
+: Sự hình thành các chất hữu cơ đơn giản từ chất vô cơ và sự hình thành tế bào sơ khai thuộc giai đoạn nào?
+= Chất hữu cơ đơn giản từ chất vô cơ: tiến hoá hoá học. Tế bào sơ khai: tiến hoá tiền sinh học.
+& Nêu mốc phát triển của sinh vật và loài người
+: Sắp xếp theo thứ tự xuất hiện: *Homo sapiens*, vi khuẩn, sinh vật nhân thực, *Homo erectus*, thực vật lên cạn.
+= Vi khuẩn (sinh vật nhân sơ), sinh vật nhân thực, thực vật lên cạn, *Homo erectus*, *Homo sapiens*.
+% Loài người hiện đại phát sinh ở châu Phi rồi lan ra khắp thế giới.

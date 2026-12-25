@@ -1,13 +1,14 @@
 # Mỗi lần sửa code hoặc dữ liệu: kiểm tra công thức không bao giờ hiện mã LaTeX thô.
 # - test_mathtext: bộ sửa công thức (public/js/mathtext.js) xử lý đúng các kiểu chữ AI hay viết sai
-# - check_math: rà toàn bộ kho câu, đề Luyện đề, sổ công thức
+# - check_math: rà toàn bộ kho câu, đề Luyện đề, sổ công thức, kiến thức từng bài
 # - test_dragsims: mô phỏng kéo thả không ra số hỏng, tính chất toán học luôn đúng
 # - test_qtypes: chấm câu trắc nghiệm, đúng/sai, trả lời ngắn; mọi câu trong kho tự chấm đúng đáp án của mình
 # - test_mix: đề Toán cấp 3 do máy ghép luôn đủ 12 + 4 + 6 câu, không trùng
 # - test_wrong: sổ lỗi sai ghi, hẹn, xoá câu đúng lúc và lấy lại được mọi câu trong đề; đếm ngược ngày thi
 # - test_level: câu nào cũng có mức độ 1–4 (nhận biết, thông hiểu, vận dụng, vận dụng cao), dữ liệu cũ vẫn hiện đúng mức
 # - test_ai: gọi AI (Gemini giả): đổi model khi lỗi hoặc chậm, trả lời dần, nhớ câu trả lời, đọc ảnh rồi mới chấm
-# - build_khtn: file nguồn KHTN đúng cách viết và đã build lại sau khi sửa
+# - test_kienthuc: nút Kiến thức dưới mỗi câu mở đúng bài, mô phỏng và link SGK của mọi bài đều có
+# - build_khtn, build_toan: file nguồn đúng cách viết, tính lại mọi đáp số ví dụ đều đúng, đã build lại sau khi sửa
 name: Kiểm tra công thức
 on:
   push:
@@ -28,4 +29,6 @@ jobs:
       - run: node scripts/test_wrong.mjs
       - run: node scripts/test_level.mjs
       - run: node scripts/test_ai.mjs
-      - run: python3 scripts/build_khtn.py && git diff --exit-code -- public/kt functions/_data
+      - run: node scripts/test_kienthuc.mjs
+      - run: pip install sympy
+      - run: python3 scripts/build_khtn.py && python3 scripts/build_toan.py && git diff --exit-code -- public/kt functions/_data

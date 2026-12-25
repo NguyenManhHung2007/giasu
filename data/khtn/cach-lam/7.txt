@@ -1,0 +1,421 @@
+@ 1
+& Sắp xếp các bước tìm hiểu tự nhiên
+> Năm bước: quan sát, đặt câu hỏi; xây dựng giả thuyết; kiểm tra giả thuyết; phân tích kết quả; viết báo cáo.
+: Bạn Nam nghĩ rằng "cây được tưới nước ấm sẽ nảy mầm nhanh hơn" rồi trồng hai chậu để so sánh. Mỗi việc thuộc bước nào?
+= Nêu suy nghĩ "tưới nước ấm nảy mầm nhanh hơn" là xây dựng giả thuyết. Trồng hai chậu để so sánh là kiểm tra giả thuyết.
+& Thiết kế thí nghiệm so sánh
+> Chỉ **thay đổi một yếu tố** cần kiểm tra, giữ nguyên tất cả các yếu tố khác, có mẫu đối chứng.
+: Muốn kiểm tra ánh sáng có cần cho cây hay không, em bố trí thí nghiệm thế nào?
+= Hai chậu cây cùng loại, cùng kích thước, cùng loại đất, tưới lượng nước như nhau. Một chậu để nơi có ánh sáng, một chậu để trong hộp kín. Theo dõi vài ngày rồi so sánh.
+% Quan sát, phân loại, liên kết, đo, dự báo là các kĩ năng. Câu có "dựa vào số liệu để đoán ngày mai" là **dự báo**.
+@ 2
+& Tìm số hạt p, n, e từ tổng số hạt
+> $S = 2p + n$ (vì $p = e$). Đề thường cho thêm "số hạt mang điện nhiều hơn số hạt không mang điện là $a$": $2p - n = a$.
+: Nguyên tử X có tổng số hạt là 40, số hạt mang điện nhiều hơn số hạt không mang điện là 12. Tìm $p$, $n$, $e$.
+= $2p + n = 40$ và $2p - n = 12$. Cộng lại: $4p = 52$, $p = 13$, $e = 13$, $n = 40 - 26 = 14$.
+Vậy X có 13 proton, 13 electron, 14 neutron (nguyên tử aluminium).
+=? 2*13+14 == 40 and 26-14 == 12
+& Vẽ mô hình, tìm số electron từng lớp
+> Xếp electron từ lớp trong ra ngoài: lớp 1 tối đa 2, lớp 2 tối đa 8, lớp 3 (các nguyên tố đầu) tối đa 8.
+: Nguyên tử sulfur có 16 electron. Có mấy lớp electron, lớp ngoài cùng có bao nhiêu electron?
+= $16 = 2 + 8 + 6$. Có 3 lớp electron, lớp ngoài cùng có 6 electron.
+=? 2+8+6 == 16
+& Tính khối lượng nguyên tử
+: Nguyên tử phosphorus có 15 proton, 16 neutron. Khối lượng nguyên tử xấp xỉ bao nhiêu?
+= $15 + 16 = 31$ (amu), bỏ qua khối lượng electron vì rất nhỏ.
+! Hạt mang điện là **proton và electron**, hạt không mang điện là neutron.
+@ 3
+& Nhận biết nguyên tử cùng nguyên tố
+> Chỉ so **số proton**. Cùng số proton là cùng nguyên tố, dù số neutron khác nhau.
+: Cho X (8 p, 8 n), Y (8 p, 10 n), Z (7 p, 8 n). Nguyên tử nào cùng một nguyên tố?
+= X và Y vì cùng có 8 proton (oxygen). Z có 7 proton là nitrogen.
+& Viết kí hiệu, đọc tên nguyên tố
+> Chữ cái đầu viết hoa, chữ cái thứ hai (nếu có) viết thường.
+: Viết kí hiệu của: sodium, potassium, iron, copper, silver, chlorine.
+= Na, K, Fe, Cu, Ag, Cl.
+! CO là hợp chất của carbon và oxygen, Co mới là kí hiệu của cobalt.
+% Nên thuộc 20 nguyên tố đầu tiên theo thứ tự: H, He, Li, Be, B, C, N, O, F, Ne, Na, Mg, Al, Si, P, S, Cl, Ar, K, Ca.
+@ 4
+& Từ cấu tạo nguyên tử suy ra vị trí
+> Số ô $=$ số proton; số chu kì $=$ số lớp electron; số nhóm A $=$ số electron lớp ngoài cùng.
+: Nguyên tử X có 12 electron. Tìm ô, chu kì, nhóm, cho biết X là kim loại hay phi kim.
+= $12 = 2 + 8 + 2$: ô số 12, chu kì 3, nhóm IIA. X là magnesium, là kim loại.
+=? 2+8+2 == 12
+& Từ vị trí suy ra cấu tạo, tính chất
+: Nguyên tố Y ở chu kì 2, nhóm VIA. Nêu cấu tạo nguyên tử của Y.
+= Có 2 lớp electron, lớp ngoài cùng có 6 electron: $2 + 6 = 8$ electron, 8 proton. Y là oxygen, phi kim.
+% Nhóm IA, IIA, IIIA phần lớn là kim loại (trừ H, B); nhóm VIIA là phi kim (halogen); nhóm VIIIA là khí hiếm.
+@ 5
+& Phân biệt đơn chất, hợp chất
+> Đếm số **nguyên tố** trong công thức: một nguyên tố là đơn chất, từ hai nguyên tố trở lên là hợp chất.
+: Phân loại: $\ce{O3}$, $\ce{CO2}$, $\ce{Fe}$, $\ce{H2SO4}$, $\ce{N2}$.
+= Đơn chất: $\ce{O3}$, $\ce{Fe}$, $\ce{N2}$. Hợp chất: $\ce{CO2}$, $\ce{H2SO4}$.
+& Tính khối lượng phân tử
+> Nhân khối lượng nguyên tử với chỉ số rồi cộng lại. Có ngoặc thì nhân cả nhóm trong ngoặc.
+: Tính khối lượng phân tử của $\ce{H2SO4}$ và $\ce{Ca(OH)2}$ (H = 1, S = 32, O = 16, Ca = 40).
+= $\ce{H2SO4}$: $2 \cdot 1 + 32 + 4 \cdot 16 = 98$ (amu). $\ce{Ca(OH)2}$: $40 + 2 \cdot (16 + 1) = 74$ (amu).
+=? 2+32+64 == 98 and 40+2*17 == 74
+& Tìm nguyên tố chưa biết
+: Phân tử $\ce{XO2}$ có khối lượng 64 amu. Tìm X.
+= $M_X + 2 \cdot 16 = 64$ nên $M_X = 32$. X là sulfur (S).
+=? 64-32 == 32
+! Hỗn hợp (không khí, nước muối) không phải là hợp chất.
+@ 6
+& Xác định loại liên kết
+> Kim loại điển hình với phi kim điển hình: liên kết **ion** (nhường, nhận electron). Phi kim với phi kim: liên kết **cộng hoá trị** (dùng chung electron).
+: Xác định loại liên kết trong $\ce{MgO}$, $\ce{H2O}$, $\ce{KCl}$, $\ce{NH3}$.
+= Ion: $\ce{MgO}$, $\ce{KCl}$. Cộng hoá trị: $\ce{H2O}$, $\ce{NH3}$.
+& Mô tả sự tạo thành liên kết
+> Tính xem nguyên tử cần nhường, nhận hay góp chung bao nhiêu electron để lớp ngoài cùng có 8 electron (H cần 2).
+: Mô tả sự tạo thành liên kết trong phân tử magnesium oxide.
+= Mg (2, 8, 2) nhường 2 electron thành ion $\ce{Mg^2+}$. O (2, 6) nhận 2 electron thành ion $\ce{O^2-}$. Hai ion trái dấu hút nhau tạo liên kết ion.
+: Phân tử nước có mấy cặp electron dùng chung?
+= O có 6 electron lớp ngoài cùng, cần thêm 2. O góp chung với mỗi H một cặp electron, tổng cộng có 2 cặp electron dùng chung.
+! Nhường electron thì thành ion **dương**, nhận electron thì thành ion **âm**.
+@ 7
+& Tìm hoá trị của nguyên tố
+> Lấy H hoá trị I, O hoá trị II làm chuẩn, dùng quy tắc $x \cdot a = y \cdot b$.
+: Tìm hoá trị của S trong $\ce{SO3}$ và của nhóm $\ce{SO4}$ trong $\ce{H2SO4}$.
+= $\ce{SO3}$: $1 \cdot a = 3 \cdot 2$, S có hoá trị VI. $\ce{H2SO4}$: $2 \cdot 1 = 1 \cdot b$, nhóm $\ce{SO4}$ có hoá trị II.
+& Lập công thức hoá học khi biết hoá trị
+> Viết dạng $\ce{A_xB_y}$, $\dfrac{x}{y} = \dfrac{b}{a}$, rút gọn. Mẹo: "chéo" hoá trị của nguyên tố này xuống làm chỉ số của nguyên tố kia rồi tối giản.
+: Lập công thức của hợp chất tạo bởi Fe (III) và nhóm $\ce{SO4}$ (II).
+= $\dfrac{x}{y} = \dfrac{2}{3}$. Công thức: $\ce{Fe2(SO4)3}$.
+=? 2*3 == 3*2
+& Tính phần trăm khối lượng, lập công thức từ phần trăm
+> Có phần trăm và khối lượng phân tử: số nguyên tử $= \dfrac{\%A \cdot M}{100 \cdot M_A}$.
+: a) Tính % khối lượng N trong $\ce{NH4NO3}$. b) Hợp chất gồm 40 % S, 60 % O, khối lượng phân tử 80 amu. Lập công thức.
+= a) $M = 2 \cdot 14 + 4 + 48 = 80$. $\%\text{N} = \dfrac{28}{80} \cdot 100\,\% = 35\,\%$.
+b) Số nguyên tử S: $\dfrac{40 \cdot 80}{100 \cdot 32} = 1$; số nguyên tử O: $\dfrac{60 \cdot 80}{100 \cdot 16} = 3$. Công thức $\ce{SO3}$.
+=? 28/80 == 0.35 and 40*80/3200 == 1 and 60*80/1600 == 3
+! Phải tối giản chỉ số: S (VI) và O (II) cho $\ce{S2O6}$, rút gọn thành $\ce{SO3}$.
+@ 8
+& Tính tốc độ, quãng đường, thời gian
+> Đổi đơn vị cho khớp trước: km và h thì ra km/h; m và s thì ra m/s.
+: Một tàu hoả đi 135 km trong 1 giờ 30 phút. Tính tốc độ theo km/h và m/s.
+= $t = 1{,}5$ h. $v = \dfrac{135}{1{,}5} = 90$ (km/h) $= \dfrac{90}{3{,}6} = 25$ (m/s).
+=? 135/1.5 == 90 and 90/3.6 == 25
+& So sánh hai chuyển động
+: Con ngựa chạy 54 km/h, con báo chạy 20 m/s. Con nào nhanh hơn?
+= $54\ \text{km/h} = 54 : 3{,}6 = 15$ m/s. $20 > 15$ nên con báo chạy nhanh hơn.
+=? near(54/3.6,15,1e-9)
+& Tính tốc độ trung bình trên nhiều đoạn
+> Lấy **tổng quãng đường** chia cho **tổng thời gian**.
+: Bạn Mai đi bộ 600 m hết 10 phút, rồi đi xe buýt 5,4 km hết 15 phút. Tính tốc độ trung bình (km/h).
+= Tổng quãng đường: $0{,}6 + 5{,}4 = 6$ (km). Tổng thời gian: $25$ phút $= \dfrac{5}{12}$ h. $v = 6 : \dfrac{5}{12} = 14{,}4$ (km/h).
+=? near(6*12/5,14.4,1e-9)
+! 1 giờ 30 phút là 1,5 h, không phải 1,3 h. Không lấy trung bình cộng các tốc độ.
+@ 9
+& Chọn cách đo, tính tốc độ từ số liệu
+> Đo quãng đường $s$, đo thời gian $t$ rồi tính $v = \dfrac{s}{t}$. Đo nhiều lần thì tính trung bình.
+: Xe đồ chơi chạy 2 m, ba lần đo thời gian: 4,1 s; 3,9 s; 4,0 s. Tính tốc độ trung bình.
+= Thời gian trung bình: $\dfrac{4{,}1 + 3{,}9 + 4{,}0}{3} = 4{,}0$ (s). $v = \dfrac{2}{4{,}0} = 0{,}5$ (m/s).
+=? near((4.1+3.9+4.0)/3,4,1e-9)
+& Bài toán "bắn tốc độ"
+: Camera ghi ô tô chạy qua hai vạch cách nhau 10 m hết 0,56 s. Đường giới hạn 60 km/h. Ô tô có vượt quá tốc độ không?
+= $v = \dfrac{10}{0{,}56} \approx 17{,}86$ (m/s) $\approx 64{,}3$ (km/h) $> 60$ km/h. Ô tô đã vượt quá tốc độ giới hạn.
+=? near(10/0.56*3.6,64.3,0.05)
+% Quãng đường ngắn, thời gian rất nhỏ thì dùng đồng hồ đo thời gian hiện số với cổng quang điện, vì bấm tay bị trễ khoảng 0,2 s.
+@ 10
+& Vẽ đồ thị quãng đường, thời gian
+> Lập bảng, chọn tỉ lệ cho hai trục, chấm các điểm $(t; s)$, nối lại.
+: Bảng: $t = 0; 1; 2; 3$ (h), $s = 0; 30; 60; 60$ (km). Mô tả chuyển động.
+= Trong 2 giờ đầu đi đều với tốc độ $\dfrac{60}{2} = 30$ (km/h). Từ giờ thứ 2 đến giờ thứ 3 quãng đường không đổi, vật đứng yên.
+=? 60/2 == 30
+& Đọc đồ thị
+> Đoạn dốc hơn là đi nhanh hơn; đoạn nằm ngang là đứng yên. Chọn hai điểm trên đoạn thẳng để tính tốc độ.
+: Trên đồ thị, một đoạn thẳng nối điểm (1 h; 20 km) với điểm (3 h; 100 km). Tính tốc độ trên đoạn đó.
+= $v = \dfrac{100 - 20}{3 - 1} = 40$ (km/h).
+=? (100-20)/2 == 40
+! Trục đứng là quãng đường, không phải hình dạng con đường: đồ thị đi lên không có nghĩa là xe lên dốc.
+@ 11
+& Tính quãng đường đi trong thời gian phản ứng, khoảng cách an toàn
+> Đổi km/h ra m/s rồi nhân với thời gian phản ứng.
+: Xe chạy 90 km/h, người lái phản ứng mất 0,8 s. Xe đi thêm bao nhiêu mét trước khi bắt đầu phanh?
+= $90\ \text{km/h} = 25$ m/s. $s = 25 \cdot 0{,}8 = 20$ (m).
+=? 25*0.8 == 20
+& Giải thích quy định an toàn
+: Vì sao trời mưa phải giảm tốc độ và giữ khoảng cách xa hơn?
+= Đường trơn làm ma sát giảm, xe phanh dài hơn; mưa làm khó quan sát nên phản ứng chậm hơn. Giảm tốc độ và giữ khoảng cách thì đủ chỗ để dừng.
+% Tốc độ tăng gấp 2 thì quãng đường phanh tăng khoảng **4 lần**, nên tai nạn nghiêm trọng hơn nhiều.
+@ 12
+& Tính khoảng cách nhờ tốc độ truyền âm
+> Ánh sáng truyền gần như tức thời, nên thời gian từ lúc thấy đến lúc nghe chính là thời gian âm truyền.
+: Thấy tia chớp 5 s sau mới nghe tiếng sấm. Nơi sét đánh cách bao nhiêu km? (âm truyền 340 m/s)
+= $s = 340 \cdot 5 = 1\,700$ (m) $= 1{,}7$ (km).
+=? 340*5 == 1700
+& Giải thích sự truyền âm
+> Âm truyền được trong chất rắn, lỏng, khí, **không** truyền trong chân không. Truyền nhanh nhất trong chất rắn.
+: Vì sao áp tai xuống đường ray nghe được tiếng tàu sớm hơn nghe qua không khí?
+= Vì âm truyền trong thép (khoảng 5 000 m/s) nhanh hơn trong không khí (khoảng 340 m/s).
+! Nguồn âm **dao động** thì phát ra âm. Không khí không bay từ nguồn âm đến tai, chỉ dao động lan truyền.
+@ 13
+& Tính và so sánh tần số
+> Tần số $=$ số dao động chia cho thời gian (giây). Tần số lớn hơn thì âm **cao** hơn.
+: Vật A dao động 1 200 lần trong 2 phút, vật B dao động 700 lần trong 10 s. Vật nào phát ra âm cao hơn? Tai người có nghe được âm của A không?
+= $f_A = \dfrac{1\,200}{120} = 10$ (Hz); $f_B = \dfrac{700}{10} = 70$ (Hz). B phát ra âm cao hơn. Tai người nghe được âm từ 20 Hz đến 20 000 Hz nên không nghe được âm của A (hạ âm).
+=? 1200/120 == 10 and 700/10 == 70
+& Phân biệt độ to và độ cao
+> To, nhỏ phụ thuộc **biên độ**; cao, thấp (bổng, trầm) phụ thuộc **tần số**.
+: Gõ mạnh và gõ nhẹ cùng một mặt trống: độ to và độ cao thay đổi thế nào?
+= Gõ mạnh thì biên độ lớn hơn, âm to hơn. Tần số gần như không đổi nên độ cao không đổi.
+! Thời gian phải đổi ra **giây**: 2 phút là 120 s.
+@ 14
+& Tính khoảng cách nhờ phản xạ âm
+> Âm đi **hai lượt** (đi và về) nên phải chia đôi: $d = \dfrac{v \cdot t}{2}$.
+: Tàu phát siêu âm xuống đáy biển, 1,6 s sau nhận được âm phản xạ. Tính độ sâu (âm truyền trong nước 1 500 m/s).
+= $d = \dfrac{1\,500 \cdot 1{,}6}{2} = 1\,200$ (m).
+=? 1500*1.6/2 == 1200
+& Nghe được tiếng vang khi nào
+> Nghe được tiếng vang khi âm phản xạ đến sau âm phát ra ít nhất $\dfrac{1}{15}$ giây.
+: Tính khoảng cách ngắn nhất từ người đến vách núi để nghe được tiếng vang (âm truyền 340 m/s).
+= Âm đi và về ít nhất $\dfrac{1}{15}$ s: $d = \dfrac{340}{2 \cdot 15} \approx 11{,}3$ (m).
+=? near(340/30,11.3,0.05)
+& Đề xuất biện pháp chống ô nhiễm tiếng ồn
+> Ba hướng: giảm tiếng ồn ở nguồn, ngăn trên đường truyền, bảo vệ tai người nghe.
+: Nhà ở cạnh đường quốc lộ. Nêu ba biện pháp giảm tiếng ồn.
+= Trồng cây xanh, lắp cửa kính hai lớp; treo rèm, dùng vật liệu xốp để hấp thụ âm; đặt biển cấm bóp còi ở khu dân cư.
+% Vật cứng, nhẵn phản xạ âm tốt; vật mềm, xốp, gồ ghề phản xạ âm kém (hấp thụ âm tốt).
+@ 15
+& Vẽ vùng tối, giải thích hiện tượng
+> Ánh sáng truyền thẳng. Vẽ các tia sát mép vật cản để tìm ranh giới vùng tối.
+: Vì sao dùng đèn ống dài thì bóng của tay trên bàn mờ, còn dùng đèn pin nhỏ thì bóng rõ nét?
+= Đèn pin là nguồn sáng hẹp, sau tay chỉ có vùng tối rõ nét. Đèn ống là nguồn sáng rộng, xung quanh vùng tối có thêm vùng tối không hoàn toàn nên bóng bị mờ.
+& Nhận biết chùm sáng
+: Gọi tên chùm sáng: các tia song song; các tia gặp nhau tại một điểm; các tia loe rộng ra.
+= Chùm sáng song song; chùm sáng hội tụ; chùm sáng phân kì.
+% Ánh sáng là một dạng năng lượng: phơi nắng thấy ấm, pin Mặt Trời tạo ra điện.
+@ 16
+& Tính góc tới, góc phản xạ
+> Góc tới, góc phản xạ đo so với **pháp tuyến**, không phải so với mặt gương. $i' = i$.
+: Tia sáng chiếu tới gương phẳng hợp với mặt gương một góc $35^\circ$. Tính góc tới, góc phản xạ và góc giữa tia tới với tia phản xạ.
+= $i = 90^\circ - 35^\circ = 55^\circ$, $i' = 55^\circ$. Góc giữa hai tia: $55^\circ + 55^\circ = 110^\circ$.
+=? 90-35 == 55
+& Đặt gương để đổi hướng tia sáng
+> Pháp tuyến là **phân giác** của góc giữa tia tới và tia phản xạ. Gương vuông góc với pháp tuyến.
+: Tia sáng nằm ngang cần hắt thẳng đứng xuống đáy giếng. Gương hợp với phương ngang góc bao nhiêu?
+= Góc giữa tia tới và tia phản xạ là $90^\circ$ nên $i = i' = 45^\circ$. Gương hợp với phương ngang góc $45^\circ$.
+=? 90/2 == 45
+& Phân biệt phản xạ gương và phản xạ khuếch tán
+: Vì sao nhìn thấy ảnh của mình trên mặt hồ lặng nhưng không thấy khi mặt hồ gợn sóng?
+= Mặt hồ lặng nhẵn như gương nên có phản xạ gương, tạo ảnh rõ. Khi gợn sóng, ánh sáng phản xạ theo mọi hướng (khuếch tán) nên không tạo ảnh.
+@ 17
+& Dựng ảnh của vật qua gương phẳng
+> Lấy điểm đối xứng của từng đầu vật qua mặt gương: kẻ vuông góc với gương, kéo dài một đoạn bằng nhau.
+: Vật $AB$ cao 5 cm đặt song song với gương, cách gương 8 cm. Ảnh cao bao nhiêu, cách vật bao nhiêu?
+= Ảnh cao 5 cm (bằng vật), cách gương 8 cm, cách vật $8 + 8 = 16$ (cm).
+=? 8+8 == 16
+& Bài toán người di chuyển trước gương
+: Bạn Lan đứng cách gương 2 m rồi tiến lại gần gương thêm 0,5 m. Khoảng cách giữa Lan và ảnh thay đổi thế nào?
+= Lúc đầu: $2 \cdot 2 = 4$ (m). Lúc sau: $2 \cdot 1{,}5 = 3$ (m). Khoảng cách giảm 1 m.
+=? 4-2*1.5 == 1
+! Ảnh là ảnh **ảo**, không hứng được trên màn, và bị đổi bên trái, phải (chữ AMBULANCE trên xe cứu thương viết ngược).
+@ 18
+& Xác định cực, tương tác giữa hai nam châm
+> Cùng cực đẩy nhau, khác cực hút nhau.
+: Đưa cực Bắc của nam châm A lại gần một đầu của nam châm B thì hai đầu đẩy nhau. Đầu đó của B là cực gì?
+= Đẩy nhau nên cùng cực: đầu đó là cực Bắc.
+& Nhận biết thanh nam châm
+: Có hai thanh kim loại giống hệt nhau, một thanh là nam châm, một thanh là sắt. Làm thế nào phân biệt mà không dùng vật khác?
+= Đưa một đầu của thanh thứ nhất lại gần **giữa** thanh thứ hai. Hút mạnh thì thanh thứ nhất là nam châm. Hút rất yếu thì thanh thứ hai là nam châm (từ tính ở giữa nam châm rất yếu).
+! Hai vật **hút** nhau chưa chắc cả hai là nam châm; hai vật **đẩy** nhau thì chắc chắn cả hai là nam châm.
+% Nam châm hút sắt, thép, cobalt, nickel; không hút đồng, nhôm, nhựa, gỗ.
+@ 19
+& Xác định chiều đường sức từ, cực của nam châm
+> Bên ngoài nam châm: đường sức từ đi **ra từ cực Bắc**, đi **vào cực Nam**. Đặt kim nam châm: đầu Bắc của kim chỉ chiều đường sức từ.
+: Đường sức từ ở gần đầu X của nam châm có chiều đi vào X. X là cực gì?
+= Cực Nam.
+& Sử dụng la bàn
+> Đặt la bàn nằm ngang, xa nam châm và vật sắt, xoay để vạch Bắc trùng với đầu Bắc của kim, đọc hướng.
+: Vì sao không đặt la bàn cạnh điện thoại, loa?
+= Trong đó có nam châm, từ trường của chúng làm kim la bàn chỉ sai hướng.
+% Nơi đường sức từ dày thì từ trường mạnh (hai cực), nơi thưa thì từ trường yếu.
+@ 20
+& Thay đổi lực từ của nam châm điện
+> Tăng số vòng dây, tăng dòng điện (thêm pin), dùng lõi sắt non thì lực từ mạnh hơn. Đổi chiều dòng điện thì đổi cực.
+: Nam châm điện dùng 1 pin và 50 vòng dây hút được 5 cái ghim. Nêu hai cách để hút được nhiều ghim hơn.
+= Quấn thêm vòng dây; dùng thêm pin mắc nối tiếp để dòng điện lớn hơn.
+& Giải thích ứng dụng
+: Cần cẩu dùng nam châm điện để bốc sắt vụn. Vì sao không dùng nam châm vĩnh cửu?
+= Nam châm điện chỉ có từ tính khi có dòng điện: đóng điện thì hút sắt, ngắt điện thì nhả sắt ra. Nam châm vĩnh cửu luôn hút nên khó nhả.
+@ 21
+& Giải thích vai trò của trao đổi chất
+> Trả lời theo ba ý: cung cấp năng lượng; xây dựng cơ thể; loại bỏ chất thải.
+: Vì sao khi ngừng trao đổi chất thì sinh vật chết?
+= Không có trao đổi chất thì tế bào không có năng lượng và nguyên liệu để hoạt động, chất thải tích tụ lại gây độc.
+& Nêu sự chuyển hoá năng lượng ở sinh vật
+: Nêu sự chuyển hoá năng lượng khi cây quang hợp và khi người đạp xe.
+= Cây quang hợp: quang năng thành hoá năng trong chất hữu cơ. Người đạp xe: hoá năng trong thức ăn thành động năng và nhiệt năng.
+@ 22
+& Viết phương trình, nêu nguyên liệu và sản phẩm
+> Nguyên liệu: nước (rễ hút), carbon dioxide (lá lấy qua khí khổng). Sản phẩm: glucose (tạo tinh bột), oxygen.
+: Vì sao trồng cây trong bể cá giúp cá khoẻ hơn?
+= Cây thuỷ sinh quang hợp hấp thụ carbon dioxide do cá thải ra và nhả oxygen cho cá hô hấp.
+& Giải thích đặc điểm của lá phù hợp với quang hợp
+: Nêu ba đặc điểm của lá giúp cây quang hợp tốt.
+= Phiến lá mỏng, rộng để nhận nhiều ánh sáng. Nhiều lục lạp ở lớp tế bào thịt lá. Khí khổng ở biểu bì để trao đổi khí, gân lá dẫn nước và chất hữu cơ.
+! Cây **không** lấy chất hữu cơ từ đất: rễ chỉ hút nước và muối khoáng, chất hữu cơ do lá tạo ra.
+@ 23
+& Phân tích ảnh hưởng của từng yếu tố
+> Bốn yếu tố: ánh sáng, nồng độ carbon dioxide, nước, nhiệt độ (thích hợp khoảng $25\,^\circ\text{C}$ đến $35\,^\circ\text{C}$). Quá thấp hoặc quá cao đều làm quang hợp giảm.
+: Vì sao không nên trồng cây quá dày? Vì sao trong nhà kính người ta tăng nồng độ carbon dioxide?
+= Trồng dày thì lá che nhau, thiếu ánh sáng và carbon dioxide, quang hợp giảm. Tăng carbon dioxide (trong giới hạn) thì cây có thêm nguyên liệu, quang hợp mạnh hơn.
+& Chọn cây theo nhu cầu ánh sáng
+: Lá lốt và cây lúa, cây nào nên trồng dưới tán cây khác?
+= Lá lốt là cây ưa bóng nên trồng được dưới tán cây khác. Lúa là cây ưa sáng, phải trồng nơi có nhiều nắng.
+@ 24
+& Giải thích các bước thí nghiệm
+> Để cây trong bóng tối 2 ngày: lá dùng hết tinh bột cũ. Bịt một phần lá: so sánh có và không có ánh sáng. Đun cồn cách thuỷ: tẩy diệp lục. Nhỏ iodine: có tinh bột thì có màu **xanh tím**.
+: Sau thí nghiệm, phần lá bị bịt băng giấy đen không đổi sang màu xanh tím. Kết luận gì?
+= Phần lá đó không có tinh bột vì không nhận được ánh sáng. Vậy ánh sáng cần cho quang hợp để tạo tinh bột.
+& Thí nghiệm thu khí oxygen
+: Làm thế nào nhận ra khí thoát ra từ cành rong đuôi chó dưới ánh nắng là oxygen?
+= Đưa que đóm còn tàn đỏ vào ống nghiệm chứa khí, que đóm bùng cháy trở lại.
+! Đun cồn phải đun **cách thuỷ**, không đun trực tiếp vì cồn dễ cháy.
+@ 25
+& So sánh quang hợp và hô hấp tế bào
+> Kẻ bảng: nơi xảy ra, thời gian, nguyên liệu, sản phẩm, năng lượng.
+: Nêu mối quan hệ giữa quang hợp và hô hấp tế bào.
+= Hai quá trình ngược nhau nhưng phụ thuộc nhau. Quang hợp (ở lục lạp) tạo ra glucose và oxygen, tích luỹ năng lượng. Hô hấp (ở ti thể) dùng glucose và oxygen để giải phóng năng lượng, tạo ra carbon dioxide và nước.
+& Tính theo phương trình hô hấp
+: Phân giải hoàn toàn 1 phân tử glucose cần mấy phân tử oxygen, tạo ra mấy phân tử carbon dioxide?
+= $\ce{C6H12O6 + 6O2 -> 6CO2 + 6H2O}$ nên cần 6 phân tử oxygen, tạo ra 6 phân tử carbon dioxide.
+! Cây xanh hô hấp **cả ngày lẫn đêm**, chỉ quang hợp khi có ánh sáng.
+@ 26
+& Giải thích cách bảo quản nông sản
+> Muốn bảo quản lâu phải **làm giảm** hô hấp: giảm nước (phơi khô), hạ nhiệt độ (để lạnh), tăng carbon dioxide hoặc giảm oxygen (hút chân không).
+: Nêu cách bảo quản: thóc, rau xanh, thịt cá.
+= Thóc: phơi khô rồi cất nơi thoáng, kín. Rau xanh: để ngăn mát tủ lạnh. Thịt cá: đông lạnh hoặc hút chân không.
+: Vì sao trước khi gieo hạt nên ngâm hạt vào nước ấm?
+= Hạt hút nước, nhiệt độ ấm làm hô hấp tế bào tăng, có đủ năng lượng và nguyên liệu cho phôi nảy mầm.
+% Rau quả để tủ lạnh ở ngăn mát, không để ngăn đá vì nước trong tế bào đóng băng làm rau hỏng.
+@ 27
+& Giải thích thí nghiệm hô hấp ở hạt nảy mầm
+> Nước vôi trong **vẩn đục** chứng tỏ có carbon dioxide. Nhiệt độ tăng chứng tỏ hô hấp toả nhiệt.
+: Vì sao phải làm thêm một bình chứa hạt đã luộc chín?
+= Bình hạt luộc chín (hạt đã chết, không hô hấp) làm đối chứng, cho thấy nước vôi vẩn đục là do hạt sống hô hấp chứ không do nguyên nhân khác.
+: Que đóm đang cháy đưa vào bình kín chứa hạt nảy mầm thì tắt. Vì sao?
+= Hạt hô hấp đã dùng gần hết oxygen và thải ra carbon dioxide nên que đóm không cháy được.
+@ 28
+& Nêu cơ quan trao đổi khí
+> Thực vật: khí khổng ở lá (chủ yếu), bì khổng ở thân. Động vật: da (giun đất), hệ thống ống khí (châu chấu), mang (cá, tôm), phổi (chim, thú, người).
+: Vì sao cá lên cạn một lúc thì chết?
+= Cá thở bằng mang. Trên cạn các phiến mang bị khô và dính vào nhau, không trao đổi khí được nên cá chết ngạt.
+& Mô tả đường đi của khí
+: Mô tả đường đi của oxygen khi người hít vào.
+= Mũi, khí quản, phế quản, phế nang ở phổi, rồi oxygen khuếch tán vào máu và được đưa đến tế bào.
+% Khí khổng mở rộng khi cây đủ nước và có ánh sáng; cây thiếu nước thì khí khổng đóng lại để hạn chế mất nước.
+@ 29
+& Nêu vai trò của nước, chất dinh dưỡng
+> Nước: thành phần cấu tạo tế bào, dung môi hoà tan và vận chuyển các chất, nguyên liệu phản ứng, điều hoà nhiệt độ.
+: Vì sao khi bị tiêu chảy, sốt cao phải uống dung dịch oresol?
+= Cơ thể mất nhiều nước và muối khoáng. Oresol bù nước và chất điện giải để cơ thể hoạt động bình thường.
+& Nhận biết cây thiếu chất dinh dưỡng
+> Đạm (N): lá vàng, còi cọc. Lân (P): rễ kém, lá xanh sẫm hoặc tím. Kali (K): mép lá vàng, cháy khô.
+: Ruộng lúa lá vàng nhạt, cây thấp, ít nhánh. Cây có thể thiếu chất gì, nên bón phân gì?
+= Có thể thiếu nitrogen, nên bón phân đạm (urea) với lượng vừa đủ.
+@ 30
+& Mô tả con đường vận chuyển
+> **Mạch gỗ**: nước và muối khoáng đi từ rễ lên lá. **Mạch rây**: chất hữu cơ từ lá đến các bộ phận khác.
+: Bóc một khoanh vỏ ở cành cây, sau một thời gian mép vỏ phía trên phình to. Vì sao?
+= Bóc vỏ là bỏ đi mạch rây. Chất hữu cơ từ lá xuống bị ứ lại ở mép trên nên phình to. Mạch gỗ ở phía trong vẫn đưa nước lên nên cành chưa chết ngay.
+& Tưới nước, bón phân hợp lí
+> Nhớ: đúng loại, đúng lượng, đúng lúc, đúng cách.
+: Vì sao không nên tưới nước cho cây vào buổi trưa nắng gắt?
+= Đất đang rất nóng, nước bốc hơi mạnh làm nóng rễ và lá, đọng giọt trên lá dễ làm cháy lá. Nên tưới vào sáng sớm hoặc chiều mát.
+% Thoát hơi nước ở lá là động lực kéo nước từ rễ lên và làm mát lá.
+@ 31
+& Tính lượng nước cần uống
+: Bạn Bình nặng 42 kg. Mỗi ngày cần khoảng bao nhiêu lít nước, nếu mỗi kg cần 40 mL?
+= $42 \cdot 40 = 1\,680$ (mL) $= 1{,}68$ (L), gồm cả nước trong thức ăn.
+=? 42*40 == 1680
+& Mô tả quá trình tiêu hoá, tuần hoàn
+> Tiêu hoá: miệng, thực quản, dạ dày, ruột non (hấp thụ dinh dưỡng), ruột già (hấp thụ nước), hậu môn. Tuần hoàn: vòng lớn mang oxygen đi nuôi cơ thể, vòng nhỏ qua phổi để lấy oxygen.
+: Chất dinh dưỡng được hấp thụ chủ yếu ở đâu và được đưa đến tế bào bằng cách nào?
+= Hấp thụ chủ yếu ở ruột non, vào máu, theo hệ tuần hoàn đến tất cả các tế bào.
+@ 32
+& Giải thích kết quả thí nghiệm
+> Cắm cành hoa trắng vào nước màu: hoa đổi màu chứng tỏ thân có **mạch gỗ** dẫn nước. Trùm túi nylon lên cây có lá: có hơi nước đọng chứng tỏ lá **thoát hơi nước**.
+: Hai chậu cây trùm túi nylon trong suốt: chậu A còn lá, chậu B ngắt hết lá. Sau một giờ, túi A mờ đi vì có nước đọng, túi B vẫn trong. Kết luận gì?
+= Nước đọng là hơi nước do lá thoát ra. Vậy cây thoát hơi nước chủ yếu qua lá.
+% Chẻ dọc cuống cành hoa, mỗi nửa cắm vào một cốc màu khác nhau thì hoa có hai màu, vì mỗi phần mạch gỗ dẫn nước lên một phía.
+@ 33
+& Phân biệt tập tính bẩm sinh và tập tính học được
+> Bẩm sinh: sinh ra đã có, giống nhau ở cả loài. Học được: hình thành trong đời sống, nhờ rèn luyện, có thể mất đi.
+: Phân loại: nhện giăng tơ, chó nghe gọi tên thì chạy đến, ve kêu mùa hè, khỉ đi xe đạp.
+= Bẩm sinh: nhện giăng tơ, ve kêu mùa hè. Học được: chó nghe gọi tên thì chạy đến, khỉ đi xe đạp.
+& Xác định kích thích và phản ứng
+: Chạm tay vào lá cây trinh nữ thì lá cụp lại. Chỉ ra kích thích và phản ứng.
+= Kích thích: sự va chạm. Phản ứng: lá cụp lại. Đây là cảm ứng ở thực vật.
+@ 34
+& Giải thích ứng dụng của cảm ứng trong trồng trọt, chăn nuôi
+> Nêu tên hiện tượng cảm ứng (hướng sáng, hướng nước, bám vào giá thể, thói quen) rồi nói con người lợi dụng thế nào.
+: Vì sao trồng bầu, bí, mướp phải làm giàn? Vì sao đặt bẫy đèn để diệt côn trùng?
+= Bầu, bí, mướp có tính hướng tiếp xúc, tua cuốn bám vào giàn để leo, giàn giúp cây có nhiều ánh sáng, quả không chạm đất. Nhiều côn trùng gây hại bị ánh sáng thu hút nên bay vào bẫy đèn.
+& Lập kế hoạch hình thành thói quen tốt
+: Nêu cách tạo thói quen đọc sách mỗi ngày.
+= Chọn sách mình thích, đọc vào một giờ cố định, đọc 15 phút mỗi ngày, lặp lại đều đặn và tự thưởng khi hoàn thành. Lặp lại nhiều lần thì thành thói quen.
+@ 35
+& Bố trí thí nghiệm chứng minh cảm ứng của cây
+> Hướng sáng: hộp có một lỗ, ngọn cây cong về phía lỗ. Hướng nước: chậu tưới lệch một bên, rễ mọc về phía có nước.
+: Trong thí nghiệm tính hướng sáng, vì sao cần thêm một chậu cây để nơi ánh sáng đều mọi phía?
+= Để làm đối chứng: cây mọc thẳng. So với cây trong hộp có lỗ, thấy rõ cây cong là do ánh sáng chiếu từ một phía.
+% Ghi kết quả theo ngày, kèm ảnh chụp hoặc hình vẽ góc nghiêng của thân cây.
+@ 36
+& Phân biệt sinh trưởng và phát triển
+> **Sinh trưởng**: tăng kích thước, khối lượng (đo được). **Phát triển**: thay đổi hình thái, hình thành cơ quan, chức năng mới.
+: Phân loại: cây cao thêm 5 cm; nụ hoa xuất hiện; nòng nọc mọc chân thành ếch; em bé tăng 2 kg.
+= Sinh trưởng: cây cao thêm 5 cm, em bé tăng 2 kg. Phát triển: nụ hoa xuất hiện, nòng nọc thành ếch.
+& Nêu loại mô phân sinh
+> Đỉnh (ngọn, chồi, đầu rễ): dài ra. Bên (tầng sinh vỏ, sinh trụ): thân, rễ to ra. Lóng: cây Một lá mầm.
+: Đóng đinh vào thân cây cách mặt đất 1 m, sau 5 năm cây cao thêm 2 m. Đinh cách mặt đất bao nhiêu?
+= Vẫn khoảng 1 m, vì cây cao lên nhờ mô phân sinh ở ngọn chứ không phải ở giữa thân.
+@ 37
+& Giải thích biện pháp điều khiển sinh trưởng, phát triển
+> Tác động vào: ánh sáng, nhiệt độ, nước, dinh dưỡng, hoặc dùng chất kích thích đúng liều.
+: Vì sao người ta thắp đèn ban đêm cho vườn thanh long? Vì sao mùa đông phải ủ ấm cho gà con?
+= Thắp đèn làm tăng thời gian chiếu sáng, kích thích thanh long ra hoa trái vụ. Gà con mất nhiều nhiệt, ủ ấm giúp tiết kiệm năng lượng để lớn nhanh, tránh bệnh.
+& Diệt sinh vật gây hại theo vòng đời
+: Vì sao diệt muỗi hiệu quả nhất là diệt bọ gậy (ấu trùng)?
+= Bọ gậy chỉ sống tập trung trong nước đọng, dễ diệt bằng cách đổ nước, thả cá, đậy bể. Muỗi trưởng thành bay phân tán khó diệt.
+@ 38
+& Lập bảng theo dõi, tính tốc độ sinh trưởng
+> Đo chiều cao cùng một giờ, cùng một cách. Tăng thêm mỗi ngày $=$ (số đo sau $-$ số đo trước) chia cho số ngày.
+: Cây đậu ngày thứ 4 cao 3 cm, ngày thứ 9 cao 13 cm. Trung bình mỗi ngày cao thêm bao nhiêu?
+= $(13 - 3) : (9 - 4) = 2$ (cm).
+=? (13-3)/(9-4) == 2
+& Mô tả các giai đoạn phát triển
+: Nêu các giai đoạn phát triển của bướm và của ếch.
+= Bướm: trứng, sâu bướm, nhộng, bướm. Ếch: trứng, nòng nọc, ếch con, ếch trưởng thành.
+@ 39
+& Nhận biết hình thức sinh sản vô tính
+> Không có sự kết hợp giao tử đực và cái, con giống mẹ. Động vật: phân đôi, nảy chồi, phân mảnh, trinh sinh. Thực vật: bằng bào tử, sinh sản sinh dưỡng (rễ, thân, lá).
+: Xác định hình thức: khoai lang mọc từ rễ củ, thuỷ tức mọc chồi, rau má mọc từ thân bò, dương xỉ mọc từ bào tử.
+= Khoai lang, rau má: sinh sản sinh dưỡng. Thuỷ tức: nảy chồi. Dương xỉ: bằng bào tử.
+& Chọn phương pháp nhân giống
+: Vì sao người ta thường chiết cành cam, bưởi thay vì trồng bằng hạt?
+= Cây chiết giữ nguyên đặc tính tốt của cây mẹ, sớm ra hoa, kết quả. Trồng bằng hạt lâu có quả và cây con có thể khác cây mẹ.
+@ 40
+& Phân biệt sinh sản vô tính và hữu tính
+> Có hợp tử (giao tử đực kết hợp giao tử cái) là hữu tính.
+: Vì sao con sinh ra từ sinh sản hữu tính có khả năng thích nghi tốt hơn khi môi trường thay đổi?
+= Con nhận đặc điểm di truyền của cả bố và mẹ nên có nhiều đặc điểm khác nhau. Khi môi trường thay đổi, sẽ có cá thể thích nghi được.
+& Mô tả thụ phấn, thụ tinh, tạo quả
+> Hạt phấn đến đầu nhuỵ (**thụ phấn**), nảy mầm thành ống phấn, giao tử đực gặp noãn (**thụ tinh**). Sau đó noãn thành **hạt**, bầu nhuỵ thành **quả**.
+: Quả bí có nhiều hạt cho biết điều gì về bầu nhuỵ của hoa?
+= Bầu nhuỵ có nhiều noãn, và nhiều noãn đã được thụ tinh.
+! Thụ phấn **xảy ra trước** thụ tinh; thụ phấn chưa chắc dẫn đến thụ tinh.
+@ 41
+& Giải thích biện pháp điều khiển sinh sản
+> Thực vật: thụ phấn nhân tạo, điều chỉnh ánh sáng, nhiệt độ, hormone. Động vật: thụ tinh nhân tạo, điều chỉnh thức ăn, nhiệt độ, nuôi cấy phôi.
+: Vì sao nuôi ong trong vườn nhãn vừa có mật vừa được nhiều quả?
+= Ong hút mật và mang hạt phấn từ hoa này sang hoa khác, làm tăng tỉ lệ thụ phấn nên cây đậu nhiều quả.
+: Vì sao cần thụ phấn nhân tạo cho bí ngô khi trời mưa nhiều?
+= Mưa làm ít côn trùng bay, hạt phấn bị ướt, hỏng. Thụ phấn bằng tay giúp hoa cái được thụ phấn, đậu quả.
+@ 42
+& Chứng minh cơ thể là một thể thống nhất
+> Chọn một hoạt động, chỉ ra các cơ quan phối hợp và quan hệ: tế bào, cơ thể, môi trường.
+: Giải thích sự phối hợp các hệ cơ quan khi em chạy 100 m.
+= Hệ thần kinh điều khiển cơ co. Cơ cần nhiều năng lượng nên hô hấp nhanh để lấy oxygen, tim đập nhanh để đưa oxygen, glucose đến cơ và mang carbon dioxide đi. Da tiết mồ hôi để toả bớt nhiệt.
+: Khi cây bị cắt hết lá thì rễ cũng phát triển kém. Vì sao?
+= Lá tạo chất hữu cơ nuôi cả cây. Mất lá, rễ thiếu chất hữu cơ và năng lượng nên phát triển kém, hút ít nước và khoáng.

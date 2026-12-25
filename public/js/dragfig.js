@@ -6,7 +6,7 @@
      handles: [{k, label(s)}], pos(s, k) → [x, y], move(s, k, x, y) → true nếu có đổi
      step               bước phím mũi tên
      ctrls: [{type: "range" | "play" | "seg" | "act", ...}]   seg có thêm title (nhãn nhìn thấy); act: nút bấm gọi run(s)
-     subj: "khtn" (không ghi là Toán), les: {khối: [số bài]}   để nối với trang Kiến thức từng bài
+     subj: "khtn" (không ghi là Toán), les: {khối: [số bài]}   để nối với trang Kiến thức
      orbit: true        hình không gian: kéo trên nền để xoay (đổi s.yaw, s.pit); dùng cam() để chiếu điểm (x, y, z) lên khung
      draw(s) → {svg, top, note, done, ok}   ok: câu hiện khi làm xong thử thách }
    Toạ độ trong move/pos là toạ độ toán học (y hướng lên), khung vẽ luôn W × H điểm. */

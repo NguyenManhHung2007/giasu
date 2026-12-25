@@ -26,6 +26,21 @@ Công thức viết trong `$...$` (KaTeX), chất và phản ứng viết `$\ce{
 
 Thứ tự A, B, C, D xếp theo nội dung câu nên build lại không đổi đáp án.
 
+## Cách làm bài: `cach-lam/6.txt` … `cach-lam/9.txt`
+
+Các dạng bài, bước làm, ví dụ có lời giải và mẹo của từng bài, ghép vào bài cùng số khi build. Bài nào cũng phải có ít nhất một dạng.
+
+```
+@ 5
+& Tên dạng bài
+> một bước làm
+: đề của ví dụ
+= lời giải, viết được nhiều dòng
+=? 0.5 * 2 * 3**2 == 9        Python phải ra đúng; để máy tính lại đáp số, không hiện trên web
+% mẹo làm bài
+! chỗ hay nhầm
+```
+
 ## Đề: `de/6.txt` … `de/9.txt`
 
 Mã đề: `k6ck2` là đề số 1, `k6ck2b`, `k6ck2c` là đề số 2, 3 cùng loại; `k6hsg1`, `k6hsg2`… là đề học sinh giỏi tự soạn, web xếp thành nhóm riêng. Sửa đề xong chạy lại `scripts/build_khtn.py` rồi `scripts/khtn_pdf.mjs`.

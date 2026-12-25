@@ -1,0 +1,306 @@
+@@ Phân thức đại số
+@ 21 | Phân thức đại số
+- **Phân thức đại số** là biểu thức có dạng $\dfrac{A}{B}$, trong đó $A$, $B$ là hai đa thức, $B$ khác đa thức 0. Mỗi đa thức cũng là một phân thức với mẫu bằng 1.
+- Hai phân thức $\dfrac{A}{B}$ và $\dfrac{C}{D}$ **bằng nhau** nếu $A \cdot D = B \cdot C$.
+- **Điều kiện xác định** của $\dfrac{A}{B}$ là điều kiện của biến để $B \ne 0$.
+& Tìm điều kiện xác định, tính giá trị
+> Cho mẫu khác 0, giải ra điều kiện của $x$.
+> Trước khi thay số phải kiểm tra giá trị đó thoả mãn điều kiện xác định.
+: Cho $P = \dfrac{x + 3}{x^2 - 4}$. Viết điều kiện xác định và tính giá trị của $P$ tại $x = 3$.
+= $x^2 - 4 \ne 0$, tức là $(x - 2)(x + 2) \ne 0$ nên $x \ne 2$ và $x \ne -2$.
+$x = 3$ thoả mãn điều kiện: $P = \dfrac{3 + 3}{9 - 4} = \dfrac{6}{5}$.
+=? eq(R(6,5),R(3+3,9-4))
+^ ratfn
+! Điều kiện chỉ xét **mẫu**, tử có thể bằng 0. Muốn $\dfrac{A}{B} = 0$ thì cần $A = 0$ **và** $B \ne 0$.
+@ 22 | Tính chất cơ bản của phân thức đại số
+- Nhân (chia) cả tử và mẫu với cùng một đa thức khác đa thức 0 (là nhân tử chung khi chia) thì được phân thức bằng phân thức đã cho.
+- **Rút gọn**: phân tích tử và mẫu thành nhân tử, chia cả tử và mẫu cho nhân tử chung.
+- **Quy đồng mẫu**: phân tích các mẫu thành nhân tử, tìm mẫu thức chung (tích các nhân tử với số mũ lớn nhất), nhân cả tử và mẫu với nhân tử phụ.
+* Tính chất cơ bản :: $\dfrac{A}{B} = \dfrac{A \cdot M}{B \cdot M}$; $\ \dfrac{A}{B} = \dfrac{A : N}{B : N}$
+* Quy tắc đổi dấu :: $\dfrac{A}{B} = \dfrac{-A}{-B}$
+& Rút gọn phân thức
+: Rút gọn: a) $\dfrac{x^2 - 9}{x^2 + 6x + 9}$; b) $\dfrac{5x - 5y}{y^2 - xy}$.
+= a) $\dfrac{(x - 3)(x + 3)}{(x + 3)^2} = \dfrac{x - 3}{x + 3}$.
+b) $\dfrac{5(x - y)}{y(y - x)} = \dfrac{-5(y - x)}{y(y - x)} = \dfrac{-5}{y}$.
+=? eq((x**2-9)/(x**2+6*x+9),(x-3)/(x+3)) and eq((5*x-5*y)/(y**2-x*y),-5/y)
+& Quy đồng mẫu thức
+: Quy đồng mẫu hai phân thức $\dfrac{1}{x^2 - x}$ và $\dfrac{x}{x^2 - 2x + 1}$.
+= $x^2 - x = x(x - 1)$; $x^2 - 2x + 1 = (x - 1)^2$. Mẫu thức chung: $x(x - 1)^2$.
+$\dfrac{1}{x(x - 1)} = \dfrac{x - 1}{x(x - 1)^2}$; $\ \dfrac{x}{(x - 1)^2} = \dfrac{x^2}{x(x - 1)^2}$.
+! Chỉ rút gọn **nhân tử**, không gạch hạng tử: $\dfrac{x^2 + 3}{x + 3}$ không rút gọn được.
+% Thấy $y - x$ và $x - y$ thì đổi dấu ngay để ra nhân tử chung.
+@ 23 | Phép cộng và phép trừ phân thức đại số
+- Cùng mẫu: cộng (trừ) các tử, giữ nguyên mẫu. Khác mẫu: **quy đồng** rồi cộng (trừ).
+* Cùng mẫu :: $\dfrac{A}{M} + \dfrac{B}{M} = \dfrac{A + B}{M}$; $\ \dfrac{A}{M} - \dfrac{B}{M} = \dfrac{A - B}{M}$
+& Cộng, trừ phân thức khác mẫu
+> Phân tích mẫu thành nhân tử, tìm mẫu thức chung.
+> Quy đồng, cộng trừ tử (đặt tử thứ hai trong ngoặc), thu gọn.
+> Phân tích tử của kết quả để rút gọn tiếp nếu được.
+: Tính $\dfrac{x}{x - 2} - \dfrac{8}{x^2 - 4} - \dfrac{2}{x + 2}$.
+= Mẫu thức chung: $(x - 2)(x + 2)$.
+$= \dfrac{x(x + 2) - 8 - 2(x - 2)}{(x - 2)(x + 2)} = \dfrac{x^2 + 2x - 8 - 2x + 4}{(x - 2)(x + 2)}$
+$= \dfrac{x^2 - 4}{(x - 2)(x + 2)} = 1$.
+=? eq(x/(x-2)-8/(x**2-4)-2/(x+2),1)
+! Khi trừ, tử của phân thức sau phải đặt trong ngoặc: $-\dfrac{2(x - 2)}{\ldots}$ cho $-2x + 4$, không phải $-2x - 4$.
+@ 24 | Phép nhân và phép chia phân thức đại số
+* Phép nhân :: $\dfrac{A}{B} \cdot \dfrac{C}{D} = \dfrac{AC}{BD}$
+* Phép chia :: $\dfrac{A}{B} : \dfrac{C}{D} = \dfrac{A}{B} \cdot \dfrac{D}{C}$ (với $\dfrac{C}{D} \ne 0$)
+- Nhân tử với tử, mẫu với mẫu; nên phân tích thành nhân tử và rút gọn **trước** khi nhân.
+- Phép nhân phân thức có tính chất giao hoán, kết hợp, phân phối đối với phép cộng.
+& Nhân, chia phân thức
+: Tính $\dfrac{x^2 - 1}{x^2 + 4x} : \dfrac{x + 1}{x + 4}$.
+= $= \dfrac{(x - 1)(x + 1)}{x(x + 4)} \cdot \dfrac{x + 4}{x + 1} = \dfrac{x - 1}{x}$.
+=? eq((x**2-1)/(x**2+4*x)/((x+1)/(x+4)),(x-1)/x)
+& Rút gọn biểu thức tổng hợp và câu hỏi phụ
+> Viết điều kiện xác định, tính trong ngoặc trước, rồi nhân chia.
+> Câu hỏi phụ (tính giá trị, tìm $x$ nguyên): dùng biểu thức đã rút gọn, nhớ đối chiếu điều kiện.
+: Cho $A = \left(\dfrac{1}{x - 1} + \dfrac{1}{x + 1}\right) : \dfrac{2}{x - 1}$. a) Rút gọn $A$. b) Tìm $x$ nguyên để $A$ nguyên.
+= a) Điều kiện: $x \ne 1$, $x \ne -1$.
+$A = \dfrac{x + 1 + x - 1}{(x - 1)(x + 1)} \cdot \dfrac{x - 1}{2} = \dfrac{2x}{2(x + 1)} = \dfrac{x}{x + 1}$.
+b) $A = 1 - \dfrac{1}{x + 1}$, $A$ nguyên khi $x + 1$ là ước của 1: $x + 1 = 1$ hoặc $x + 1 = -1$.
+$x = 0$ hoặc $x = -2$ (đều thoả mãn điều kiện).
+=? eq((1/(x-1)+1/(x+1))/(2/(x-1)),x/(x+1))
+! Tìm được $x$ xong phải so với điều kiện xác định, quên bước này hay mất điểm.
+@@ Phương trình bậc nhất và hàm số bậc nhất
+@ 25 | Phương trình bậc nhất một ẩn
+- **Phương trình** với ẩn $x$ có dạng $A(x) = B(x)$. $x_0$ là **nghiệm** nếu thay $x = x_0$ thì hai vế bằng nhau.
+- **Phương trình bậc nhất một ẩn** có dạng $ax + b = 0$ với $a \ne 0$, luôn có **một nghiệm duy nhất**.
+* Nghiệm :: $ax + b = 0 \Leftrightarrow x = -\dfrac{b}{a}$ ($a \ne 0$)
+& Giải phương trình đưa được về dạng $ax + b = 0$
+> Có mẫu số thì quy đồng rồi khử mẫu (nhân hai vế với mẫu chung).
+> Bỏ ngoặc, chuyển hạng tử chứa $x$ sang một vế, số sang vế kia (đổi dấu).
+> Thu gọn rồi chia cho hệ số của $x$.
+: Giải phương trình $\dfrac{2x - 1}{3} - \dfrac{x + 2}{4} = 1$.
+= Quy đồng: $\dfrac{4(2x - 1) - 3(x + 2)}{12} = \dfrac{12}{12}$
+$8x - 4 - 3x - 6 = 12$
+$5x = 22$
+$x = \dfrac{22}{5}$.
+Vậy phương trình có nghiệm $x = \dfrac{22}{5}$.
+=? nghiem((2*x-1)/3-(x+2)/4-1,[R(22,5)])
+! Khử mẫu phải nhân **cả vế phải** (số 1 thành 12).
+! Thu gọn được $0x = 5$ thì phương trình vô nghiệm; $0x = 0$ thì mọi $x$ đều là nghiệm.
+% Bấm máy kiểm tra: thay nghiệm vào từng vế của phương trình **ban đầu**, hai vế phải bằng nhau.
+@ 26 | Giải bài toán bằng cách lập phương trình
+- **Bước 1. Lập phương trình**: chọn ẩn, đặt điều kiện; biểu diễn các đại lượng chưa biết theo ẩn; lập phương trình.
+- **Bước 2.** Giải phương trình.
+- **Bước 3. Trả lời**: đối chiếu điều kiện rồi kết luận.
+* Chuyển động :: $s = v \cdot t$; $\ v_{\text{xuôi}} = v_{\text{riêng}} + v_{\text{nước}}$; $\ v_{\text{ngược}} = v_{\text{riêng}} - v_{\text{nước}}$
+* Lãi suất, tăng giảm :: Tăng $p\,\%$: nhân với $1 + \dfrac{p}{100}$; giảm $p\,\%$: nhân với $1 - \dfrac{p}{100}$
+& Bài toán chuyển động
+> Kẻ bảng ba cột: quãng đường, vận tốc, thời gian. Điền hai cột đã biết, cột thứ ba tính theo ẩn.
+: Một người đi xe máy từ $A$ đến $B$ với vận tốc 40 km/h, lúc về đi với vận tốc 50 km/h nên thời gian về ít hơn thời gian đi 30 phút. Tính quãng đường $AB$.
+= Gọi quãng đường $AB$ là $x$ (km), $x > 0$.
+Thời gian đi là $\dfrac{x}{40}$ (giờ), thời gian về là $\dfrac{x}{50}$ (giờ). $30$ phút $= \dfrac{1}{2}$ giờ.
+Ta có phương trình $\dfrac{x}{40} - \dfrac{x}{50} = \dfrac{1}{2}$
+$5x - 4x = 100$, suy ra $x = 100$ (thoả mãn).
+Vậy quãng đường $AB$ dài 100 km.
+=? nghiem(x/40-x/50-R(1,2),[100])
+& Bài toán phần trăm, mua bán
+: Một người mua hai món hàng hết 480 nghìn đồng (đã tính thuế VAT 10 % cho món thứ nhất và 8 % cho món thứ hai). Nếu không có thuế thì chỉ trả 440 nghìn đồng. Tính giá chưa thuế mỗi món.
+= Gọi giá chưa thuế món thứ nhất là $x$ (nghìn đồng), $0 < x < 440$. Món thứ hai là $440 - x$.
+Tiền thuế: $0{,}1x + 0{,}08(440 - x) = 480 - 440$
+$0{,}02x + 35{,}2 = 40$
+$x = 240$ (thoả mãn).
+Vậy giá chưa thuế là 240 nghìn đồng và 200 nghìn đồng.
+=? near(0.1*240+0.08*200,40,1e-9)
+! Đơn vị phải thống nhất: vận tốc km/h thì thời gian tính bằng **giờ**, 30 phút phải đổi thành $\dfrac{1}{2}$ giờ.
+% Không biết chọn ẩn nào thì chọn đúng đại lượng đề hỏi. Thử lại bằng cách thay đáp số vào lời văn của đề.
+@ 27 | Khái niệm hàm số và đồ thị của hàm số
+- Nếu đại lượng $y$ phụ thuộc vào đại lượng $x$ sao cho với mỗi giá trị của $x$ ta luôn xác định được **chỉ một** giá trị tương ứng của $y$ thì $y$ là **hàm số** của $x$.
+- Mặt phẳng toạ độ $Oxy$: trục hoành $Ox$, trục tung $Oy$, gốc $O(0; 0)$. Điểm $M(x_0; y_0)$ có hoành độ $x_0$, tung độ $y_0$.
+- **Đồ thị** của hàm số $y = f(x)$ là tập hợp tất cả các điểm $M(x; f(x))$.
+[ he_toa_do | Điểm A(2; 3) và B(−3; −2) trên mặt phẳng toạ độ
+& Tính giá trị của hàm số, kiểm tra điểm thuộc đồ thị
+> Điểm $M(x_0; y_0)$ thuộc đồ thị khi $f(x_0) = y_0$: thay hoành độ vào, xem có ra tung độ không.
+: Cho hàm số $y = f(x) = 2x^2 - 1$. a) Tính $f(-2)$, $f\left(\dfrac{1}{2}\right)$. b) Điểm $M(-1; 1)$ có thuộc đồ thị không?
+= a) $f(-2) = 2 \cdot 4 - 1 = 7$; $f\left(\dfrac{1}{2}\right) = 2 \cdot \dfrac{1}{4} - 1 = -\dfrac{1}{2}$.
+b) $f(-1) = 2 \cdot 1 - 1 = 1$, bằng tung độ của $M$ nên $M$ thuộc đồ thị.
+=? 2*4-1 == 7 and eq(2*R(1,4)-1,-R(1,2))
+! Trong $(x; y)$, **hoành độ viết trước**. Điểm trên trục $Oy$ có hoành độ 0, điểm trên trục $Ox$ có tung độ 0.
+@ 28 | Hàm số bậc nhất và đồ thị của hàm số bậc nhất
+- **Hàm số bậc nhất** có dạng $y = ax + b$ với $a \ne 0$.
+- Đồ thị là một **đường thẳng**. Khi $b = 0$, đồ thị $y = ax$ đi qua gốc toạ độ $O$ và điểm $(1; a)$.
+- Đồ thị $y = ax + b$ ($b \ne 0$) cắt trục tung tại $(0; b)$ và cắt trục hoành tại $\left(-\dfrac{b}{a}; 0\right)$.
+[ duong_thang | Đồ thị y = 2x − 4 đi qua (0; −4) và (2; 0)
+& Vẽ đồ thị hàm số bậc nhất
+> Cho $x = 0$ được điểm $(0; b)$ trên $Oy$; cho $y = 0$ được điểm $\left(-\dfrac{b}{a}; 0\right)$ trên $Ox$.
+> Vẽ đường thẳng qua hai điểm đó.
+: Vẽ đồ thị $y = 2x - 4$ và tính diện tích tam giác tạo bởi đồ thị với hai trục toạ độ.
+= $x = 0$ thì $y = -4$: điểm $A(0; -4)$. $y = 0$ thì $x = 2$: điểm $B(2; 0)$. Đồ thị là đường thẳng $AB$.
+Tam giác $OAB$ vuông tại $O$, $OA = 4$, $OB = 2$ nên $S = \dfrac{1}{2} \cdot 4 \cdot 2 = 4$ (đơn vị diện tích).
+=? 4*2/2 == 4
+& Bài toán thực tế với hàm số bậc nhất
+: Taxi tính 12 nghìn đồng tiền mở cửa và 15 nghìn đồng mỗi ki-lô-mét. Viết công thức tính tiền $y$ (nghìn đồng) theo quãng đường $x$ (km). Đi 8 km hết bao nhiêu? Có 162 nghìn đồng thì đi được bao xa?
+= $y = 15x + 12$.
+$x = 8$: $y = 15 \cdot 8 + 12 = 132$ (nghìn đồng).
+$y = 162$: $15x + 12 = 162$ nên $x = 10$ (km).
+=? 15*8+12 == 132 and nghiem(15*x+12-162,[10])
+^ linear8
+! Độ dài $OA$ là số dương: $A(0; -4)$ thì $OA = |-4| = 4$.
+@ 29 | Hệ số góc của đường thẳng
+- Trong $y = ax + b$ ($a \ne 0$), $a$ gọi là **hệ số góc**. $a > 0$: góc tạo bởi đường thẳng và trục $Ox$ là góc nhọn (đường thẳng đi lên từ trái sang phải); $a < 0$: góc tù (đi xuống).
+* Song song :: $a = a'$ và $b \ne b'$
+* Trùng nhau :: $a = a'$ và $b = b'$
+* Cắt nhau :: $a \ne a'$
+& Tìm hệ số để hai đường thẳng song song, cắt nhau
+: Tìm $m$ để hai đường thẳng $y = (m - 1)x + 3$ và $y = 2x - m$ song song.
+= Điều kiện là hàm số bậc nhất: $m \ne 1$.
+Song song khi $m - 1 = 2$ và $3 \ne -m$, tức là $m = 3$ (khi đó $-m = -3 \ne 3$, thoả mãn).
+Vậy $m = 3$.
+& Viết phương trình đường thẳng
+> Gọi phương trình $y = ax + b$. Song song với đường đã cho thì biết $a$. Thay toạ độ điểm để tìm $b$.
+: Viết phương trình đường thẳng song song với $y = -3x + 1$ và đi qua $M(2; -1)$.
+= Đường thẳng có dạng $y = -3x + b$ ($b \ne 1$).
+Đi qua $M(2; -1)$: $-1 = -3 \cdot 2 + b$ nên $b = 5$ (thoả mãn).
+Vậy phương trình là $y = -3x + 5$.
+=? -3*2+5 == -1
+^ linear8
+! Tìm $m$ để song song mà quên kiểm tra $b \ne b'$ thì có thể nhận nhầm trường hợp trùng nhau.
+% Hai đường thẳng cắt nhau tại một điểm trên trục tung khi $a \ne a'$ và $b = b'$.
+@@ Mở đầu về tính xác suất của biến cố
+@ 30 | Kết quả có thể và kết quả thuận lợi
+- **Kết quả có thể** của một hành động, thực nghiệm là các kết quả có thể xảy ra và được xác định trước khi thực hiện.
+- **Kết quả thuận lợi** cho biến cố $E$ là kết quả có thể làm cho biến cố $E$ xảy ra.
+& Liệt kê kết quả thuận lợi
+> Liệt kê hết các kết quả có thể, rồi đánh dấu những kết quả làm biến cố xảy ra.
+: Hộp có 12 tấm thẻ ghi số từ 1 đến 12, rút ngẫu nhiên một thẻ. Liệt kê các kết quả thuận lợi cho biến cố $E$: "Số ghi trên thẻ là ước của 12".
+= Các kết quả có thể: 1; 2; …; 12.
+Các kết quả thuận lợi cho $E$: 1; 2; 3; 4; 6; 12 (6 kết quả).
+=? len([i for i in range(1,13) if 12%i==0]) == 6
+! Các bi cùng màu vẫn là các kết quả khác nhau: hộp có 3 bi đỏ thì có 3 kết quả thuận lợi cho "lấy được bi đỏ".
+@ 31 | Cách tính xác suất của biến cố bằng tỉ số
+- Khi các kết quả có thể là **đồng khả năng**, xác suất của biến cố $E$ bằng tỉ số giữa số kết quả thuận lợi và tổng số kết quả có thể.
+* Xác suất :: $P(E) = \dfrac{\text{số kết quả thuận lợi cho } E}{\text{tổng số kết quả có thể}}$
+& Tính xác suất bằng tỉ số
+> Giải thích vì sao đồng khả năng, đếm số kết quả có thể, đếm số kết quả thuận lợi, lập tỉ số.
+: Túi có 5 bi xanh, 3 bi đỏ, 2 bi vàng cùng kích thước. Lấy ngẫu nhiên một viên. Tính xác suất: a) lấy được bi đỏ; b) không lấy được bi vàng.
+= Có $5 + 3 + 2 = 10$ kết quả đồng khả năng.
+a) Có 3 kết quả thuận lợi: $P = \dfrac{3}{10}$.
+b) Có $5 + 3 = 8$ kết quả thuận lợi: $P = \dfrac{8}{10} = \dfrac{4}{5}$.
+=? eq(R(8,10),R(4,5))
+^ bag
+! Chỉ dùng công thức này khi các kết quả đồng khả năng.
+% Biến cố "không xảy ra $E$" có xác suất $1 - P(E)$. Câu b có thể tính $1 - \dfrac{2}{10} = \dfrac{4}{5}$.
+@ 32 | Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng
+- Xác suất thực nghiệm của biến cố $E$ sau $n$ lần thực nghiệm là $\dfrac{k}{n}$, với $k$ là số lần $E$ xảy ra.
+- Khi số lần thực nghiệm $n$ **càng lớn**, xác suất thực nghiệm càng gần với xác suất của biến cố.
+* Ước lượng xác suất :: $P(E) \approx \dfrac{k}{n}$ (khi $n$ lớn)
+* Dự đoán số lần xảy ra :: $k \approx P(E) \cdot N$ trong $N$ lần
+& Ước lượng và dự đoán
+: Kiểm tra 500 bóng đèn thấy 15 bóng hỏng. a) Ước lượng xác suất một bóng bị hỏng. b) Trong lô 12 000 bóng, dự đoán có khoảng bao nhiêu bóng hỏng?
+= a) $P \approx \dfrac{15}{500} = 0{,}03 = 3\,\%$.
+b) $12\,000 \cdot 0{,}03 = 360$ (bóng).
+=? 12000*15/500 == 360
+^ bag
+! Kết quả dự đoán chỉ là xấp xỉ, phải viết "khoảng 360 bóng".
+@@ Tam giác đồng dạng
+@ 33 | Hai tam giác đồng dạng
+- $\Delta A'B'C'$ **đồng dạng** với $\Delta ABC$ nếu các góc tương ứng bằng nhau và các cạnh tương ứng tỉ lệ. Kí hiệu $\Delta A'B'C' \backsim \Delta ABC$ (viết đúng thứ tự đỉnh tương ứng).
+- Tỉ số các cạnh tương ứng $k = \dfrac{A'B'}{AB} = \dfrac{B'C'}{BC} = \dfrac{C'A'}{CA}$ gọi là **tỉ số đồng dạng**.
+- Đường thẳng cắt hai cạnh của tam giác và song song với cạnh còn lại tạo thành tam giác mới đồng dạng với tam giác đã cho.
+* Tỉ số chu vi, tỉ số diện tích :: $\dfrac{C'}{C} = k$; $\ \dfrac{S'}{S} = k^2$
+[ dong_dang | Hai tam giác đồng dạng với tỉ số k = 1/2
+& Tính cạnh, chu vi từ hai tam giác đồng dạng
+: $\Delta ABC \backsim \Delta DEF$, $AB = 6$, $BC = 9$, $DE = 4$ (cm). Tính $EF$ và tỉ số đồng dạng của $\Delta ABC$ với $\Delta DEF$.
+= Tỉ số đồng dạng $k = \dfrac{AB}{DE} = \dfrac{6}{4} = \dfrac{3}{2}$.
+$\dfrac{BC}{EF} = \dfrac{3}{2}$ nên $EF = 9 : \dfrac{3}{2} = 6$ (cm).
+=? eq(9/R(3,2),6)
+^ similar
+! $\Delta ABC \backsim \Delta DEF$ theo tỉ số $k$ thì $\Delta DEF \backsim \Delta ABC$ theo tỉ số $\dfrac{1}{k}$.
+@ 34 | Ba trường hợp đồng dạng của hai tam giác
+- **Cạnh, cạnh, cạnh (c.c.c)**: ba cạnh của tam giác này tỉ lệ với ba cạnh của tam giác kia.
+- **Cạnh, góc, cạnh (c.g.c)**: hai cạnh tỉ lệ và góc **xen giữa** hai cạnh đó bằng nhau.
+- **Góc, góc (g.g)**: hai góc của tam giác này bằng hai góc của tam giác kia.
+* g.g :: $\widehat{A'} = \widehat{A}$, $\widehat{B'} = \widehat{B}$ $\Rightarrow$ $\Delta A'B'C' \backsim \Delta ABC$
+& Chứng minh hai tam giác đồng dạng, suy ra đẳng thức tích
+> Ưu tiên g.g: tìm góc chung, góc đối đỉnh, góc vuông, góc so le trong.
+> Muốn có $XA \cdot XB = XC \cdot XD$: viết thành tỉ lệ thức $\dfrac{XA}{XC} = \dfrac{XD}{XB}$ rồi tìm hai tam giác chứa các cạnh đó.
+: Tam giác $ABC$ có $D \in AB$, $E \in AC$ sao cho $\widehat{ADE} = \widehat{ACB}$. Chứng minh $AD \cdot AB = AE \cdot AC$.
+= Xét $\Delta ADE$ và $\Delta ACB$ có: $\widehat{A}$ chung; $\widehat{ADE} = \widehat{ACB}$ (giả thiết).
+Do đó $\Delta ADE \backsim \Delta ACB$ (g.g), suy ra $\dfrac{AD}{AC} = \dfrac{AE}{AB}$.
+Vậy $AD \cdot AB = AE \cdot AC$.
+& Dùng c.g.c khi có số đo cạnh
+: $\Delta ABC$ có $AB = 6$, $AC = 9$; $M \in AB$, $N \in AC$, $AM = 3$, $AN = 2$ (cm), $BC = 7{,}5$ cm. Tính $MN$.
+= $\dfrac{AM}{AC} = \dfrac{3}{9} = \dfrac{1}{3}$; $\dfrac{AN}{AB} = \dfrac{2}{6} = \dfrac{1}{3}$; $\widehat{A}$ chung.
+$\Delta AMN \backsim \Delta ACB$ (c.g.c) nên $\dfrac{MN}{CB} = \dfrac{1}{3}$, $MN = 2{,}5$ (cm).
+=? 7.5/3 == 2.5
+^ similar
+! Ghi thứ tự đỉnh sai thì tỉ lệ thức suy ra sẽ sai. Đặt đỉnh theo cặp góc bằng nhau trước khi viết.
+@ 35 | Định lí Pythagore và ứng dụng
+- **Định lí Pythagore**: trong tam giác vuông, bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.
+- **Định lí Pythagore đảo**: nếu bình phương một cạnh bằng tổng bình phương hai cạnh kia thì tam giác vuông (góc vuông đối diện cạnh đó).
+* Tam giác $ABC$ vuông tại $A$ :: $BC^2 = AB^2 + AC^2$; $\ AB = \sqrt{BC^2 - AC^2}$
+[ pythagore | Diện tích hình vuông trên cạnh huyền bằng tổng diện tích hai hình vuông kia
+& Tính cạnh của tam giác vuông
+: Thang dài 5 m dựa vào tường, chân thang cách tường 1,4 m. Đầu thang cách mặt đất bao nhiêu?
+= Tường vuông góc với mặt đất nên theo định lí Pythagore, chiều cao là $\sqrt{5^2 - 1{,}4^2} = \sqrt{23{,}04} = 4{,}8$ (m).
+=? near(sqrt(25-1.96),4.8,1e-9)
+& Kiểm tra tam giác vuông
+> So bình phương **cạnh lớn nhất** với tổng bình phương hai cạnh kia.
+: Tam giác có ba cạnh 20; 21; 29 (cm) có vuông không?
+= $29^2 = 841$; $20^2 + 21^2 = 400 + 441 = 841$.
+$29^2 = 20^2 + 21^2$ nên tam giác vuông (định lí Pythagore đảo).
+=? 29**2 == 20**2+21**2
+^ pytha
+! Tính cạnh góc vuông thì **trừ**, tính cạnh huyền thì **cộng**.
+% Bộ ba hay gặp: 3; 4; 5. 5; 12; 13. 8; 15; 17. 7; 24; 25. Nhân cả ba với cùng một số vẫn được bộ ba vuông.
+@ 36 | Các trường hợp đồng dạng của hai tam giác vuông
+- Một góc nhọn bằng nhau.
+- Hai cạnh góc vuông tỉ lệ.
+- Cạnh huyền và một cạnh góc vuông tỉ lệ.
+* Tam giác $ABC$ vuông tại $A$, đường cao $AH$ (suy từ đồng dạng) :: $AB^2 = BH \cdot BC$; $\ AC^2 = CH \cdot BC$; $\ AH^2 = BH \cdot CH$; $\ AH \cdot BC = AB \cdot AC$
+[ duong_cao_vuong | Đường cao AH chia tam giác vuông thành hai tam giác đồng dạng với nó
+& Tam giác vuông có đường cao
+> Dùng góc nhọn chung để có $\Delta HBA \backsim \Delta ABC$ và $\Delta HAC \backsim \Delta ABC$.
+: Tam giác $ABC$ vuông tại $A$, đường cao $AH$. a) Chứng minh $AB^2 = BH \cdot BC$. b) $AB = 6$, $AC = 8$ (cm), tính $BC$, $BH$, $AH$.
+= a) $\Delta HBA$ vuông tại $H$ và $\Delta ABC$ vuông tại $A$ có $\widehat{B}$ chung nên $\Delta HBA \backsim \Delta ABC$.
+Suy ra $\dfrac{BA}{BC} = \dfrac{BH}{BA}$, do đó $AB^2 = BH \cdot BC$.
+b) $BC = \sqrt{6^2 + 8^2} = 10$ (cm); $BH = \dfrac{6^2}{10} = 3{,}6$ (cm); $AH = \dfrac{6 \cdot 8}{10} = 4{,}8$ (cm).
+=? sqrt(100) == 10 and 36/10 == 3.6 and 48/10 == 4.8
+& Đo gián tiếp chiều cao
+: Cùng một lúc, cọc cao 1,5 m có bóng dài 2 m, cây có bóng dài 12 m. Tính chiều cao của cây.
+= Tia nắng song song nên hai tam giác vuông tạo bởi cọc và bóng, cây và bóng có góc nhọn bằng nhau, do đó đồng dạng.
+$\dfrac{h}{1{,}5} = \dfrac{12}{2}$ nên $h = 9$ (m).
+=? 1.5*12/2 == 9
+^ similar
+! Các hệ thức $AB^2 = BH \cdot BC$, $AH^2 = BH \cdot CH$ khi dùng trong bài tự luận cần **chứng minh bằng tam giác đồng dạng** trước.
+@ 37 | Hình đồng dạng
+- Hai hình **đồng dạng** khi có thể phóng to hoặc thu nhỏ hình này để được hình bằng hình kia.
+- **Hình đồng dạng phối cảnh**: các đường thẳng nối các điểm tương ứng cùng đi qua một điểm (tâm phối cảnh).
+- Hai hình bằng nhau là hai hình đồng dạng (tỉ số 1). Hai hình vuông, hai hình tròn bất kì luôn đồng dạng.
+& Nhận biết hai hình đồng dạng
+> Kiểm tra tỉ số **mọi** kích thước tương ứng đều bằng nhau (và các góc bằng nhau).
+: Hai tấm ảnh hình chữ nhật có kích thước $10 \times 15$ (cm) và $13 \times 18$ (cm) có đồng dạng không?
+= $\dfrac{13}{10} = 1{,}3$; $\dfrac{18}{15} = 1{,}2$. Hai tỉ số khác nhau nên hai hình không đồng dạng.
+=? 13/10 != 18/15
+! Hai hình chữ nhật bất kì (hay hai hình thoi bất kì) chưa chắc đồng dạng.
+@@ Một số hình khối trong thực tiễn | Hình chóp tam giác đều, hình chóp tứ giác đều
+@ 38 | Hình chóp tam giác đều
+- **Hình chóp tam giác đều** có đáy là tam giác đều, ba mặt bên là các tam giác cân bằng nhau chung đỉnh, ba cạnh bên bằng nhau.
+- **Đường cao** là đoạn nối đỉnh với trọng tâm của đáy. **Trung đoạn** là đường cao của mặt bên kẻ từ đỉnh hình chóp.
+* Hình chóp đều ($p$: nửa chu vi đáy, $d$: trung đoạn, $h$: chiều cao) :: $S_{xq} = p \cdot d$; $\ S_{tp} = S_{xq} + S_{\text{đáy}}$; $\ V = \dfrac{1}{3}S_{\text{đáy}} \cdot h$
+* Diện tích tam giác đều cạnh $a$ :: $S = \dfrac{a^2\sqrt{3}}{4}$
+[ chop_tam_giac | Hình chóp tam giác đều S.ABC: SO là đường cao, SM là trung đoạn
+& Tính diện tích xung quanh, thể tích
+: Hình chóp tam giác đều có cạnh đáy 6 cm, trung đoạn 8 cm. a) Tính diện tích xung quanh. b) Biết diện tích đáy khoảng 15,6 cm² và chiều cao khoảng 7,8 cm, tính thể tích.
+= a) Nửa chu vi đáy: $p = \dfrac{3 \cdot 6}{2} = 9$ (cm). $S_{xq} = 9 \cdot 8 = 72$ (cm²).
+b) $V \approx \dfrac{1}{3} \cdot 15{,}6 \cdot 7{,}8 = 40{,}56$ (cm³).
+=? 9*8 == 72 and near(15.6*7.8/3,40.56,1e-6) and near(36*sqrt(3)/4,15.6,0.05) and near(sqrt(64-3),7.8,0.02)
+^ pyramid
+! Trung đoạn (đường cao **mặt bên**) khác chiều cao hình chóp. $S_{xq}$ dùng trung đoạn, $V$ dùng chiều cao.
+! Thể tích hình chóp có nhân $\dfrac{1}{3}$, khác với lăng trụ.
+@ 39 | Hình chóp tứ giác đều
+- **Hình chóp tứ giác đều** có đáy là hình vuông, bốn mặt bên là các tam giác cân bằng nhau, bốn cạnh bên bằng nhau.
+- Đường cao là đoạn nối đỉnh với giao điểm $O$ của hai đường chéo của đáy.
+* Diện tích, thể tích (cạnh đáy $a$, trung đoạn $d$, chiều cao $h$) :: $S_{xq} = p \cdot d = 2ad$; $\ V = \dfrac{1}{3}a^2h$
+* Liên hệ :: $d^2 = h^2 + \left(\dfrac{a}{2}\right)^2$
+[ chop_tu_giac | Hình chóp tứ giác đều S.ABCD: tam giác SOM vuông tại O
+& Tính khi biết cạnh đáy và chiều cao
+> Dùng tam giác vuông $SOM$ ($M$ là trung điểm cạnh đáy, $OM = \dfrac{a}{2}$) để tính trung đoạn hoặc chiều cao.
+: Hình chóp tứ giác đều có cạnh đáy 10 cm, chiều cao 12 cm. Tính trung đoạn, diện tích toàn phần, thể tích.
+= Trung đoạn: $d = \sqrt{12^2 + 5^2} = 13$ (cm).
+$S_{xq} = \dfrac{4 \cdot 10}{2} \cdot 13 = 260$ (cm²); $S_{tp} = 260 + 10^2 = 360$ (cm²).
+$V = \dfrac{1}{3} \cdot 100 \cdot 12 = 400$ (cm³).
+=? sqrt(144+25) == 13 and 20*13+100 == 360 and 100*12/3 == 400
+^ pyramid
+! Trong tam giác vuông $SOM$, cạnh góc vuông là $\dfrac{a}{2}$, không phải $a$.

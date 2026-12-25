@@ -9,7 +9,7 @@ const katex = require(ROOT + "public/vendor/katex/katex.min.js");
 globalThis.katex = katex; // mhchem gắn \\ce{} vào KaTeX (công thức hoá học của môn KHTN)
 new Function("require", "module", "exports", readFileSync(ROOT + "public/vendor/katex/mhchem.min.js", "utf8"))(() => katex, { exports: {} }, {});
 const { marked } = require(ROOT + "public/vendor/marked.min.js");
-const { fixTex } = require(ROOT + "public/js/mathtext.js");
+const { fixTex, breakable } = require(ROOT + "public/js/mathtext.js");
 const { BANK: bank, EXAMS: exams } = await import(ROOT + "functions/_data/all.js"); // đủ các môn, các khối
 const { KHTN, GRADES } = await import(ROOT + "functions/_grades.js");
 globalThis.window = {};
@@ -22,9 +22,9 @@ function check(src) {
   let s = fixTex(src);
   s = s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_, a, b) => { maths.push([a ?? b, true]); return `@@M${maths.length - 1}@@`; });
   s = s.replace(/\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
-  const html = marked.parse(s, { breaks: true });
-  const raw = html.replace(/<[^>]+>/g, "").replace(/@@M\d+@@/g, " ").match(/\\[a-zA-Z]{2,}|\\\\|\^\{|\^\d|[A-Za-z0-9]_\{?[A-Za-z0-9]/g) || [];
-  const errs = maths.filter(([tex, d]) => katex.renderToString(tex, { displayMode: d, throwOnError: false, strict: false, macros: KMACROS }).includes("katex-error"));
+  const html = marked.parse(s.replace(/<(?=[\s\d=])/g, "&lt;"), { breaks: true });
+  const raw = html.replace(/<[^>]+>/g, "").replace(/@@M\d+@@/g, " ").match(/\\[a-zA-Z]{2,}|\\\\|\^\{|\^\d|[A-Za-z0-9]_\{?[A-Za-z0-9]|\*\*\S{0,12}/g) || [];
+  const errs = maths.filter(([tex, d]) => katex.renderToString(d ? tex : breakable(tex), { displayMode: d, throwOnError: false, strict: false, macros: KMACROS }).includes("katex-error"));
   return { raw, errs };
 }
 
@@ -51,16 +51,25 @@ if (window.DANG_BAI) {
   Object.entries(D.kt).forEach(([k, t]) => { add(`dangbai ${k} nhan`, t.nhan); ["ct", "cach", "bay"].forEach((f) => (t[f] || []).forEach((x, i) => add(`dangbai ${k} ${f}${i}`, x))); });
 }
 
-// Kiến thức từng bài môn KHTN; tên chương phải khớp danh sách trong _grades.js
+// Kiến thức từng bài (Toán 6–12, KHTN 6–9); tên chương phải khớp danh sách trong _grades.js
 let wrong = 0;
-for (const g of [6, 7, 8, 9]) {
-  const chs = JSON.parse(readFileSync(ROOT + `public/kt/khtn/${g}.json`, "utf8"));
-  const names = JSON.stringify([...chs.map((c) => c.t), "Khác"]);
-  if (names !== JSON.stringify(KHTN[g].topics)) { wrong++; console.log(`- KHTN ${g}: tên chương không khớp _grades.js`); }
+for (const [mon, grades] of [["toan", [6, 7, 8, 9, 10, 11, 12]], ["khtn", [6, 7, 8, 9]]]) for (const g of grades) {
+  const chs = JSON.parse(readFileSync(ROOT + `public/kt/${mon}/${g}.json`, "utf8"));
+  const topics = (mon === "khtn" ? KHTN : GRADES)[g].topics;
+  if (mon === "khtn" && JSON.stringify([...chs.map((c) => c.t), "Khác"]) !== JSON.stringify(topics)) { wrong++; console.log(`- KHTN ${g}: tên chương không khớp _grades.js`); }
   for (const c of chs) for (const l of c.ls) {
-    const w = `khtn ${g} bài ${l.n}`;
-    ["k", "e", "w"].forEach((k) => l[k].forEach((s, i) => add(`${w} ${k}${i}`, s)));
-    l.f.forEach(([n, f], i) => { add(`${w} f${i} name`, n); add(`${w} f${i}`, f); });
+    const w = `${mon} ${g} bài ${l.n}`, tp = l.tp || c.tp || c.t;
+    if (!topics.includes(tp)) { wrong++; console.log(`- ${w}: không có chủ đề "${tp}"`); }
+    if (!l.k?.length || !l.d?.length) { wrong++; console.log(`- ${w}: thiếu kiến thức hoặc dạng bài`); }
+    add(`${w} tên`, l.t);
+    ["k", "e", "w", "m"].forEach((k) => (l[k] || []).forEach((s, i) => add(`${w} ${k}${i}`, s)));
+    (l.f || []).forEach(([n, f], i) => { add(`${w} f${i} name`, n); add(`${w} f${i}`, f); });
+    (l.g || []).forEach(([, cap], i) => add(`${w} hình ${i}`, cap));
+    (l.d || []).forEach((d, i) => {
+      add(`${w} dạng ${i}`, d.t);
+      d.b.forEach((s, k) => add(`${w} dạng ${i} bước ${k}`, s));
+      d.v.forEach(([de, giai], k) => { add(`${w} dạng ${i} ví dụ ${k}`, de); add(`${w} dạng ${i} lời giải ${k}`, giai); });
+    });
   }
 }
 

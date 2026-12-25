@@ -2,19 +2,18 @@
 """Dựng dữ liệu môn Khoa học tự nhiên từ data/khtn.
 
   data/khtn/<lớp><a|b>.txt  kiến thức từng bài + câu hỏi  ->  public/kt/khtn/<lớp>.json, functions/_data/bank_khtn.js
+  data/khtn/cach-lam/<lớp>.txt  các dạng bài và cách làm, mẹo từng bài  ->  ghép vào public/kt/khtn/<lớp>.json
   data/khtn/de/<lớp>.txt    đề giữa kì, cuối kì           ->  functions/_data/exams_khtn.js
 
 Chạy: python3 scripts/build_khtn.py   (cách viết file nguồn: xem data/khtn/README.md)
 """
 import glob, hashlib, json, os, re, sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bai_hoc import ROOT, Reader, check_lesson, die, knowledge, new_lesson, run_checks
+
 SRC = os.path.join(ROOT, "data", "khtn")
 L = "ABCD"
-
-
-def die(where, msg):
-    sys.exit(f"{where}: {msg}")
 
 
 def shuffle(seed, right, wrong):
@@ -24,33 +23,8 @@ def shuffle(seed, right, wrong):
     return [opts[i] for i in order], L[order.index(0)]
 
 
-class Reader:
-    """Đọc từng dòng; dòng '==' kéo dài tới dòng mở đầu mục mới."""
-
-    def __init__(self, path):
-        self.path = path
-        self.lines = open(path, encoding="utf-8").read().split("\n")
-        self.i = 0
-
-    def where(self):
-        return f"{os.path.relpath(self.path, ROOT)}:{self.i}"
-
-    def peek(self):
-        while self.i < len(self.lines) and not self.lines[self.i].strip():
-            self.i += 1
-        return self.lines[self.i].rstrip() if self.i < len(self.lines) else None
-
-    def next(self):
-        s = self.peek()
-        self.i += 1
-        return s
-
-    def block(self, first, stop):
-        out = [first]
-        while self.i < len(self.lines) and not re.match(stop, self.lines[self.i]):
-            out.append(self.lines[self.i].rstrip())
-            self.i += 1
-        return "\n".join(out).strip()
+class KReader(Reader):
+    """Thêm cách đọc câu trắc nghiệm và câu tự luận của KHTN."""
 
     def mcq(self, stem):
         at, right, wrong, sol = self.where(), None, [], ""
@@ -88,10 +62,10 @@ class Reader:
         return ans, sol
 
 
-def lessons(g):
+def lessons(g, checks):
     chapters, bank = [], []
     for path in sorted(glob.glob(os.path.join(SRC, f"{g}[a-z].txt"))):
-        r = Reader(path)
+        r = KReader(path)
         ch = le = None
         while (s := r.next()) is not None:
             if s.startswith("@@ "):
@@ -99,17 +73,10 @@ def lessons(g):
                 chapters.append(ch)
             elif s.startswith("@ "):
                 n, t = s[2:].split("|", 1)
-                le = {"n": int(n), "t": t.strip(), "k": [], "f": [], "e": [], "w": [], "q": 0}
+                le = {**new_lesson(n, t), "q": 0}
                 ch["ls"].append(le)
-            elif s.startswith("- "):
-                le["k"].append(s[2:].strip())
-            elif s.startswith("* "):
-                name, tex = s[2:].split("::", 1)
-                le["f"].append([name.strip(), tex.strip()])
-            elif s.startswith("~ "):
-                le["e"].append(s[2:].strip())
-            elif s.startswith("! "):
-                le["w"].append(s[2:].strip())
+            elif knowledge(r, s, le, checks):
+                pass
             elif s[0] in "?#":
                 m = re.match(r"([?#])([1-4])\s+(.*)", s)
                 if not m:
@@ -137,16 +104,31 @@ def lessons(g):
         c["no"] = i if chapters[0]["t"] == "Mở đầu" else i + 1
         for l in c["ls"]:
             l["p"] = pages[l["n"] - 1]
+    how(g, {l["n"]: l for c in chapters for l in c["ls"]}, checks)
     for c in chapters:
         for l in c["ls"]:
-            if not l["k"] or not l["q"]:
-                die(f"lớp {g} bài {l['n']}", "thiếu kiến thức hoặc câu hỏi")
+            if not l["k"] or not l["q"] or not l.get("d"):
+                die(f"lớp {g} bài {l['n']}", "thiếu kiến thức, câu hỏi hoặc dạng bài")
+            check_lesson(f"lớp {g} bài {l['n']}", l)
     return chapters, bank
+
+
+def how(g, by, checks):
+    """Ghép phần cách làm bài (data/khtn/cach-lam/<lớp>.txt) vào từng bài: mỗi mục mở đầu bằng "@ số bài"."""
+    r = Reader(os.path.join(SRC, "cach-lam", f"{g}.txt"))
+    le = None
+    while (s := r.next()) is not None:
+        if s.startswith("@ "):
+            le = by.get(int(s[2:]))
+            if not le:
+                die(r.where(), f"không có bài {s[2:]}")
+        elif not knowledge(r, s, le, checks):
+            die(r.where(), f"dòng không hiểu: {s[:80]}")
 
 
 def exams(g):
     out, stop = [], r"^(%|\? |#[\d.]+ |[a-e]\) .*\| *[\d.]+ *$)"
-    r = Reader(os.path.join(SRC, "de", f"{g}.txt"))
+    r = KReader(os.path.join(SRC, "de", f"{g}.txt"))
     e = sec = None
     while (s := r.next()) is not None:
         if s.startswith("%% "):
@@ -195,10 +177,10 @@ def exams(g):
 
 def main():
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
-    all_bank, all_exams = [], []
+    all_bank, all_exams, checks = [], [], []
     os.makedirs(os.path.join(ROOT, "public", "kt", "khtn"), exist_ok=True)
     for g in (6, 7, 8, 9):
-        ch, bank = lessons(g)
+        ch, bank = lessons(g, checks)
         with open(os.path.join(ROOT, "public", "kt", "khtn", f"{g}.json"), "w", encoding="utf-8") as f:
             f.write(dump(ch))
         ex = exams(g)
@@ -208,6 +190,7 @@ def main():
     for name, data, note in (("bank_khtn.js", all_bank, "Kho câu hỏi KHTN 6–9"), ("exams_khtn.js", all_exams, "Đề ôn KHTN 6–9")):
         with open(os.path.join(ROOT, "functions", "_data", name), "w", encoding="utf-8") as f:
             f.write(f"// {note} (tự sinh bởi scripts/build_khtn.py từ data/khtn)\nexport default {dump(data)};\n")
+    run_checks(checks)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,330 @@
+@@ Đa thức
+@ 1 | Đơn thức
+- **Đơn thức** là biểu thức đại số chỉ gồm một số, một biến, hoặc một tích giữa các số và các biến.
+- **Đơn thức thu gọn**: chỉ gồm tích của một số (hệ số) với các biến, mỗi biến xuất hiện một lần dưới dạng luỹ thừa (phần biến).
+- **Bậc** của đơn thức (hệ số khác 0) là tổng số mũ của tất cả các biến.
+- **Hai đơn thức đồng dạng**: hệ số khác 0 và có **cùng phần biến**. Cộng (trừ) hai đơn thức đồng dạng: cộng (trừ) hệ số, giữ nguyên phần biến.
+& Thu gọn đơn thức, tìm hệ số, phần biến, bậc
+> Nhân các số với nhau, nhân các luỹ thừa cùng biến với nhau.
+: Thu gọn $A = -\dfrac{2}{3}x^2y \cdot 6xy^3$ rồi chỉ ra hệ số, phần biến, bậc.
+= $A = \left(-\dfrac{2}{3} \cdot 6\right)(x^2 \cdot x)(y \cdot y^3) = -4x^3y^4$.
+Hệ số là $-4$; phần biến là $x^3y^4$; bậc là $3 + 4 = 7$.
+=? eq(-R(2,3)*x**2*y*6*x*y**3,-4*x**3*y**4)
+& Cộng, trừ đơn thức đồng dạng
+: Tính $5x^2y - \dfrac{1}{2}x^2y + 2x^2y$ rồi tính giá trị tại $x = -2$, $y = 3$.
+= $= \left(5 - \dfrac{1}{2} + 2\right)x^2y = \dfrac{13}{2}x^2y$.
+Tại $x = -2$, $y = 3$: $\dfrac{13}{2} \cdot 4 \cdot 3 = 78$.
+=? eq(R(13,2)*4*3,78)
+! $x^2y$ và $xy^2$ **không** đồng dạng. Số 0 là đơn thức không có bậc; số khác 0 là đơn thức bậc 0.
+! Bậc tính theo tổng số mũ các biến, không tính số mũ của số: $2^3xy$ có bậc 2.
+@ 2 | Đa thức
+- **Đa thức** là tổng của những đơn thức; mỗi đơn thức trong tổng gọi là một **hạng tử** (kèm theo dấu).
+- **Đa thức thu gọn** không còn hai hạng tử nào đồng dạng.
+- **Bậc của đa thức** là bậc của hạng tử có bậc cao nhất trong **dạng thu gọn**.
+& Thu gọn và tìm bậc của đa thức
+: Thu gọn và tìm bậc của $M = x^3y - 5xy + 2x^3y + 6xy - 3x^3y + 4$.
+= $M = (x^3y + 2x^3y - 3x^3y) + (-5xy + 6xy) + 4 = xy + 4$.
+Bậc của $M$ là 2.
+=? eq(x**3*y-5*x*y+2*x**3*y+6*x*y-3*x**3*y+4,x*y+4)
+& Tính giá trị của đa thức
+> Thu gọn trước rồi mới thay số.
+: Tính giá trị của $M$ ở trên tại $x = \dfrac{1}{2}$, $y = -6$.
+= $M = xy + 4 = \dfrac{1}{2} \cdot (-6) + 4 = 1$.
+=? eq(R(1,2)*-6+4,1)
+! Chưa thu gọn mà kết luận bậc là 4 (vì thấy $x^3y$) là sai.
+@ 3 | Phép cộng và phép trừ đa thức
+- Cộng (trừ) hai đa thức: nối hai đa thức bởi dấu "$+$" (dấu "$-$"), **bỏ ngoặc** rồi **thu gọn**.
+& Cộng, trừ hai đa thức
+: Cho $P = 2x^2y - xy + 3$ và $Q = x^2y + 4xy - 5$. Tính $P + Q$ và $P - Q$.
+= $P + Q = 2x^2y - xy + 3 + x^2y + 4xy - 5 = 3x^2y + 3xy - 2$.
+$P - Q = 2x^2y - xy + 3 - x^2y - 4xy + 5 = x^2y - 5xy + 8$.
+=? eq(2*x**2*y-x*y+3-(x**2*y+4*x*y-5),x**2*y-5*x*y+8)
+& Tìm đa thức chưa biết
+: Tìm đa thức $N$, biết $N - (3x^2 - 2xy) = y^2 + xy$.
+= $N = y^2 + xy + (3x^2 - 2xy) = 3x^2 - xy + y^2$.
+=? eq(3*x**2-x*y+y**2-(3*x**2-2*x*y),y**2+x*y)
+! Bỏ ngoặc có dấu "$-$" đằng trước phải đổi dấu tất cả các hạng tử: $-(4xy - 5) = -4xy + 5$.
+@ 4 | Phép nhân đa thức
+- Nhân đơn thức với đa thức: nhân đơn thức với từng hạng tử của đa thức rồi cộng các tích.
+- Nhân hai đa thức: nhân từng hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng các tích.
+* Quy tắc :: $A(B + C) = AB + AC$; $\ (A + B)(C + D) = AC + AD + BC + BD$
+& Nhân đa thức và rút gọn
+: Rút gọn $(x - 2y)(x^2 + 2xy + 4y^2)$.
+= $= x^3 + 2x^2y + 4xy^2 - 2x^2y - 4xy^2 - 8y^3 = x^3 - 8y^3$.
+=? eq((x-2*y)*(x**2+2*x*y+4*y**2),x**3-8*y**3)
+& Chứng minh giá trị biểu thức không phụ thuộc vào biến
+> Nhân ra, thu gọn; nếu kết quả là một số (không còn biến) thì kết luận được.
+: Chứng minh giá trị của $A = (x - 5)(2x + 3) - 2x(x - 3) + x + 7$ không phụ thuộc vào $x$.
+= $A = 2x^2 + 3x - 10x - 15 - 2x^2 + 6x + x + 7 = -8$.
+Vậy với mọi $x$ thì $A = -8$, không phụ thuộc vào $x$.
+=? eq((x-5)*(2*x+3)-2*x*(x-3)+x+7,-8)
+! Dấu của hạng tử phải đi theo hạng tử: $-2y \cdot 2xy = -4xy^2$.
+@ 5 | Phép chia đa thức cho đơn thức
+- Đơn thức $A$ chia hết cho đơn thức $B$ ($B \ne 0$) khi mỗi biến của $B$ đều là biến của $A$ với số mũ **không lớn hơn** số mũ trong $A$.
+- Chia đa thức cho đơn thức: chia **từng hạng tử** của đa thức cho đơn thức rồi cộng các kết quả.
+* Quy tắc :: $(A + B) : C = A : C + B : C$; $\ x^m : x^n = x^{m-n}$
+& Thực hiện phép chia
+: Tính $(12x^3y^2 - 9x^2y^3 + 3xy^2) : (-3xy^2)$.
+= $= 12x^3y^2 : (-3xy^2) - 9x^2y^3 : (-3xy^2) + 3xy^2 : (-3xy^2)$
+$= -4x^2 + 3xy - 1$.
+=? eq((12*x**3*y**2-9*x**2*y**3+3*x*y**2)/(-3*x*y**2),-4*x**2+3*x*y-1)
+& Tìm số mũ để chia hết
+: Tìm số tự nhiên $n$ để $5x^ny^3$ chia hết cho $4x^2y^2$ và $x^5$ chia hết cho $x^n$.
+= Cần $n \ge 2$ và $n \le 5$. Vậy $n \in \{2; 3; 4; 5\}$.
+! Hạng tử giống hệt đơn thức chia thì thương là 1 (hoặc $-1$), không phải 0: $3xy^2 : (-3xy^2) = -1$.
+@@ Hằng đẳng thức đáng nhớ và ứng dụng
+@ 6 | Hiệu hai bình phương. Bình phương của một tổng hay một hiệu
+- **Hằng đẳng thức** là đẳng thức mà hai vế luôn cùng nhận một giá trị khi thay các chữ bằng các số tuỳ ý.
+* Hiệu hai bình phương :: $A^2 - B^2 = (A - B)(A + B)$
+* Bình phương của một tổng :: $(A + B)^2 = A^2 + 2AB + B^2$
+* Bình phương của một hiệu :: $(A - B)^2 = A^2 - 2AB + B^2$
+[ binh_phuong_tong | Hình vuông cạnh a + b gồm hai hình vuông a², b² và hai hình chữ nhật ab
+& Khai triển
+> Xác định $A$ là gì, $B$ là gì (cả hệ số), viết trong ngoặc rồi áp dụng.
+: Khai triển: a) $(3x - 2y)^2$; b) $(2x + 5)(2x - 5)$.
+= a) $(3x)^2 - 2 \cdot 3x \cdot 2y + (2y)^2 = 9x^2 - 12xy + 4y^2$.
+b) $(2x)^2 - 5^2 = 4x^2 - 25$.
+=? eq((3*x-2*y)**2,9*x**2-12*x*y+4*y**2) and eq((2*x+5)*(2*x-5),4*x**2-25)
+& Viết về dạng bình phương, tính nhanh
+> Tìm hai hạng tử là bình phương ($A^2$ và $B^2$), kiểm tra hạng tử còn lại có bằng $2AB$ không.
+: a) Viết $x^2 + 10x + 25$ thành bình phương. b) Tính nhanh $102 \cdot 98$ và $51^2$.
+= a) $x^2 + 2 \cdot x \cdot 5 + 5^2 = (x + 5)^2$.
+b) $102 \cdot 98 = (100 + 2)(100 - 2) = 100^2 - 2^2 = 9\,996$.
+$51^2 = (50 + 1)^2 = 2\,500 + 100 + 1 = 2\,601$.
+=? 102*98 == 9996 and 51**2 == 2601
+& Tìm giá trị nhỏ nhất, lớn nhất
+> Đưa về $(x + a)^2 + m$. Vì $(x + a)^2 \ge 0$ nên giá trị nhỏ nhất là $m$, đạt khi $x = -a$.
+: Tìm giá trị nhỏ nhất của $P = x^2 - 6x + 14$.
+= $P = (x^2 - 6x + 9) + 5 = (x - 3)^2 + 5 \ge 5$ với mọi $x$.
+Dấu "=" xảy ra khi $x = 3$. Vậy giá trị nhỏ nhất của $P$ là 5, đạt khi $x = 3$.
+=? eq((x-3)**2+5,x**2-6*x+14)
+^ ident
+! $(A + B)^2 \ne A^2 + B^2$: thiếu $2AB$ là lỗi hay gặp nhất.
+! $(3x)^2 = 9x^2$, không phải $3x^2$.
+% $(A - B)^2 = (B - A)^2$. Hay dùng: $A^2 + B^2 = (A + B)^2 - 2AB$; $(A + B)^2 - (A - B)^2 = 4AB$.
+@ 7 | Lập phương của một tổng. Lập phương của một hiệu
+* Lập phương của một tổng :: $(A + B)^3 = A^3 + 3A^2B + 3AB^2 + B^3$
+* Lập phương của một hiệu :: $(A - B)^3 = A^3 - 3A^2B + 3AB^2 - B^3$
+- Hệ số lần lượt là 1; 3; 3; 1. Số mũ của $A$ giảm dần từ 3 về 0, số mũ của $B$ tăng dần từ 0 lên 3.
+- Với hiệu, dấu **xen kẽ**: cộng, trừ, cộng, trừ.
+& Khai triển lập phương
+: Khai triển $(2x - 3)^3$.
+= $(2x)^3 - 3 \cdot (2x)^2 \cdot 3 + 3 \cdot 2x \cdot 3^2 - 3^3 = 8x^3 - 36x^2 + 54x - 27$.
+=? eq((2*x-3)**3,8*x**3-36*x**2+54*x-27)
+& Viết về dạng lập phương, tính giá trị
+: Tính nhanh giá trị của $B = x^3 + 6x^2 + 12x + 8$ tại $x = 98$.
+= $B = x^3 + 3 \cdot x^2 \cdot 2 + 3 \cdot x \cdot 2^2 + 2^3 = (x + 2)^3$.
+Tại $x = 98$: $B = 100^3 = 1\,000\,000$.
+=? eq((x+2)**3,x**3+6*x**2+12*x+8)
+^ cube8
+! Hệ số 3 nhân với $A^2B$: ở $(2x - 3)^3$ hạng tử thứ hai là $3 \cdot 4x^2 \cdot 3 = 36x^2$, quên bình phương số 2 sẽ ra sai.
+% $(A - B)^3 = -(B - A)^3$: mũ lẻ thì đổi dấu, khác với bình phương.
+@ 8 | Tổng và hiệu hai lập phương
+- Biểu thức $A^2 - AB + B^2$ gọi là **bình phương thiếu của hiệu** $A - B$; $A^2 + AB + B^2$ là **bình phương thiếu của tổng** $A + B$.
+* Tổng hai lập phương :: $A^3 + B^3 = (A + B)(A^2 - AB + B^2)$
+* Hiệu hai lập phương :: $A^3 - B^3 = (A - B)(A^2 + AB + B^2)$
+& Viết thành tích, rút gọn
+: a) Viết $27x^3 + 8$ dưới dạng tích. b) Rút gọn $(x - 1)(x^2 + x + 1) - (x^3 + 5)$.
+= a) $27x^3 + 8 = (3x)^3 + 2^3 = (3x + 2)(9x^2 - 6x + 4)$.
+b) $(x^3 - 1) - x^3 - 5 = -6$.
+=? eq((3*x+2)*(9*x**2-6*x+4),27*x**3+8)
+& Tính tổng lập phương khi biết tổng và tích
+> Dùng $A^3 + B^3 = (A + B)^3 - 3AB(A + B)$.
+: Cho $x + y = 5$ và $xy = 6$. Tính $x^3 + y^3$.
+= $x^3 + y^3 = (x + y)^3 - 3xy(x + y) = 125 - 3 \cdot 6 \cdot 5 = 35$.
+=? 125-90 == 35 and 2**3+3**3 == 35
+! Dấu trong ngoặc thứ hai: **ngược** với dấu ở ngoặc thứ nhất cho hạng tử giữa, và không có hệ số 2: $A^2 - AB + B^2$ chứ không phải $A^2 - 2AB + B^2$.
+% Phân biệt: $(A + B)^3$ là lập phương **của một tổng** (4 hạng tử); $A^3 + B^3$ là **tổng** hai lập phương (2 hạng tử).
+@ 9 | Phân tích đa thức thành nhân tử
+- **Phân tích đa thức thành nhân tử** là biến đổi đa thức thành **tích** của những đa thức.
+- Ba cách thường dùng: **đặt nhân tử chung**; **dùng hằng đẳng thức**; **nhóm hạng tử**. Nhiều bài phải phối hợp các cách.
+* Đặt nhân tử chung :: $AB + AC = A(B + C)$
+& Phân tích bằng cách phối hợp
+> Bước 1: có nhân tử chung thì đặt ra ngoài trước.
+> Bước 2: xem có dạng hằng đẳng thức không (2 hạng tử: hiệu bình phương, tổng hiệu lập phương; 3 hạng tử: bình phương).
+> Bước 3: từ 4 hạng tử trở lên thì nhóm sao cho xuất hiện nhân tử chung hoặc hằng đẳng thức.
+> Kiểm tra xem các nhân tử còn phân tích được nữa không.
+: Phân tích thành nhân tử: a) $3x^3 - 12x$; b) $x^2 - y^2 + 5x - 5y$; c) $x^2 + 2x + 1 - 9y^2$.
+= a) $3x(x^2 - 4) = 3x(x - 2)(x + 2)$.
+b) $(x - y)(x + y) + 5(x - y) = (x - y)(x + y + 5)$.
+c) $(x + 1)^2 - (3y)^2 = (x + 1 - 3y)(x + 1 + 3y)$.
+=? eq(3*x*(x-2)*(x+2),3*x**3-12*x) and eq((x-y)*(x+y+5),x**2-y**2+5*x-5*y) and eq((x+1-3*y)*(x+1+3*y),x**2+2*x+1-9*y**2)
+& Phân tích tam thức $x^2 + bx + c$ bằng cách tách hạng tử
+> Tìm hai số có **tích bằng $c$** và **tổng bằng $b$**, tách $bx$ theo hai số đó rồi nhóm.
+: Phân tích $x^2 - 7x + 12$.
+= Hai số có tích 12, tổng $-7$ là $-3$ và $-4$.
+$x^2 - 3x - 4x + 12 = x(x - 3) - 4(x - 3) = (x - 3)(x - 4)$.
+=? eq((x-3)*(x-4),x**2-7*x+12)
+& Tìm $x$ nhờ phân tích thành nhân tử
+> Chuyển hết về một vế, phân tích thành tích bằng 0, cho từng nhân tử bằng 0.
+: Tìm $x$, biết $x^2(x - 3) = 4(x - 3)$.
+= $x^2(x - 3) - 4(x - 3) = 0$
+$(x - 3)(x^2 - 4) = 0$
+$(x - 3)(x - 2)(x + 2) = 0$
+$x = 3$ hoặc $x = 2$ hoặc $x = -2$.
+=? nghiem(x**2*(x-3)-4*(x-3),[3,2,-2])
+! Không chia hai vế cho $x - 3$: làm vậy sẽ mất nghiệm $x = 3$.
+! Kết quả phải là **tích**. $x(x + 2) + 1$ chưa phải là phân tích thành nhân tử.
+% Đổi dấu để có nhân tử chung: $y - x = -(x - y)$.
+@@ Tứ giác
+@ 10 | Tứ giác
+- **Tứ giác lồi** là tứ giác mà hai đỉnh thuộc một cạnh bất kì luôn nằm về một phía của đường thẳng đi qua hai đỉnh còn lại. Khi nói "tứ giác" ta hiểu là tứ giác lồi.
+- Tổng các góc của một tứ giác bằng $360^\circ$.
+* Tổng các góc :: $\widehat{A} + \widehat{B} + \widehat{C} + \widehat{D} = 360^\circ$
+& Tính góc của tứ giác
+: Tứ giác $ABCD$ có $\widehat{A} = 100^\circ$, $\widehat{B} = 80^\circ$, $\widehat{C} = 2\widehat{D}$. Tính $\widehat{C}$, $\widehat{D}$.
+= $\widehat{C} + \widehat{D} = 360^\circ - 100^\circ - 80^\circ = 180^\circ$, mà $\widehat{C} = 2\widehat{D}$ nên $3\widehat{D} = 180^\circ$.
+$\widehat{D} = 60^\circ$, $\widehat{C} = 120^\circ$.
+=? 100+80+120+60 == 360
+! Góc ngoài của tứ giác kề bù với góc trong tại đỉnh đó; tổng bốn góc ngoài (mỗi đỉnh lấy một góc) cũng bằng $360^\circ$.
+% Tổng các góc của đa giác $n$ cạnh: $(n - 2) \cdot 180^\circ$ (chia thành $n - 2$ tam giác).
+@ 11 | Hình thang cân
+- **Hình thang** là tứ giác có hai cạnh đối song song. Hai góc kề một cạnh bên **bù nhau**.
+- **Hình thang cân** là hình thang có hai góc kề một đáy bằng nhau.
+- Tính chất: hai cạnh bên bằng nhau; hai đường chéo bằng nhau.
+- **Dấu hiệu nhận biết**: hình thang có hai góc kề một đáy bằng nhau; hình thang có hai đường chéo bằng nhau.
+[ hinh_thang_can | Hình thang cân ABCD: AD = BC, AC = BD
+& Tính góc, tính cạnh hình thang cân
+> Kẻ hai đường cao từ hai đầu đáy nhỏ để tạo hai tam giác vuông bằng nhau.
+: Hình thang cân $ABCD$ ($AB \parallel CD$) có $AB = 4$ cm, $CD = 10$ cm, $AD = 5$ cm. Tính chiều cao.
+= Kẻ $AH \perp CD$, $BK \perp CD$. $\Delta ADH = \Delta BCK$ (cạnh huyền, góc nhọn) nên $DH = CK$.
+$ABKH$ là hình chữ nhật nên $HK = AB = 4$ cm, $DH = \dfrac{10 - 4}{2} = 3$ (cm).
+Theo định lí Pythagore: $AH = \sqrt{5^2 - 3^2} = 4$ (cm).
+=? sqrt(25-9) == 4
+& Chứng minh một tứ giác là hình thang cân
+> Bước 1: chứng minh có hai cạnh song song (hình thang).
+> Bước 2: chứng minh hai góc kề một đáy bằng nhau hoặc hai đường chéo bằng nhau.
+: Tam giác $ABC$ cân tại $A$. Trên $AB$, $AC$ lấy $D$, $E$ sao cho $AD = AE$. Chứng minh $BDEC$ là hình thang cân.
+= $\Delta ADE$ cân tại $A$ nên $\widehat{ADE} = \dfrac{180^\circ - \widehat{A}}{2}$. $\Delta ABC$ cân tại $A$ nên $\widehat{ABC} = \dfrac{180^\circ - \widehat{A}}{2}$.
+Do đó $\widehat{ADE} = \widehat{ABC}$, hai góc ở vị trí đồng vị nên $DE \parallel BC$, $BDEC$ là hình thang.
+Lại có $\widehat{B} = \widehat{C}$ ($\Delta ABC$ cân tại $A$) nên $BDEC$ là hình thang cân.
+! Hình thang có hai **cạnh bên bằng nhau** chưa chắc là hình thang cân (có thể là hình bình hành).
+@ 12 | Hình bình hành
+- **Hình bình hành** là tứ giác có các cạnh đối song song.
+- Tính chất: các cạnh đối bằng nhau; các góc đối bằng nhau; hai đường chéo cắt nhau tại **trung điểm** mỗi đường.
+- **Dấu hiệu nhận biết**: các cạnh đối song song; các cạnh đối bằng nhau; **một cặp cạnh đối song song và bằng nhau**; các góc đối bằng nhau; hai đường chéo cắt nhau tại trung điểm mỗi đường.
+[ hinh_binh_hanh | Hình bình hành: O là trung điểm của AC và BD
+& Chứng minh tứ giác là hình bình hành
+> Có trung điểm của hai đường chéo: dùng dấu hiệu đường chéo.
+> Có một cặp cạnh đã biết song song: chứng minh thêm cặp đó bằng nhau.
+: Hình bình hành $ABCD$ có $M$, $N$ lần lượt là trung điểm của $AB$, $CD$. Chứng minh $AMCN$ là hình bình hành.
+= $AB \parallel CD$ và $AB = CD$ ($ABCD$ là hình bình hành).
+$AM = \dfrac{1}{2}AB$, $CN = \dfrac{1}{2}CD$ nên $AM = CN$; mặt khác $AM \parallel CN$.
+Tứ giác $AMCN$ có một cặp cạnh đối song song và bằng nhau nên là hình bình hành.
+& Chứng minh ba điểm thẳng hàng, ba đường đồng quy
+> Dùng: trung điểm của đường chéo này cũng là trung điểm của đường chéo kia. Hai hình bình hành chung một đường chéo thì các đường chéo còn lại cùng đi qua trung điểm đó.
+: Với hình trên, chứng minh $AC$, $BD$, $MN$ đồng quy.
+= Gọi $O$ là trung điểm của $AC$. $ABCD$ là hình bình hành nên $O$ là trung điểm của $BD$.
+$AMCN$ là hình bình hành nên $O$ (trung điểm của $AC$) cũng là trung điểm của $MN$.
+Vậy $AC$, $BD$, $MN$ cùng đi qua $O$.
+! "Một cặp cạnh đối song song và **cặp kia** bằng nhau" không phải là dấu hiệu hình bình hành (có thể là hình thang cân).
+^ quad
+@ 13 | Hình chữ nhật
+- **Hình chữ nhật** là tứ giác có bốn góc vuông. Hình chữ nhật có đủ tính chất của hình bình hành và hình thang cân; hai đường chéo **bằng nhau** và cắt nhau tại trung điểm mỗi đường.
+- **Dấu hiệu nhận biết**: hình bình hành có **một góc vuông**; hình bình hành có **hai đường chéo bằng nhau**.
+* Trung tuyến ứng với cạnh huyền :: Tam giác $ABC$ vuông tại $A$, $M$ là trung điểm của $BC$ thì $AM = \dfrac{1}{2}BC$
+& Chứng minh tứ giác là hình chữ nhật
+> Cách 1: chỉ ra ba góc vuông. Cách 2: chứng minh hình bình hành rồi thêm một góc vuông hoặc hai đường chéo bằng nhau.
+: Tam giác $ABC$ vuông tại $A$, điểm $M$ trên $BC$. Kẻ $MD \perp AB$, $ME \perp AC$. a) Chứng minh $ADME$ là hình chữ nhật. b) Tìm vị trí của $M$ để $DE$ ngắn nhất.
+= a) $\widehat{A} = \widehat{D} = \widehat{E} = 90^\circ$ nên $ADME$ có ba góc vuông, suy ra là hình chữ nhật.
+b) $DE = AM$ (hai đường chéo hình chữ nhật). $AM$ ngắn nhất khi $AM \perp BC$.
+Vậy $DE$ ngắn nhất khi $M$ là chân đường cao kẻ từ $A$.
+! Tứ giác có hai đường chéo bằng nhau **chưa** đủ để là hình chữ nhật; phải là hình bình hành trước.
+^ quad
+% Gặp tam giác vuông có trung điểm cạnh huyền: nghĩ ngay đến $AM = BM = CM$, tạo ra các tam giác cân.
+@ 14 | Hình thoi và hình vuông
+- **Hình thoi** là tứ giác có bốn cạnh bằng nhau. Hai đường chéo **vuông góc** với nhau và là các đường **phân giác** của các góc của hình thoi.
+- Dấu hiệu nhận biết hình thoi: hình bình hành có hai cạnh kề bằng nhau; có hai đường chéo vuông góc; có một đường chéo là phân giác của một góc.
+- **Hình vuông** là tứ giác có bốn góc vuông và bốn cạnh bằng nhau; có đủ tính chất của hình chữ nhật và hình thoi.
+- Dấu hiệu nhận biết hình vuông: hình chữ nhật có hai cạnh kề bằng nhau, hoặc hai đường chéo vuông góc, hoặc một đường chéo là phân giác của một góc.
+* Diện tích hình thoi theo hai đường chéo :: $S = \dfrac{1}{2}d_1 d_2$
+[ thoi_vuong | Hình thoi và hình vuông: hai đường chéo vuông góc
+& Chứng minh hình thoi, hình vuông
+> Đi từng bậc: tứ giác, hình bình hành, hình chữ nhật (hoặc hình thoi), hình vuông. Mỗi bậc thêm một điều kiện.
+: Tam giác $ABC$ vuông tại $A$, phân giác $AD$. Kẻ $DE \perp AB$, $DF \perp AC$. Tứ giác $AEDF$ là hình gì?
+= $\widehat{A} = \widehat{E} = \widehat{F} = 90^\circ$ nên $AEDF$ là hình chữ nhật.
+Đường chéo $AD$ là phân giác của góc $A$ nên hình chữ nhật $AEDF$ là hình vuông.
+& Tính cạnh, diện tích hình thoi
+: Hình thoi có hai đường chéo 12 cm và 16 cm. Tính cạnh và diện tích.
+= Hai đường chéo vuông góc và cắt nhau tại trung điểm, nên cạnh là $\sqrt{6^2 + 8^2} = 10$ (cm).
+$S = \dfrac{1}{2} \cdot 12 \cdot 16 = 96$ (cm²).
+=? sqrt(36+64) == 10 and 12*16/2 == 96
+! Hình thoi có một góc vuông là hình vuông; hình thoi có hai đường chéo **bằng nhau** cũng là hình vuông.
+^ quad
+@@ Định lí Thalès
+@ 15 | Định lí Thalès trong tam giác
+- **Tỉ số của hai đoạn thẳng** là tỉ số độ dài của chúng theo cùng một đơn vị đo.
+- **Định lí Thalès**: đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ.
+- **Định lí Thalès đảo**: đường thẳng cắt hai cạnh của tam giác và định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ thì song song với cạnh còn lại.
+* $MN \parallel BC$ ($M \in AB$, $N \in AC$) :: $\dfrac{AM}{AB} = \dfrac{AN}{AC}$; $\ \dfrac{AM}{MB} = \dfrac{AN}{NC}$; $\ \dfrac{MB}{AB} = \dfrac{NC}{AC}$
+* Hệ quả :: $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$
+[ thales | MN song song với BC
+& Tính độ dài đoạn thẳng
+> Chỉ ra hai đường thẳng song song, viết tỉ số đúng thứ tự (từ cùng một đỉnh).
+: Tam giác $ABC$ có $M \in AB$, $N \in AC$, $MN \parallel BC$, $AM = 4$, $MB = 2$, $AN = 5$ (cm). Tính $NC$ và $AC$.
+= $MN \parallel BC$ nên $\dfrac{AM}{MB} = \dfrac{AN}{NC}$ (định lí Thalès), tức là $\dfrac{4}{2} = \dfrac{5}{NC}$.
+$NC = 2{,}5$ (cm); $AC = 5 + 2{,}5 = 7{,}5$ (cm).
+=? 5*2/4 == 2.5
+& Chứng minh hai đường thẳng song song
+> Tính hai tỉ số, thấy bằng nhau thì dùng định lí Thalès đảo.
+: Tam giác $ABC$ có $AB = 9$, $AC = 12$ (cm), $D \in AB$, $E \in AC$, $AD = 6$, $AE = 8$. Chứng minh $DE \parallel BC$.
+= $\dfrac{AD}{AB} = \dfrac{6}{9} = \dfrac{2}{3}$; $\dfrac{AE}{AC} = \dfrac{8}{12} = \dfrac{2}{3}$.
+$\dfrac{AD}{AB} = \dfrac{AE}{AC}$ nên $DE \parallel BC$ (định lí Thalès đảo).
+=? eq(R(6,9),R(8,12))
+^ thales
+! Với đoạn $MN$ và $BC$ phải dùng tỉ số tính **từ đỉnh $A$**: $\dfrac{MN}{BC} = \dfrac{AM}{AB}$, không phải $\dfrac{AM}{MB}$.
+@ 16 | Đường trung bình của tam giác
+- **Đường trung bình** của tam giác là đoạn thẳng nối trung điểm hai cạnh của tam giác. Mỗi tam giác có ba đường trung bình.
+- Đường trung bình **song song** với cạnh thứ ba và **bằng nửa** cạnh ấy.
+- Đường thẳng đi qua trung điểm một cạnh và song song với cạnh thứ hai thì đi qua trung điểm cạnh thứ ba.
+* $M$, $N$ là trung điểm của $AB$, $AC$ :: $MN \parallel BC$; $\ MN = \dfrac{1}{2}BC$
+& Dùng đường trung bình để tính độ dài, chứng minh song song
+> Đề có hai trung điểm: tìm tam giác nhận đoạn nối chúng làm đường trung bình.
+> Đề có một trung điểm: lấy thêm trung điểm một cạnh khác để tạo đường trung bình.
+: Tứ giác $ABCD$ có $M$, $N$, $P$, $Q$ là trung điểm của $AB$, $BC$, $CD$, $DA$. Chứng minh $MNPQ$ là hình bình hành.
+= $MN$ là đường trung bình của $\Delta ABC$ nên $MN \parallel AC$, $MN = \dfrac{1}{2}AC$.
+$PQ$ là đường trung bình của $\Delta ADC$ nên $PQ \parallel AC$, $PQ = \dfrac{1}{2}AC$.
+Do đó $MN \parallel PQ$ và $MN = PQ$, suy ra $MNPQ$ là hình bình hành.
+! Phải nêu đủ "M là trung điểm của AB, N là trung điểm của AC" rồi mới kết luận MN là đường trung bình.
+@ 17 | Tính chất đường phân giác của tam giác
+- Trong tam giác, đường phân giác của một góc chia cạnh đối diện thành hai đoạn thẳng **tỉ lệ với hai cạnh kề** hai đoạn ấy.
+* $AD$ là phân giác của $\widehat{A}$ ($D \in BC$) :: $\dfrac{DB}{DC} = \dfrac{AB}{AC}$
+[ phan_giac | AD là phân giác góc A: DB : DC = AB : AC
+& Tính các đoạn trên cạnh bị chia
+> Viết tỉ lệ thức, đổi thành $\dfrac{DB}{AB} = \dfrac{DC}{AC}$ rồi dùng tính chất dãy tỉ số bằng nhau với $DB + DC = BC$.
+: Tam giác $ABC$ có $AB = 6$, $AC = 8$, $BC = 7$ (cm), phân giác $AD$. Tính $DB$, $DC$.
+= $\dfrac{DB}{DC} = \dfrac{AB}{AC}$ nên $\dfrac{DB}{6} = \dfrac{DC}{8} = \dfrac{DB + DC}{14} = \dfrac{7}{14} = \dfrac{1}{2}$.
+$DB = 3$ cm; $DC = 4$ cm.
+=? 6*R(1,2) == 3 and 8*R(1,2) == 4
+! Đoạn $DB$ đi với cạnh $AB$ (cùng chữ $B$), $DC$ đi với $AC$ (cùng chữ $C$); viết ngược là sai.
+@@ Dữ liệu và biểu đồ
+@ 18 | Thu thập và phân loại dữ liệu
+- Thu thập **trực tiếp**: quan sát, làm thí nghiệm, lập bảng hỏi, phỏng vấn. Thu thập **gián tiếp**: từ nguồn có sẵn như sách, báo, internet.
+- Số liệu có hai loại: **số liệu rời rạc** (thường là số đếm) và **số liệu liên tục** (có thể nhận mọi giá trị trong một khoảng, thường là số đo).
+& Phân loại dữ liệu
+> Dữ liệu không là số; dữ liệu là số thì hỏi tiếp: đếm hay đo?
+: Phân loại: a) số con trong gia đình; b) chiều cao học sinh; c) nhóm máu; d) thời gian chạy 100 m.
+= a) Số liệu rời rạc. b) Số liệu liên tục. c) Dữ liệu không là số. d) Số liệu liên tục.
+! Nguồn gián tiếp cần kiểm tra độ tin cậy (cơ quan nào công bố, năm nào).
+@ 19 | Biểu diễn dữ liệu bằng bảng, biểu đồ
+- **Biểu đồ cột**: so sánh số lượng giữa các đối tượng. **Biểu đồ cột kép**: so sánh hai bộ dữ liệu.
+- **Biểu đồ đoạn thẳng**: thấy sự thay đổi theo thời gian (khi có nhiều mốc thời gian).
+- **Biểu đồ hình quạt tròn**: thấy tỉ lệ của từng phần so với toàn thể.
+& Chọn biểu đồ phù hợp
+> Xác định mục đích: so sánh, theo dõi thay đổi, hay xem tỉ lệ.
+: Chọn biểu đồ: a) dân số Việt Nam qua 12 năm; b) tỉ lệ các loại phương tiện đến trường; c) số huy chương vàng, bạc của 5 đội.
+= a) Biểu đồ đoạn thẳng (thay đổi theo thời gian, nhiều mốc).
+b) Biểu đồ hình quạt tròn (tỉ lệ so với toàn thể).
+c) Biểu đồ cột kép (hai bộ dữ liệu vàng, bạc).
+! Vẽ biểu đồ quạt mà các tỉ lệ cộng lại khác 100 % là sai.
+@ 20 | Phân tích số liệu thống kê dựa vào biểu đồ
+- Dựa vào biểu đồ, ta phát hiện xu hướng, so sánh, và giải thích hoặc dự đoán.
+- Cẩn thận với biểu đồ có trục dọc không bắt đầu từ 0, trục chia không đều, thiếu đơn vị: dễ gây hiểu nhầm.
+* Tỉ lệ tăng (giảm) phần trăm :: $\dfrac{\text{số mới} - \text{số cũ}}{\text{số cũ}} \cdot 100\,\%$
+& Tính tỉ lệ tăng, giảm từ biểu đồ
+: Doanh thu một cửa hàng năm 2023, 2024, 2025 là 400; 460; 506 triệu đồng. Năm nào tăng nhanh hơn so với năm trước?
+= Năm 2024: $\dfrac{460 - 400}{400} \cdot 100\,\% = 15\,\%$.
+Năm 2025: $\dfrac{506 - 460}{460} \cdot 100\,\% = 10\,\%$.
+Năm 2024 tăng nhanh hơn.
+=? eq(R(60,400)*100,15) and eq(R(46,460)*100,10)
+! Chia cho **số cũ** (mốc so sánh), không chia cho số mới.

@@ -262,7 +262,28 @@
     return (last.split("**").length - 1) % 2 ? s.trimEnd() + "**" : s;
   }
 
-  const api = { fixTex, autoWrap, toPlain, partial, VN };
+  // Phương trình hoá học dài: \ce{} là một khối liền nên tràn khỏi màn hình điện thoại. Tách ở dấu + và mũi tên để được xuống dòng.
+  function breakable(tex) {
+    const at = tex.indexOf("\\ce{");
+    if (at < 0) return tex;
+    let i = at + 4, depth = 1, sq = 0, body = "";
+    for (; i < tex.length; i++) {
+      const c = tex[i];
+      if (c === "{") depth++;
+      if (c === "}" && !--depth) break;
+      if (c === "[") sq++;
+      if (c === "]") sq--;
+      if (depth === 1 && !sq && c === " ") {
+        if (tex.startsWith(" + ", i)) { body += "}+\\ce{"; i += 2; continue; }
+        if (/^ (->|<=>|<-)[[ ]/.test(tex.slice(i, i + 6))) { body += "}\\;\\allowbreak\\ce{"; continue; }
+      }
+      body += c;
+    }
+    if (depth) return tex; // thiếu ngoặc đóng: để nguyên
+    return tex.slice(0, at + 4) + (i - at > 24 ? body : tex.slice(at + 4, i)) + "}" + breakable(tex.slice(i + 1));
+  }
+
+  const api = { fixTex, autoWrap, toPlain, partial, breakable, VN };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MathText = api;
 })(this);
