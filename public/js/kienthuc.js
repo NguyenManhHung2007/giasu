@@ -1,4 +1,4 @@
-/* Kiến thức từng bài theo SGK Kết nối tri thức (Toán 6–12, KHTN 6–9): mục lục theo chương, trang từng bài,
+/* Kiến thức theo SGK Kết nối tri thức (Toán 6–12, KHTN 6–9): mục lục theo chương, trang từng bài,
    khung Kiến thức mở ngay trong lúc làm bài, sổ công thức KHTN gom từ các bài.
    Dữ liệu ở /kt/toan/<lớp>.json và /kt/khtn/<lớp>.json, dựng từ data/toan, data/khtn bằng scripts/build_toan.py, build_khtn.py.
    Một bài: n số bài, t tên, k ý cần nhớ, f công thức, e ví dụ, d các dạng bài {t tên, b bước làm, v [đề, lời giải]},
@@ -63,7 +63,7 @@ async function bindLessons(box, g, s, opts) {
 // Trong ứng dụng: #/kienthuc, #/kienthuc/<chủ đề> mở sẵn chương có chủ đề đó
 async function lessonsPage(topicArg) {
   const g = curGrade(), s = curSubj(), open = topicArg ? decodeURIComponent(topicArg) : "";
-  view().innerHTML = `<div class="top"><div><h1>Kiến thức từng bài ${monLop(g, s)}</h1><div class="top-sub">Đủ các bài theo ${sgkLinks(g, s)}, mỗi bài có ${lessonsWord}.</div></div><input type="text" id="ks" placeholder="Tìm bài, công thức, dạng bài…" aria-label="Tìm bài" class="topfind"></div><div class="card" id="ktl">${loading()}</div>`;
+  view().innerHTML = `<div class="top"><div><h1>Kiến thức ${monLop(g, s)}</h1><div class="top-sub">Đủ các bài theo ${sgkLinks(g, s)}, mỗi bài có ${lessonsWord}.</div></div><input type="text" id="ks" placeholder="Tìm bài, công thức, dạng bài…" aria-label="Tìm bài" class="topfind"></div><div class="card" id="ktl">${loading()}</div>`;
   await bindLessons($("#ktl"), g, s, { open });
   let tm;
   $("#ks").oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => bindLessons($("#ktl"), g, s, { q: e.target.value, open }), 150); };

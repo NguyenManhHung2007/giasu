@@ -9,7 +9,7 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 12, chạy trên **Clo
 - Thư viện KHTN ở `public/tl/khtn/<lớp>/`: file tự soạn (dòng `"w":1` trong `index.json`, sinh bằng `scripts/khtn_pdf.mjs`) và 412 đề, tài liệu lấy về: đề giữa kì, cuối kì, đề cương của các trường, đề học sinh giỏi, đề vào lớp 10 (chung, chuyên, thi thử).
 - Danh sách chương của cả hai môn ở `functions/_grades.js`.
 
-## Kiến thức từng bài
+## Kiến thức
 
 - Đủ 425 bài theo SGK Kết nối tri thức: 230 bài Toán lớp 6 đến 12 (`#/lop/<lớp>/<bài>`), 195 bài KHTN lớp 6 đến 9 (`#/khtn/<lớp>/<bài>`). Mỗi bài có kiến thức cần nhớ, công thức, hình vẽ (Toán), các dạng bài với bước làm và ví dụ giải mẫu, chỗ hay nhầm, mẹo làm bài. Xem được khi chưa đăng nhập, in được.
 - Nút **Kiến thức** nằm dưới mỗi câu khi luyện tập, làm bài thầy cô giao, luyện đề và xem lại kết quả. Khung mở ngay trong trang nên không bị tính là rời trang. Câu có ghi số bài thì mở đúng bài đó, câu khác thì chọn bài có lời văn gần nhất (`ktFor` trong `public/js/kienthuc.js`), học sinh đổi bài ở đầu khung được.

@@ -100,6 +100,22 @@ async function explainInto(box, cls, body) {
     put(`<div class="${cls} md">${md(r.text)}</div>`);
   } catch (e) { put(""); toast(e.message); }
 }
+// Ô viết nhiều dòng tự cao theo chữ: trình duyệt mới làm bằng CSS (field-sizing trong style.css).
+// Máy chưa có (iPhone cũ, Firefox) thì tính chiều cao ở đây, kể cả khi web tự điền chữ vào ô.
+function fitArea(t) {
+  if (t.readOnly || !t.isConnected || !t.offsetParent) return;
+  const y = scrollY;
+  t.style.height = "";
+  if (t.value) { t.style.height = "auto"; t.style.height = t.scrollHeight + t.offsetHeight - t.clientHeight + "px"; }
+  if (scrollY !== y) scrollTo(0, y);
+}
+if (!CSS.supports("field-sizing", "content")) {
+  const v = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+  Object.defineProperty(HTMLTextAreaElement.prototype, "value", { ...v, set(x) { v.set.call(this, x); fitArea(this); } });
+  for (const ev of ["input", "focusin"]) document.addEventListener(ev, (e) => e.target.tagName === "TEXTAREA" && fitArea(e.target));
+  new MutationObserver(() => document.querySelectorAll("textarea:not([data-fit])").forEach((t) => { if (t.offsetParent) { t.dataset.fit = 1; fitArea(t); } })).observe(document.documentElement, { childList: true, subtree: true });
+}
+
 // Hỏi AI rồi điền dần vào ô nhập (lời giải, nhận xét để thầy cô sửa)
 async function aiFill(area, path, body) {
   const old = area.value;
@@ -240,8 +256,8 @@ async function getStudents(force) {
 
 // ---------- Khung trang ----------
 const NAV = {
-  teacher: [["home", "", "Tổng quan"], ["lop", "", "Môn học, khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["kienthuc", "", "Kiến thức từng bài"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"], ["admin", "", "Quản trị"], ["account", "", "Tài khoản"]],
-  student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["loisai", "", "Sổ lỗi sai"], ["kienthuc", "", "Kiến thức từng bài"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"], ["account", "", "Tài khoản"]],
+  teacher: [["home", "", "Tổng quan"], ["lop", "", "Môn học, khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["kienthuc", "", "Kiến thức"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"], ["admin", "", "Quản trị"], ["account", "", "Tài khoản"]],
+  student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["loisai", "", "Sổ lỗi sai"], ["kienthuc", "", "Kiến thức"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"], ["account", "", "Tài khoản"]],
 };
 const NAV_SEC = {
   teacher: { home: "Quản lý lớp", bank: "Kho học liệu & AI", exams: "Luyện tập & Công cụ", admin: "Quản trị web" },
@@ -1205,8 +1221,10 @@ function chatPage() {
   view().innerHTML = `<div class="chat"><div class="top"><h1>${isT ? "Trợ lý AI cho giáo viên" : "Gia sư AI"}</h1><button class="btn sm white" id="clr">Cuộc trò chuyện mới</button></div>
   <div class="msgs" id="msgs"></div>
   <div class="row small strip" id="sug"></div>
-  <div class="chatin"><label class="btn white auto" title="Gửi ảnh đề bài" style="margin:0">Ảnh<input type="file" accept="image/*" hidden id="ci"></label><textarea id="ct" enterkeyhint="send" placeholder="${isPhone() ? "Nhập câu hỏi…" : isT ? K ? "vd: Soạn đề 15 phút về phản ứng hoá học…" : "vd: Soạn đề 15 phút về hệ thức lượng…" : `Hỏi bất cứ điều gì về ${monLop()}, hoặc chụp ảnh đề bài…`}"></textarea><button class="btn" id="cs">Gửi</button></div><div id="cip" class="small"></div></div>`;
+  <div class="chatin"><div class="chatimg" id="cip" hidden><img alt="Ảnh sẽ gửi kèm"><button type="button" class="linkbtn">Bỏ ảnh</button></div>
+    <label class="chatpic" title="Gửi ảnh đề bài"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.7" r="1.6"/><path d="m4 17.5 5-4.6 3.4 3 3.3-3.6 4.6 4.7"/></svg><input type="file" accept="image/*" id="ci" aria-label="Gửi ảnh đề bài"></label><textarea id="ct" rows="1" enterkeyhint="send" aria-label="Câu hỏi" placeholder="${isPhone() ? "Nhập câu hỏi…" : isT ? K ? "vd: Soạn đề 15 phút về phản ứng hoá học…" : "vd: Soạn đề 15 phút về hệ thức lượng…" : `Hỏi bất cứ điều gì về ${monLop()}, hoặc chụp ảnh đề bài…`}"></textarea><button class="btn" id="cs">Gửi</button></div></div>`;
   let img = "";
+  const setImg = (src) => { img = src; $("#cip").hidden = !src; if (src) $("#cip img").src = src; };
   const G = curGrade();
   const sugg = K ? (isT ? [`Soạn đề kiểm tra 15 phút KHTN ${G} chương ${TOPICS[1]}`, `Ma trận đề giữa kì 1 KHTN ${G}`, `Gợi ý thí nghiệm dễ làm trên lớp cho chương ${TOPICS[2]}`]
     : { 6: ["Vì sao trời lạnh thì cốc nước đá đọng nước bên ngoài?", "Phân biệt tế bào động vật và tế bào thực vật", "Cách đọc số chỉ của lực kế"], 7: ["Cách viết công thức hoá học khi biết hoá trị", "Đọc đồ thị quãng đường – thời gian thế nào?", "Vì sao ban đêm không nên để nhiều cây trong phòng ngủ?"], 8: ["Các bước cân bằng phương trình hoá học", "Phân biệt acid, base, oxide, muối", "Vì sao tàu sắt nặng mà vẫn nổi?"], 9: ["Vẽ ảnh qua thấu kính hội tụ thế nào?", "Cách làm bài mạch điện nối tiếp, song song", "Viết sơ đồ lai một cặp tính trạng"] }[G])
@@ -1222,7 +1240,7 @@ function chatPage() {
     const text = $("#ct").value.trim();
     if (!text && !img) return;
     chatState[mon].push({ role: "user", text, image: img });
-    $("#ct").value = ""; img = ""; $("#cip").textContent = "";
+    $("#ct").value = ""; setImg("");
     draw();
     $("#msgs").insertAdjacentHTML("beforeend", '<div class="msg model" id="typing"><span class="spin"></span></div>');
     $("#cs").disabled = true;
@@ -1243,8 +1261,16 @@ function chatPage() {
   }
   $("#cs").onclick = send;
   $("#ct").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
-  $("#ci").onchange = async (e) => { img = await resizeImage(e.target.files[0]); $("#cip").textContent = "Đã đính kèm ảnh"; };
-  $("#clr").onclick = () => { chatState[mon] = []; draw(); };
+  $("#ci").onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    try { setImg(await resizeImage(f)); } catch { toast("Không mở được ảnh này, em chọn ảnh khác nhé."); }
+  };
+  $("#cip button").onclick = () => setImg("");
+  $("#clr").onclick = () => { chatState[mon] = []; setImg(""); draw(); };
+  // Ô nhập cao thêm thì khung tin nhắn thấp đi: cuộn bù để dòng đang đọc không bị che
+  let seen = $("#msgs").clientHeight;
+  new ResizeObserver(([e]) => { const h = e.target.clientHeight; if (h < seen) e.target.scrollTop += seen - h; seen = h; }).observe($("#msgs"));
   draw();
   if (state.chatDraft) { $("#ct").value = state.chatDraft; state.chatDraft = null; $("#ct").focus(); } // từ nút "Hỏi gia sư AI về bài này"
 }
