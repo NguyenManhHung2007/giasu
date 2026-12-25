@@ -1,0 +1,332 @@
+@@ Số hữu tỉ
+@ 1 | Tập hợp các số hữu tỉ
+- **Số hữu tỉ** là số viết được dưới dạng phân số $\dfrac{a}{b}$ với $a, b \in \mathbb{Z}$, $b \ne 0$. Tập hợp các số hữu tỉ kí hiệu là $\mathbb{Q}$.
+- Số nguyên, số thập phân (viết được dưới dạng phân số thập phân), hỗn số đều là số hữu tỉ.
+- Mỗi số hữu tỉ biểu diễn bởi một điểm trên trục số. Hai điểm biểu diễn hai số hữu tỉ **đối nhau** nằm hai phía của $O$ và cách đều $O$.
+- Với hai số hữu tỉ bất kì, ta luôn có $a = b$ hoặc $a < b$ hoặc $a > b$. Nếu $a < b$, $b < c$ thì $a < c$.
+[ truc_huu_ti | Biểu diễn 5/4 và −3/4: chia mỗi đơn vị thành 4 phần bằng nhau
+& Biểu diễn số hữu tỉ trên trục số
+> Viết số thành phân số tối giản có mẫu dương $\dfrac{a}{b}$.
+> Chia mỗi đơn vị thành $b$ phần bằng nhau; đi từ $O$ sang phải (số dương) hoặc sang trái (số âm) $|a|$ phần.
+: Trên trục số, mỗi đơn vị được chia thành 6 phần bằng nhau. Điểm $M$ nằm bên trái $O$ và cách $O$ 7 phần. $M$ biểu diễn số nào?
+= Mỗi phần là $\dfrac{1}{6}$. $M$ nằm bên trái $O$ nên biểu diễn số âm: $\dfrac{-7}{6}$.
+& So sánh hai số hữu tỉ
+> Viết về phân số cùng mẫu dương rồi so sánh tử, hoặc viết về số thập phân.
+> Nhìn nhanh: so với 0, với 1, với $-1$.
+: Sắp xếp theo thứ tự tăng dần: $\dfrac{-5}{4}$; $0{,}75$; $-1{,}2$; $\dfrac{2}{3}$.
+= $\dfrac{-5}{4} = -1{,}25$. Vì $1{,}25 > 1{,}2$ nên $-1{,}25 < -1{,}2$.
+$0{,}75 = \dfrac{3}{4} = \dfrac{9}{12}$; $\dfrac{2}{3} = \dfrac{8}{12}$ nên $\dfrac{2}{3} < 0{,}75$.
+Vậy $\dfrac{-5}{4} < -1{,}2 < \dfrac{2}{3} < 0{,}75$.
+=? sorted([R(-5,4),R(3,4),R(-6,5),R(2,3)]) == [R(-5,4),R(-6,5),R(2,3),R(3,4)]
+^ rational
+! $\dfrac{3}{-7}$ là số âm. Luôn đưa về mẫu dương $\dfrac{-3}{7}$ trước khi so sánh.
+@ 2 | Cộng, trừ, nhân, chia số hữu tỉ
+- Cộng, trừ, nhân, chia số hữu tỉ: viết về phân số rồi làm theo quy tắc phân số; nếu cùng là số thập phân thì tính trực tiếp với số thập phân.
+- Phép cộng, phép nhân số hữu tỉ có các tính chất như với phân số: giao hoán, kết hợp, phân phối.
+* Cộng, trừ :: $\dfrac{a}{m} \pm \dfrac{b}{m} = \dfrac{a \pm b}{m}$ ($m > 0$)
+* Nhân, chia :: $\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{ac}{bd}$; $\ \dfrac{a}{b} : \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c}$ ($c \ne 0$)
+& Thực hiện phép tính có cả phân số và số thập phân
+> Đổi hết về phân số (nếu mẫu có thừa số khác 2 và 5) hoặc hết về số thập phân.
+> Xác định dấu, rút gọn trước khi nhân.
+: Tính: a) $-0{,}75 + \dfrac{5}{6}$; b) $\left(-2\dfrac{1}{3}\right) : 1{,}4$.
+= a) $-0{,}75 + \dfrac{5}{6} = \dfrac{-3}{4} + \dfrac{5}{6} = \dfrac{-9}{12} + \dfrac{10}{12} = \dfrac{1}{12}$.
+b) $-2\dfrac{1}{3} = \dfrac{-7}{3}$; $1{,}4 = \dfrac{7}{5}$ nên kết quả là $\dfrac{-7}{3} \cdot \dfrac{5}{7} = \dfrac{-5}{3}$.
+=? eq(-R(3,4)+R(5,6),R(1,12)) and eq(-R(7,3)/R(7,5),-R(5,3))
+& Tính hợp lí
+> Tìm thừa số chung, hoặc nhóm các số có tổng tròn.
+: Tính hợp lí: $\dfrac{-5}{9} \cdot \dfrac{4}{13} + \dfrac{-5}{9} \cdot \dfrac{9}{13} + \dfrac{14}{9}$.
+= $= \dfrac{-5}{9} \cdot \left(\dfrac{4}{13} + \dfrac{9}{13}\right) + \dfrac{14}{9} = \dfrac{-5}{9} + \dfrac{14}{9} = \dfrac{9}{9} = 1$.
+=? eq(R(-5,9)*R(4,13)+R(-5,9)*R(9,13)+R(14,9),1)
+! $-2\dfrac{1}{3} = -\left(2 + \dfrac{1}{3}\right) = -\dfrac{7}{3}$, không phải $-2 + \dfrac{1}{3}$.
+! Phép chia **không** có tính chất phân phối từ bên trái: $a : (b + c) \ne a : b + a : c$. Còn $(a + b) : c = a : c + b : c$ thì đúng.
+@ 3 | Luỹ thừa với số mũ tự nhiên của một số hữu tỉ
+- $x^n$ là tích của $n$ thừa số $x$ ($n \in \mathbb{N}$, $n > 1$); $x^1 = x$; $x^0 = 1$ với $x \ne 0$.
+- Luỹ thừa của số âm: số mũ chẵn cho kết quả dương, số mũ lẻ cho kết quả âm.
+* Tích và thương hai luỹ thừa cùng cơ số :: $x^m \cdot x^n = x^{m+n}$; $\ x^m : x^n = x^{m-n}$ ($x \ne 0$, $m \ge n$)
+* Luỹ thừa của luỹ thừa :: $(x^m)^n = x^{m \cdot n}$
+* Luỹ thừa của một tích, một thương :: $(x \cdot y)^n = x^n \cdot y^n$; $\ \left(\dfrac{x}{y}\right)^n = \dfrac{x^n}{y^n}$ ($y \ne 0$)
+& Viết về luỹ thừa cùng cơ số, rút gọn
+> Phân tích các cơ số ra luỹ thừa của số nguyên tố.
+> Áp dụng các công thức rồi rút gọn.
+: Tính: a) $\left(\dfrac{-2}{3}\right)^3$; b) $\dfrac{9^5 \cdot 8}{27^3 \cdot 4}$.
+= a) $\left(\dfrac{-2}{3}\right)^3 = \dfrac{(-2)^3}{3^3} = \dfrac{-8}{27}$.
+b) $9^5 = (3^2)^5 = 3^{10}$; $27^3 = (3^3)^3 = 3^9$ nên $\dfrac{3^{10} \cdot 2^3}{3^9 \cdot 2^2} = 3 \cdot 2 = 6$.
+=? eq(R(-2,3)**3,R(-8,27)) and eq(R(9**5*8,27**3*4),6)
+& Tìm $x$ trong luỹ thừa
+> Đưa hai vế về cùng số mũ hoặc cùng cơ số.
+> Số mũ chẵn: $x^2 = a^2$ thì $x = a$ hoặc $x = -a$.
+: Tìm $x$, biết $(x - 1)^2 = \dfrac{9}{25}$.
+= $\dfrac{9}{25} = \left(\dfrac{3}{5}\right)^2 = \left(-\dfrac{3}{5}\right)^2$.
+$x - 1 = \dfrac{3}{5}$ hoặc $x - 1 = -\dfrac{3}{5}$.
+$x = \dfrac{8}{5}$ hoặc $x = \dfrac{2}{5}$.
+=? nghiem((x-1)**2-R(9,25), [R(8,5),R(2,5)])
+! $(x^m)^n = x^{mn}$ (nhân số mũ) khác với $x^m \cdot x^n = x^{m+n}$ (cộng số mũ).
+! $\left(\dfrac{-1}{2}\right)^2 = \dfrac{1}{4}$ nhưng $-\left(\dfrac{1}{2}\right)^2 = -\dfrac{1}{4}$.
+% So sánh hai luỹ thừa lớn: đưa về cùng số mũ. $2^{30} = 8^{10}$ và $3^{20} = 9^{10}$ nên $2^{30} < 3^{20}$.
+@ 4 | Thứ tự thực hiện các phép tính. Quy tắc chuyển vế
+- Thứ tự thực hiện phép tính với số hữu tỉ giống như với số nguyên: ngoặc, luỹ thừa, nhân chia, cộng trừ.
+- **Đẳng thức** có dạng $A = B$; $A$ là vế trái, $B$ là vế phải. Có thể cộng (trừ) hai vế với cùng một số.
+* Quy tắc chuyển vế :: Khi chuyển một số hạng từ vế này sang vế kia phải **đổi dấu** số hạng đó: $a + b = c \Rightarrow a = c - b$
+& Tính giá trị biểu thức nhiều phép tính
+: Tính $\left(\dfrac{1}{2} - \dfrac{2}{3}\right)^2 : \dfrac{5}{12} + 0{,}6$.
+= $\dfrac{1}{2} - \dfrac{2}{3} = \dfrac{-1}{6}$, bình phương được $\dfrac{1}{36}$.
+$\dfrac{1}{36} : \dfrac{5}{12} = \dfrac{1}{36} \cdot \dfrac{12}{5} = \dfrac{1}{15}$.
+$\dfrac{1}{15} + \dfrac{3}{5} = \dfrac{1}{15} + \dfrac{9}{15} = \dfrac{2}{3}$.
+=? eq((R(1,2)-R(2,3))**2/R(5,12)+R(3,5),R(2,3))
+& Tìm $x$ bằng quy tắc chuyển vế
+> Chuyển các số hạng không chứa $x$ sang một vế, đổi dấu.
+> Chia cho hệ số của $x$.
+: Tìm $x$, biết $\dfrac{3}{4} - 2x = \dfrac{-5}{6}$.
+= $-2x = \dfrac{-5}{6} - \dfrac{3}{4} = \dfrac{-10}{12} - \dfrac{9}{12} = \dfrac{-19}{12}$
+$x = \dfrac{-19}{12} : (-2) = \dfrac{19}{24}$.
+=? nghiem(R(3,4)-2*x+R(5,6),[R(19,24)])
+! Chuyển vế thì đổi dấu số hạng, nhưng **chia** cho hệ số thì không đổi dấu hệ số: $-2x = 6 \Rightarrow x = 6 : (-2) = -3$.
+@@ Số thực
+@ 5 | Làm quen với số thập phân vô hạn tuần hoàn
+- Mọi số hữu tỉ đều viết được dưới dạng **số thập phân hữu hạn** hoặc **vô hạn tuần hoàn**.
+- Phân số tối giản (mẫu dương) có mẫu **chỉ chứa ước nguyên tố 2 và 5** thì viết được thành số thập phân hữu hạn; mẫu có ước nguyên tố khác 2 và 5 thì viết được thành số thập phân vô hạn tuần hoàn.
+- Cụm chữ số lặp lại gọi là **chu kì**, viết trong ngoặc: $\dfrac{1}{3} = 0{,}333\ldots = 0{,}(3)$; $\dfrac{7}{30} = 0{,}2333\ldots = 0{,}2(3)$.
+- Làm tròn với **độ chính xác** cho trước: độ chính xác bằng nửa đơn vị của hàng làm tròn. Ví dụ độ chính xác 0,05 thì làm tròn đến hàng phần mười.
+& Nhận biết dạng thập phân của một phân số
+> Rút gọn về tối giản.
+> Phân tích mẫu ra thừa số nguyên tố, xem có ước nguyên tố khác 2 và 5 không.
+: Phân số nào viết được dưới dạng số thập phân hữu hạn: $\dfrac{21}{60}$; $\dfrac{5}{12}$; $\dfrac{-9}{40}$?
+= $\dfrac{21}{60} = \dfrac{7}{20}$, $20 = 2^2 \cdot 5$ nên hữu hạn: $0{,}35$.
+$12 = 2^2 \cdot 3$ có ước nguyên tố 3 nên $\dfrac{5}{12} = 0{,}41(6)$ vô hạn tuần hoàn.
+$40 = 2^3 \cdot 5$ nên $\dfrac{-9}{40} = -0{,}225$ hữu hạn.
+=? near(21/60,0.35,1e-9) and near(9/40,0.225,1e-9) and near(5/12,0.4166666,1e-6)
+& Làm tròn với độ chính xác cho trước
+> Độ chính xác 50 ứng với hàng trăm; 5 với hàng chục; 0,5 với hàng đơn vị; 0,05 với hàng phần mười; 0,005 với hàng phần trăm.
+: Làm tròn $2{,}(36)$ với độ chính xác 0,005.
+= Độ chính xác 0,005 nên làm tròn đến hàng phần trăm.
+$2{,}(36) = 2{,}363636\ldots$, chữ số bên phải hàng phần trăm là $3 < 5$ nên $2{,}(36) \approx 2{,}36$.
+! Phải **rút gọn trước** khi xét mẫu: $\dfrac{21}{60}$ có mẫu chứa 3 nhưng sau khi rút gọn thì không.
+% Đổi nhanh: $0{,}(a) = \dfrac{a}{9}$; $0{,}(ab) = \dfrac{\overline{ab}}{99}$. Ví dụ $0{,}(36) = \dfrac{36}{99} = \dfrac{4}{11}$.
+@ 6 | Số vô tỉ. Căn bậc hai số học
+- **Số vô tỉ** là số viết được dưới dạng số thập phân **vô hạn không tuần hoàn**. Ví dụ $\sqrt{2}$, $\sqrt{3}$, $\pi$.
+- **Căn bậc hai số học** của số $a$ không âm, kí hiệu $\sqrt{a}$, là số $x$ **không âm** sao cho $x^2 = a$.
+- Nếu số tự nhiên $a$ là số chính phương thì $\sqrt{a}$ là số tự nhiên; nếu không thì $\sqrt{a}$ là số vô tỉ.
+* Căn bậc hai số học ($a \ge 0$) :: $\left(\sqrt{a}\right)^2 = a$; $\ \sqrt{a^2} = a$
+& Tính căn bậc hai số học
+> Tìm số không âm có bình phương bằng số dưới dấu căn.
+> Dưới dấu căn có phép tính thì tính xong rồi mới khai căn.
+: Tính: a) $\sqrt{0{,}81}$; b) $\sqrt{\dfrac{49}{16}}$; c) $\sqrt{3^2 + 4^2}$.
+= a) $\sqrt{0{,}81} = 0{,}9$ vì $0{,}9 \ge 0$ và $0{,}9^2 = 0{,}81$.
+b) $\sqrt{\dfrac{49}{16}} = \dfrac{7}{4}$.
+c) $\sqrt{3^2 + 4^2} = \sqrt{25} = 5$.
+=? near(0.9**2,0.81,1e-9) and eq(sqrt(R(49,16)),R(7,4)) and sqrt(25) == 5
+& Bài toán thực tế: cạnh hình vuông
+> Diện tích $S$ thì cạnh hình vuông là $\sqrt{S}$, bấm máy rồi làm tròn theo yêu cầu.
+: Người ta dùng 200 viên gạch vuông cạnh 40 cm lát vừa hết một sân hình vuông. Tính cạnh của sân (làm tròn đến hàng phần mười mét).
+= Diện tích một viên: $0{,}4 \cdot 0{,}4 = 0{,}16$ (m²). Diện tích sân: $200 \cdot 0{,}16 = 32$ (m²).
+Cạnh sân: $\sqrt{32} \approx 5{,}7$ (m).
+=? near(sqrt(32),5.7,0.05)
+! $\sqrt{25} = 5$, **không** viết $\sqrt{25} = \pm 5$.
+! $\sqrt{9 + 16} = \sqrt{25} = 5$, không bằng $\sqrt{9} + \sqrt{16} = 7$.
+% Bình phương nên thuộc: $11^2 = 121$; $12^2 = 144$; $13^2 = 169$; $14^2 = 196$; $15^2 = 225$; $16^2 = 256$; $20^2 = 400$; $25^2 = 625$.
+@ 7 | Tập hợp các số thực
+- Số hữu tỉ và số vô tỉ gọi chung là **số thực**, tập hợp kí hiệu $\mathbb{R}$. Ta có $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$.
+- Mỗi số thực ứng với một điểm trên trục số và ngược lại.
+- **Giá trị tuyệt đối** của số thực $a$, kí hiệu $|a|$, là khoảng cách từ điểm $a$ đến gốc $O$ trên trục số.
+* Giá trị tuyệt đối :: $|a| = a$ nếu $a \ge 0$; $\ |a| = -a$ nếu $a < 0$
+[ gia_tri_tuyet_doi | |−3| = |3| = 3: hai số đối nhau cách đều gốc O
+& Tính giá trị biểu thức có dấu giá trị tuyệt đối
+> Tính biểu thức trong dấu $|\ |$ trước, xét dấu rồi bỏ dấu giá trị tuyệt đối.
+: Tính $|-2{,}5| + \left|\dfrac{1}{2} - 3\right| - |4|$.
+= $|-2{,}5| = 2{,}5$; $\left|\dfrac{1}{2} - 3\right| = |-2{,}5| = 2{,}5$; $|4| = 4$.
+Kết quả: $2{,}5 + 2{,}5 - 4 = 1$.
+=? near(2.5+2.5-4,1,1e-9)
+& Tìm $x$ trong dấu giá trị tuyệt đối
+> $|A| = m$ với $m > 0$: $A = m$ hoặc $A = -m$. Với $m = 0$: $A = 0$. Với $m < 0$: không có $x$.
+: Tìm $x$, biết $|x - 2| + 1 = 6$.
+= $|x - 2| = 5$ nên $x - 2 = 5$ hoặc $x - 2 = -5$.
+$x = 7$ hoặc $x = -3$.
+=? nghiem(Abs(x-2)-5,[7,-3])
+! $|x| = -3$ không có giá trị nào của $x$, vì giá trị tuyệt đối luôn không âm.
+! Quên trường hợp âm: $|x| = 5$ có **hai** giá trị $x = 5$ và $x = -5$.
+@@ Góc và đường thẳng song song
+@ 8 | Góc ở vị trí đặc biệt. Tia phân giác của một góc
+- **Hai góc kề bù**: có một cạnh chung, hai cạnh còn lại là hai tia đối nhau. Tổng số đo bằng $180^\circ$.
+- **Hai góc đối đỉnh**: mỗi cạnh của góc này là tia đối của một cạnh của góc kia. Hai góc đối đỉnh thì **bằng nhau**.
+- **Tia phân giác** của một góc là tia nằm giữa hai cạnh của góc và tạo với hai cạnh hai góc bằng nhau.
+- Hai đường thẳng **vuông góc** khi cắt nhau và trong các góc tạo thành có một góc vuông.
+* Kề bù, đối đỉnh :: $\widehat{xOz} + \widehat{zOy} = 180^\circ$ (kề bù); $\ \widehat{O_1} = \widehat{O_3}$ (đối đỉnh)
+* $Oz$ là tia phân giác của $\widehat{xOy}$ :: $\widehat{xOz} = \widehat{zOy} = \dfrac{1}{2}\widehat{xOy}$
+[ doi_dinh | Góc 1 và góc 3 đối đỉnh; góc 1 và góc 2 kề bù
+& Tính góc khi hai đường thẳng cắt nhau
+> Góc đối đỉnh thì bằng nhau; góc kề bù thì lấy $180^\circ$ trừ đi.
+: Hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$, $\widehat{xOy} = 50^\circ$. a) Tính ba góc còn lại. b) $Ot$ là tia phân giác của $\widehat{xOy'}$, tính $\widehat{tOx'}$.
+= a) $\widehat{x'Oy'} = \widehat{xOy} = 50^\circ$ (hai góc đối đỉnh).
+$\widehat{xOy'} = 180^\circ - 50^\circ = 130^\circ$ (kề bù với $\widehat{xOy}$). $\widehat{x'Oy} = \widehat{xOy'} = 130^\circ$ (đối đỉnh).
+b) $\widehat{xOt} = 130^\circ : 2 = 65^\circ$. Góc $tOx'$ kề bù với góc $xOt$ nên $\widehat{tOx'} = 180^\circ - 65^\circ = 115^\circ$.
+=? 180-130/2 == 115
+! Hai góc bằng nhau và chung đỉnh chưa chắc đối đỉnh; phải là các cặp **tia đối nhau**.
+% Hai tia phân giác của hai góc **kề bù** thì vuông góc với nhau (vì $180^\circ : 2 = 90^\circ$).
+@ 9 | Hai đường thẳng song song và dấu hiệu nhận biết
+- Đường thẳng $c$ cắt hai đường thẳng $a$ và $b$ tạo thành các cặp góc **so le trong**, **đồng vị**, **trong cùng phía**.
+- Nếu có một cặp góc so le trong bằng nhau thì hai góc so le trong còn lại bằng nhau, hai góc đồng vị bằng nhau.
+* Dấu hiệu nhận biết :: Có một cặp góc **so le trong bằng nhau** (hoặc một cặp góc **đồng vị bằng nhau**) thì $a \parallel b$
+* Cùng vuông góc :: Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau
+[ song_song | Góc A₁ và góc B₁ đồng vị; góc A₃ và góc B₁ so le trong
+& Chứng tỏ hai đường thẳng song song
+> Tìm đường thẳng cắt cả hai đường.
+> Chỉ ra một cặp góc so le trong hoặc đồng vị bằng nhau (có thể phải dùng kề bù, đối đỉnh trước).
+> Nêu rõ tên cặp góc rồi kết luận.
+: Đường thẳng $c$ cắt $a$ tại $A$, cắt $b$ tại $B$. Biết một cặp góc trong cùng phía là $\widehat{A_4} = 65^\circ$ và $\widehat{B_1} = 115^\circ$. Chứng tỏ $a \parallel b$.
+= Góc kề bù với $\widehat{A_4}$ ở phía trong là $\widehat{A_3} = 180^\circ - 65^\circ = 115^\circ$.
+Do đó $\widehat{A_3} = \widehat{B_1}$ ($= 115^\circ$). Mà hai góc này ở vị trí so le trong nên $a \parallel b$.
+^ parallel
+! Phải ghi "hai góc này ở vị trí so le trong (đồng vị)", nếu chỉ ghi "bằng nhau nên song song" là thiếu lí do.
+@ 10 | Tiên đề Euclid. Tính chất của hai đường thẳng song song
+- **Tiên đề Euclid**: qua một điểm ở ngoài một đường thẳng chỉ có **một** đường thẳng song song với đường thẳng đó.
+- Một đường thẳng cắt hai đường thẳng **song song** thì: hai góc so le trong bằng nhau; hai góc đồng vị bằng nhau; hai góc trong cùng phía bù nhau.
+- Đường thẳng vuông góc với một trong hai đường thẳng song song thì vuông góc với đường thẳng kia. Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.
+* Khi $a \parallel b$ :: $\widehat{A_3} = \widehat{B_1}$ (so le trong); $\ \widehat{A_1} = \widehat{B_1}$ (đồng vị); hai góc trong cùng phía có tổng $180^\circ$
+& Tính số đo góc nhờ hai đường thẳng song song
+> Xác định cặp góc so le trong, đồng vị hay trong cùng phía.
+> Hình gấp khúc giữa hai đường song song: kẻ thêm đường thẳng qua đỉnh góc, song song với hai đường đã cho.
+: Cho $Ax \parallel By$, điểm $M$ nằm giữa hai đường, $\widehat{xAM} = 40^\circ$, $\widehat{MBy} = 35^\circ$ ($Ax$, $By$ cùng phía đối với $AB$). Tính $\widehat{AMB}$.
+= Kẻ tia $Mz \parallel Ax$ ($Mz$ nằm trong góc $AMB$, ngược hướng với $Ax$). Vì $Ax \parallel By$ nên $Mz \parallel By$.
+$\widehat{AMz} = \widehat{xAM} = 40^\circ$ (so le trong); $\widehat{zMB} = \widehat{MBy} = 35^\circ$ (so le trong).
+Vậy $\widehat{AMB} = 40^\circ + 35^\circ = 75^\circ$.
+=? 40+35 == 75
+[ gap_khuc | Kẻ Mz song song với Ax và By để tách góc AMB thành hai góc so le trong
+^ parallel
+! **Dấu hiệu** (bài 9): từ góc bằng nhau suy ra song song. **Tính chất** (bài 10): từ song song suy ra góc bằng nhau. Viết đúng chiều.
+@ 11 | Định lí và chứng minh định lí
+- **Định lí** là một khẳng định được suy ra từ những khẳng định đúng đã biết. Định lí thường phát biểu "Nếu … thì …".
+- Phần giữa "nếu" và "thì" là **giả thiết (GT)**; phần sau "thì" là **kết luận (KL)**.
+- **Chứng minh** định lí là dùng lập luận để từ giả thiết và các khẳng định đúng đã biết suy ra kết luận.
+& Viết giả thiết, kết luận và chứng minh
+> Vẽ hình, đặt tên, ghi GT và KL bằng kí hiệu.
+> Đi từ GT, mỗi bước kèm lí do trong ngoặc, đến khi được KL.
+: Chứng minh định lí: "Hai góc đối đỉnh thì bằng nhau".
+= GT: $\widehat{O_1}$ và $\widehat{O_3}$ đối đỉnh. KL: $\widehat{O_1} = \widehat{O_3}$.
+$\widehat{O_1} + \widehat{O_2} = 180^\circ$ (hai góc kề bù). (1)
+$\widehat{O_3} + \widehat{O_2} = 180^\circ$ (hai góc kề bù). (2)
+Từ (1) và (2): $\widehat{O_1} + \widehat{O_2} = \widehat{O_3} + \widehat{O_2}$, suy ra $\widehat{O_1} = \widehat{O_3}$.
+! Không được dùng điều cần chứng minh làm lí do, cũng không được chứng minh bằng cách đo hình.
+@@ Tam giác bằng nhau
+@ 12 | Tổng các góc trong một tam giác
+- Tổng ba góc trong một tam giác bằng $180^\circ$.
+- Tam giác vuông: hai góc nhọn **phụ nhau** (tổng bằng $90^\circ$).
+- **Góc ngoài** của tam giác là góc kề bù với một góc của tam giác, và bằng **tổng hai góc trong không kề** với nó.
+* Tổng ba góc :: $\widehat{A} + \widehat{B} + \widehat{C} = 180^\circ$
+* Góc ngoài tại $C$ :: $\widehat{ACx} = \widehat{A} + \widehat{B}$
+[ tong_ba_goc | Góc ngoài tại C bằng tổng hai góc A và B
+& Tính góc của tam giác
+> Biết hai góc: lấy $180^\circ$ trừ tổng hai góc đó.
+> Các góc cho theo tỉ lệ: đặt ẩn hoặc dùng dãy tỉ số bằng nhau.
+: Tam giác $ABC$ có $\widehat{A} = 70^\circ$, $\widehat{B} = 2\,\widehat{C}$. Tính $\widehat{B}$, $\widehat{C}$ và góc ngoài tại đỉnh $A$.
+= $\widehat{B} + \widehat{C} = 180^\circ - 70^\circ = 110^\circ$, mà $\widehat{B} = 2\widehat{C}$ nên $3\widehat{C} = 110^\circ$.
+$\widehat{C} = \dfrac{110^\circ}{3} \approx 36{,}7^\circ$; $\widehat{B} = \dfrac{220^\circ}{3} \approx 73{,}3^\circ$.
+Góc ngoài tại $A$ bằng $\widehat{B} + \widehat{C} = 110^\circ$.
+=? near(110/3,36.7,0.05) and near(220/3,73.3,0.05)
+^ corners
+! Tam giác có nhiều nhất một góc tù hoặc một góc vuông.
+@ 13 | Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác
+- $\Delta ABC = \Delta A'B'C'$ khi các cạnh tương ứng bằng nhau và các góc tương ứng bằng nhau.
+- Viết **đúng thứ tự đỉnh tương ứng**: đỉnh thứ nhất ứng với đỉnh thứ nhất, …
+- Trường hợp **cạnh, cạnh, cạnh (c.c.c)**: ba cạnh của tam giác này bằng ba cạnh của tam giác kia.
+* c.c.c :: $AB = A'B'$, $AC = A'C'$, $BC = B'C'$ $\Rightarrow$ $\Delta ABC = \Delta A'B'C'$
+& Từ hai tam giác bằng nhau suy ra cạnh, góc
+> Dựa vào thứ tự đỉnh để ghép cạnh, góc tương ứng.
+: Cho $\Delta ABC = \Delta DEF$, $\widehat{A} = 60^\circ$, $\widehat{E} = 80^\circ$, $BC = 5$ cm. Tính $\widehat{D}$, $\widehat{B}$, $\widehat{F}$, $EF$.
+= $\widehat{D} = \widehat{A} = 60^\circ$; $\widehat{B} = \widehat{E} = 80^\circ$; $\widehat{F} = 180^\circ - 60^\circ - 80^\circ = 40^\circ$; $EF = BC = 5$ cm.
+=? 180-60-80 == 40
+& Chứng minh hai tam giác bằng nhau (c.c.c)
+> Nêu tên hai tam giác, liệt kê ba cặp cạnh bằng nhau kèm lí do (giả thiết, cạnh chung), kết luận.
+: Cho tam giác $ABC$ có $AB = AC$, $M$ là trung điểm của $BC$. Chứng minh $AM \perp BC$.
+= Xét $\Delta ABM$ và $\Delta ACM$ có:
+$AB = AC$ (giả thiết); $BM = CM$ ($M$ là trung điểm của $BC$); $AM$ là cạnh chung.
+Do đó $\Delta ABM = \Delta ACM$ (c.c.c), suy ra $\widehat{AMB} = \widehat{AMC}$ (hai góc tương ứng).
+Mà $\widehat{AMB} + \widehat{AMC} = 180^\circ$ (kề bù) nên $\widehat{AMB} = 90^\circ$, tức là $AM \perp BC$.
+! Viết $\Delta ABC = \Delta DEF$ mà đỉnh không tương ứng (ví dụ $\Delta ABC = \Delta EDF$) là sai, dù hai tam giác đúng là bằng nhau.
+@ 14 | Trường hợp bằng nhau thứ hai và thứ ba của tam giác
+- **Cạnh, góc, cạnh (c.g.c)**: hai cạnh và góc **xen giữa** của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia.
+- **Góc, cạnh, góc (g.c.g)**: một cạnh và hai góc **kề** cạnh đó của tam giác này bằng một cạnh và hai góc kề của tam giác kia.
+* c.g.c :: $AB = A'B'$, $\widehat{B} = \widehat{B'}$, $BC = B'C'$ $\Rightarrow$ $\Delta ABC = \Delta A'B'C'$
+* g.c.g :: $\widehat{B} = \widehat{B'}$, $BC = B'C'$, $\widehat{C} = \widehat{C'}$ $\Rightarrow$ $\Delta ABC = \Delta A'B'C'$
+[ ba_truong_hop | Ba trường hợp bằng nhau: c.c.c, c.g.c, g.c.g
+& Chứng minh hai đoạn thẳng, hai góc bằng nhau
+> Tìm hai tam giác chứa hai đoạn thẳng (hai góc) đó.
+> Chứng minh hai tam giác bằng nhau, rồi suy ra cạnh (góc) tương ứng.
+: Hai đoạn thẳng $AC$ và $BD$ cắt nhau tại trung điểm $O$ của mỗi đoạn. Chứng minh $AB = CD$ và $AB \parallel CD$.
+= Xét $\Delta OAB$ và $\Delta OCD$ có:
+$OA = OC$, $OB = OD$ ($O$ là trung điểm của $AC$ và $BD$); $\widehat{AOB} = \widehat{COD}$ (đối đỉnh).
+Do đó $\Delta OAB = \Delta OCD$ (c.g.c), suy ra $AB = CD$ và $\widehat{OAB} = \widehat{OCD}$.
+Hai góc này ở vị trí so le trong nên $AB \parallel CD$.
+! Trong c.g.c, góc bằng nhau phải **xen giữa** hai cạnh. "Cạnh, cạnh, góc" không phải là trường hợp bằng nhau.
+% Khi bí, viết ngược từ kết luận: muốn $AB = CD$ thì cần hai tam giác nào bằng nhau, đã có những yếu tố nào, còn thiếu yếu tố nào.
+@ 15 | Các trường hợp bằng nhau của tam giác vuông
+- **Hai cạnh góc vuông** bằng nhau (suy từ c.g.c).
+- **Cạnh góc vuông và góc nhọn kề** cạnh ấy bằng nhau (suy từ g.c.g).
+- **Cạnh huyền và một góc nhọn** bằng nhau.
+- **Cạnh huyền và một cạnh góc vuông** bằng nhau.
+[ tam_giac_vuong_bn | Trường hợp cạnh huyền, góc nhọn và trường hợp cạnh huyền, cạnh góc vuông
+& Chứng minh hai tam giác vuông bằng nhau
+> Ghi rõ hai góc vuông trước: "Xét $\Delta ABC$ vuông tại $A$ và $\Delta A'B'C'$ vuông tại $A'$".
+> Chỉ cần thêm **hai** yếu tố (trong đó có ít nhất một cạnh).
+: Cho góc $xOy$ có tia phân giác $Ot$, điểm $M$ trên $Ot$. Kẻ $MA \perp Ox$, $MB \perp Oy$. Chứng minh $MA = MB$.
+= Xét $\Delta OAM$ vuông tại $A$ và $\Delta OBM$ vuông tại $B$ có:
+$OM$ là cạnh huyền chung; $\widehat{AOM} = \widehat{BOM}$ ($Ot$ là tia phân giác).
+Do đó $\Delta OAM = \Delta OBM$ (cạnh huyền, góc nhọn), suy ra $MA = MB$.
+! "Cạnh huyền, cạnh góc vuông" chỉ dùng cho tam giác **vuông**.
+@ 16 | Tam giác cân. Đường trung trực của đoạn thẳng
+- **Tam giác cân** có hai cạnh bằng nhau; hai góc ở đáy bằng nhau. Ngược lại, tam giác có hai góc bằng nhau thì cân.
+- **Tam giác đều** có ba cạnh bằng nhau, mỗi góc bằng $60^\circ$. Tam giác cân có một góc $60^\circ$ là tam giác đều.
+- **Đường trung trực** của đoạn thẳng là đường thẳng vuông góc với đoạn thẳng tại trung điểm của nó.
+- Điểm nằm trên đường trung trực của $AB$ thì cách đều $A$ và $B$; ngược lại, điểm cách đều $A$ và $B$ thì nằm trên đường trung trực của $AB$.
+* Tam giác $ABC$ cân tại $A$ :: $AB = AC$; $\ \widehat{B} = \widehat{C} = \dfrac{180^\circ - \widehat{A}}{2}$; $\ \widehat{A} = 180^\circ - 2\widehat{B}$
+[ tam_giac_can | Tam giác ABC cân tại A; đường trung trực của BC đi qua A
+& Tính góc của tam giác cân
+: Tam giác cân có một góc bằng $40^\circ$. Tính các góc còn lại.
+= Trường hợp 1: góc ở đỉnh bằng $40^\circ$. Mỗi góc ở đáy bằng $\dfrac{180^\circ - 40^\circ}{2} = 70^\circ$.
+Trường hợp 2: góc ở đáy bằng $40^\circ$. Góc ở đáy kia bằng $40^\circ$, góc ở đỉnh bằng $180^\circ - 2 \cdot 40^\circ = 100^\circ$.
+=? (180-40)/2 == 70 and 180-80 == 100
+& Chứng minh tam giác cân, chứng minh đường trung trực
+> Tam giác cân: chỉ ra hai cạnh bằng nhau hoặc hai góc bằng nhau.
+> Đường trung trực của $BC$: chỉ ra **hai điểm** của đường thẳng đó đều cách đều $B$ và $C$.
+: Tam giác $ABC$ cân tại $A$, hai đường cao $BE$, $CF$. Chứng minh $AE = AF$.
+= Xét $\Delta ABE$ vuông tại $E$ và $\Delta ACF$ vuông tại $F$ có:
+$AB = AC$ ($\Delta ABC$ cân tại $A$); $\widehat{A}$ chung.
+Do đó $\Delta ABE = \Delta ACF$ (cạnh huyền, góc nhọn), suy ra $AE = AF$.
+! Đề chỉ nói "tam giác cân có một góc $40^\circ$" thì phải xét cả hai trường hợp. Nếu góc đã cho là góc tù thì nó chắc chắn là góc ở đỉnh.
+@@ Thu thập và biểu diễn dữ liệu
+@ 17 | Thu thập và phân loại dữ liệu
+- Dữ liệu là số gọi là **số liệu** (dữ liệu định lượng); dữ liệu không là số (dữ liệu định tính) chia thành **loại không thể sắp thứ tự** (màu sắc, tên) và **loại có thể sắp thứ tự** (mức độ: kém, trung bình, khá, tốt).
+- Để kết luận có giá trị, dữ liệu phải **đại diện** cho toàn bộ đối tượng đang quan tâm.
+& Phân loại dữ liệu và xét tính đại diện
+> Hỏi: dữ liệu có phải là số đo, số đếm không? Nếu không, có sắp thứ tự được không?
+> Tính đại diện: mọi nhóm đối tượng có cơ hội được chọn như nhau không?
+: Muốn biết thời gian tự học trung bình của học sinh toàn trường, bạn An chỉ hỏi các bạn trong đội tuyển học sinh giỏi. Dữ liệu thu được có đại diện không? Đề xuất cách khác.
+= Không đại diện, vì học sinh đội tuyển thường tự học nhiều hơn các bạn khác.
+Nên chọn ngẫu nhiên một số học sinh ở mọi lớp, mọi khối để hỏi.
+! Số áo cầu thủ, số nhà, số điện thoại viết bằng chữ số nhưng không phải là số đo để tính trung bình.
+@ 18 | Biểu đồ hình quạt tròn
+- **Biểu đồ hình quạt tròn** biểu diễn tỉ lệ của từng phần so với toàn thể; cả hình tròn ứng với $100\,\%$.
+- Hai hình quạt có cùng diện tích thì biểu diễn cùng một tỉ lệ. Nửa hình tròn là $50\,\%$, một phần tư hình tròn là $25\,\%$.
+* Góc ở tâm của hình quạt :: $\text{số đo góc} = \text{tỉ lệ phần trăm} \cdot 360^\circ$; $1\,\%$ ứng với $3{,}6^\circ$
+* Số lượng của từng phần :: $\text{số lượng} = \text{tổng} \cdot \text{tỉ lệ phần trăm}$
+[ bieu_do_quat | Tỉ lệ phương tiện đến trường của học sinh
+& Đọc và phân tích biểu đồ hình quạt tròn
+> Tìm tỉ lệ còn thiếu: lấy $100\,\%$ trừ các tỉ lệ đã biết.
+> Nhân tỉ lệ với tổng số để ra số lượng.
+: Biểu đồ cho biết 300 học sinh đến trường bằng: xe đạp 40 %, xe buýt 25 %, đi bộ 15 %, còn lại được đưa đón. Có bao nhiêu em được đưa đón? Hình quạt ứng với nhóm này có góc bao nhiêu độ?
+= Tỉ lệ được đưa đón: $100\,\% - 40\,\% - 25\,\% - 15\,\% = 20\,\%$.
+Số học sinh: $300 \cdot 20\,\% = 60$ (em).
+Góc ở tâm: $20\,\% \cdot 360^\circ = 72^\circ$.
+=? 300*R(20,100) == 60 and 360*R(20,100) == 72
+! Biểu đồ quạt cho tỉ lệ, không cho số lượng. So sánh hai biểu đồ quạt có tổng khác nhau phải đổi ra số lượng.
+@ 19 | Biểu đồ đoạn thẳng
+- **Biểu đồ đoạn thẳng** biểu diễn sự thay đổi của một đại lượng **theo thời gian**.
+- Đường đi lên là tăng, đi xuống là giảm, nằm ngang là không đổi; đoạn càng dốc thì thay đổi càng nhanh.
+[ bieu_do_doan_thang | Nhiệt độ trong một ngày
+& Đọc biểu đồ đoạn thẳng
+> Xem đơn vị trên hai trục.
+> Dóng từ mốc thời gian lên điểm, rồi sang trục dọc để đọc giá trị.
+: Nhiệt độ (°C) lúc 6 h, 9 h, 12 h, 15 h, 18 h là 22; 26; 31; 30; 27. Nhiệt độ tăng nhiều nhất trong khoảng nào? Từ 12 h đến 18 h giảm bao nhiêu phần trăm?
+= Từ 6 h đến 9 h tăng 4 °C; từ 9 h đến 12 h tăng 5 °C. Tăng nhiều nhất trong khoảng 9 h đến 12 h.
+Từ 12 h đến 18 h giảm $31 - 27 = 4$ (°C), tức là giảm $\dfrac{4}{31} \cdot 100\,\% \approx 12{,}9\,\%$.
+=? near(400/31,12.9,0.05)
+! Trục dọc có thể không bắt đầu từ 0; đường trông rất dốc nhưng thay đổi thật có thể nhỏ. Luôn đọc số.
