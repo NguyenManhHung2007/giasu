@@ -1,0 +1,341 @@
+@@ Phân số
+@ 23 | Mở rộng phân số. Phân số bằng nhau
+- Với $a, b \in \mathbb{Z}$, $b \ne 0$, ta gọi $\dfrac{a}{b}$ là một **phân số**; $a$ là tử số, $b$ là mẫu số. Mọi số nguyên $a$ đều viết được là $\dfrac{a}{1}$.
+- Hai phân số $\dfrac{a}{b}$ và $\dfrac{c}{d}$ **bằng nhau** nếu $a \cdot d = b \cdot c$.
+- **Phân số tối giản** là phân số mà tử và mẫu chỉ có ước chung là 1 và $-1$. Muốn rút gọn về tối giản, chia cả tử và mẫu cho ƯCLN của chúng (không tính dấu).
+* Quy tắc bằng nhau :: $\dfrac{a}{b} = \dfrac{c}{d}$ khi $a \cdot d = b \cdot c$
+* Tính chất cơ bản :: $\dfrac{a}{b} = \dfrac{a \cdot m}{b \cdot m}$ ($m \ne 0$); $\ \dfrac{a}{b} = \dfrac{a : n}{b : n}$ ($n$ là ước chung của $a$ và $b$)
+& Rút gọn phân số
+> Đưa dấu "$-$" ở mẫu (nếu có) lên tử.
+> Chia cả tử và mẫu cho ƯCLN, hoặc chia dần cho các ước chung nhỏ.
+: Rút gọn: a) $\dfrac{-24}{60}$; b) $\dfrac{45}{-75}$.
+= a) $\text{ƯCLN}(24, 60) = 12$ nên $\dfrac{-24}{60} = \dfrac{-24 : 12}{60 : 12} = \dfrac{-2}{5}$.
+b) $\dfrac{45}{-75} = \dfrac{-45}{75} = \dfrac{-45 : 15}{75 : 15} = \dfrac{-3}{5}$.
+=? eq(R(-24,60), R(-2,5)) and eq(R(-45,75), R(-3,5))
+& Tìm số chưa biết trong hai phân số bằng nhau
+> Viết tích chéo bằng nhau rồi tìm số chưa biết.
+: Tìm số nguyên $x$, biết $\dfrac{x}{6} = \dfrac{-10}{15}$.
+= $x \cdot 15 = 6 \cdot (-10)$
+$15x = -60$
+$x = -60 : 15 = -4$.
+=? nghiem(x/6+R(10,15), [-4])
+! Rút gọn chỉ được **chia** cả tử và mẫu cho cùng một số; không được gạch bớt số hạng: $\dfrac{10 + 5}{10} \ne 5$.
+% Viết phân số luôn để mẫu dương thì so sánh và cộng trừ sau này ít nhầm dấu.
+@ 24 | So sánh phân số. Hỗn số dương
+- Quy đồng mẫu nhiều phân số: viết các phân số có mẫu dương, tìm mẫu chung (thường là BCNN), tìm thừa số phụ rồi nhân cả tử và mẫu với thừa số phụ.
+- Cùng mẫu **dương**: phân số nào có tử lớn hơn thì lớn hơn. Khác mẫu: quy đồng rồi so sánh tử.
+- **Hỗn số dương** $q\,\dfrac{r}{b}$ bằng $q + \dfrac{r}{b}$, trong đó phần phân số nhỏ hơn 1.
+* Đổi hỗn số ra phân số :: $q\,\dfrac{r}{b} = \dfrac{q \cdot b + r}{b}$
+& So sánh hai phân số
+> Đưa về mẫu dương, rút gọn nếu được.
+> Nhìn nhanh: một phân số âm, một phân số dương thì so với 0; một phân số lớn hơn 1, một phân số nhỏ hơn 1 thì so với 1.
+> Nếu không thì quy đồng mẫu và so sánh tử.
+: So sánh: a) $\dfrac{-5}{12}$ và $\dfrac{-7}{18}$; b) $\dfrac{15}{14}$ và $\dfrac{29}{30}$.
+= a) $\text{BCNN}(12, 18) = 36$. $\dfrac{-5}{12} = \dfrac{-15}{36}$; $\dfrac{-7}{18} = \dfrac{-14}{36}$.
+Vì $-15 < -14$ nên $\dfrac{-5}{12} < \dfrac{-7}{18}$.
+b) $\dfrac{15}{14} > 1$ và $\dfrac{29}{30} < 1$ nên $\dfrac{15}{14} > \dfrac{29}{30}$.
+=? R(-5,12) < R(-7,18) and R(15,14) > R(29,30)
+& Đổi qua lại giữa phân số và hỗn số
+> Phân số ra hỗn số: chia tử cho mẫu, thương là phần nguyên, số dư là tử của phần phân số.
+: Viết $\dfrac{23}{5}$ thành hỗn số và $3\,\dfrac{2}{7}$ thành phân số.
+= $23 = 5 \cdot 4 + 3$ nên $\dfrac{23}{5} = 4\,\dfrac{3}{5}$.
+$3\,\dfrac{2}{7} = \dfrac{3 \cdot 7 + 2}{7} = \dfrac{23}{7}$.
+=? eq(4+R(3,5), R(23,5)) and eq(3+R(2,7), R(23,7))
+^ frac
+! Với hai phân số âm, so sánh tử vẫn phải theo số nguyên âm: $-15 < -14$.
+% Cùng tử dương thì mẫu **nhỏ hơn** cho phân số lớn hơn: $\dfrac{7}{9} > \dfrac{7}{11}$.
+@ 25 | Phép cộng và phép trừ phân số
+- Cộng hai phân số **cùng mẫu**: cộng tử, giữ nguyên mẫu. **Khác mẫu**: quy đồng rồi cộng.
+- Phép cộng phân số có tính chất giao hoán, kết hợp, cộng với 0.
+- **Số đối** của $\dfrac{a}{b}$ là $-\dfrac{a}{b}$. Trừ một phân số là cộng với số đối của nó. Quy tắc dấu ngoặc giống như với số nguyên.
+* Cùng mẫu :: $\dfrac{a}{m} + \dfrac{b}{m} = \dfrac{a + b}{m}$; $\ \dfrac{a}{m} - \dfrac{b}{m} = \dfrac{a - b}{m}$
+* Phép trừ :: $\dfrac{a}{b} - \dfrac{c}{d} = \dfrac{a}{b} + \left(-\dfrac{c}{d}\right)$
+& Cộng, trừ phân số khác mẫu
+> Rút gọn các phân số (nếu được) trước khi quy đồng.
+> Quy đồng, cộng trừ tử, rồi rút gọn kết quả.
+: Tính: a) $\dfrac{3}{8} + \dfrac{-5}{12}$; b) $\dfrac{-4}{15} - \dfrac{1}{6}$.
+= a) $\dfrac{3}{8} + \dfrac{-5}{12} = \dfrac{9}{24} + \dfrac{-10}{24} = \dfrac{-1}{24}$.
+b) $\dfrac{-4}{15} - \dfrac{1}{6} = \dfrac{-8}{30} - \dfrac{5}{30} = \dfrac{-13}{30}$.
+=? eq(R(3,8)-R(5,12), R(-1,24)) and eq(R(-4,15)-R(1,6), R(-13,30))
+& Tính hợp lí
+> Nhóm các phân số cùng mẫu, hoặc các phân số có tổng là số nguyên.
+: Tính hợp lí: $\dfrac{5}{13} + \dfrac{-7}{9} + \dfrac{8}{13} + \dfrac{-2}{9}$.
+= $\left(\dfrac{5}{13} + \dfrac{8}{13}\right) + \left(\dfrac{-7}{9} + \dfrac{-2}{9}\right) = 1 + (-1) = 0$.
+=? eq(R(5,13)-R(7,9)+R(8,13)-R(2,9), 0)
+! Không cộng mẫu với mẫu: $\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{5}{6}$, không phải $\dfrac{2}{5}$.
+% $\dfrac{1}{n(n+1)} = \dfrac{1}{n} - \dfrac{1}{n+1}$, dùng cho bài tính nhanh tổng $\dfrac{1}{1 \cdot 2} + \dfrac{1}{2 \cdot 3} + \ldots$
+@ 26 | Phép nhân và phép chia phân số
+- Nhân hai phân số: nhân tử với tử, mẫu với mẫu. Phép nhân có tính chất giao hoán, kết hợp, nhân với 1, phân phối.
+- Hai số **nghịch đảo** của nhau có tích bằng 1. Phân số $\dfrac{a}{b}$ ($a \ne 0$) có nghịch đảo là $\dfrac{b}{a}$.
+- Chia cho một phân số khác 0 là **nhân với nghịch đảo** của nó.
+* Phép nhân :: $\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{a \cdot c}{b \cdot d}$
+* Phép chia :: $\dfrac{a}{b} : \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c}$ ($c \ne 0$)
+& Nhân, chia phân số
+> Xác định dấu của kết quả trước.
+> Rút gọn chéo tử với mẫu trước khi nhân cho số nhỏ.
+: Tính: a) $\dfrac{-9}{14} \cdot \dfrac{7}{12}$; b) $\dfrac{-5}{6} : \dfrac{-10}{9}$.
+= a) $\dfrac{-9}{14} \cdot \dfrac{7}{12} = \dfrac{-9 \cdot 7}{14 \cdot 12} = \dfrac{-3}{8}$.
+b) $\dfrac{-5}{6} : \dfrac{-10}{9} = \dfrac{-5}{6} \cdot \dfrac{9}{-10} = \dfrac{45}{60} = \dfrac{3}{4}$.
+=? eq(R(-9,14)*R(7,12), R(-3,8)) and eq(R(-5,6)/R(-10,9), R(3,4))
+& Tìm $x$ với phân số
+> Chuyển phép cộng trừ trước, rồi đến phép nhân chia (ngược với thứ tự tính).
+: Tìm $x$, biết $\dfrac{2}{3} x - \dfrac{1}{4} = \dfrac{5}{12}$.
+= $\dfrac{2}{3} x = \dfrac{5}{12} + \dfrac{1}{4} = \dfrac{5}{12} + \dfrac{3}{12} = \dfrac{2}{3}$
+$x = \dfrac{2}{3} : \dfrac{2}{3} = 1$.
+=? nghiem(R(2,3)*x-R(1,4)-R(5,12), [1])
+! Khi chia, chỉ **đảo phân số đứng sau** dấu chia.
+% Thừa số chung giúp tính nhanh: $\dfrac{5}{7} \cdot \dfrac{3}{11} + \dfrac{5}{7} \cdot \dfrac{8}{11} = \dfrac{5}{7} \cdot 1 = \dfrac{5}{7}$.
+@ 27 | Hai bài toán về phân số
+- **Tìm giá trị phân số của một số cho trước**: biết cả, tìm phần thì **nhân**.
+- **Tìm một số biết giá trị phân số của nó**: biết phần, tìm cả thì **chia**.
+* Tìm $\dfrac{m}{n}$ của số $a$ :: $a \cdot \dfrac{m}{n}$
+* Tìm số $a$ khi biết $\dfrac{m}{n}$ của $a$ bằng $b$ :: $a = b : \dfrac{m}{n}$
+& Phân biệt hai bài toán
+> Tìm xem phân số đó là phân số **của** đại lượng nào.
+> Đại lượng đó đã biết thì nhân; chưa biết thì chia.
+: a) Lớp có 40 học sinh, $\dfrac{3}{5}$ số học sinh là nữ. Tính số học sinh nữ. b) $\dfrac{3}{4}$ số tiền của Lan là 60 nghìn đồng. Lan có bao nhiêu tiền?
+= a) Đã biết cả lớp là 40 em nên nhân: $40 \cdot \dfrac{3}{5} = 24$ (học sinh nữ).
+b) Chưa biết số tiền của Lan nên chia: $60 : \dfrac{3}{4} = 60 \cdot \dfrac{4}{3} = 80$ (nghìn đồng).
+=? eq(40*R(3,5),24) and eq(60/R(3,4),80)
+& Bài toán nhiều bước, có phần còn lại
+> Coi cả là 1 (đơn vị), tính phần còn lại bằng phép trừ.
+> Đọc kĩ phân số thứ hai là của **cả** hay của **phần còn lại**.
+: Một quyển sách có 240 trang. Ngày đầu An đọc $\dfrac{1}{4}$ số trang, ngày thứ hai đọc $\dfrac{4}{9}$ số trang **còn lại**. Hỏi sau hai ngày còn bao nhiêu trang chưa đọc?
+= Ngày đầu đọc: $240 \cdot \dfrac{1}{4} = 60$ (trang), còn lại $240 - 60 = 180$ (trang).
+Ngày thứ hai đọc: $180 \cdot \dfrac{4}{9} = 80$ (trang).
+Còn chưa đọc: $180 - 80 = 100$ (trang).
+=? 240*R(3,4)*R(5,9) == 100
+! "$\dfrac{4}{9}$ số trang còn lại" khác với "$\dfrac{4}{9}$ số trang của quyển sách".
+% Tự hỏi "phân số này **của** cái gì?" trước khi chọn nhân hay chia. Tìm phần thì kết quả nhỏ hơn cả (với phân số nhỏ hơn 1), tìm cả thì kết quả lớn hơn phần: dùng để kiểm tra lại.
+@@ Số thập phân
+@ 28 | Số thập phân
+- Phân số có mẫu là luỹ thừa của 10 gọi là **phân số thập phân**, viết được dưới dạng **số thập phân**: $\dfrac{-37}{100} = -0{,}37$.
+- Số thập phân gồm **phần số nguyên** (bên trái dấu phẩy) và **phần thập phân** (bên phải dấu phẩy).
+- So sánh số thập phân: số âm nhỏ hơn 0 và nhỏ hơn số dương. Với hai số thập phân âm, số nào có số đối lớn hơn thì nhỏ hơn.
+& Đổi giữa phân số và số thập phân
+> Số chữ số ở phần thập phân bằng số chữ số 0 ở mẫu.
+> Phân số chưa có mẫu 10, 100, … thì nhân cả tử và mẫu cho phù hợp.
+: Viết dưới dạng số thập phân: $\dfrac{-31}{1\,000}$; $\dfrac{7}{25}$. Viết $-2{,}15$ thành phân số thập phân.
+= $\dfrac{-31}{1\,000} = -0{,}031$.
+$\dfrac{7}{25} = \dfrac{28}{100} = 0{,}28$.
+$-2{,}15 = \dfrac{-215}{100}$.
+=? near(7/25, 0.28, 1e-9)
+& So sánh, sắp xếp số thập phân
+> So phần số nguyên trước, rồi so lần lượt hàng phần mười, phần trăm, …
+: Sắp xếp theo thứ tự tăng dần: $-3{,}2$; $0{,}54$; $-3{,}19$; $0{,}6$.
+= Hai số âm: $3{,}2 > 3{,}19$ nên $-3{,}2 < -3{,}19$.
+Hai số dương: $0{,}54 < 0{,}6$ (hàng phần mười $5 < 6$).
+Vậy $-3{,}2 < -3{,}19 < 0{,}54 < 0{,}6$.
+=? sorted([-3.2,0.54,-3.19,0.6]) == [-3.2,-3.19,0.54,0.6]
+! $0{,}54 < 0{,}6$ dù 54 lớn hơn 6: phải so từng hàng, có thể viết thêm số 0 thành $0{,}54$ và $0{,}60$.
+@ 29 | Tính toán với số thập phân
+- Cộng, trừ, nhân, chia số thập phân (có cả số âm) áp dụng quy tắc dấu như với số nguyên.
+- Các tính chất giao hoán, kết hợp, phân phối, quy tắc dấu ngoặc đều dùng được với số thập phân.
+& Cộng, trừ, nhân, chia số thập phân
+> Đặt tính thẳng hàng dấu phẩy khi cộng, trừ.
+> Khi nhân: đếm tổng số chữ số phần thập phân của hai thừa số rồi tách ở tích bấy nhiêu chữ số.
+> Khi chia cho số thập phân: chuyển dấu phẩy ở cả số bị chia và số chia để số chia thành số tự nhiên.
+: Tính: a) $-12{,}5 + 3{,}75$; b) $(-2{,}4) \cdot 1{,}5$; c) $(-7{,}8) : (-0{,}6)$.
+= a) $-12{,}5 + 3{,}75 = -(12{,}5 - 3{,}75) = -8{,}75$.
+b) $(-2{,}4) \cdot 1{,}5 = -(2{,}4 \cdot 1{,}5) = -3{,}6$.
+c) $(-7{,}8) : (-0{,}6) = 78 : 6 = 13$.
+=? near(-12.5+3.75,-8.75,1e-9) and near(-2.4*1.5,-3.6,1e-9) and near(7.8/0.6,13,1e-9)
+& Tính hợp lí
+: Tính hợp lí: $4{,}3 \cdot 7{,}8 + 4{,}3 \cdot 2{,}2 - 13$.
+= $4{,}3 \cdot 7{,}8 + 4{,}3 \cdot 2{,}2 - 13 = 4{,}3 \cdot (7{,}8 + 2{,}2) - 13 = 43 - 13 = 30$.
+=? near(4.3*7.8+4.3*2.2-13,30,1e-9)
+! Quên dịch dấu phẩy ở **cả hai** số khi chia: $7{,}8 : 0{,}6 = 78 : 6$, không phải $78 : 0{,}6$.
+% Nhân với $0{,}1$ là chia cho 10; nhân với $0{,}5$ là chia cho 2; nhân với $0{,}25$ là chia cho 4.
+@ 30 | Làm tròn và ước lượng
+- Muốn làm tròn số thập phân dương tới **hàng làm tròn**: nhìn **chữ số ngay bên phải** hàng đó. Nhỏ hơn 5 thì giữ nguyên chữ số hàng làm tròn, từ 5 trở lên thì tăng thêm 1.
+- Sau đó thay các chữ số bên phải: ở phần thập phân thì **bỏ đi**, ở phần số nguyên thì **thay bằng 0**.
+- Muốn làm tròn số âm, ta làm tròn số đối của nó rồi đặt dấu "$-$" trước kết quả.
+& Làm tròn số
+> Gạch chân chữ số ở hàng làm tròn, nhìn chữ số bên phải nó.
+> Áp dụng quy tắc, dùng dấu $\approx$.
+: Làm tròn 3 745,684 đến: a) hàng phần mười; b) hàng đơn vị; c) hàng trăm.
+= a) Chữ số bên phải hàng phần mười là $8 \ge 5$ nên $3\,745{,}684 \approx 3\,745{,}7$.
+b) Chữ số bên phải hàng đơn vị là $6 \ge 5$ nên $3\,745{,}684 \approx 3\,746$.
+c) Chữ số bên phải hàng trăm là $4 < 5$ nên $3\,745{,}684 \approx 3\,700$.
+& Ước lượng để kiểm tra kết quả
+> Làm tròn các số trong phép tính tới số tròn chục, tròn trăm rồi tính nhẩm.
+: Bạn Nam tính $19{,}8 \cdot 5{,}1$ ra $1\,009{,}8$. Ước lượng xem kết quả có hợp lí không.
+= $19{,}8 \cdot 5{,}1 \approx 20 \cdot 5 = 100$. Kết quả $1\,009{,}8$ lớn gấp khoảng 10 lần nên sai (đặt nhầm dấu phẩy).
+Kết quả đúng là $100{,}98$.
+=? near(19.8*5.1,100.98,1e-9)
+! Chỉ nhìn **một** chữ số ngay bên phải hàng làm tròn, không làm tròn dồn từ cuối lên: $2{,}449$ làm tròn đến hàng phần mười là $2{,}4$, không phải $2{,}5$.
+@ 31 | Một số bài toán về tỉ số và tỉ số phần trăm
+- **Tỉ số** của hai số $a$ và $b$ ($b \ne 0$) là thương $a : b$, kí hiệu $\dfrac{a}{b}$. Hai đại lượng phải cùng loại, cùng đơn vị.
+- **Tỉ lệ xích** của bản đồ là tỉ số giữa khoảng cách trên bản đồ và khoảng cách thực tế (cùng đơn vị đo).
+* Tỉ số phần trăm của $a$ và $b$ :: $\dfrac{a}{b} \cdot 100\,\%$
+* Tìm $m\,\%$ của số $a$ :: $a \cdot \dfrac{m}{100}$
+* Tìm một số khi biết $m\,\%$ của nó bằng $b$ :: $b : \dfrac{m}{100}$
+& Tính tỉ số phần trăm, giảm giá, lãi suất
+> Xác định số nào là 100 % (giá gốc, tiền gửi ban đầu, tổng số).
+> Giảm $m\,\%$ thì còn lại $(100 - m)\,\%$; tăng $m\,\%$ thì thành $(100 + m)\,\%$.
+: Một chiếc áo giá 250 000 đồng được giảm 20 %. a) Tính số tiền phải trả. b) Cửa hàng khác bán chiếc áo sau khi giảm 20 % còn 180 000 đồng. Tính giá gốc ở cửa hàng đó.
+= a) Còn phải trả $100\,\% - 20\,\% = 80\,\%$ giá gốc: $250\,000 \cdot \dfrac{80}{100} = 200\,000$ (đồng).
+b) $180\,000$ đồng là $80\,\%$ giá gốc, nên giá gốc là $180\,000 : \dfrac{80}{100} = 225\,000$ (đồng).
+=? 250000*R(80,100) == 200000 and 180000/R(80,100) == 225000
+& Bài toán tỉ lệ xích
+> Đổi về cùng đơn vị. Khoảng cách thực $=$ khoảng cách trên bản đồ $:$ tỉ lệ xích.
+: Trên bản đồ tỉ lệ $1 : 500\,000$, hai thành phố cách nhau 8 cm. Tính khoảng cách thực tế.
+= Khoảng cách thực: $8 \cdot 500\,000 = 4\,000\,000$ (cm) $= 40$ (km).
+=? 8*500000/100000 == 40
+! Giảm 10 % rồi tăng 10 % **không** về giá cũ: $100 \to 90 \to 99$.
+% $1\ \text{km} = 100\,000\ \text{cm}$: đổi từ cm ra km thì bỏ 5 chữ số 0.
+@@ Những hình hình học cơ bản
+@ 32 | Điểm và đường thẳng
+- Đường thẳng kéo dài mãi về hai phía. Điểm $A$ **thuộc** đường thẳng $d$: $A \in d$; điểm $B$ không thuộc $d$: $B \notin d$.
+- Có **một và chỉ một** đường thẳng đi qua hai điểm phân biệt $A$ và $B$.
+- Ba điểm cùng thuộc một đường thẳng gọi là **ba điểm thẳng hàng**.
+- Hai đường thẳng phân biệt: **cắt nhau** (có đúng một điểm chung) hoặc **song song** (không có điểm chung).
+& Đếm số đường thẳng
+> Nếu không có ba điểm nào thẳng hàng: mỗi điểm nối với $n - 1$ điểm còn lại, mỗi đường thẳng được đếm hai lần.
+: Cho 6 điểm, trong đó không có ba điểm nào thẳng hàng. Vẽ được bao nhiêu đường thẳng đi qua hai trong 6 điểm đó?
+= Mỗi điểm nối với 5 điểm còn lại, có $6 \cdot 5 = 30$ lượt nối.
+Mỗi đường thẳng được đếm hai lần nên số đường thẳng là $30 : 2 = 15$.
+=? 6*5//2 == 15
+! Nếu có ba điểm thẳng hàng thì ba đường nối chúng chỉ là **một** đường thẳng, phải bớt đi 2.
+* Số đường thẳng qua $n$ điểm (không có ba điểm thẳng hàng) :: $\dfrac{n(n - 1)}{2}$
+@ 33 | Điểm nằm giữa hai điểm. Tia
+- Trong ba điểm thẳng hàng, có **một và chỉ một** điểm nằm giữa hai điểm còn lại.
+- Điểm $O$ trên đường thẳng $xy$ chia đường thẳng thành hai **tia đối nhau** $Ox$ và $Oy$.
+- Hai tia $OA$ và $OB$ **trùng nhau** khi chung gốc và cùng nằm về một phía trên một đường thẳng.
+[ tia | Hai tia Ox và Oy đối nhau; tia OA trùng với tia Ox
+& Nhận biết hai tia đối nhau, trùng nhau
+> Kiểm tra chung gốc trước.
+> Đối nhau: cùng tạo thành một đường thẳng. Trùng nhau: cùng một phía.
+: Trên đường thẳng $xy$ lấy theo thứ tự ba điểm $A$, $B$, $C$ (tia $Ax$ không chứa $B$). Kể tên hai tia đối nhau gốc $B$ và một tia trùng với tia $AB$.
+= Hai tia đối nhau gốc $B$: tia $BA$ (hay $Bx$) và tia $BC$ (hay $By$).
+Tia trùng với tia $AB$: tia $AC$ (hay tia $Ay$).
+! Hai tia đối nhau bắt buộc **chung gốc**. Tia $AB$ và tia $BA$ không đối nhau vì gốc khác nhau.
+% $B$ nằm giữa $A$ và $C$ thì $A$ và $C$ nằm khác phía đối với $B$; $B$ và $C$ nằm cùng phía đối với $A$.
+@ 34 | Đoạn thẳng. Độ dài đoạn thẳng
+- **Đoạn thẳng** $AB$ gồm điểm $A$, điểm $B$ và tất cả các điểm nằm giữa $A$ và $B$.
+- Mỗi đoạn thẳng có một độ dài là một số dương. Hai đoạn thẳng cùng độ dài thì bằng nhau.
+* Điểm $M$ nằm giữa hai điểm $A$ và $B$ :: $AM + MB = AB$
+& Tính độ dài đoạn thẳng
+> Nêu rõ điểm nào nằm giữa hai điểm nào.
+> Viết hệ thức cộng đoạn thẳng rồi thay số.
+: Trên tia $Ox$ lấy hai điểm $A$ và $B$ sao cho $OA = 3$ cm, $OB = 8$ cm. Tính $AB$.
+= Trên tia $Ox$ có $OA < OB$ ($3 < 8$) nên điểm $A$ nằm giữa hai điểm $O$ và $B$.
+Do đó $OA + AB = OB$, suy ra $AB = 8 - 3 = 5$ (cm).
+! Phải ghi câu "điểm $A$ nằm giữa $O$ và $B$" trước khi viết $OA + AB = OB$; thiếu câu này thường bị trừ điểm.
+% Đề cho hai điểm nằm trên hai **tia đối nhau** gốc $O$ thì $O$ nằm giữa, khi đó $AB = OA + OB$.
+@ 35 | Trung điểm của đoạn thẳng
+- **Trung điểm** $I$ của đoạn thẳng $AB$ là điểm nằm giữa $A$, $B$ sao cho $IA = IB$.
+* Trung điểm $I$ của $AB$ :: $IA = IB = \dfrac{AB}{2}$
+& Chứng tỏ một điểm là trung điểm
+> Bước 1: chỉ ra điểm đó nằm giữa hai đầu đoạn thẳng.
+> Bước 2: chỉ ra hai đoạn bằng nhau.
+> Kết luận.
+: Trên tia $Ox$ lấy $A$, $B$ sao cho $OA = 4$ cm, $OB = 8$ cm. Điểm $A$ có là trung điểm của $OB$ không?
+= Trên tia $Ox$ có $OA < OB$ nên $A$ nằm giữa $O$ và $B$. (1)
+Suy ra $AB = OB - OA = 8 - 4 = 4$ (cm), do đó $OA = AB$ ($= 4$ cm). (2)
+Từ (1) và (2): $A$ là trung điểm của đoạn thẳng $OB$.
+! Chỉ có $IA = IB$ là **chưa đủ**, vì $I$ có thể nằm ngoài đoạn $AB$. Phải có thêm điều kiện nằm giữa.
+@ 36 | Góc
+- **Góc** là hình gồm hai tia chung gốc. Gốc chung là **đỉnh**, hai tia là **hai cạnh** của góc. Góc $xOy$ kí hiệu $\widehat{xOy}$, đỉnh viết ở giữa.
+- **Góc bẹt** là góc có hai cạnh là hai tia đối nhau.
+- Điểm $M$ không thuộc $Ox$, $Oy$ và nằm phía trong góc $xOy$ (góc khác góc bẹt) gọi là **điểm trong** của góc đó.
+& Đọc tên và đếm góc
+> Đọc tên góc: chữ chỉ đỉnh luôn ở giữa.
+> Đếm góc tạo bởi $n$ tia chung gốc: mỗi cặp tia cho một góc.
+: Vẽ 4 tia chung gốc $Ox$, $Oy$, $Oz$, $Ot$. Có bao nhiêu góc?
+= Cứ hai tia tạo thành một góc. Số góc là $\dfrac{4 \cdot 3}{2} = 6$: $\widehat{xOy}$, $\widehat{xOz}$, $\widehat{xOt}$, $\widehat{yOz}$, $\widehat{yOt}$, $\widehat{zOt}$.
+=? 4*3//2 == 6
+* Số góc tạo bởi $n$ tia chung gốc :: $\dfrac{n(n - 1)}{2}$
+! $\widehat{ABC}$ có đỉnh là $B$, không phải $A$.
+@ 37 | Số đo góc
+- Đo góc bằng thước đo góc, đơn vị là độ ($^\circ$). Góc bẹt có số đo $180^\circ$.
+- **Góc nhọn**: lớn hơn $0^\circ$ và nhỏ hơn $90^\circ$. **Góc vuông**: $90^\circ$. **Góc tù**: lớn hơn $90^\circ$ và nhỏ hơn $180^\circ$. **Góc bẹt**: $180^\circ$.
+- Góc nào có số đo lớn hơn thì lớn hơn; hai góc bằng nhau khi số đo bằng nhau.
+[ cac_loai_goc | Góc nhọn, góc vuông, góc tù, góc bẹt
+& Đo góc và phân loại góc
+> Đặt tâm thước trùng với đỉnh, một cạnh đi qua vạch $0^\circ$.
+> Đọc số ở **vòng cung có vạch 0** nằm trên cạnh vừa đặt.
+: Lúc 3 giờ và lúc 4 giờ, kim giờ và kim phút tạo thành góc bao nhiêu độ? Góc đó là góc gì?
+= Mặt đồng hồ chia 12 phần bằng nhau, mỗi phần ứng với $360^\circ : 12 = 30^\circ$.
+Lúc 3 giờ: $3 \cdot 30^\circ = 90^\circ$, là góc vuông.
+Lúc 4 giờ: $4 \cdot 30^\circ = 120^\circ$, là góc tù.
+=? 360/12*3 == 90 and 360/12*4 == 120
+^ angle6
+! Thước đo góc có hai vòng số ngược chiều. Ước lượng trước góc nhọn hay tù để không đọc nhầm $60^\circ$ thành $120^\circ$.
+@@ Dữ liệu và xác suất thực nghiệm
+@ 38 | Dữ liệu và thu thập dữ liệu
+- **Dữ liệu** là các thông tin thu thập được: số, chữ, hình ảnh, … Dữ liệu dạng số gọi là **số liệu**.
+- Có nhiều cách thu thập: quan sát, làm thí nghiệm, lập phiếu hỏi, lấy từ sách báo, trang web.
+- Dữ liệu cần được kiểm tra để phát hiện **giá trị không hợp lí**.
+& Tìm dữ liệu không hợp lí
+> Xem giá trị có đúng loại dữ liệu cần thu thập không (số, tên, ngày).
+> Xem giá trị có nằm trong khoảng thực tế không.
+: Chiều cao (cm) của 6 học sinh lớp 6 được ghi: 142; 150; 1,45; 138; 155; 510. Giá trị nào không hợp lí?
+= $1{,}45$ không hợp lí: có lẽ ghi theo đơn vị mét, đổi ra là 145 cm.
+$510$ không hợp lí: không ai cao hơn 5 m, có lẽ ghi nhầm từ 150.
+! Tên môn thể thao, màu sắc yêu thích là dữ liệu nhưng **không phải số liệu**, không tính trung bình được.
+@ 39 | Bảng thống kê và biểu đồ tranh
+- **Bảng thống kê** trình bày dữ liệu theo hàng và cột, giúp tra cứu và so sánh nhanh.
+- **Biểu đồ tranh** dùng biểu tượng để biểu diễn số lượng; mỗi biểu tượng thay cho một số đối tượng nhất định.
+& Đọc biểu đồ tranh
+> Đọc chú thích: một biểu tượng ứng với bao nhiêu.
+> Đếm số biểu tượng (kể cả nửa biểu tượng) rồi nhân.
+: Trong biểu đồ tranh, mỗi biểu tượng quyển sách ứng với 10 quyển. Lớp 6A có 4 biểu tượng và nửa biểu tượng, lớp 6B có 3 biểu tượng. Lớp 6A quyên góp nhiều hơn lớp 6B bao nhiêu quyển?
+= Lớp 6A: $4 \cdot 10 + 5 = 45$ (quyển). Lớp 6B: $3 \cdot 10 = 30$ (quyển).
+Lớp 6A nhiều hơn $45 - 30 = 15$ (quyển).
+=? 45-30 == 15
+& Lập bảng thống kê từ dữ liệu ban đầu
+> Liệt kê các loại, mỗi loại một cột.
+> Đếm bằng cách gạch (nhóm 5), rồi ghi số lượng.
+> Cộng lại kiểm tra tổng bằng số dữ liệu.
+! Quên nhân với giá trị của một biểu tượng là lỗi hay gặp nhất khi đọc biểu đồ tranh.
+@ 40 | Biểu đồ cột
+- **Biểu đồ cột** dùng các cột có **chiều rộng bằng nhau**, cách đều nhau; chiều cao cột biểu diễn số liệu.
+- Trục ngang ghi đối tượng thống kê, trục dọc ghi số liệu (chia đều các khoảng).
+[ bieu_do_cot | Biểu đồ cột: số học sinh thích từng môn thể thao
+& Vẽ biểu đồ cột
+> Vẽ hai trục, chọn đơn vị trên trục dọc phù hợp với số lớn nhất.
+> Vẽ các cột rộng bằng nhau, cao đúng số liệu.
+> Ghi tên biểu đồ, tên trục và số liệu trên đầu cột.
+& Phân tích dữ liệu trên biểu đồ
+> So chiều cao để biết lớn nhất, nhỏ nhất, tăng hay giảm.
+> Cần tính tổng, hiệu, tỉ số phần trăm thì đọc số liệu trên đầu cột.
+: Biểu đồ cho biết số học sinh thích các môn: bóng đá 14, cầu lông 9, bơi 12, cờ vua 5. Tính tổng số học sinh và tỉ số phần trăm học sinh thích bóng đá.
+= Tổng: $14 + 9 + 12 + 5 = 40$ (học sinh).
+Tỉ số phần trăm thích bóng đá: $\dfrac{14}{40} \cdot 100\,\% = 35\,\%$.
+=? 14+9+12+5 == 40 and eq(R(14,40)*100,35)
+! Trục dọc không bắt đầu từ 0 làm sự chênh lệch trông lớn hơn thật; luôn đọc số, đừng chỉ nhìn chiều cao cột.
+@ 41 | Biểu đồ cột kép
+- **Biểu đồ cột kép** đặt hai cột cạnh nhau cho mỗi đối tượng để **so sánh hai bộ dữ liệu cùng loại**, mỗi bộ một màu, có chú thích.
+[ bieu_do_cot_kep | Biểu đồ cột kép: số sách lớp 6A và 6B quyên góp trong ba tháng
+& Đọc biểu đồ cột kép
+> Xem chú thích để biết màu nào ứng với bộ dữ liệu nào.
+> So hai cột cạnh nhau (cùng đối tượng), hoặc so các cột cùng màu (cùng bộ dữ liệu).
+: Số sách quyên góp tháng 9, 10, 11 của lớp 6A là 20; 25; 30 và của lớp 6B là 24; 22; 35. Tháng nào hai lớp chênh nhau nhiều nhất? Cả ba tháng lớp nào nhiều hơn?
+= Chênh lệch: tháng 9 là 4; tháng 10 là 3; tháng 11 là 5. Tháng 11 chênh nhiều nhất.
+Lớp 6A: $20 + 25 + 30 = 75$; lớp 6B: $24 + 22 + 35 = 81$. Lớp 6B nhiều hơn.
+=? 20+25+30 == 75 and 24+22+35 == 81
+! Thiếu chú thích màu thì biểu đồ cột kép không đọc được, khi vẽ phải ghi đủ.
+@ 42 | Kết quả có thể và sự kiện trong trò chơi, thí nghiệm
+- Khi thực hiện trò chơi, thí nghiệm, ta có thể liệt kê **tập hợp các kết quả có thể** xảy ra.
+- Một **sự kiện** có thể xảy ra hoặc không xảy ra, tuỳ vào kết quả của trò chơi, thí nghiệm.
+& Liệt kê các kết quả có thể
+> Viết đủ, không trùng lặp, đặt trong dấu ngoặc nhọn.
+: Gieo một con xúc xắc một lần. a) Viết tập hợp các kết quả có thể. b) Lần gieo ra mặt 4 chấm, các sự kiện sau có xảy ra không: "Số chấm là số chẵn"; "Số chấm lớn hơn 4"?
+= a) $X = \{1; 2; 3; 4; 5; 6\}$ (số chấm xuất hiện).
+b) 4 là số chẵn nên sự kiện thứ nhất xảy ra. 4 không lớn hơn 4 nên sự kiện thứ hai không xảy ra.
+! "Lớn hơn 4" không gồm số 4; "ít nhất là 4", "không nhỏ hơn 4" thì có cả số 4.
+@ 43 | Xác suất thực nghiệm
+- Thực hiện lặp lại một hoạt động $n$ lần, sự kiện $A$ xảy ra $n(A)$ lần thì tỉ số $\dfrac{n(A)}{n}$ là **xác suất thực nghiệm** của sự kiện $A$ sau $n$ hoạt động vừa thực hiện.
+- Xác suất thực nghiệm phụ thuộc vào kết quả của các lần thử, thử lại lần khác có thể ra số khác.
+* Xác suất thực nghiệm :: $\dfrac{n(A)}{n} = \dfrac{\text{số lần sự kiện } A \text{ xảy ra}}{\text{tổng số lần thực hiện}}$
+& Tính xác suất thực nghiệm
+> Đếm số lần sự kiện xảy ra (cộng các trường hợp thoả mãn).
+> Chia cho tổng số lần thực hiện, rút gọn hoặc viết dạng phần trăm.
+: Gieo xúc xắc 50 lần, số lần xuất hiện mặt 1; 2; 3; 4; 5; 6 chấm lần lượt là 8; 7; 9; 10; 6; 10. Tính xác suất thực nghiệm của sự kiện "Số chấm là số lẻ".
+= Số lần ra mặt lẻ: $8 + 9 + 6 = 23$.
+Xác suất thực nghiệm: $\dfrac{23}{50} = 46\,\%$.
+=? 8+7+9+10+6+10 == 50 and eq(R(23,50)*100,46)
+^ coin
+! Mẫu số là **tổng số lần thực hiện**, không phải số kết quả có thể (6 mặt).
+% Kết quả luôn nằm từ 0 đến 1. Ra số lớn hơn 1 là đã chia ngược.

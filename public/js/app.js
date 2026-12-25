@@ -24,8 +24,35 @@ async function api(path, opts = {}) {
   return d;
 }
 
+/* Hiện chữ đều tay như đang viết, dù chữ về từng đợt hay về cả một lượt (mạng, cổng trung gian gom chữ lại, câu trả lời đã nhớ).
+   Tốc độ: ít nhất 320 chữ cái mỗi giây, càng nhiều chữ đang chờ thì càng nhanh, nên không chậm hơn AI bao nhiêu.
+   put(chữ đã có) thêm chữ, end() chờ hiện hết. Đang mở tab khác thì hiện ngay. */
+function typist(show) {
+  let text = "", at = 0, last = 0, timer = 0, wake = null;
+  const now = () => performance.now();
+  const step = () => {
+    timer = 0;
+    const t = now(), wait = text.length - at;
+    at = document.hidden ? text.length : Math.min(text.length, at + (Math.max(320, wait / 1.5) * (t - last)) / 1000);
+    last = t;
+    let k = Math.floor(at);
+    while (k < text.length && !/\s/.test(text[k])) k++; // hiện trọn từ
+    show(text.slice(0, k));
+    if (at < text.length) timer = setTimeout(step, Math.max(40, 2 * (now() - t))); // máy yếu vẽ công thức lâu thì giãn nhịp
+    else if (wake) wake();
+  };
+  const go = () => { if (!timer && at < text.length) { last = now() - 40; timer = setTimeout(step, 0); } };
+  const flush = () => { if (document.hidden && timer) { clearTimeout(timer); step(); } };
+  document.addEventListener("visibilitychange", flush);
+  const stop = () => { clearTimeout(timer); timer = 0; document.removeEventListener("visibilitychange", flush); };
+  return {
+    put(t) { if (t.length < at) { at = 0; show(""); } text = t; go(); },
+    async end() { if (at < text.length) await new Promise((ok) => { wake = ok; go(); }); stop(); },
+    stop,
+  };
+}
 /* Gọi API AI kiểu trả lời dần (máy chủ gửi từng dòng JSON, xem streamReply trong functions/_lib.js).
-   onText(chữ đã có): gọi khi có thêm chữ, tối đa khoảng 10 lần mỗi giây; onCount(n): số câu AI đã viết xong. Trả về kết quả cuối. */
+   onText(chữ đã hiện): gọi mỗi khi hiện thêm chữ; onCount(n): số câu AI đã viết xong. Trả về kết quả cuối khi đã hiện hết chữ. */
 const askedAI = new Set(); // bấm lại đúng yêu cầu cũ thì AI viết câu trả lời mới thay vì lấy câu đã nhớ
 async function apiStream(path, body, { onText, onCount } = {}) {
   const id = path === "ai/explain" ? JSON.stringify(body) : "";
@@ -36,8 +63,8 @@ async function apiStream(path, body, { onText, onCount } = {}) {
     return d;
   }
   const rd = r.body.getReader(), dec = new TextDecoder();
-  let buf = "", text = "", timer = 0, out = null;
-  const show = () => { timer = 0; onText(text); };
+  let buf = "", text = "", out = null;
+  const pen = onText && typist(onText);
   const line = (ln) => {
     if (!ln.trim()) return;
     const o = JSON.parse(ln);
@@ -45,7 +72,7 @@ async function apiStream(path, body, { onText, onCount } = {}) {
     if (o.done) out = o;
     if (o.reset) text = "";
     if (o.t) text += o.t;
-    if ((o.t || o.reset) && onText && !timer) timer = setTimeout(show, 90);
+    if ((o.t || o.reset) && pen) pen.put(text);
     if (o.n !== undefined && onCount) onCount(o.n);
   };
   try {
@@ -56,9 +83,10 @@ async function apiStream(path, body, { onText, onCount } = {}) {
       rows.forEach(line);
       if (done) break;
     }
+    if (out) await pen?.end();
   } catch (e) {
     throw e.name === "TypeError" ? new Error("Mất kết nối khi AI đang trả lời, em thử lại nhé.") : e;
-  } finally { clearTimeout(timer); }
+  } finally { pen?.stop(); }
   if (!out) throw new Error("AI trả lời bị ngắt giữa chừng, thử lại nhé.");
   if (id) askedAI.add(id);
   return out;
@@ -72,6 +100,22 @@ async function explainInto(box, cls, body) {
     put(`<div class="${cls} md">${md(r.text)}</div>`);
   } catch (e) { put(""); toast(e.message); }
 }
+// Ô viết nhiều dòng tự cao theo chữ: trình duyệt mới làm bằng CSS (field-sizing trong style.css).
+// Máy chưa có (iPhone cũ, Firefox) thì tính chiều cao ở đây, kể cả khi web tự điền chữ vào ô.
+function fitArea(t) {
+  if (t.readOnly || !t.isConnected || !t.offsetParent) return;
+  const y = scrollY;
+  t.style.height = "";
+  if (t.value) { t.style.height = "auto"; t.style.height = t.scrollHeight + t.offsetHeight - t.clientHeight + "px"; }
+  if (scrollY !== y) scrollTo(0, y);
+}
+if (!CSS.supports("field-sizing", "content")) {
+  const v = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+  Object.defineProperty(HTMLTextAreaElement.prototype, "value", { ...v, set(x) { v.set.call(this, x); fitArea(this); } });
+  for (const ev of ["input", "focusin"]) document.addEventListener(ev, (e) => e.target.tagName === "TEXTAREA" && fitArea(e.target));
+  new MutationObserver(() => document.querySelectorAll("textarea:not([data-fit])").forEach((t) => { if (t.offsetParent) { t.dataset.fit = 1; fitArea(t); } })).observe(document.documentElement, { childList: true, subtree: true });
+}
+
 // Hỏi AI rồi điền dần vào ô nhập (lời giải, nhận xét để thầy cô sửa)
 async function aiFill(area, path, body) {
   const old = area.value;
@@ -124,15 +168,18 @@ function md(text) {
   s = s.replace(/\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
   // Lệnh LaTeX còn sót ngoài công thức (không bọc được): đổi sang chữ dễ đọc, không để lộ mã
   if (window.MathText) s = s.replace(/[^\s@$]*\\[a-zA-Z][^\s@$]*/g, (t) => MathText.toPlain(t));
+  s = s.replace(/<(?=[\s\d=])/g, "&lt;"); // dấu bé hơn: để nguyên thì marked bỏ qua chữ đậm nằm giữa "pH < 7 … pH > 7"
   let html = window.marked ? marked.parse(s, { breaks: true }) : esc(s).replace(/\n/g, "<br>");
   html = html.replace(/<script/gi, "&lt;script").replace(/ on\w+=/gi, " data-x=");
-  return html.replace(/@@M(\d+)@@/g, (_, i) => {
+  return html.replace(/@@M(\d+)@@([.,;:!?)]*)/g, (_, i, end) => {
     const [tex, display] = maths[+i];
     // Công thức hỏng (AI viết sai cú pháp) hoặc chưa tải được KaTeX: hiện dạng chữ dễ đọc thay vì mã LaTeX đỏ
-    const plain = () => `<span class="mathfb">${esc(window.MathText ? MathText.toPlain(tex) : tex)}</span>`;
+    const plain = () => `<span class="mathfb">${esc(window.MathText ? MathText.toPlain(tex) : tex)}</span>${end}`;
     try {
       if (!window.katex) return plain();
-      return katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: false, macros: KMACROS });
+      const out = katex.renderToString(display || !window.MathText?.breakable ? tex : MathText.breakable(tex), { displayMode: display, throwOnError: true, strict: false, macros: KMACROS });
+      // Dấu câu đứng ngay sau công thức ngắn: giữ cùng dòng, không để dấu chấm rớt xuống một mình
+      return end && !display && out.split('class="base"').length === 2 ? `<span class="nb">${out}${end}</span>` : out + end;
     } catch { return plain(); }
   });
 }
@@ -209,8 +256,8 @@ async function getStudents(force) {
 
 // ---------- Khung trang ----------
 const NAV = {
-  teacher: [["home", "", "Tổng quan"], ["lop", "", "Môn học, khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["kienthuc", "", "Kiến thức từng bài"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"], ["admin", "", "Quản trị"], ["account", "", "Tài khoản"]],
-  student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["loisai", "", "Sổ lỗi sai"], ["kienthuc", "", "Kiến thức từng bài"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"], ["account", "", "Tài khoản"]],
+  teacher: [["home", "", "Tổng quan"], ["lop", "", "Môn học, khối lớp"], ["students", "", "Học sinh"], ["assignments", "", "Bài đã giao"], ["assign", "", "Giao bài mới"], ["bank", "", "Kho bài tập"], ["tailieu", "", "Tài liệu, đề thi"], ["generate", "", "Tạo bài bằng AI"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["kienthuc", "", "Kiến thức"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Trợ lý AI"], ["admin", "", "Quản trị"], ["account", "", "Tài khoản"]],
+  student: [["home", "", "Trang của em"], ["lop", "", "Tài liệu, đề thi"], ["exams", "", "Luyện đề"], ["practice", "", "Luyện tập"], ["loisai", "", "Sổ lỗi sai"], ["kienthuc", "", "Kiến thức"], ["sims", "", "Mô phỏng"], ["formulas", "", "Sổ tay công thức"], ["chat", "", "Gia sư AI"], ["rank", "", "Bảng xếp hạng"], ["account", "", "Tài khoản"]],
 };
 const NAV_SEC = {
   teacher: { home: "Quản lý lớp", bank: "Kho học liệu & AI", exams: "Luyện tập & Công cụ", admin: "Quản trị web" },
@@ -244,7 +291,7 @@ function shell(content) {
   let [cur, , sub] = location.hash.slice(2).split("/");
   cur = cur || "home";
   if (cur === "exam") cur = "exams";
-  if (cur === "khtn") cur = sub ? "kienthuc" : "lop"; // trang một khối, trang một bài KHTN
+  if (cur === "khtn" || cur === "lop") cur = +sub ? "kienthuc" : "lop"; // trang một khối, trang một bài
   const mon = curSubj();
   const secs = NAV_SEC[me.role] || {};
   const logoSvg = `<span class="logo-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3M3 21h18" stroke-width="1.6" opacity=".45"/><path d="M5 4c2.5 14 11.5 14 14 0"/></svg></span>`;
@@ -262,7 +309,7 @@ function shell(content) {
       <a class="logo" href="#/home">${logoSvg}<div>Dạy Tốt Học Tốt<small>Toán 6–12, KHTN 6–9</small></div></a>
       ${isTHPT() ? "" : `<div class="gsw mon"><span>Môn đang ${me.role === "teacher" ? "dạy" : "học"}</span><div role="group" aria-label="Môn học">${Object.keys(SUBJ).map((k) => `<button data-sm="${k}" class="${mon === k ? "on" : ""}" aria-pressed="${mon === k}" title="${SUBJ[k].name}">${SUBJ[k].short}</button>`).join("")}</div></div>`}
       ${me.role === "teacher" ? `<div class="gsw khoi"><span>Khối đang dạy</span><div>${GRADE_LIST.map((g) => `<button data-sg="${g}" class="${curGrade() === g ? "on" : ""}">${g}</button>`).join("")}</div></div>` : `<a class="gsw stu" href="#/${SUBJ[mon].path}/${curGrade()}">Đang học <b>Lớp ${curGrade()}</b></a>`}
-      <nav class="nav">${(() => { const seen = new Set(); return NAV[me.role].filter(([k]) => canUse(k) && (k !== "kienthuc" || mon === "khtn")).map(([k, i, t]) => { const sec = secs[k] && !seen.has(secs[k]) ? (seen.add(secs[k]), `<div class="nav-sec">${secs[k]}</div>`) : ""; const n = badge(k); return `${sec}<a href="#/${k}" class="${cur === k ? "on" : ""}"${cur === k ? ' aria-current="page"' : ""}>${t}${n ? ` <span class="cnt-badge" title="Chờ duyệt">${n}</span>` : ""}</a>`; }).join(""); })()}</nav>
+      <nav class="nav">${(() => { const seen = new Set(); return NAV[me.role].filter(([k]) => canUse(k)).map(([k, i, t]) => { const sec = secs[k] && !seen.has(secs[k]) ? (seen.add(secs[k]), `<div class="nav-sec">${secs[k]}</div>`) : ""; const n = badge(k); return `${sec}<a href="#/${k}" class="${cur === k ? "on" : ""}"${cur === k ? ' aria-current="page"' : ""}>${t}${n ? ` <span class="cnt-badge" title="Chờ duyệt">${n}</span>` : ""}</a>`; }).join(""); })()}</nav>
       <div class="me">
         <div class="me-info">
           <a href="#/account" class="me-link" title="Tài khoản"><span class="me-name">${esc(me.name || (me.role === "teacher" ? "Giáo viên" : "Học sinh"))}</span><span class="me-role">${me.role === "teacher" ? `${me.admin ? "Quản trị viên" : "Giáo viên"}, khối ${curGrade()}` : `Học sinh lớp ${curGrade()}`}</span></a>
@@ -286,7 +333,7 @@ function shell(content) {
     if (b.dataset.sm === curSubj()) return;
     setSubj(b.dataset.sm);
     // Đang ở trang gắn với môn cũ (một khối, một bài, một mô phỏng, một chủ đề) thì về trang tương ứng của môn mới
-    const to = { lop: `#/${SUBJ[curSubj()].path}/${curGrade()}`, kienthuc: "#/formulas", sims: "#/sims", practice: "#/practice" }[cur];
+    const to = { lop: `#/${SUBJ[curSubj()].path}/${curGrade()}`, kienthuc: "#/kienthuc", sims: "#/sims", practice: "#/practice" }[cur];
     toast(`Đang xem môn ${SUBJ[curSubj()].name}`);
     if (to && location.hash !== to && !(cur === "lop" && location.hash === "#/lop")) location.hash = to; else route();
   }));
@@ -940,7 +987,7 @@ async function studentHome() {
     <div>
       ${book.length && can("practice") ? `<div class="card"><h2>Sổ lỗi sai</h2><p style="margin-top:0">${due ? `Em có <b>${due} câu</b> làm sai cần làm lại${book.length > due ? `, ${book.length - due} câu khác đang hẹn ngày` : ""}.` : `Hôm nay chưa có câu nào đến hẹn. ${book.length} câu đang chờ làm lại lần nữa.`}</p><div class="row">${due ? '<a class="btn sm auto" href="#/loisai/lam">Làm lại ngay</a>' : ""}<a class="btn sm ghost auto" href="#/loisai">Xem sổ</a></div></div>` : ""}
       <div class="card"><h2>Huy hiệu</h2><div class="badge-grid">${Object.entries(BADGES).map(([k, [i, n]]) => `<div class="badge-tile ${st.badges?.includes(k) ? "earned" : "locked"}"><div class="bi">${i}</div><div class="small">${n}</div></div>`).join("")}</div></div>
-      ${weak.length ? `<div class="card"><h2>Nên ôn thêm</h2>${weak.map(([t, v]) => `<div style="margin:8px 0"><div class="row"><span>${esc(t)} <small class="muted">${SUBJ[monOf(t)].short}</small></span><span class="auto small">${v.c}/${v.n} đúng</span></div><div class="progress"><div style="width:${(v.c / v.n) * 100}%"></div></div></div>`).join("")}<a class="btn sm ghost" data-mon="${monOf(weak[0][0])}" href="#/practice/${encodeURIComponent(weak[0][0])}">Luyện chủ đề yếu nhất</a></div>` : ""}
+      ${weak.length ? `<div class="card"><h2>Nên ôn thêm</h2>${weak.map(([t, v]) => `<div style="margin:8px 0"><div class="row"><span>${esc(t)} <small class="muted">${SUBJ[monOf(t)].short}</small></span><span class="auto small">${v.c}/${v.n} đúng</span></div><div class="progress"><div style="width:${(v.c / v.n) * 100}%"></div></div></div>`).join("")}<div class="row"><a class="btn sm auto" data-mon="${monOf(weak[0][0])}" href="#/practice/${encodeURIComponent(weak[0][0])}">Luyện chủ đề yếu nhất</a><a class="btn sm ghost auto" data-mon="${monOf(weak[0][0])}" href="#/kienthuc/${encodeURIComponent(weak[0][0])}">Xem lại kiến thức</a></div></div>` : ""}
       ${can("rank") ? `<div class="card"><h2>Top lớp</h2>${leaderTable(me.leaderboard.slice(0, 5))}</div>` : ""}
     </div>
   </div>`;
@@ -969,12 +1016,13 @@ async function doPage(aid) {
     <div class="pages" id="wp"></div>
   </div>
   <p class="small muted">Hoặc làm từng câu ngay bên dưới: gõ lời giải (công thức kiểu $x^2$) hoặc chụp ảnh riêng từng câu. Câu trắc nghiệm${a.questions.some((q) => q.type === "dung_sai" || q.type === "tra_loi_ngan") ? ", đúng/sai, trả lời ngắn" : ""} thì chọn hoặc điền đáp án ngay trên web. Bài được tự lưu nháp. ${gradingOf(a) === "teacher" ? "<b>Bài này thầy cô chấm</b>, em sẽ thấy điểm khi thầy cô chấm xong." : gradingOf(a) === "both" ? "<b>Bài này AI chấm ngay, sau đó thầy cô chấm lại</b>; điểm thầy cô là điểm chính thức." : ""}</p>
-  ${a.questions.map((q, i) => qHTML(q, i, { body: QT.isAuto(q) ? choicesHTML(q, answers[i].choice) : `<textarea class="ans" data-i="${i}" placeholder="Trình bày lời giải…">${esc(answers[i].text)}</textarea><div class="prev md small muted" data-i="${i}"></div><div class="row" style="margin-top:6px"><label class="btn sm white auto" style="margin:0">Chụp/tải ảnh bài làm<input type="file" accept="image/*" capture="environment" hidden class="img" data-i="${i}"></label><button class="btn sm ghost auto hint" data-i="${i}">Gợi ý</button></div><div class="imgprev" data-i="${i}"></div><div class="hintbox" data-i="${i}"></div>` })).join("")}
+  ${a.questions.map((q, i) => qHTML(q, i, { body: QT.isAuto(q) ? `${choicesHTML(q, answers[i].choice)}<div class="row ktr">${ktBtn(i)}</div>` : `<textarea class="ans" data-i="${i}" placeholder="Trình bày lời giải…">${esc(answers[i].text)}</textarea><div class="prev md small muted" data-i="${i}"></div><div class="row" style="margin-top:6px"><label class="btn sm white auto" style="margin:0">Chụp/tải ảnh bài làm<input type="file" accept="image/*" capture="environment" hidden class="img" data-i="${i}"></label><button class="btn sm ghost auto hint" data-i="${i}">Gợi ý</button>${ktBtn(i)}</div><div class="imgprev" data-i="${i}"></div><div class="hintbox" data-i="${i}"></div>` })).join("")}
   <div class="card row"><span class="muted">Kiểm tra lại trước khi nộp nhé!</span><button class="btn ok auto" id="submit">Nộp bài</button></div>`;
   $$(".q").forEach((el) => {
     const i = +el.dataset.i;
     QT.bind(el, (_, v) => { answers[i].choice = v; saveDraft(); });
   });
+  bindKT(a.questions);
   $$(".ans").forEach((t) => (t.oninput = () => { const i = +t.dataset.i; answers[i].text = t.value; $(`.prev[data-i="${i}"]`).innerHTML = /\$/.test(t.value) ? md(t.value) : ""; saveDraft(); }));
   $$(".img").forEach((inp) => (inp.onchange = async () => {
     const i = +inp.dataset.i; if (!inp.files[0]) return;
@@ -1033,7 +1081,8 @@ function showResult(a, sub, pages = []) {
     ${g.pending ? '<div class="fb warn">Câu này chờ thầy cô chấm.</div>' : `<div class="fb ${g.score >= 1 ? "ok" : g.score > 0 ? "warn" : "bad"} md"><b>${g.score >= 1 ? "Đúng" : g.score > 0 ? "Đúng một phần" : "Chưa đúng"}</b>${!QT.isAuto(q) ? (sub.reviewed ? ' <span class="tag ok">Thầy cô chấm</span>' : g.ai ? ' <span class="tag">AI chấm</span>' : "") : ""} ${md(g.feedback || "")}</div>`}
     ${sub.reviewed && !QT.isAuto(q) && aiG[i] && !aiG[i].pending ? `<details class="small"><summary style="cursor:pointer;color:var(--brand)">AI chấm câu này: ${aiG[i].score >= 1 ? "đúng" : aiG[i].score > 0 ? "đúng một phần (" + aiG[i].score + ")" : "chưa đúng"}${aiG[i].score !== g.score ? " – khác thầy cô" : ""}</summary><div class="md">${md(aiG[i].feedback || "")}</div></details>` : ""}
     <details><summary class="small" style="cursor:pointer;color:var(--brand)">Xem lời giải</summary><div class="md"><b>Đáp án:</b> ${answerMd(q)}<br>${md(q.solution)}</div></details>
-    <button class="btn sm ghost explain" data-i="${i}" style="margin-top:8px">Giải thích kỹ hơn</button><div class="exp" data-i="${i}"></div>` }); }).join("")}`;
+    <div class="row" style="margin-top:8px"><button class="btn sm ghost auto explain" data-i="${i}">Giải thích kỹ hơn</button>${ktBtn(i)}</div><div class="exp" data-i="${i}"></div>` }); }).join("")}`;
+  bindKT(a.questions);
   $$(".explain").forEach((b) => (b.onclick = async () => {
     const i = +b.dataset.i, ans = sub.answers[i] || {}; b.disabled = true; b.innerHTML = '<span class="spin"></span>';
     await explainInto($(`.exp[data-i="${i}"]`), "fb info", { subj: subjOf(a.questions[i]), grade: a.questions[i].grade || curGrade(), question: withOpts(a.questions[i]), studentAnswer: ans.text || ans.choice, mode: ans.text || ans.choice ? "mistake" : "solution" });
@@ -1050,20 +1099,21 @@ async function practicePage(topicArg, baiArg, book) {
   let at = 0, right = 0; // chỉ dùng khi làm lại câu sai
   let topic = topicArg ? decodeURIComponent(topicArg) : "", diff = "", cur = null, sel = "", img = "", genBusy = false;
   if (topic && !TOPICS.includes(topic)) topic = "";
-  // KHTN: câu có sẵn gắn với từng bài, chọn chương rồi chọn được bài
-  const K = curSubj() === "khtn", lessons = K ? ktLessons(await loadKT(curGrade())) : [];
-  let bai = topic && lessons.some((l) => l.ch === topic && l.n === +baiArg) ? +baiArg : 0;
+  // Chọn chủ đề rồi chọn được bài. Câu KHTN có sẵn đã gắn với từng bài; Toán chọn một bài thì AI soạn câu và lưu lại cho lần sau.
+  const lessons = ktLessons(await loadKT(curGrade()));
+  let bai = topic && lessons.some((l) => l.tp === topic && l.n === +baiArg) ? +baiArg : 0;
   const counts = Object.fromEntries(TOPICS.map((t) => [t, bank.filter((q) => q.topic === t && !q.hasFigure).length]));
   view().innerHTML = book ? '<div class="top"><h1>Làm lại câu sai</h1><a class="btn white sm" href="#/loisai">Về sổ lỗi sai</a></div><div id="pq"></div>' : `<div class="top"><h1>Luyện tập ${monLop()}</h1><span class="muted small">Mỗi câu đúng được XP, câu khó nhiều XP hơn</span></div>
   <div class="card row"><select id="pt"><option value="">Trộn tất cả chủ đề</option>${TOPICS.filter((t) => counts[t] || t !== "Khác").map((t) => `<option value="${esc(t)}" ${t === topic ? "selected" : ""}>${t} (${counts[t] ? counts[t] + " câu" : "AI soạn"})</option>`).join("")}</select>
-  ${K ? '<select id="pb" class="auto" aria-label="Bài" hidden></select>' : ""}
+  <select id="pb" class="auto" aria-label="Bài" hidden></select>
   <select id="pd" class="auto"><option value="">Mọi mức độ</option><option value="1">Cơ bản</option><option value="2">Vận dụng</option><option value="3">Nâng cao</option></select>
   <button class="btn ghost auto" id="aiq">Câu mới do AI tạo</button></div><div id="pq"></div>`;
   const pool = () => bank.filter((q) => !q.hasFigure && (!topic || q.topic === topic) && (!bai || q.bai === bai) && (!diff || q.difficulty == diff));
   const drawBai = () => {
     const s = $("#pb"); if (!s) return;
-    s.hidden = !topic;
-    s.innerHTML = `<option value="">Cả chương</option>` + lessons.filter((l) => l.ch === topic).map((l) => `<option value="${l.n}" ${l.n === bai ? "selected" : ""}>Bài ${l.n}. ${esc(l.t)}</option>`).join("");
+    const ls = lessons.filter((l) => l.tp === topic), have = (l) => bank.some((q) => q.bai === l.n && q.topic === topic && !q.hasFigure);
+    s.hidden = !ls.length;
+    s.innerHTML = `<option value="">Cả chương</option>` + ls.map((l) => `<option value="${l.n}" ${l.n === bai ? "selected" : ""}>Bài ${l.n}. ${esc(l.t)}${have(l) ? "" : " (AI soạn)"}</option>`).join("");
     s.onchange = () => { bai = +s.value; next(); };
   };
   const next = (q) => {
@@ -1073,8 +1123,9 @@ async function practicePage(topicArg, baiArg, book) {
     if (!cur) return fill();
     const mcq = QT.isAuto(cur);
     $("#pq").innerHTML = qHTML(cur, 0, { label: book && !q ? `Câu ${at} trên ${book.length}` : "Câu hỏi", body: `${mcq ? choicesHTML(cur) : `<textarea id="ta" placeholder="Gõ đáp số hoặc lời giải…"></textarea><div class="row" style="margin-top:6px"><label class="btn sm white auto" style="margin:0">Ảnh bài làm<input type="file" accept="image/*" capture="environment" hidden id="im"></label></div><div id="ip"></div>`}
-      <div class="row" style="margin-top:10px"><button class="btn ok auto" id="chk">Kiểm tra</button><button class="btn ghost auto" id="hint">Gợi ý</button><button class="btn white auto" id="skip">Bỏ qua</button></div><div id="res"></div>` });
+      <div class="row" style="margin-top:10px"><button class="btn ok auto" id="chk">Kiểm tra</button><button class="btn ghost auto" id="hint">Gợi ý</button>${ktBtn().replace(" sm", "")}<button class="btn white auto" id="skip">Bỏ qua</button></div><div id="res"></div>` });
     QT.bind($("#pq"), (_, v) => { sel = v; });
+    bindKT([cur]);
     $("#im") && ($("#im").onchange = async (e) => { img = await resizeImage(e.target.files[0]); $("#ip").innerHTML = `<img class="thumb" src="${img}">`; });
     $("#skip").onclick = () => next();
     $("#hint").onclick = async () => { const h = $("#hint"); h.disabled = true; await explainInto($("#res"), "fb warn", /^(g_|x:)/.test(cur.id) ? { question: withOpts(cur), mode: "hint", subj: subjOf(cur), grade: cur.grade } : { qid: cur.id, mode: "hint" }); h.disabled = false; };
@@ -1104,10 +1155,9 @@ async function practicePage(topicArg, baiArg, book) {
   // Chủ đề chưa có câu trong kho: AI soạn 3 câu một lượt và LƯU vào kho chung của khối, lần sau (và bạn khác) dùng lại, đỡ tốn lượt AI.
   const fill = async (show = true) => {
     if (genBusy) return; genBusy = true;
-    if (show) $("#pq").innerHTML = `<div class="card empty"><span class="spin"></span> Kho chủ đề này chưa có câu, AI đang soạn câu mới cho em…</div>`;
+    if (show) $("#pq").innerHTML = `<div class="card empty"><span class="spin"></span> ${bai ? "Bài" : "Kho chủ đề"} này chưa có câu, AI đang soạn câu mới cho em…</div>`;
     try {
-      const g = (await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: topic || TOPICS[Math.floor(Math.random() * (TOPICS.length - 1))], difficulty: diff || 2, count: 3, save: true, extra: bai ? `Đúng nội dung bài "${lessons.find((l) => l.n === bai).t}"` : "" })).items;
-      if (bai) g.forEach((q) => (q.bai = bai));
+      const g = (await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: topic || TOPICS[Math.floor(Math.random() * (TOPICS.length - 1))], difficulty: diff || 2, count: 3, save: true, bai: bai || undefined, extra: bai ? baiExtra(lessons.find((l) => l.n === bai)) : "" })).items;
       bank.push(...g); state.bank?.push(...g); genBusy = false; next(g[0]);
     } catch (e) { genBusy = false; $("#pq").innerHTML = `<div class="card empty">Không có câu nào phù hợp. ${esc(e.message)}</div>`; }
   };
@@ -1119,6 +1169,8 @@ async function practicePage(topicArg, baiArg, book) {
   drawBai();
   next();
 }
+// Yêu cầu gửi AI khi soạn câu cho đúng một bài: tên bài và các dạng bài của bài đó
+const baiExtra = (l) => `Đúng nội dung bài "${l.t}", chỉ dùng kiến thức đã học đến bài này${l.d?.length ? `, theo các dạng: ${l.d.map((d) => d.t).join("; ")}` : ""}`.slice(0, 480);
 // Câu báo sau khi chấm, tuỳ sổ lỗi sai vừa đổi thế nào (functions/_wrong.js)
 const BOOK_NOTE = {
   vao: 'Câu này đã ghi vào <a href="#/loisai">Sổ lỗi sai</a> để em làm lại.',
@@ -1169,8 +1221,10 @@ function chatPage() {
   view().innerHTML = `<div class="chat"><div class="top"><h1>${isT ? "Trợ lý AI cho giáo viên" : "Gia sư AI"}</h1><button class="btn sm white" id="clr">Cuộc trò chuyện mới</button></div>
   <div class="msgs" id="msgs"></div>
   <div class="row small strip" id="sug"></div>
-  <div class="chatin"><label class="btn white auto" title="Gửi ảnh đề bài" style="margin:0">Ảnh<input type="file" accept="image/*" hidden id="ci"></label><textarea id="ct" enterkeyhint="send" placeholder="${isPhone() ? "Nhập câu hỏi…" : isT ? K ? "vd: Soạn đề 15 phút về phản ứng hoá học…" : "vd: Soạn đề 15 phút về hệ thức lượng…" : `Hỏi bất cứ điều gì về ${monLop()}, hoặc chụp ảnh đề bài…`}"></textarea><button class="btn" id="cs">Gửi</button></div><div id="cip" class="small"></div></div>`;
+  <div class="chatin"><div class="chatimg" id="cip" hidden><img alt="Ảnh sẽ gửi kèm"><button type="button" class="linkbtn">Bỏ ảnh</button></div>
+    <label class="chatpic" title="Gửi ảnh đề bài"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.7" r="1.6"/><path d="m4 17.5 5-4.6 3.4 3 3.3-3.6 4.6 4.7"/></svg><input type="file" accept="image/*" id="ci" aria-label="Gửi ảnh đề bài"></label><textarea id="ct" rows="1" enterkeyhint="send" aria-label="Câu hỏi" placeholder="${isPhone() ? "Nhập câu hỏi…" : isT ? K ? "vd: Soạn đề 15 phút về phản ứng hoá học…" : "vd: Soạn đề 15 phút về hệ thức lượng…" : `Hỏi bất cứ điều gì về ${monLop()}, hoặc chụp ảnh đề bài…`}"></textarea><button class="btn" id="cs">Gửi</button></div></div>`;
   let img = "";
+  const setImg = (src) => { img = src; $("#cip").hidden = !src; if (src) $("#cip img").src = src; };
   const G = curGrade();
   const sugg = K ? (isT ? [`Soạn đề kiểm tra 15 phút KHTN ${G} chương ${TOPICS[1]}`, `Ma trận đề giữa kì 1 KHTN ${G}`, `Gợi ý thí nghiệm dễ làm trên lớp cho chương ${TOPICS[2]}`]
     : { 6: ["Vì sao trời lạnh thì cốc nước đá đọng nước bên ngoài?", "Phân biệt tế bào động vật và tế bào thực vật", "Cách đọc số chỉ của lực kế"], 7: ["Cách viết công thức hoá học khi biết hoá trị", "Đọc đồ thị quãng đường – thời gian thế nào?", "Vì sao ban đêm không nên để nhiều cây trong phòng ngủ?"], 8: ["Các bước cân bằng phương trình hoá học", "Phân biệt acid, base, oxide, muối", "Vì sao tàu sắt nặng mà vẫn nổi?"], 9: ["Vẽ ảnh qua thấu kính hội tụ thế nào?", "Cách làm bài mạch điện nối tiếp, song song", "Viết sơ đồ lai một cặp tính trạng"] }[G])
@@ -1186,7 +1240,7 @@ function chatPage() {
     const text = $("#ct").value.trim();
     if (!text && !img) return;
     chatState[mon].push({ role: "user", text, image: img });
-    $("#ct").value = ""; img = ""; $("#cip").textContent = "";
+    $("#ct").value = ""; setImg("");
     draw();
     $("#msgs").insertAdjacentHTML("beforeend", '<div class="msg model" id="typing"><span class="spin"></span></div>');
     $("#cs").disabled = true;
@@ -1207,8 +1261,16 @@ function chatPage() {
   }
   $("#cs").onclick = send;
   $("#ct").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
-  $("#ci").onchange = async (e) => { img = await resizeImage(e.target.files[0]); $("#cip").textContent = "Đã đính kèm ảnh"; };
-  $("#clr").onclick = () => { chatState[mon] = []; draw(); };
+  $("#ci").onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    try { setImg(await resizeImage(f)); } catch { toast("Không mở được ảnh này, em chọn ảnh khác nhé."); }
+  };
+  $("#cip button").onclick = () => setImg("");
+  $("#clr").onclick = () => { chatState[mon] = []; setImg(""); draw(); };
+  // Ô nhập cao thêm thì khung tin nhắn thấp đi: cuộn bù để dòng đang đọc không bị che
+  let seen = $("#msgs").clientHeight;
+  new ResizeObserver(([e]) => { const h = e.target.clientHeight; if (h < seen) e.target.scrollTop += seen - h; seen = h; }).observe($("#msgs"));
   draw();
   if (state.chatDraft) { $("#ct").value = state.chatDraft; state.chatDraft = null; $("#ct").focus(); } // từ nút "Hỏi gia sư AI về bài này"
 }
@@ -1236,9 +1298,14 @@ function simsPage(which) {
   <select class="simsel" id="simsel" aria-label="Chọn mô phỏng">${topics.map((t) => `<optgroup label="${esc(t)}">${S.filter((m) => simTopic(m, g) === t).map((m) => `<option value="${m.id}" ${m === cur ? "selected" : ""}>${esc(m.title)}${m.is3d ? " (3D)" : ""}</option>`).join("")}</optgroup>`).join("")}</select>
   <div class="card simnav">${topics.map((t) => `<div class="simgrp"><div class="small muted">${esc(t)}</div><div class="row">${S.filter((m) => simTopic(m, g) === t).map((m) => `<a class="btn sm ${m === cur ? "" : "ghost"} auto" href="#/sims/${m.id}">${esc(m.title)}${m.is3d ? ' <span class="t3d">3D</span>' : ""}</a>`).join("")}</div></div>`).join("")}</div>
   ${cur ? `<div class="card sim"><div class="row simhead"><h2 class="auto">${esc(cur.title)}</h2><span class="tag gray auto">${esc(simTopic(cur, g))}</span></div><div id="simbox"></div><div id="simquiz"></div>
-    <div class="row simlinks"><a class="btn sm auto" href="#/practice/${encodeURIComponent(simTopic(cur, g))}">Luyện tập chủ đề này</a>${subjOf(cur) === "khtn" ? (cur.les?.[g] || []).map((n) => `<a class="btn sm white auto" href="${lessonUrl(g, n)}">Kiến thức bài ${n}</a>`).join("") : `<a class="btn sm white auto" href="#/formulas">Công thức lớp ${g}</a>`}<a class="btn sm white auto" href="#/${SUBJ[curSubj()].path}/${g}">Đề và tài liệu lớp ${g}</a></div></div>` : '<div class="card empty">Chưa có mô phỏng cho khối này.</div>'}`;
+    <div class="row simlinks"><a class="btn sm auto" href="#/practice/${encodeURIComponent(simTopic(cur, g))}">Luyện tập chủ đề này</a>${subjOf(cur) === "khtn" ? (cur.les?.[g] || []).map((n) => `<a class="btn sm white auto" href="${lessonUrl(g, n)}">Kiến thức bài ${n}</a>`).join("") : `<span id="simles" hidden></span><a class="btn sm white auto" href="#/formulas">Công thức lớp ${g}</a>`}<a class="btn sm white auto" href="#/${SUBJ[curSubj()].path}/${g}">Đề và tài liệu lớp ${g}</a></div></div>` : '<div class="card empty">Chưa có mô phỏng cho khối này.</div>'}`;
   $("#simsel").onchange = (e) => (location.hash = "#/sims/" + e.target.value);
   if (cur) { cur.mount($("#simbox"), { md, mdi }); window.SIMQUIZ?.mount($("#simquiz"), cur.id); }
+  // Toán: bài học ghi id mô phỏng, nên tìm ngược các bài dùng mô phỏng này
+  if (cur && subjOf(cur) === "toan") loadKT(g, "toan").then((chs) => {
+    const x = $("#simles");
+    if (x) x.outerHTML = ktLessons(chs).filter((l) => l.s?.includes(cur.id)).map((l) => `<a class="btn sm white auto" href="${lessonUrl(g, l.n, "toan")}">Kiến thức bài ${l.n}</a>`).join("");
+  });
 }
 
 // ---------- Bàn phím ký hiệu toán cho mọi ô gõ lời giải ----------
@@ -1278,6 +1345,7 @@ function workOn(s) {
 async function route() {
   window.syncGuard && syncGuard();
   window.Proctor && Proctor.stop();
+  closeKT();
   if (!state.me) return publicPage();
   const [page, a, b] = location.hash.slice(2).split("/");
   // Link mở thẳng nội dung của một môn thì chuyển sang môn đó
@@ -1287,8 +1355,8 @@ async function route() {
   TOPICS = gInfo(curGrade()).topics;
   const T = state.me.role === "teacher";
   const routes = T
-    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => gradesPage(a), khtn: () => (+b ? lessonPage(+a, +b) : gradesPage(a, "khtn")), kienthuc: lessonsPage, tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a, b), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, admin: () => adminPage(a), account: accountPage }
-    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => gradesPage(a || curGrade()), khtn: () => (+b ? lessonPage(+a, +b) : gradesPage(a || curGrade(), "khtn")), kienthuc: lessonsPage, do: () => doPage(a), practice: () => practicePage(a, b), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, loisai: () => (a === "lam" ? redoPage(b) : mistakesPage()), rank: rankPage, account: accountPage };
+    ? { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: teacherHome, lop: () => (+b ? lessonPage(+a, +b, "toan") : gradesPage(a)), khtn: () => (+b ? lessonPage(+a, +b, "khtn") : gradesPage(a, "khtn")), kienthuc: () => lessonsPage(a), tailieu: docsPage, students: studentsPage, assignments: () => assignmentsPage(a), assign: assignPage, review: () => reviewPage(a, b), bank: bankPage, generate: generatePage, practice: () => practicePage(a, b), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, admin: () => adminPage(a), account: accountPage }
+    : { exams: () => window.EXAMS_UI.listPage(EXCTX), exam: () => window.EXAMS_UI.examPage(EXCTX, a, b, location.hash.split("/")[4]), home: studentHome, lop: () => (+b ? lessonPage(+a, +b, "toan") : gradesPage(a || curGrade())), khtn: () => (+b ? lessonPage(+a, +b, "khtn") : gradesPage(a || curGrade(), "khtn")), kienthuc: () => lessonsPage(a), do: () => doPage(a), practice: () => practicePage(a, b), sims: () => simsPage(a), formulas: formulasPage, chat: chatPage, loisai: () => (a === "lam" ? redoPage(b) : mistakesPage()), rank: rankPage, account: accountPage };
   routes.dangbai = () => window.EXAMS_UI.dangbaiPage(EXCTX, a); // Công thức làm bài & các dạng bài (Toán 9), dòng riêng để dễ gộp
   shell("");
   if (routes[page] && !canUse(page)) { view().innerHTML = `<div class="card fb warn">${T ? "Tài khoản của thầy cô chưa được cấp quyền dùng mục này. Hãy liên hệ quản trị viên." : "Mục này chưa được mở cho tài khoản của em. Em hỏi thầy cô nhé."}</div>`; return; }

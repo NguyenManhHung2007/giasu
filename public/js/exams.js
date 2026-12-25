@@ -86,6 +86,8 @@
         body += q.parts.map((p, pi) => `<div class="ex-part"><div class="md">${md(`**${p.label})** ${p.text}${p.points ? ` *(${pts(p.points)})*` : ""}`)}</div>${hintHTML(p.method, q.num + p.label, mode, mdi)}${slotBody(`${si}.${qi}.${pi}`, q, p, p.points || q.points / q.parts.length)}</div>`).join("");
       } else body += mcqReview || slotBody(key, q, null, q.points);
       if (q.figureNote && (mode === "review" || mode === "teacher")) body += `<div class="small muted">Hình cần vẽ: ${esc(q.figureNote)}</div>`;
+      // Nút Kiến thức: mở kiến thức của bài gần với câu này nhất (kienthuc.js), chỉ có lúc làm bài và lúc xem lại
+      if (mode === "take" || mode === "review") body += `<div class="row ktr no-print">${ktBtn(key)}</div>`;
       return body + "</div>";
     };
     return `<div class="paper">
@@ -93,6 +95,10 @@
       ${e.sections.map((s, si) => `${e.sections.length > 1 || s.title !== "Tự luận" ? `<h3 class="ex-sec">${esc(s.title)}</h3>` : ""}${s.note ? `<p class="small muted ex-note">${esc(s.note)}</p>` : ""}${s.questions.map((q, qi) => qHTML(q, si, qi)).join("")}`).join("")}
       <div class="ex-end">— HẾT —</div></div>`;
   }
+
+  // Câu của đề, tra theo khoá "phần.câu", đủ lời văn để chọn bài học gần nhất
+  const ktMap = (e) => Object.fromEntries(e.sections.flatMap((s, si) => s.questions.map((q, qi) => [`${si}.${qi}`,
+    { question: [q.stem, ...(q.parts || []).map((p) => p.text)].join(" "), choices: q.choices, topic: q.topic, bai: q.bai, grade: e.grade, subj: e.subj }])));
 
   async function listPage(ctx) {
     const { api, view, loading, state } = ctx;
@@ -166,7 +172,7 @@
         <label class="btn auto" style="margin:0">Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
         <div class="pages" id="wp"></div>
       </div>`}
-      ${hasHint ? `<label class="hint-sw no-print small"><input type="checkbox" id="hsw"${localStorage.getItem("exhint") ? " checked" : ""}> Hiện nút <b>Công thức làm bài</b> dưới mỗi câu <span class="muted">(gợi ý dạng bài và cách làm, không có đáp số; để trống nếu muốn làm như thi thật)</span></label>` : ""}
+      <label class="hint-sw no-print small"><input type="checkbox" id="hsw"${localStorage.getItem("exhint") ? " checked" : ""}> <span>Hiện nút ${hasHint ? "<b>Công thức làm bài</b> và " : ""}<b>Kiến thức</b> dưới mỗi câu <span class="muted">(xem lại kiến thức và cách làm, không có đáp số; để trống nếu muốn làm như thi thật)</span></span></label>
       <div id="takepaper"${localStorage.getItem("exhint") ? "" : ' class="nohint"'}>${paper(e, "take", { ...P, answers })}</div>
       <div class="card">
         <h3>Nộp bài và chấm điểm</h3>
@@ -195,6 +201,7 @@
       }
       ev.target.value = ""; drawPages(); count();
     });
+    bindKT(ktMap(e));
     $("#hsw") && ($("#hsw").onchange = (ev) => { ev.target.checked ? localStorage.setItem("exhint", "1") : localStorage.removeItem("exhint"); $("#takepaper").classList.toggle("nohint", !ev.target.checked); });
     const save = () => localStorage.setItem(draftKey, JSON.stringify({ answers, startedAt }));
     save();
@@ -282,6 +289,7 @@
       ${paper(e, "review", { md, mdi, attempt: att })}
       ${done || waiting ? `<div class="card row"><a class="btn auto" href="#/exam/${e.id}/take">Làm lại đề này</a><a class="btn ghost auto" href="#/exams">Chọn đề khác</a></div>` : `<div class="card row stickbar"><span id="sum" class="muted"></span>${state.me.role === "student" ? '<button class="btn white auto" id="tot">Gửi thầy cô chấm</button>' : ""}<button class="btn ok auto" id="fin">Hoàn tất chấm điểm</button></div>`}`;
     ctx.bindPages(pages);
+    bindKT(ktMap(e));
     $$("[data-goq]").forEach((x) => (x.onclick = (ev) => { ev.preventDefault(); document.getElementById(x.dataset.goq).scrollIntoView({ behavior: "smooth" }); }));
     if (done || waiting) return;
     $("#tot") && ($("#tot").onclick = async () => {

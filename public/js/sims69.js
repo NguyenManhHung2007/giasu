@@ -478,7 +478,7 @@
   /* ================= LỚP 9 ================= */
 
   addFig({
-    id: "parabola", tab: "Parabol và đường thẳng", title: "Parabol y = ax² và đường thẳng", grade: 9, topic: "Hàm số y = ax² và phương trình bậc hai",
+    id: "parabola", tab: "Parabol và đường thẳng", title: "Parabol y = ax² và đường thẳng", grades: [9, 10], grade: 9, topic: "Hàm số y = ax² và phương trình bậc hai", topics: { 10: "Hàm số, đồ thị và ứng dụng" },
     view: { x0: -7.2, y1: 8.4, u: 26 }, bg: "axes", step: 1, state: () => ({ a: 0.5, n: 4, q: 6 }),
     handles: [{ k: "A", label: (s) => `Điểm trên parabol, a bằng ${plain(s.a)}` }, { k: "N", label: () => "Giao của đường thẳng với trục Oy" }, { k: "K", label: () => "Điểm thứ hai trên đường thẳng" }],
     pos: (s, k) => (k === "A" ? [-2, 4 * s.a] : k === "N" ? [0, s.n] : [3, s.q]),

@@ -10,7 +10,7 @@
                         run: nút bật tắt s[id]; when(s): chỉ hiện khi đúng
      tap(s, x, y, first), brush: true   bấm (hoặc quét) thẳng lên hình
      grades, topics: {khối: chương}     hình dùng cho nhiều khối
-     subj: "khtn" (không ghi là Toán), les: {khối: [số bài]}   để nối với trang Kiến thức từng bài
+     subj: "khtn" (không ghi là Toán), les: {khối: [số bài]}   để nối với trang Kiến thức
      orbit: true        hình không gian: kéo trên nền để xoay (đổi s.yaw, s.pit); dùng cam() để chiếu điểm (x, y, z) lên khung
      draw(s) → {svg, top, note, done, ok}   ok: câu hiện khi làm xong thử thách }
    Toạ độ trong move/pos là toạ độ toán học (y hướng lên), khung vẽ luôn W × H điểm. */
