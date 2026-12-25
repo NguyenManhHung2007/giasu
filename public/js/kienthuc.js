@@ -36,8 +36,10 @@ const sgkOf = (g, s, l) => { const [a, b, last] = SGK[s][g]; return b ? sgkA(l.n
 
 // ---------- Mục lục ----------
 // Mỗi chương gập mở được, trong đó là các bài. q: lọc theo tên bài và nội dung; open: tên chủ đề mở sẵn.
+// Tên riêng viết kiểu cũ: gõ "vi-ét", "pi-ta-go", "ta-lét" vẫn tìm ra
+const KT_SYN = { pitago: "pythag", pytago: "pythag", talet: "thales", oclit: "euclid", loga: "logarit" };
 function lessonsHTML(chs, g, s, { q = "", open = "", inApp = true } = {}) {
-  const words = fold(q).split(/\s+/).filter(Boolean);
+  const words = fold(q).replace(/\bvi-et\b/g, "viete").replace(/([a-z])-(?=[a-z])/g, "$1").split(/\s+/).filter(Boolean).map((w) => KT_SYN[w] || w);
   const hit = (l) => { const t = l._q || (l._q = fold([l.t, "bai " + l.n, ...(l.k || []), ...(l.f || []).flat(), ...(l.d || []).map((d) => d.t)].join(" "))); return words.every((w) => t.includes(w)); };
   const html = chs.map((c) => {
     const ls = words.length ? c.ls.filter(hit) : c.ls;
