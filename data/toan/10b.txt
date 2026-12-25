@@ -155,7 +155,7 @@ c) $2p = 8$, $p = 4$: $F(2; 0)$, đường chuẩn $x = -2$.
 : Một đường hầm có mặt cắt nửa elip rộng 20 m, cao 6 m. Tại vị trí cách tâm 8 m, hầm cao bao nhiêu?
 = $a = 10$, $b = 6$: $\dfrac{x^2}{100} + \dfrac{y^2}{36} = 1$. Thay $x = 8$: $\dfrac{y^2}{36} = 0{,}36$, $y = 3{,}6$ (m).
 =? near(sqrt(36*0.36),3.6,1e-9)
-^ conic10
+^ conic10, conecut10
 ! Elip: $c^2 = a^2 - b^2$; hypebol: $c^2 = a^2 + b^2$. Nhầm dấu là sai cả câu.
 ! Mẫu trong phương trình là $a^2$, $b^2$: mẫu 25 thì $a = 5$.
 @@ Đại số tổ hợp

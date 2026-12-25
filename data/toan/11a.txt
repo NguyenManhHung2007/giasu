@@ -223,6 +223,7 @@ $OM$, $ON$ cắt nhau tại $O$ và nằm trong $(OMN)$. Vậy $(OMN) \parallel 
 : Vẽ hình biểu diễn của tam giác đều $ABC$ cùng trọng tâm $G$ và đường cao $AH$.
 = Vẽ tam giác $ABC$ bất kì. Trong tam giác đều, $H$ là trung điểm của $BC$ và $G$ thuộc $AH$ với $AG = \dfrac{2}{3}AH$. Phép chiếu giữ nguyên tỉ số nên trên hình vẽ lấy $H$ là trung điểm của $BC$, $G$ thuộc $AH$ sao cho $AG = \dfrac{2}{3}AH$.
 ! Phép chiếu song song **không** giữ nguyên độ dài, góc, quan hệ vuông góc.
+^ shadow11
 @@ Giới hạn. Hàm số liên tục
 @ 15 | Giới hạn của dãy số
 - $\lim\limits_{n \to +\infty} u_n = 0$ nếu $|u_n|$ nhỏ hơn một số dương bé tuỳ ý, kể từ một số hạng nào đó trở đi.

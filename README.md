@@ -5,7 +5,7 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 12, chạy trên **Clo
 ## Hai môn: Toán và Khoa học tự nhiên
 
 - Nút đổi môn ở thanh bên (máy tính) và thanh trên (điện thoại). Kho bài, luyện tập, đề, sổ công thức, mô phỏng, thư viện, gia sư AI đều theo môn đang chọn. Dữ liệu cũ không ghi môn được hiểu là Toán.
-- KHTN soạn theo mục lục SGK Kết nối tri thức với cuộc sống: 195 bài có kiến thức, các dạng bài kèm lời giải mẫu và câu tự kiểm tra (`#/khtn/<lớp>/<bài>`), 575 câu trong kho, 24 đề (18 đề giữa kì, cuối kì và 6 đề học sinh giỏi lớp 6, 7 tự soạn), 19 mô phỏng (`khtnsims.js`). Nguồn và cách sửa: `data/khtn/README.md`.
+- KHTN soạn theo mục lục SGK Kết nối tri thức với cuộc sống: 195 bài có kiến thức, các dạng bài kèm lời giải mẫu và câu tự kiểm tra (`#/khtn/<lớp>/<bài>`), 575 câu trong kho, 24 đề (18 đề giữa kì, cuối kì và 6 đề học sinh giỏi lớp 6, 7 tự soạn), 29 mô phỏng (`khtnsims.js`, `sims3d_khtn.js`). Nguồn và cách sửa: `data/khtn/README.md`.
 - Thư viện KHTN ở `public/tl/khtn/<lớp>/`: file tự soạn (dòng `"w":1` trong `index.json`, sinh bằng `scripts/khtn_pdf.mjs`) và 412 đề, tài liệu lấy về: đề giữa kì, cuối kì, đề cương của các trường, đề học sinh giỏi, đề vào lớp 10 (chung, chuyên, thi thử).
 - Danh sách chương của cả hai môn ở `functions/_grades.js`.
 
@@ -25,7 +25,7 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 12, chạy trên **Clo
 - Sổ lỗi sai (mọi khối, mọi môn): câu làm chưa đúng khi luyện tập, luyện đề, làm bài được giao tự vào sổ, xem `functions/_wrong.js`; lưu chung trong `stats:<id>` nên không tốn thêm lượt ghi KV. Kiểm tra: `node scripts/test_wrong.mjs`.
 - Đếm ngược ngày thi tốt nghiệp THPT: `EXAM_DAY` trong `public/js/grades.js`. Bộ mới dự kiến 11–12/6/2027, có lịch chính thức khác thì sửa ở đó.
 - Thư viện `public/tl/10`, `11`, `12`: file tự soạn (dòng `"w":1`, sinh bằng `scripts/thpt_pdf.mjs`: sổ công thức, chuyên đề từng chương, đề cương, đề giữa kì, cuối kì, luyện thi, đều có lời giải) và đề thi thử, khảo sát của các sở, các trường.
-- 18 mô phỏng ở `public/js/thptsims.js`; hình không gian đặt `orbit: true` để xoay được. Sổ công thức ở `public/js/formulas_thpt.js`.
+- 22 mô phỏng ở `public/js/thptsims.js` và `public/js/sims3d_thpt.js` (11 hình 3D). Hình `orbit: true` trong `thptsims.js` là bản SVG dự phòng khi máy không chạy được WebGL. Sổ công thức ở `public/js/formulas_thpt.js`.
 - Gemini luôn phải bật mức suy nghĩ (`level` trong `gemini()` ở `functions/_lib.js`), để mặc định thì model Lite sai nhiều. Câu AI tạo cho học sinh luyện tập và câu cấp 3 được giải lại độc lập, hai lần khác đáp số thì bỏ câu đó.
 
 ## Mức độ câu hỏi
@@ -58,7 +58,11 @@ Mỗi câu trong kho có `level` 1–4 theo bốn mức của Bộ GDĐT, tính 
 - Làm bài được giao: trắc nghiệm, tự luận (gõ hoặc chụp ảnh), xin gợi ý, tự lưu nháp; xem kết quả, lời giải, nhờ AI giải thích chỗ sai.
 - Luyện tập không giới hạn theo chủ đề, “bài tương tự” do AI tạo.
 - Gia sư AI trò chuyện (gợi mở kiểu Socrates, gửi được ảnh đề bài).
-- Sổ tay công thức và 74 mô phỏng tương tác lớp 6–12 (55 Toán, 19 KHTN). Mô phỏng thanh trượt (canvas) ở `sims.js`, `sims2.js`; mô phỏng kéo điểm (SVG, có thử thách nhỏ) ở `dragsims.js` (Toán) và `khtnsims.js` (KHTN), dùng khung `dragfig.js`. Năm hình ở đầu trang chủ chọn trong danh sách `HERO` của `heroplot.js`.
+- Sổ tay công thức và 91 mô phỏng tương tác lớp 6–12 (62 Toán, 29 KHTN), trong đó 31 hình 3D. Mỗi mô phỏng có thử thách nhiều câu và ba câu hỏi nhanh.
+  - Hình phẳng kéo thả (SVG), khung `dragfig.js`: `sims69.js`, `dragsims.js`, `thptsims.js`, `khtnsims.js`; thử thách thêm cho ba file sau nằm ở `thuthach.js`. Kiểm tra: `node scripts/test_dragsims.mjs [id ...]`.
+  - Hình 3D (WebGL), khung `fig3d.js`: `sims3d_toan.js`, `sims3d_thpt.js`, `sims3d_khtn.js`. Kiểm tra: `node scripts/test_sims3d.mjs [id ...]`. Thư viện three.js chỉ lấy phần cần dùng, đóng gói sẵn ở `public/vendor/three` và chỉ tải khi mở hình 3D; đóng gói lại bằng `npm i && node scripts/build_three.mjs`.
+  - Câu hỏi nhanh: `simquiz.js`, kiểm tra bằng `node scripts/test_simquiz.mjs`.
+  - Năm hình ở đầu trang chủ chọn trong danh sách `HERO` của `heroplot.js`. Đường bờ biển trên quả địa cầu: Natural Earth (phạm vi công cộng).
 - Tạo hứng thú: XP, cấp độ, chuỗi ngày học 🔥, huy hiệu, bảng xếp hạng, pháo hoa khi làm tốt.
 
 ## Tài khoản, đăng ký và quản trị

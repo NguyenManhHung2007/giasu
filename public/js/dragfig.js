@@ -5,7 +5,11 @@
      goal(s)            câu thử thách (HTML)
      handles: [{k, label(s)}], pos(s, k) → [x, y], move(s, k, x, y) → true nếu có đổi
      step               bước phím mũi tên
-     ctrls: [{type: "range" | "play" | "seg" | "act", ...}]   seg có thêm title (nhãn nhìn thấy); act: nút bấm gọi run(s)
+     tasks: [{q, ok(s, o), win}]   nhiều câu thử thách nối tiếp, thay cho goal/done/ok; chữ viết với $công thức$ và **đậm**
+     ctrls: [{type: "range" | "play" | "seg" | "act" | "acts" | "run" | "text", ...}]   seg có thêm title (nhãn nhìn thấy); act: nút bấm gọi run(s);
+                        run: nút bật tắt s[id]; when(s): chỉ hiện khi đúng
+     tap(s, x, y, first), brush: true   bấm (hoặc quét) thẳng lên hình
+     grades, topics: {khối: chương}     hình dùng cho nhiều khối
      subj: "khtn" (không ghi là Toán), les: {khối: [số bài]}   để nối với trang Kiến thức
      orbit: true        hình không gian: kéo trên nền để xoay (đổi s.yaw, s.pit); dùng cam() để chiếu điểm (x, y, z) lên khung
      draw(s) → {svg, top, note, done, ok}   ok: câu hiện khi làm xong thử thách }
@@ -122,64 +126,126 @@
 
   const TICK = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
+  // Chữ có công thức: $...$ thành KaTeX (không ngắt giữa chừng), **...** thành chữ đậm
+  // công thức dài thì cho xuống dòng ở dấu bằng
+  const dai = (m) => m.replace(/\\(text|tfrac|dfrac|sqrt|widehat|vec|left|right|,|;|!)/g, "").replace(/\\[a-z]+/gi, "x").replace(/[{}^_\s\\]/g, "").length > 20;
+  const T = (t) => String(t ?? "").replace(/(\(?)\$([^$]+)\$/g, (_, q, m) => `<span class="${dai(m) ? "eql" : "eq"}">${q}${tex(m)}</span>`).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
   function ctrlHTML(c, s) {
     if (c.type === "act") return `<div class="fig-act"><button type="button" class="btn sm white" data-act="${c.id}">${c.label}</button></div>`;
+    if (c.type === "acts") return `<div class="fig-act row">${c.items.map((a) => `<button type="button" class="btn sm white auto" data-act="${a.id}">${a.label}</button>`).join("")}</div>`;
+    if (c.type === "run") return `<div class="fig-act"><button type="button" class="btn sm white" data-run="${c.id}"></button></div>`;
+    if (c.type === "text") return `<label class="fig-text"><span class="w">${c.label}</span><input type="text" data-t="${c.id}" value="${s[c.id]}" inputmode="${c.mode || "text"}" autocomplete="off"></label>`;
     if (c.type === "seg" && c.title) return `<div class="fig-segt"><span>${c.title}</span>${ctrlHTML({ ...c, title: "" }, s)}</div>`;
-    if (c.type === "seg") return `<div class="fig-seg${c.options.length === 3 ? " s3" : ""}" role="group" aria-label="${c.label}">${c.options.map(([v, l]) => `<button type="button" data-seg="${c.id}" data-v="${v}" aria-pressed="${s[c.id] === v}">${l}</button>`).join("")}</div>`;
+    if (c.type === "seg") return `<div class="fig-seg${c.options.length === 8 ? " s4" : c.options.length === 3 || c.options.length > 4 ? " s3" : ""}" role="group" aria-label="${c.label}">${c.options.map(([v, l]) => `<button type="button" data-seg="${c.id}" data-v="${v}" aria-pressed="${s[c.id] === v}">${l}</button>`).join("")}</div>`;
     const range = `<input type="range" data-r="${c.id}" min="${c.min ?? 0}" max="${c.max ?? 1}" step="${c.step ?? 0.005}" value="${s[c.id]}" aria-label="${c.aria || c.label}">`;
     if (c.type === "play") return `<div class="fig-play"><button type="button" class="btn sm white" data-play="${c.id}">${c.label}</button>${range}</div>`;
     return `<label><span${c.words ? ' class="w"' : ""}>${c.label}</span>${range}<output></output></label>`;
   }
 
-  // Gắn một hình vào root. opt.onDone(id): gọi lần đầu làm xong thử thách.
+  // Dấu câu đứng ngay sau công thức không được rớt xuống dòng một mình: đưa nó vào cuối công thức
+  const put = (el, h) => {
+    el.innerHTML = h || "";
+    el.querySelectorAll(".katex").forEach((k) => { let t = k.nextSibling; if (!t && /\beql?\b/.test(k.parentNode.className)) t = k.parentNode.nextSibling; const b = k.querySelectorAll(".katex-html > .base"), m = t && t.nodeType === 3 && /^[.,;:?!)]+/.exec(t.data); if (m && b.length) { b[b.length - 1].append(m[0]); t.data = t.data.slice(m[0].length); } });
+  };
+
+  // ----- Thử thách: một câu (goal/done/ok) hoặc nhiều câu nối tiếp (tasks: [{q, ok(s, o), win}]) -----
+  function goals(el, def, s, opt = {}) {
+    const list = def.tasks, val = (v, o) => (typeof v === "function" ? v(s, o) : v);
+    let i = 0, won = false, last = null, solved = false, dirty = false, out = null;
+    const paint = (h) => { if (h !== last) { put(el, h); last = h; } };
+    const show = (o) => {
+      out = o;
+      if (!list) {
+        if (o.done && !solved) { solved = true; opt.onDone && opt.onDone(def.id); }
+        return paint(o.done ? `<span class="ok">${TICK}<span>${o.ok}</span></span>` : def.goal(s));
+      }
+      const t = list[i], n = list.length, no = n > 1 ? `<span class="fig-n">Câu ${i + 1}/${n}</span> ` : "";
+      if (!won && dirty && t.ok(s, o)) { won = val(t.win, o) || "Đúng rồi."; if (i === n - 1 && opt.onDone) opt.onDone(def.id); }
+      if (!won) return paint(no + T(val(t.q, o)));
+      paint(`<span class="ok">${TICK}<span>${T(won)}${i < n - 1 ? ` <button type="button" class="btn sm white fig-next">Câu ${i + 2}</button>` : n > 1 ? ` <button type="button" class="btn sm white fig-next">Làm lại từ câu 1</button>` : ""}</span></span>`);
+    };
+    el.addEventListener("click", (e) => { if (!e.target.closest(".fig-next")) return; i = (i + 1) % list.length; won = false; dirty = false; show(out); });
+    return { show, touch: () => (dirty = true), get won() { return !!won || (!list && !!(out && out.done)); } };
+  }
+
+  // ----- Thanh trượt, nút bấm: đổi s rồi gọi draw() -----
+  function wire(fig, ctrls, s, draw, touched) {
+    const $ = (q) => fig.querySelector(q); let raf = 0;
+    const find = (id) => ctrls.find((c) => c.id === id) || ctrls.flatMap((c) => c.items || []).find((a) => a.id === id);
+    fig.addEventListener("input", (e) => {
+      const id = e.target.dataset.r, t = e.target.dataset.t; if (!id && !t) return;
+      cancelAnimationFrame(raf); touched(); if (id) s[id] = +e.target.value; else s[t] = e.target.value; draw();
+    });
+    fig.addEventListener("click", (e) => {
+      const seg = e.target.closest("[data-seg]"), play = e.target.closest("[data-play]"), act = e.target.closest("[data-act]"), run = e.target.closest("[data-run]");
+      if (act) { touched(); if (find(act.dataset.act).run(s) !== false) draw(); }
+      if (run) { touched(); s[run.dataset.run] = !s[run.dataset.run]; draw(); }
+      if (seg) { touched(); s[seg.dataset.seg] = seg.dataset.v; draw(); }
+      if (play) {
+        cancelAnimationFrame(raf); touched();
+        const id = play.dataset.play, from = s[id] >= 1 ? 1 : s[id], to = from >= 1 ? 0 : 1, ms = (find(id).ms || 2200) * Math.abs(to - from);
+        if (still()) { s[id] = to; return draw(); }
+        const t0 = performance.now();
+        const tickf = (t) => {
+          if (!fig.isConnected) return;
+          const q = clamp((t - t0) / ms, 0, 1);
+          s[id] = from + (to - from) * q; draw();
+          if (q < 1) raf = requestAnimationFrame(tickf);
+        };
+        raf = requestAnimationFrame(tickf);
+      }
+    });
+    // Cho thanh trượt, nút bấm khớp với s sau mỗi lần vẽ
+    return () => ctrls.forEach((c) => {
+      const box = c.when && $(`[data-c="${ctrls.indexOf(c)}"]`); if (box) box.hidden = !c.when(s);
+      if (c.type === "act" || c.type === "acts" || c.type === "text") return;
+      if (c.type === "run") { $(`[data-run="${c.id}"]`).textContent = s[c.id] ? c.on || "Dừng" : c.label; return; }
+      if (c.type === "seg") return fig.querySelectorAll(`[data-seg="${c.id}"]`).forEach((b) => b.setAttribute("aria-pressed", s[c.id] === b.dataset.v));
+      const r = $(`[data-r="${c.id}"]`);
+      if (+r.value !== s[c.id]) r.value = s[c.id];
+      if (c.type === "play") $(`[data-play="${c.id}"]`).textContent = s[c.id] >= 1 ? c.back : c.label;
+      else r.parentNode.querySelector("output").textContent = c.show ? c.show(s[c.id], s) : plain(s[c.id]);
+    });
+  }
+  const ctrlsHTML = (ctrls, s) => (ctrls.length ? `<div class="plot-ctrl">${ctrls.map((c, i) => (c.when ? `<div data-c="${i}">${ctrlHTML(c, s)}</div>` : ctrlHTML(c, s))).join("")}</div>` : "");
+
+  // Gắn một hình vào root. opt.onDone(id): gọi lần đầu làm xong thử thách. Hình có bản 3D (fig3d.js) thì mở bản 3D.
   function mountFig(root, def, opt = {}) {
+    if (window.mount3D && window.FIGS3D && window.FIGS3D[def.id] && !opt.flat) return window.mount3D(root, window.FIGS3D[def.id], opt);
     const s = def.state(), ctrls = def.ctrls || [];
-    let raf = 0, solved = false, lastGoal = null;
     root.innerHTML = `<div class="fig fresh">
       <p class="fig-goal"></p>
       <div class="plot-f"></div>
       <svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${def.title}">${background(def)}<g class="pv"></g><g class="ph"></g></svg>
       ${def.orbit ? `<p class="fig-hint">Kéo ngang trên nền hình để xoay${def.handles?.length ? ", kéo chấm tròn để đổi hình" : ""}.</p>` : ""}
-      ${ctrls.length ? `<div class="plot-ctrl">${ctrls.map((c) => ctrlHTML(c, s)).join("")}</div>` : ""}
+      ${ctrlsHTML(ctrls, s)}
       <div class="plot-note" aria-live="polite"></div>
     </div>`;
     const fig = root.firstElementChild, $ = (q) => fig.querySelector(q);
-    const svg = $("svg"), p = pen(def.view);
+    const svg = $("svg"), p = pen(def.view), goal = goals($(".fig-goal"), def, s, opt);
 
-    $(".ph").innerHTML = (def.handles || []).map((h) => `<g class="hd" data-k="${h.k}" tabindex="0" role="button"><circle class="hit" r="21"/><circle class="hp" r="7.5"/><circle class="hv" r="7.5"/></g>`).join("");
+    $(".ph").innerHTML = (def.handles || []).map((h) => handleSVG(h.k)).join("");
     const hands = [...fig.querySelectorAll(".hd")];
 
-    // Dấu câu đứng ngay sau công thức không được rớt xuống dòng một mình: đưa nó vào cuối công thức
-    const put = (sel, h) => {
-      const el = $(sel); el.innerHTML = h || "";
-      el.querySelectorAll(".katex").forEach((k) => { const t = k.nextSibling, b = k.querySelectorAll(".katex-html > .base"), m = t && t.nodeType === 3 && /^[.,;:?!)]+/.exec(t.data); if (m && b.length) { b[b.length - 1].append(m[0]); t.data = t.data.slice(m[0].length); } });
-    };
     function draw() {
       const o = def.draw(s, p);
       $(".pv").innerHTML = o.svg;
       if ($(".plot-f").innerHTML !== o.top) $(".plot-f").innerHTML = o.top || "";
       $(".plot-f").hidden = !o.top;
-      put(".plot-note", o.note);
-      const goal = o.done ? `<span class="ok">${TICK}<span>${o.ok}</span></span>` : def.goal(s);
-      if (goal !== lastGoal) { put(".fig-goal", goal); lastGoal = goal; }
-      fig.classList.toggle("done", !!o.done);
-      if (o.done && !solved) { solved = true; opt.onDone && opt.onDone(def.id); }
+      put($(".plot-note"), o.note);
+      goal.show(o);
+      fig.classList.toggle("done", goal.won);
       hands.forEach((g, i) => {
-        const [x, y] = def.pos(s, g.dataset.k);
-        g.setAttribute("transform", `translate(${p.X(x)} ${p.Y(y)})`);
+        const at = def.pos(s, g.dataset.k); g.style.display = at ? "" : "none"; if (!at) return;
+        g.setAttribute("transform", `translate(${p.X(at[0])} ${p.Y(at[1])})`);
         g.setAttribute("aria-label", `${def.handles[i].label(s)}. Dùng phím mũi tên để di chuyển.`);
       });
-      ctrls.forEach((c) => {
-        if (c.type === "act") return;
-        if (c.type === "seg") return fig.querySelectorAll(`[data-seg="${c.id}"]`).forEach((b) => b.setAttribute("aria-pressed", s[c.id] === b.dataset.v));
-        const r = $(`[data-r="${c.id}"]`);
-        if (+r.value !== s[c.id]) r.value = s[c.id];
-        if (c.type === "play") $(`[data-play="${c.id}"]`).textContent = s[c.id] >= 1 ? c.back : c.label;
-        else r.parentNode.querySelector("output").textContent = c.show ? c.show(s[c.id]) : plain(s[c.id]);
-      });
+      sync();
     }
 
-    const touched = () => fig.classList.remove("fresh");
+    const touched = () => { fig.classList.remove("fresh"); goal.touch(); };
+    const sync = wire(fig, ctrls, s, draw, touched);
     hands.forEach((g) => {
       const k = g.dataset.k;
       const go = (x, y) => { if (def.move(s, k, x, y)) draw(); };
@@ -203,6 +269,16 @@
       });
     });
 
+    // Bấm hoặc quét trực tiếp lên hình (tô ô, chọn số): def.tap(s, x, y, first) → true nếu có đổi
+    if (def.tap) {
+      const at = (e) => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [def.view.x0 + q.x / p.u, def.view.y1 - q.y / p.u]; };
+      let on = false; svg.classList.add("tap");
+      if (def.brush) svg.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+      svg.addEventListener("pointerdown", (e) => { if (e.target.closest(".hd")) return; touched(); on = !!def.brush; if (on) svg.setPointerCapture(e.pointerId); if (def.tap(s, ...at(e), true)) draw(); });
+      svg.addEventListener("pointermove", (e) => { if (on && def.tap(s, ...at(e), false)) draw(); });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => svg.addEventListener(n, () => (on = false)));
+    }
+
     if (def.orbit) { // xoay hình không gian; trên điện thoại vuốt dọc vẫn cuộn trang (touch-action: pan-y)
       svg.classList.add("orbit"); svg.setAttribute("tabindex", "0"); svg.setAttribute("aria-label", `${def.title}. Dùng phím mũi tên để xoay hình.`);
       const turn = (dx, dy) => { s.yaw -= dx * 0.011; s.pit = clamp(s.pit + dy * 0.009, 0.02, 1.5); draw(); };
@@ -217,38 +293,19 @@
         if (dx || dy) { e.preventDefault(); touched(); turn(dx, dy); }
       });
     }
-
-    fig.addEventListener("input", (e) => {
-      const id = e.target.dataset.r; if (!id) return;
-      cancelAnimationFrame(raf); touched(); s[id] = +e.target.value; draw();
-    });
-    fig.addEventListener("click", (e) => {
-      const seg = e.target.closest("[data-seg]"), play = e.target.closest("[data-play]"), act = e.target.closest("[data-act]");
-      if (act) { touched(); ctrls.find((c) => c.id === act.dataset.act).run(s); }
-      if (seg) { touched(); s[seg.dataset.seg] = seg.dataset.v; draw(); }
-      if (play) {
-        cancelAnimationFrame(raf); touched();
-        const id = play.dataset.play, from = s[id] >= 1 ? 1 : s[id], to = from >= 1 ? 0 : 1, ms = (ctrls.find((c) => c.id === id).ms || 2200) * Math.abs(to - from);
-        if (still()) { s[id] = to; return draw(); }
-        const t0 = performance.now();
-        const tickf = (t) => {
-          if (!fig.isConnected) return;
-          const q = clamp((t - t0) / ms, 0, 1);
-          s[id] = from + (to - from) * q; draw();
-          if (q < 1) raf = requestAnimationFrame(tickf);
-        };
-        raf = requestAnimationFrame(tickf);
-      }
-    });
     draw();
-    return { state: s, draw };
+    return (fig.api = { state: s, draw }); // fig.api: để kiểm tra bằng trình duyệt tự động
   }
+  const handleSVG = (k) => `<g class="hd" data-k="${k}" tabindex="0" role="button"><circle class="hit" r="21"/><circle class="hp" r="7.5"/><circle class="hv" r="7.5"/></g>`;
 
   window.FIGS = [];
+  window.SIMS = window.SIMS || []; // danh sách mọi mô phỏng, theo thứ tự nạp file
   // Đăng ký hình; hình có topic thì cũng xuất hiện trong mục Mô phỏng của khối đó.
   function addFig(def) {
     window.FIGS.push(def);
-    if (def.topic && window.SIMS) window.SIMS.push({ id: def.id, title: def.title, grades: [def.grade], topic: def.topic, subj: def.subj, les: def.les, drag: true, mount(el) { el.innerHTML = '<div class="plot app"></div>'; mountFig(el.firstChild, def); } });
+    if (def.topic && window.SIMS) window.SIMS.push({ id: def.id, title: def.title, grades: def.grades || [def.grade], topic: def.topic, topics: def.topics, subj: def.subj, les: def.les, drag: true, mount(el) { el.innerHTML = '<div class="plot app"></div>'; mountFig(el.firstChild, def); } });
   }
-  window.FIGKIT = { mountFig, addFig, cam, V3, pen, tex, dec, eqv, plain, clamp, G, W, H };
+  // Thêm nhiều câu thử thách cho hình đã có (thuthach.js): { id: [{q, ok, win}] }
+  const moreTasks = (map) => Object.entries(map).forEach(([id, tasks]) => window.FIGS.forEach((d) => { if (d.id === id && !d.tasks) d.tasks = tasks; }));
+  window.FIGKIT = { mountFig, addFig, moreTasks, T, ctrlsHTML, goals, wire, put, handleSVG, still, cam, V3, pen, tex, dec, eqv, plain, clamp, G, W, H };
 })();

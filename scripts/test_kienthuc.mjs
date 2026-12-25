@@ -4,6 +4,7 @@
 // Chạy: node scripts/test_kienthuc.mjs
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import vm from "node:vm";
 import { BANK } from "../functions/_data/all.js";
 
 const read = (f) => fs.readFileSync(new URL("../public/" + f, import.meta.url), "utf8");
@@ -35,15 +36,16 @@ for (const [g, min] of [[9, 0.7], [10, 0.9], [11, 0.85], [12, 0.93]]) {
   assert(ok > min);
 }
 
-// Mô phỏng của bài và link SGK
-const jsDir = new URL("../public/js/", import.meta.url);
-const sims = new Set(fs.readdirSync(jsDir).filter((f) => /sims/.test(f)).flatMap((f) => [...read("js/" + f).matchAll(/\bid: ?"([\w-]+)"/g)].map((m) => m[1])));
-// Hình 3D đang làm ở PR riêng: bài nào ghi sẵn thì nút Mô phỏng tự hiện khi hình có trên web, chưa có thì web bỏ qua
-const SAP_CO = new Set(["cube8", "unroll9", "spin9", "oxyz12", "cross12"]);
+// Mô phỏng của bài (phải có thật và dùng được cho khối đó) và link SGK
+Object.assign(globalThis, { window: globalThis, self: globalThis, SIMS: [], FIGS: [], innerWidth: 1200, matchMedia: () => ({ matches: false, addEventListener() {} }) });
+globalThis.document = { createElement: () => ({ getContext: () => null }), addEventListener() {}, documentElement: { style: {} } };
+for (const f of ["dragfig", "sims69", "dragsims", "thptsims", "khtnsims", "thuthach", "fig3d", "sims3d_toan", "sims3d_thpt", "sims3d_khtn"]) vm.runInThisContext(read(`js/${f}.js`));
+const sims = new Map(SIMS.map((m) => [m.id, m])), used = new Set();
 let withSim = 0;
 for (const [mon, gs] of [["toan", [6, 7, 8, 9, 10, 11, 12]], ["khtn", [6, 7, 8, 9]]]) for (const g of gs) for (const l of lessons(mon, g)) {
-  if (mon === "toan") { (l.s || []).forEach((id) => assert(sims.has(id) || SAP_CO.has(id), `Toán ${g} bài ${l.n}: không có mô phỏng "${id}"`)); withSim += !!l.s?.length; }
+  if (mon === "toan") { (l.s || []).forEach((id) => { assert(sims.get(id)?.grades.includes(g), `Toán ${g} bài ${l.n}: không có mô phỏng "${id}" cho lớp ${g}`); used.add(id); }); withSim += !!l.s?.length; }
   assert.match(web.sgkOf(g, mon, l), /href="https:\/\/[^"]+\d"/, `${mon} ${g} bài ${l.n}: thiếu link SGK`);
   if (mon === "khtn") assert(l.p > 0, `KHTN ${g} bài ${l.n}: thiếu trang SGK`);
 }
+for (const m of SIMS) if (m.subj !== "khtn") assert(used.has(m.id), `Mô phỏng "${m.id}" chưa gắn vào bài Toán nào (dòng ^ trong data/toan)`);
 console.log(`${withSim} bài Toán có mô phỏng. Phần kiến thức đạt.`);

@@ -354,7 +354,7 @@ const view = () => $("#view");
 
 // ---------- Trang chủ giáo viên ----------
 async function teacherHome() {
-  view().innerHTML = loading();
+  const v = view(); v.innerHTML = loading(); // giữ đúng khung của lần mở này: tải xong muộn thì không đè lên trang vừa chuyển sang
   const [allStu, assigns] = await Promise.all([getStudents(true), can("assign") ? api("assignments") : []]);
   const students = allStu.filter((s) => s.status !== "pending");
   const pendT = state.me.pendingTeachers || 0, pendS = state.me.pendingStudents || 0;
@@ -364,7 +364,7 @@ async function teacherHome() {
   const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
   const activeToday = students.filter((s) => s.stats?.lastDay === today).length;
   const recent = assigns.slice(0, 6);
-  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1>${can("assign") ? '<a class="btn" href="#/assign">Giao bài mới</a>' : ""}</div>${pendNote}
+  v.innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1>${can("assign") ? '<a class="btn" href="#/assign">Giao bài mới</a>' : ""}</div>${pendNote}
   <dl class="sumrow">
     <div><dt>Học sinh</dt><dd>${students.length}</dd></div>
     <div><dt>Bài đã nộp</dt><dd>${subCount}<small> / ${expected}</small></dd></div>
@@ -965,7 +965,7 @@ async function reviewPage(aid, sid) {
 
 // ---------- Trang học sinh ----------
 async function studentHome() {
-  view().innerHTML = loading();
+  const v = view(); v.innerHTML = loading(); // giữ đúng khung của lần mở này: tải xong muộn thì không đè lên trang vừa chuyển sang
   const [me, list] = await Promise.all([api("me"), api("assignments")]);
   const st = me.stats || { xp: 0, streak: 0, badges: [] };
   const L = LEVEL(st.xp);
@@ -975,7 +975,7 @@ async function studentHome() {
   const monOf = (t) => (gInfo(curGrade(), "khtn").topics.includes(t) && !gInfo(curGrade(), "toan").topics.includes(t) ? "khtn" : "toan");
   const book = (st.wrong || []).filter((w) => subjOf(w.s) === curSubj()), due = book.filter((w) => w.d <= Date.now()).length;
   const ed = examDay(curGrade());
-  view().innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1><div class="row hq">${can("exams") ? '<a class="btn ghost auto" href="#/exams">Luyện đề</a>' : ""}${can("practice") ? '<a class="btn auto" href="#/practice">Luyện tập</a>' : ""}</div></div>
+  v.innerHTML = `<div class="top"><h1>Chào ${esc(state.me.name)}</h1><div class="row hq">${can("exams") ? '<a class="btn ghost auto" href="#/exams">Luyện đề</a>' : ""}${can("practice") ? '<a class="btn auto" href="#/practice">Luyện tập</a>' : ""}</div></div>
   <dl class="sumrow${ed ? " five" : ""}">
     ${ed ? `<div><dt>${ed.name}</dt><dd>${ed.left ? `${ed.left}<small> ngày nữa</small>` : "Đang thi"}</dd><div class="small muted">Dự kiến ${ed.days}</div></div>` : ""}
     <div><dt>Cấp ${L.lv}</dt><dd>${st.xp}<small> XP</small></dd><div class="progress" title="Còn ${L.need - L.cur} XP lên cấp ${L.lv + 1}"><div style="width:${(L.cur / L.need) * 100}%"></div></div></div>
@@ -1295,18 +1295,16 @@ const simsFor = (g, topic, s = curSubj()) => (window.SIMS || []).filter((m) => s
 function simsPage(which) {
   const all = window.SIMS || [];
   const pick = all.find((m) => m.id === which);
-  // Mở link mô phỏng của khối khác (giáo viên): chuyển khối đang xem theo mô phỏng đó
-  if (pick && !pick.grades.includes(curGrade()) && state.me.role === "teacher") setGrade(pick.grades[0]);
   const g = curGrade(), S = simsFor(g);
-  const cur = (pick && pick.grades.includes(g) ? pick : null) || S.find((m) => m.drag) || S[0]; // chưa chọn thì mở mô phỏng kéo thả trước
-  const topics = (gInfo(g).topics || []).filter((t) => S.some((m) => simTopic(m, g) === t));
-  view().innerHTML = `<div class="top"><h1>Mô phỏng ${monLop(g)}</h1><span class="small muted">${S.length} mô phỏng theo SGK Kết nối tri thức</span></div>
-  <select class="simsel" id="simsel" aria-label="Chọn mô phỏng">${topics.map((t) => `<optgroup label="${esc(t)}">${S.filter((m) => simTopic(m, g) === t).map((m) => `<option value="${m.id}" ${m === cur ? "selected" : ""}>${esc(m.title)}</option>`).join("")}</optgroup>`).join("")}</select>
-  <div class="card simnav">${topics.map((t) => `<div class="simgrp"><div class="small muted">${esc(t)}</div><div class="row">${S.filter((m) => simTopic(m, g) === t).map((m) => `<a class="btn sm ${m === cur ? "" : "ghost"} auto" href="#/sims/${m.id}">${esc(m.title)}</a>`).join("")}</div></div>`).join("")}</div>
-  ${cur ? `<div class="card sim"><div class="row" style="margin-bottom:6px"><h2 class="auto" style="flex:1;margin:0">${esc(cur.title)}</h2><span class="tag gray auto">${esc(simTopic(cur, g))}</span></div><div id="simbox"></div>
-    <div class="row" style="margin-top:12px"><a class="btn sm auto" href="#/practice/${encodeURIComponent(simTopic(cur, g))}">Luyện tập chủ đề này</a>${subjOf(cur) === "khtn" ? (cur.les?.[g] || []).map((n) => `<a class="btn sm white auto" href="${lessonUrl(g, n)}">Kiến thức bài ${n}</a>`).join("") : `<span id="simles" hidden></span><a class="btn sm white auto" href="#/formulas">Công thức lớp ${g}</a>`}<a class="btn sm white auto" href="#/${SUBJ[curSubj()].path}/${g}">Đề và tài liệu lớp ${g}</a></div></div>` : '<div class="card empty">Chưa có mô phỏng cho khối này.</div>'}`;
+  const cur = (pick && pick.grades.includes(g) ? pick : null) || S.find((m) => m.is3d) || S[0]; // chưa chọn thì mở một hình 3D trước
+  const topics = (gInfo(g).topics || []).filter((t) => S.some((m) => simTopic(m, g) === t)), n3 = S.filter((m) => m.is3d).length;
+  view().innerHTML = `<div class="top"><h1>Mô phỏng ${monLop(g)}</h1><span class="small muted">${S.length} mô phỏng theo SGK Kết nối tri thức${n3 ? `, có <span style="white-space:nowrap">${n3} hình 3D</span>` : ""}</span></div>
+  <select class="simsel" id="simsel" aria-label="Chọn mô phỏng">${topics.map((t) => `<optgroup label="${esc(t)}">${S.filter((m) => simTopic(m, g) === t).map((m) => `<option value="${m.id}" ${m === cur ? "selected" : ""}>${esc(m.title)}${m.is3d ? " (3D)" : ""}</option>`).join("")}</optgroup>`).join("")}</select>
+  <div class="card simnav">${topics.map((t) => `<div class="simgrp"><div class="small muted">${esc(t)}</div><div class="row">${S.filter((m) => simTopic(m, g) === t).map((m) => `<a class="btn sm ${m === cur ? "" : "ghost"} auto" href="#/sims/${m.id}">${esc(m.title)}${m.is3d ? ' <span class="t3d">3D</span>' : ""}</a>`).join("")}</div></div>`).join("")}</div>
+  ${cur ? `<div class="card sim"><div class="row simhead"><h2 class="auto">${esc(cur.title)}</h2><span class="tag gray auto">${esc(simTopic(cur, g))}</span></div><div id="simbox"></div><div id="simquiz"></div>
+    <div class="row simlinks"><a class="btn sm auto" href="#/practice/${encodeURIComponent(simTopic(cur, g))}">Luyện tập chủ đề này</a>${subjOf(cur) === "khtn" ? (cur.les?.[g] || []).map((n) => `<a class="btn sm white auto" href="${lessonUrl(g, n)}">Kiến thức bài ${n}</a>`).join("") : `<span id="simles" hidden></span><a class="btn sm white auto" href="#/formulas">Công thức lớp ${g}</a>`}<a class="btn sm white auto" href="#/${SUBJ[curSubj()].path}/${g}">Đề và tài liệu lớp ${g}</a></div></div>` : '<div class="card empty">Chưa có mô phỏng cho khối này.</div>'}`;
   $("#simsel").onchange = (e) => (location.hash = "#/sims/" + e.target.value);
-  if (cur) cur.mount($("#simbox"), { md, mdi });
+  if (cur) { cur.mount($("#simbox"), { md, mdi }); window.SIMQUIZ?.mount($("#simquiz"), cur.id); }
   // Toán: bài học ghi id mô phỏng, nên tìm ngược các bài dùng mô phỏng này
   if (cur && subjOf(cur) === "toan") loadKT(g, "toan").then((chs) => {
     const x = $("#simles");
@@ -1357,7 +1355,7 @@ async function route() {
   // Link mở thẳng nội dung của một môn thì chuyển sang môn đó
   if (page === "khtn") setSubj("khtn");
   if (page === "lop" && a) setSubj("toan");
-  if (page === "sims" && a) { const m = (window.SIMS || []).find((x) => x.id === a); if (m) setSubj(subjOf(m)); }
+  if (page === "sims" && a) { const m = (window.SIMS || []).find((x) => x.id === a); if (m) { setSubj(subjOf(m)); if (state.me?.role === "teacher" && !m.grades.includes(curGrade())) setGrade(m.grades[0]); } }
   TOPICS = gInfo(curGrade()).topics;
   const T = state.me.role === "teacher";
   const routes = T
@@ -1368,6 +1366,8 @@ async function route() {
   if (routes[page] && !canUse(page)) { view().innerHTML = `<div class="card fb warn">${T ? "Tài khoản của thầy cô chưa được cấp quyền dùng mục này. Hãy liên hệ quản trị viên." : "Mục này chưa được mở cho tài khoản của em. Em hỏi thầy cô nhé."}</div>`; return; }
   try { await (routes[page] || routes.home)(); } catch (e) { view().innerHTML = `<div class="card fb bad">${esc(e.message)}</div>`; }
   scrollTo(0, 0);
+  // Mở một mô phỏng cụ thể trên máy tính: cuộn tới hình, khỏi phải kéo qua danh sách mỗi lần chọn
+  if (page === "sims" && a && $(".simnav")?.offsetHeight) scrollTo(0, $(".card.sim").getBoundingClientRect().top + scrollY - 16);
 }
 
 async function boot() {
