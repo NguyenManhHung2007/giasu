@@ -3,6 +3,7 @@ import { GRADES, gradeOf, subjOf, topicsOf, isTHPT } from "../../_grades.js";
 import { QTYPES } from "../../_qtype.js";
 import { allQuestions } from "../bank.js";
 import { checkQuestions, doubleCheck } from "../../_aicheck.js";
+import { LEVELS, LEVEL_GUIDE, levelOf } from "../../_level.js";
 
 export const TOPICS = GRADES[9].topics; // giữ cho mã cũ
 
@@ -18,13 +19,14 @@ export async function onRequestPost(ctx) {
   const thpt = isTHPT(grade), subj = thpt ? "toan" : subjOf(b), khtn = subj === "khtn";
   const topics = topicsOf(subj, grade);
   const topic = topics.includes(b.topic) ? b.topic : topics[Math.floor(Math.random() * (topics.length - 1))];
-  const difficulty = Math.max(1, Math.min(3, +b.difficulty || 2));
+  const level = levelOf(b) || 2;
   const TYPES = thpt ? QTYPES : ["trac_nghiem", "tu_luan"]; // đúng/sai và trả lời ngắn chỉ có ở đề cấp 3
   const type = TYPES.includes(b.type) ? b.type : "tron";
   const TYPE_NAME = { trac_nghiem: "trắc nghiệm 4 phương án", dung_sai: "đúng/sai 4 ý", tra_loi_ngan: "trả lời ngắn", tu_luan: "tự luận", tron: thpt ? "trộn trắc nghiệm 4 phương án, đúng/sai 4 ý và trả lời ngắn" : "trộn trắc nghiệm 4 phương án và tự luận" };
-  const pool = (await allQuestions(env)).filter((q) => subjOf(q) === subj && (q.grade || 9) === grade && q.topic === topic && !q.hasFigure && (!thpt || type === "tron" || q.type === type)).sort(() => Math.random() - 0.5);
+  const pool = (await allQuestions(env)).filter((q) => subjOf(q) === subj && (q.grade || 9) === grade && q.topic === topic && !q.hasFigure && (!thpt || type === "tron" || q.type === type)).sort(() => Math.random() - 0.5)
+    .sort((x, y) => Math.abs(x.level - level) - Math.abs(y.level - level)); // bài mẫu cùng mức độ đứng trước để AI ra đề đúng tầm
   // kinds: dạng của từng câu (chỉ khi trộn dạng ở cấp 3); part: nhóm thứ mấy, mỗi nhóm nhận bài mẫu khác nhau nên không ra đề giống nhau
-  const promptOf = (n, kinds, part = 0) => { const samples = thpt ? pool.slice(part * 3, part * 3 + 3) : pool.slice(0, 5); return `Tạo ${n} bài tập ${khtn ? "Khoa học tự nhiên" : "Toán"} ${grade} MỚI, chủ đề "${topic}", mức độ ${["", "nhận biết/thông hiểu", "vận dụng", "vận dụng cao"][difficulty]}, ` +
+  const promptOf = (n, kinds, part = 0) => { const samples = thpt ? pool.slice(part * 3, part * 3 + 3) : pool.slice(0, 5); return `Tạo ${n} bài tập ${khtn ? "Khoa học tự nhiên" : "Toán"} ${grade} MỚI, chủ đề "${topic}", mức độ ${LEVELS[level]} theo bốn mức của Bộ Giáo dục (${LEVEL_GUIDE[level]}; tính theo sức một học sinh lớp ${grade}, không ra đề dễ hơn hay khó hơn mức này), ` +
     `loại: ${kinds ? kinds.map((k, i) => `bài ${i + 1} dạng ${TYPE_NAME[k]}`).join(", ") : TYPE_NAME[type]}. ` +
     `${b.extra ? "Yêu cầu thêm của giáo viên: " + String(b.extra).slice(0, 500) + ". " : ""}` +
     `Bám sát chương trình SGK Kết nối tri thức và phong cách ${thpt ? "đề thi tốt nghiệp THPT từ năm 2025 và đề kiểm tra của các trường THPT" : "đề kiểm tra của các trường THCS (TP.HCM, Hà Nội và các tỉnh)"}. Ưu tiên bài gắn thực tế. Không cần hình vẽ (mô tả bằng lời nếu cần). ` +
@@ -67,7 +69,7 @@ export async function onRequestPost(ctx) {
     let items = await make(count);
     if (items.length < (sess.role === "student" ? 1 : count)) items = items.concat(await make(count - items.length).catch(() => [])).slice(0, count);
     if (!items.length) throw new Error("AI tạo câu chưa đạt (đáp án không khớp lời giải). Bấm tạo lại nhé.");
-    const out = items.map((q, i) => ({ ...q, id: "g_" + Date.now().toString(36) + i, topic, difficulty, grade, subj, hasFigure: false, source: "Gemini tạo" }));
+    const out = items.map((q, i) => ({ ...q, id: "g_" + Date.now().toString(36) + i, topic, level, grade, subj, hasFigure: false, source: "Gemini tạo" }));
     // Luyện tập: lưu câu AI vừa tạo vào kho chung của khối để lần sau dùng lại, đỡ tốn lượt gọi Gemini.
     if (b.save) {
       out.forEach((q) => { q.id = "c_" + q.id.slice(2); q.source = "AI tạo khi luyện tập (cần kiểm tra)"; });

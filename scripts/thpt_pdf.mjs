@@ -97,7 +97,7 @@ const cdHTML = (d) => {
 function take(g, topic, ty, n, m = 1, skip = new Set()) {
   const c = {}, out = [], stem = new Set();
   for (const q of BANK.filter((q) => q.grade === g && q.topic === topic && q.type === ty && !skip.has(q.id))) { if (out.length >= n) break; if (stem.has(q.question) && ty !== "trac_nghiem") continue; const t = q.tpl || q.id; if ((c[t] = (c[t] || 0) + 1) <= m) { out.push(q); stem.add(q.question); } }
-  return out.sort((a, b) => a.difficulty - b.difficulty);
+  return out.sort((a, b) => a.level - b.level);
 }
 // Ghép n đề một loại sao cho ít trùng câu với nhau nhất
 function sets(kind, n) {

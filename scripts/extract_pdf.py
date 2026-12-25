@@ -13,14 +13,14 @@ Quy tắc:
 - answer: đáp án cuối cùng ngắn gọn (với trắc nghiệm là chữ cái A/B/C/D). Nếu tài liệu có đáp án thì dùng, nếu không thì tự giải. Nếu bài cần hình vẽ không thể giải, để chuỗi rỗng.
 - solution: lời giải ngắn gọn từng bước bằng tiếng Việt + LaTeX.
 - topic: chọn đúng một trong: {json.dumps(TOPICS, ensure_ascii=False)}
-- difficulty: 1 (nhận biết/thông hiểu), 2 (vận dụng), 3 (vận dụng cao).
+- level: mức độ so với một học sinh lớp 9 trung bình khá, lấy theo ý khó nhất của câu. 1 nhận biết (nhận ra, nhắc lại, đọc hình bảng, thay số một bước vào công thức), 2 thông hiểu (làm đúng cách làm mẫu trong SGK, kể cả bài thực tế dịch thẳng từng câu thành phép tính), 3 vận dụng (kết hợp từ hai kiến thức, nhiều bước, tự lập mô hình), 4 vận dụng cao (tình huống lạ, phải tự tìm ý tưởng giải). Phân vân giữa hai mức thì chọn mức thấp.
 - hasFigure: true nếu đề bài dựa vào hình vẽ có trong tài liệu.
 - Bỏ qua ma trận đề, tiêu đề, hướng dẫn chấm điểm (chỉ dùng chúng làm đáp án)."""
 schema = {"type":"ARRAY","items":{"type":"OBJECT","properties":{
  "question":{"type":"STRING"},"type":{"type":"STRING","enum":["tu_luan","trac_nghiem"]},
  "choices":{"type":"ARRAY","items":{"type":"STRING"}},"answer":{"type":"STRING"},"solution":{"type":"STRING"},
- "topic":{"type":"STRING","enum":TOPICS},"difficulty":{"type":"INTEGER"},"hasFigure":{"type":"BOOLEAN"}},
- "required":["question","type","choices","answer","solution","topic","difficulty","hasFigure"]}}
+ "topic":{"type":"STRING","enum":TOPICS},"level":{"type":"INTEGER"},"hasFigure":{"type":"BOOLEAN"}},
+ "required":["question","type","choices","answer","solution","topic","level","hasFigure"]}}
 body = {"contents":[{"parts":[{"inline_data":{"mime_type":"application/pdf","data":base64.b64encode(open(pdf,'rb').read()).decode()}},{"text":prompt}]}],
  "generationConfig":{"responseMimeType":"application/json","responseSchema":schema,"temperature":0.2}}
 data = json.dumps(body).encode()

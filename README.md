@@ -22,6 +22,22 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 12, chạy trên **Clo
 - 18 mô phỏng ở `public/js/thptsims.js`; hình không gian đặt `orbit: true` để xoay được. Sổ công thức ở `public/js/formulas_thpt.js`.
 - Gemini luôn phải bật mức suy nghĩ (`level` trong `gemini()` ở `functions/_lib.js`), để mặc định thì model Lite sai nhiều. Câu AI tạo cho học sinh luyện tập và câu cấp 3 được giải lại độc lập, hai lần khác đáp số thì bỏ câu đó.
 
+## Mức độ câu hỏi
+
+Mỗi câu trong kho có `level` 1–4 theo bốn mức của Bộ GDĐT, tính theo sức một học sinh của chính lớp đó. Câu nhiều ý hoặc câu đúng/sai lấy mức của ý khó nhất.
+
+| `level` | Tên | Tiêu chí dùng khi chia |
+|---|---|---|
+| 1 | Nhận biết | Nhận ra, nhắc lại định nghĩa, công thức, tính chất; đọc thẳng từ hình, bảng; thay số một bước vào công thức quen thuộc |
+| 2 | Thông hiểu | Làm đúng cách làm mẫu trong SGK, vài bước quen thuộc. Bài thực tế dịch thẳng từng câu thành phép tính hay phương trình vẫn ở mức này |
+| 3 | Vận dụng | Kết hợp từ hai kiến thức, nhiều bước, tự lập mô hình (năng suất, chuyển động, phần trăm, nồng độ), chứng minh hình nhiều bước, tính theo phương trình hoá học có nồng độ, hiệu suất hoặc hỗn hợp |
+| 4 | Vận dụng cao | Tình huống lạ hoặc phức hợp, phải tự tìm ra ý tưởng: tối ưu, thẳng hàng, đồng quy, dựng thêm hình, bài nhiều giai đoạn |
+
+- Căn cứ: [Công văn 7991/BGDĐT-GDTrH](https://hoatieu.vn/phap-luat/cong-van-7991-bgddt-gdtrh-2024-kiem-tra-danh-gia-cap-thcs-thpt-227764) (17/12/2024, ma trận đề chia Biết, Hiểu, Vận dụng) và [Công văn 8773/BGDĐT-GDTrH](https://luatvietnam.vn/giao-duc/cong-van-8773-bgddt-gdtrh-244486-d6.html) (30/12/2010, tách vận dụng thành cấp độ thấp và cấp độ cao). Văn bản của Bộ chỉ đặt tên và cách dùng các mức, tiêu chí chi tiết trong bảng là do web tự cụ thể hoá.
+- Sửa mức: Toán 9 ở `functions/_data/bank.js`; KHTN là chữ số sau `?`, `#` trong `data/khtn/*.txt`; Toán 10–12 là tham số thứ hai của `tn`, `ds`, `tln` trong `data/thpt/*.py` (rồi build lại). Thầy cô cũng đổi được ngay trên web, nút "Sửa đáp án/lời giải" ở Kho bài tập.
+- Máy chủ và lời nhắc cho AI dùng `functions/_level.js`, trình duyệt dùng `MUC` trong `public/js/app.js`. Câu trong các đề gõ sẵn (Luyện đề) chưa chia mức nên không hiện mức.
+- Trước 25/12/2026 web dùng `difficulty` 1–3. Mức cũ giữ ở `functions/_data/muc_cu.js` để đề ghép đã giao không đổi thứ tự câu; đừng xoá. Kiểm tra: `node scripts/test_level.mjs`, `node scripts/test_mix.mjs`.
+
 ## Tính năng
 
 **Giáo viên**

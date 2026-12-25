@@ -233,8 +233,9 @@ tr:last-child td { border-bottom: 0; }
 .tag.warn { background: var(--warn-soft); color: var(--warn); }
 .tag.gray { background: #eef1f5; color: var(--ink-2); }
 .tag.d1, .d1 { background: var(--ok-soft); color: var(--ok); }
-.tag.d2, .d2 { background: var(--warn-soft); color: var(--warn); }
-.tag.d3, .d3 { background: var(--bad-soft); color: var(--bad); }
+.tag.d2, .d2 { background: var(--link-soft); color: var(--link); }
+.tag.d3, .d3 { background: var(--warn-soft); color: var(--warn); }
+.tag.d4, .d4 { background: var(--bad-soft); color: var(--bad); }
 
 /* ---------- Câu hỏi ---------- */
 .q { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-box); padding: 16px 18px; margin-bottom: 12px; }

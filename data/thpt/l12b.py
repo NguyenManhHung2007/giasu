@@ -36,14 +36,14 @@ tn(T4, 2, r"Cho hình phẳng $D$ giới hạn bởi $y=\sqrt{x}$, trục $Ox$ v
 tn(T4, 2, r"Một vật chuyển động với vận tốc $v(t)=3t^2-6t+5$ (m/s). Quãng đường vật đi được trong 3 giây đầu tiên là",
    r"$15$ m", [r"$14$ m", r"$12$ m", r"$27$ m"],
    r"$v(t)=3(t-1)^2+2>0$ nên quãng đường $S=\int_0^3(3t^2-6t+5)\,dt=\left.(t^3-3t^2+5t)\right|_0^3=27-27+15=15$ (m).", lambda: I(3*x**2-6*x+5, 0, 3) == 15)
-tn(T4, 1, r"Họ nguyên hàm của hàm số $f(x)=\dfrac{1}{2x-1}$ trên khoảng $\left(\dfrac12;\,+\infty\right)$ là",
+tn(T4, 2, r"Họ nguyên hàm của hàm số $f(x)=\dfrac{1}{2x-1}$ trên khoảng $\left(\dfrac12;\,+\infty\right)$ là",
    r"$\dfrac12\ln(2x-1)+C$", [r"$\ln(2x-1)+C$", r"$2\ln(2x-1)+C$", r"$-\dfrac{2}{(2x-1)^2}+C$"],
    r"$\int\dfrac{dx}{ax+b}=\dfrac1a\ln|ax+b|+C$ với $a=2$, và $2x-1>0$ trên khoảng đang xét.", lambda: simplify(diff(log(2*x-1)/2, x)-1/(2*x-1)) == 0)
 ds(T4, 2, r"Một ô tô đang chạy với vận tốc 20 m/s thì người lái đạp phanh. Từ lúc đó ô tô chuyển động chậm dần đều với vận tốc $v(t)=20-5t$ (m/s), $t$ là thời gian tính bằng giây kể từ lúc đạp phanh.",
    [(r"Sau 4 giây kể từ lúc đạp phanh thì ô tô dừng hẳn.", True), (r"Quãng đường ô tô đi được trong 2 giây đầu sau khi đạp phanh là 30 m.", True), (r"Gia tốc của ô tô khi phanh là $5$ m/s².", False), (r"Từ lúc đạp phanh đến khi dừng hẳn, ô tô đi thêm được 40 m.", True)],
    r"a) $v(t)=0\Leftrightarrow t=4$: **đúng**." "\n\n" r"b) $\int_0^2(20-5t)\,dt=40-10=30$: **đúng**." "\n\n" r"c) $a(t)=v'(t)=-5$ m/s²: **sai**, gia tốc âm vì xe chậm dần." "\n\n" r"d) $\int_0^4(20-5t)\,dt=80-40=40$: **đúng**.",
    lambda: [solve(20-5*x) == [4], I(20-5*x, 0, 2) == 30, diff(20-5*x, x) == 5, I(20-5*x, 0, 4) == 40])
-ds(T4, 3, r"Cho hàm số $f(x)=x^3-4x$ có đồ thị $(C)$. Gọi $D$ là hình phẳng giới hạn bởi $(C)$ và trục $Ox$.",
+ds(T4, 2, r"Cho hàm số $f(x)=x^3-4x$ có đồ thị $(C)$. Gọi $D$ là hình phẳng giới hạn bởi $(C)$ và trục $Ox$.",
    [(r"$F(x)=\dfrac{x^4}4-2x^2+1$ là một nguyên hàm của $f(x)$.", True), (r"$\displaystyle\int_{-2}^2f(x)\,dx=0$.", True), (r"Diện tích của $D$ bằng $4$.", False), (r"$\displaystyle\int_0^2f(x)\,dx<0$.", True)],
    r"a) $F'(x)=x^3-4x=f(x)$: **đúng**." "\n\n" r"b) $f$ là hàm số lẻ nên tích phân trên đoạn đối xứng bằng 0: **đúng**." "\n\n" r"c) $S=\int_{-2}^2|x^3-4x|\,dx=2\int_0^2(4x-x^3)\,dx=2(8-4)=8$: **sai**." "\n\n" r"d) $\int_0^2(x^3-4x)\,dx=4-8=-4<0$: **đúng**.",
    lambda: (lambda f: [expand(diff(x**4/4-2*x**2+1, x)-f) == 0, I(f, -2, 2) == 0, 2*I(-f, 0, 2) == 4, I(f, 0, 2) < 0])(x**3-4*x))
@@ -56,12 +56,12 @@ tln(T4, 2, r"Biết $\displaystyle\int_1^2\frac{x^2+2x}{x^2}\,dx=a+b\ln2$ với 
 tln(T4, 3, r"Một chiếc cổng hình parabol cao 8 m, hai chân cổng cách nhau 6 m. Diện tích phần bên trong cổng là bao nhiêu mét vuông?", "32",
     r"Chọn trục $Ox$ trùng mặt đất, gốc $O$ ở chính giữa hai chân cổng. Parabol có đỉnh $(0;\,8)$ và đi qua $(\pm3;\,0)$: $y=8-\dfrac89x^2$." "\n\n" r"$S=\int_{-3}^3\left(8-\dfrac89x^2\right)dx=48-16=32$ (m²).",
     lambda: I(8-R_(8, 9)*x**2, -3, 3), fig=graph([(lambda t: 8-8*t*t/9, -3, 3)], (-4.5, 4.5), (-1.2, 9), 24, ticks=[-3, 3], yticks=[8], fill=(lambda t: 8-8*t*t/9, lambda t: 0, -3, 3)), note="Parabol đỉnh (0;8), cắt trục Ox tại −3 và 3")
-tln(T4, 3, r"Một bình hoa có dạng khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi $y=\sqrt{x+1}$, trục $Ox$, $x=0$ và $x=8$ quanh trục $Ox$ (đơn vị trên trục là đề-xi-mét, bỏ qua độ dày). Thể tích của bình là bao nhiêu đề-xi-mét khối (làm tròn đến hàng đơn vị)?", "126",
+tln(T4, 2, r"Một bình hoa có dạng khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi $y=\sqrt{x+1}$, trục $Ox$, $x=0$ và $x=8$ quanh trục $Ox$ (đơn vị trên trục là đề-xi-mét, bỏ qua độ dày). Thể tích của bình là bao nhiêu đề-xi-mét khối (làm tròn đến hàng đơn vị)?", "126",
     r"$V=\pi\int_0^8(x+1)\,dx=\pi\left.\left(\dfrac{x^2}2+x\right)\right|_0^8=40\pi\approx126$ (dm³).", lambda: rnd(pi*I(x+1, 0, 8)))
 tln(T4, 2, r"Tính diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^2-4x+3$, trục $Ox$ và hai đường thẳng $x=0$, $x=3$ (làm tròn đến hàng phần trăm).", "2,67",
     r"$x^2-4x+3=0\Leftrightarrow x=1$ hoặc $x=3$. Hàm số dương trên $(0;\,1)$, âm trên $(1;\,3)$." "\n\n" r"$S=\int_0^1(x^2-4x+3)\,dx-\int_1^3(x^2-4x+3)\,dx=\dfrac43+\dfrac43=\dfrac83\approx2{,}67$.",
     lambda: rnd(I(x**2-4*x+3, 0, 1)-I(x**2-4*x+3, 1, 3), 2))
-tln(T4, 3, r"Cắt một vật thể bởi các mặt phẳng vuông góc với trục $Ox$. Mặt phẳng đi qua điểm có hoành độ $x$ ($0\le x\le3$) cắt vật thể theo thiết diện là hình vuông cạnh $\sqrt{9-x^2}$. Tính thể tích của vật thể.", "18",
+tln(T4, 2, r"Cắt một vật thể bởi các mặt phẳng vuông góc với trục $Ox$. Mặt phẳng đi qua điểm có hoành độ $x$ ($0\le x\le3$) cắt vật thể theo thiết diện là hình vuông cạnh $\sqrt{9-x^2}$. Tính thể tích của vật thể.", "18",
     r"$S(x)=9-x^2$. $V=\int_0^3(9-x^2)\,dx=27-9=18$. Ở đây không nhân $\pi$ vì thiết diện là hình vuông, không phải hình tròn.", lambda: I(9-x**2, 0, 3))
 
 # ---------- Chương 5 ----------
@@ -71,7 +71,7 @@ tn(T5, 1, r"Trong không gian $Oxyz$, một vectơ pháp tuyến của mặt ph�
 tn(T5, 1, r"Trong không gian $Oxyz$, đường thẳng $d\colon\dfrac{x-1}{2}=\dfrac{y+2}{-1}=\dfrac{z}{3}$ đi qua điểm nào dưới đây?",
    r"$M(1;\,-2;\,0)$", [r"$N(-1;\,2;\,0)$", r"$P(2;\,-1;\,3)$", r"$Q(1;\,2;\,0)$"],
    r"Thay $x=1$, $y=-2$, $z=0$ được ba tỉ số cùng bằng 0. Bộ $(2;\,-1;\,3)$ là vectơ chỉ phương, không phải điểm thuộc $d$.", True)
-tn(T5, 1, r"Trong không gian $Oxyz$, mặt cầu $(S)\colon x^2+y^2+z^2-2x+4y-6z-2=0$ có tâm $I$ và bán kính $R$ là",
+tn(T5, 2, r"Trong không gian $Oxyz$, mặt cầu $(S)\colon x^2+y^2+z^2-2x+4y-6z-2=0$ có tâm $I$ và bán kính $R$ là",
    r"$I(1;\,-2;\,3)$, $R=4$", [r"$I(-1;\,2;\,-3)$, $R=4$", r"$I(1;\,-2;\,3)$, $R=16$", r"$I(1;\,-2;\,3)$, $R=2\sqrt3$"],
    r"$a=1$, $b=-2$, $c=3$, $d=-2$. $R=\sqrt{1+4+9-(-2)}=\sqrt{16}=4$.", lambda: sqrt(1+4+9+2) == 4)
 tn(T5, 1, r"Trong không gian $Oxyz$, khoảng cách từ điểm $A(1;\,2;\,-1)$ đến mặt phẳng $(P)\colon 2x-y+2z+5=0$ bằng",
@@ -127,7 +127,7 @@ tn(T6, 2, r"Một hộp có 5 bi đỏ và 3 bi xanh. Lấy lần lượt hai vi
    r"$\dfrac47$", [r"$\dfrac58$", r"$\dfrac5{14}$", r"$\dfrac12$"], r"Sau khi lấy 1 bi đỏ, hộp còn 7 viên trong đó có 4 bi đỏ. Xác suất là $\dfrac47$. Số $\dfrac5{14}$ là xác suất cả hai viên cùng đỏ, không phải xác suất có điều kiện.", lambda: R_(4, 7)*R_(5, 8) == R_(5, 14))
 tn(T6, 3, r"Một xưởng có hai máy. Máy I làm ra 60% số sản phẩm với tỉ lệ phế phẩm 2%, máy II làm ra 40% số sản phẩm với tỉ lệ phế phẩm 3%. Lấy ngẫu nhiên một sản phẩm thấy đó là phế phẩm. Xác suất sản phẩm đó do máy I làm ra là",
    r"$0{,}5$", [r"$0{,}6$", r"$0{,}012$", r"$0{,}4$"], r"$P(\text{phế phẩm})=0{,}6\cdot0{,}02+0{,}4\cdot0{,}03=0{,}024$." "\n\n" r"Công thức Bayes: $\dfrac{0{,}6\cdot0{,}02}{0{,}024}=0{,}5$.", lambda: R_(12, 1000)/R_(24, 1000) == R_(1, 2))
-ds(T6, 2, r"Trong một trường THPT, 55% học sinh là nữ. Tỉ lệ học sinh tham gia câu lạc bộ thể thao trong số nữ là 30%, trong số nam là 60%. Chọn ngẫu nhiên một học sinh. Gọi $A$ là biến cố chọn được học sinh nữ, $B$ là biến cố chọn được học sinh tham gia câu lạc bộ thể thao.",
+ds(T6, 3, r"Trong một trường THPT, 55% học sinh là nữ. Tỉ lệ học sinh tham gia câu lạc bộ thể thao trong số nữ là 30%, trong số nam là 60%. Chọn ngẫu nhiên một học sinh. Gọi $A$ là biến cố chọn được học sinh nữ, $B$ là biến cố chọn được học sinh tham gia câu lạc bộ thể thao.",
    [(r"$P(\overline A)=0{,}45$.", True), (r"$P(B\mid\overline A)=0{,}3$.", False), (r"$P(B)=0{,}435$.", True), (r"Biết học sinh được chọn có tham gia câu lạc bộ thể thao, xác suất đó là học sinh nữ lớn hơn $0{,}5$.", False)],
    r"a) $1-0{,}55=0{,}45$: **đúng**." "\n\n" r"b) $P(B\mid\overline A)$ là tỉ lệ trong số nam, bằng $0{,}6$: **sai**." "\n\n" r"c) $P(B)=0{,}55\cdot0{,}3+0{,}45\cdot0{,}6=0{,}165+0{,}27=0{,}435$: **đúng**." "\n\n" r"d) $P(A\mid B)=\dfrac{0{,}165}{0{,}435}\approx0{,}38<0{,}5$: **sai**.",
    lambda: (lambda pb: [1-R_(55, 100) == R_(45, 100), R_(6, 10) == R_(3, 10), pb == R_(435, 1000), R_(165, 1000)/pb > R_(1, 2)])(R_(55, 100)*R_(3, 10)+R_(45, 100)*R_(6, 10)))

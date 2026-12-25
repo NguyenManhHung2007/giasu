@@ -1,6 +1,7 @@
 import { json, bad, readBody, getSession, requireRole, gemini, tutorStyle, STRONG_MODELS, streamReply, meter } from "../../_lib.js";
 import { gradeOf, subjOf, topicsOf, isTHPT } from "../../_grades.js";
 import { QTYPES, normDS, badAnswer } from "../../_qtype.js";
+import { LEVELS, LEVEL_GUIDE, levelOf } from "../../_level.js";
 
 /* Giáo viên tải lên file đề (PDF hoặc ảnh, nhiều trang) hoặc bấm "Giao đề" ở thư viện đề thi
    (trình duyệt đổi các trang PDF thành ảnh rồi gửi lên). Gemini đọc đề, tách từng câu hỏi
@@ -45,7 +46,7 @@ export async function onRequestPost(ctx) {
     "- answer, solution: công thức cũng trong $...$. Trắc nghiệm thì answer là A/B/C/D.\n" +
     "- points: điểm của câu nếu đề hoặc hướng dẫn chấm có ghi (vd '(1,5 điểm)'), không có thì 1.\n" +
     `- topic: một trong các chủ đề: ${TOPICS.join("; ")}.\n` +
-    "- difficulty: 1 (cơ bản), 2 (vận dụng), 3 (nâng cao).\n" +
+    `- level: mức độ theo bốn mức của Bộ Giáo dục, tính theo sức một học sinh lớp ${grade}, câu nhiều ý lấy ý khó nhất: ${[1, 2, 3, 4].map((k) => `${k} ${LEVELS[k]} (${LEVEL_GUIDE[k]})`).join("; ")}. Phân vân giữa hai mức thì chọn mức thấp.\n` +
     "- hasFigure: true nếu câu có hình vẽ/bảng/biểu đồ in trong đề. Khi đó BẮT BUỘC: figurePage = số trang chứa hình, figureBox = [ymin, xmin, ymax, xmax] là khung bao quanh hình theo thang 0–1000 của trang đó (bao trọn hình kể cả nhãn trên hình, không lấy chữ đề), " +
     "figureNote = mô tả ngắn gọn hình bằng lời (các điểm, độ dài, góc ghi trên hình). Nếu không có hình: figurePage = 0, figureBox = [0,0,0,0], figureNote = ''.\n" +
     "Nếu các trang chứa nhiều MÃ ĐỀ của cùng một bài kiểm tra (vd Đề A và Đề B, mã đề 101 và 102, nội dung gần giống nhau) thì chỉ lấy mã đề đầu tiên.\n" +
@@ -67,7 +68,7 @@ export async function onRequestPost(ctx) {
           type: "OBJECT",
           properties: {
             question: { type: "STRING" }, type: { type: "STRING", enum: thpt ? QTYPES : ["tu_luan", "trac_nghiem"] }, choices: { type: "ARRAY", items: { type: "STRING" } },
-            answer: { type: "STRING" }, solution: { type: "STRING" }, answerFrom: { type: "STRING", enum: ["de", "ai"] }, points: { type: "NUMBER" }, topic: { type: "STRING" }, difficulty: { type: "INTEGER" },
+            answer: { type: "STRING" }, solution: { type: "STRING" }, answerFrom: { type: "STRING", enum: ["de", "ai"] }, points: { type: "NUMBER" }, topic: { type: "STRING" }, level: { type: "INTEGER" },
             hasFigure: { type: "BOOLEAN" }, figurePage: { type: "INTEGER" }, figureBox: { type: "ARRAY", items: { type: "NUMBER" } }, figureNote: { type: "STRING" },
           },
           required: ["question", "type", "choices", "answer", "solution", "answerFrom", "points", "hasFigure", "figurePage", "figureBox", "figureNote"],
@@ -91,7 +92,7 @@ export async function onRequestPost(ctx) {
       return {
         id: "f_" + stamp + i, question: q.question.trim(), type,
         choices: hasOpts ? (q.choices || []).slice(0, 4) : [], answer: type === "dung_sai" ? normDS(q.answer) : q.answer || "", solution: q.solution || "",
-        points: Math.max(0.25, Math.min(10, +q.points || 1)), topic: TOPICS.includes(q.topic) ? q.topic : "Khác", grade, subj, difficulty: Math.max(1, Math.min(3, +q.difficulty || 1)),
+        points: Math.max(0.25, Math.min(10, +q.points || 1)), topic: TOPICS.includes(q.topic) ? q.topic : "Khác", grade, subj, level: levelOf(q) || 2,
         hasFigure: !!q.hasFigure, figureNote: q.hasFigure ? q.figureNote || "" : "",
         figurePage: q.hasFigure && q.figurePage >= 1 && q.figurePage <= pages.length ? q.figurePage : null,
         figureBox: q.hasFigure && box && box[2] > box[0] && box[3] > box[1] ? box : null,

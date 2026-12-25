@@ -59,7 +59,7 @@ def t10b_cosin(r):
     b, c, A, a = r.choice([(5, 8, 60, 7), (3, 8, 60, 7), (8, 15, 60, 13), (7, 15, 60, 13), (6, 16, 60, 14), (3, 5, 120, 7), (7, 8, 120, 13), (6, 10, 120, 14), (5, 16, 120, 19), (5, 21, 60, 19)])
     w = [b*b+c*c-(b*c if A == 60 else -b*c), b*b+c*c, b*b+c*c+(b*c if A == 60 else -b*c)]
     if r.random() < .5: tn(L10[2], 1, rf"Cho tam giác $ABC$ có $AB={c}$, $AC={b}$, $\widehat A={A}^\circ$. Độ dài cạnh $BC$ bằng", f"${a}$", [f"${a*a}$", rf"${fr(sqrt(w[1]))}$", rf"${fr(sqrt(w[2]))}$"], rf"$BC^2={c}^2+{b}^2-2\cdot{c}\cdot{b}\cos{A}^\circ={a*a}$ nên $BC={a}$.", lambda: b*b+c*c-2*b*c*cos(A*pi/180) == a*a)
-    else: tn(L10[2], 2, rf"Cho tam giác $ABC$ có $AB={c}$, $AC={b}$, $BC={a}$. Số đo góc $A$ bằng", rf"${A}^\circ$", [rf"${180-A}^\circ$", r"$30^\circ$", r"$150^\circ$"], rf"$\cos A=\dfrac{{{c}^2+{b}^2-{a}^2}}{{2\cdot{c}\cdot{b}}}={fr(cos(A*pi/180))}$ nên $\widehat A={A}^\circ$.", lambda: R_(c*c+b*b-a*a, 2*b*c) == cos(A*pi/180))
+    else: tn(L10[2], 1, rf"Cho tam giác $ABC$ có $AB={c}$, $AC={b}$, $BC={a}$. Số đo góc $A$ bằng", rf"${A}^\circ$", [rf"${180-A}^\circ$", r"$30^\circ$", r"$150^\circ$"], rf"$\cos A=\dfrac{{{c}^2+{b}^2-{a}^2}}{{2\cdot{c}\cdot{b}}}={fr(cos(A*pi/180))}$ nên $\widehat A={A}^\circ$.", lambda: R_(c*c+b*b-a*a, 2*b*c) == cos(A*pi/180))
 @tpl(10, 5)
 def t10b_dientich(r):
     k = kieu(r.randrange(2))
@@ -98,7 +98,7 @@ def t10b_dactrung(r):
     k = kieu(r.randrange(3))
     if k == 0:
         w = [q1, q3, R_(sum(a), n)]; need(len({q2, *w}) == 4 and w[2].q <= 4 or True); w[2] = Integer(b[h]) if b[h] not in (q1, q2, q3) else q2+1
-        tn(L10[4], 1, f"Trung vị của mẫu số liệu {nr(b)} là", f"${dv(q2)}$", [f"${dv(v)}$" for v in w], f"Sắp xếp: {nr(a)}. " + (f"Mẫu có {n} số nên trung vị là số thứ {h+1}, bằng ${dv(q2)}$." if n % 2 else rf"Mẫu có {n} số nên trung vị là trung bình cộng của số thứ {h} và thứ {h+1}: $\dfrac{{{a[h-1]}+{a[h]}}}2={dv(q2)}$."), med(a) == q2)
+        tn(L10[4], 2, f"Trung vị của mẫu số liệu {nr(b)} là", f"${dv(q2)}$", [f"${dv(v)}$" for v in w], f"Sắp xếp: {nr(a)}. " + (f"Mẫu có {n} số nên trung vị là số thứ {h+1}, bằng ${dv(q2)}$." if n % 2 else rf"Mẫu có {n} số nên trung vị là trung bình cộng của số thứ {h} và thứ {h+1}: $\dfrac{{{a[h-1]}+{a[h]}}}2={dv(q2)}$."), med(a) == q2)
     elif k == 1:
         d = q3-q1; w = [Integer(a[-1]-a[0]), q3, d+R_(1, 2)]
         tn(L10[4], 2, f"Khoảng tứ phân vị của mẫu số liệu {nr(b)} là", f"${dv(d)}$", [f"${dv(v)}$" for v in w], rf"Sắp xếp: {nr(a)}. Nửa dưới {nr(lo)} có trung vị $Q_1={dv(q1)}$, nửa trên {nr(hi)} có trung vị $Q_3={dv(q3)}$. Khoảng tứ phân vị $\Delta_Q=Q_3-Q_1={dv(d)}$.", med(hi)-med(lo) == d)
@@ -122,7 +122,7 @@ def t10b_hsln(r):
     k = kieu(r.randrange(3))
     if k == 0:
         v = r.randint(4, 12); h = r.randint(1, 3); R = -5*x**2+2*v*5*x/5+h; tt = R_(v, 5); m = simplify(-5*tt**2+2*v*tt+h)
-        tln(L10[5], 3, rf"Một quả bóng được ném lên từ độ cao {h} m. Độ cao (mét) của bóng sau $t$ giây là $h(t)=-5t^2+{2*v}t+{h}$. Độ cao lớn nhất của bóng là bao nhiêu mét?", exact(m, 2), rf"Tọa độ đỉnh: $t=-\dfrac b{{2a}}=\dfrac{{{2*v}}}{{10}}={dv(tt)}$ (giây). Độ cao lớn nhất: $h({dv(tt)})={dv(m)}$ (m).", (-5*x**2+2*v*x+h).subs(x, solve(diff(-5*x**2+2*v*x+h, x), x)[0]))
+        tln(L10[5], 2, rf"Một quả bóng được ném lên từ độ cao {h} m. Độ cao (mét) của bóng sau $t$ giây là $h(t)=-5t^2+{2*v}t+{h}$. Độ cao lớn nhất của bóng là bao nhiêu mét?", exact(m, 2), rf"Tọa độ đỉnh: $t=-\dfrac b{{2a}}=\dfrac{{{2*v}}}{{10}}={dv(tt)}$ (giây). Độ cao lớn nhất: $h({dv(tt)})={dv(m)}$ (m).", (-5*x**2+2*v*x+h).subs(x, solve(diff(-5*x**2+2*v*x+h, x), x)[0]))
     elif k == 1:
         a, b = r.randint(-6, 0), r.randint(2, 7); n = len([z for z in range(a, b+1)])
         tln(L10[5], 2, rf"Bất phương trình ${pl([1, -(a+b), a*b])}\le0$ có bao nhiêu nghiệm nguyên?", str(n), rf"Tam thức có hai nghiệm $x={a}$ và $x={b}$, hệ số $a=1>0$ nên bất phương trình có nghiệm ${a}\le x\le{b}$. Số nghiệm nguyên: ${b}-({a})+1={n}$.", Integer(len([z for z in range(-60, 60) if z*z-(a+b)*z+a*b <= 0])))
@@ -136,7 +136,7 @@ def t10b_hsln(r):
 def t10b_duongthang(r):
     k = kieu(r.randrange(4)); a, b = r.choice([-1, 1])*r.randint(1, 5), r.randint(1, 5); need(gcd(a, b) == 1 and abs(a) != b); A = (r.randint(-4, 4), r.randint(-4, 4)); c = -(a*A[0]+b*A[1]); f = lambda p, q, s: f"${lin([p, q, s], ['x', 'y', ''])}=0$"
     if k == 0: tn(L10[6], 1, rf"Trong mặt phẳng $Oxy$, đường thẳng đi qua $A{pt(A)}$ và có vectơ pháp tuyến $\vec n=({a};\,{b})$ có phương trình là", f(a, b, c), [f(b, -a, -(b*A[0]-a*A[1])), f(a, b, -c if c else 1), f(a, -b, -(a*A[0]-b*A[1]))], rf"${a}\,(x-({A[0]}))+{b}\,(y-({A[1]}))=0$, thu gọn được {f(a, b, c)}.", a*A[0]+b*A[1]+c == 0)
-    elif k == 1: tn(L10[6], 1, rf"Trong mặt phẳng $Oxy$, đường thẳng đi qua $A{pt(A)}$ và có vectơ chỉ phương $\vec u=({b};\,{-a})$ có phương trình tổng quát là", f(a, b, c), [f(b, -a, -(b*A[0]-a*A[1])), f(a, b, -c if c else 1), f(a, -b, -(a*A[0]-b*A[1]))], rf"$\vec u=({b};{-a})$ nên một vectơ pháp tuyến là $\vec n=({a};{b})$. Phương trình: {f(a, b, c)}.", a*A[0]+b*A[1]+c == 0 and a*b-b*a == 0)
+    elif k == 1: tn(L10[6], 2, rf"Trong mặt phẳng $Oxy$, đường thẳng đi qua $A{pt(A)}$ và có vectơ chỉ phương $\vec u=({b};\,{-a})$ có phương trình tổng quát là", f(a, b, c), [f(b, -a, -(b*A[0]-a*A[1])), f(a, b, -c if c else 1), f(a, -b, -(a*A[0]-b*A[1]))], rf"$\vec u=({b};{-a})$ nên một vectơ pháp tuyến là $\vec n=({a};{b})$. Phương trình: {f(a, b, c)}.", a*A[0]+b*A[1]+c == 0 and a*b-b*a == 0)
     elif k == 2:
         p = r.choice([(3, 4), (4, 3), (5, 12), (8, 6), (12, 5)]); M = (r.randint(-3, 5), r.randint(-3, 5)); cc = r.randint(-9, 9); v = abs(p[0]*M[0]+p[1]*M[1]+cc); L = int(sqrt(p[0]**2+p[1]**2)); need(v and cc); d = R_(v, L)
         tn(L10[6], 1, rf"Trong mặt phẳng $Oxy$, khoảng cách từ điểm $M{pt(M)}$ đến đường thẳng ${lin([*p, cc], ['x', 'y', ''])}=0$ bằng", f"${fr(d)}$", [f"${v}$", f"${fr(R_(v, p[0]+p[1]))}$", f"${fr(R_(v, L*L))}$"], rf"$d=\dfrac{{|{p[0]}\cdot({M[0]})+{p[1]}\cdot({M[1]}){'+' if cc > 0 else '-'}{abs(cc)}|}}{{\sqrt{{{p[0]}^2+{p[1]}^2}}}}=\dfrac{{{v}}}{{{L}}}" + ("" if d.q == L else f"={fr(d)}") + "$.", True)
@@ -170,10 +170,10 @@ def t10b_xacsuat(r):
         tn(L10[8], 2, f"Một hộp có {a} viên bi đỏ và {b} viên bi xanh cùng kích thước. Lấy ngẫu nhiên đồng thời 2 viên. Xác suất để lấy được hai viên khác màu là", f"${fr(p)}$", [f"${fr(v)}$" for v in w], rf"$n(\Omega)=C_{{{a+b}}}^2={T}$. Chọn 1 đỏ và 1 xanh: ${a}\cdot{b}={a*b}$ cách. $P=\dfrac{{{a*b}}}{{{T}}}" + ("" if p.p == a*b else f"={fr(p)}") + "$.", lambda: R_(sum(1 for i, j in combinations(range(a+b), 2) if (i < a) != (j < a)), T) == p)
     elif k == 1:
         s = r.choice([4, 5, 6, 8, 9, 10]); m = sum(1 for i, j in product(range(1, 7), repeat=2) if i+j == s); p = R_(m, 36); w = [R_(m+1, 36), R_(1, 11), R_(s, 36)]
-        tn(L10[8], 1, f"Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm trên hai con xúc xắc bằng {s} là", f"${fr(p)}$", [f"${fr(v)}$" for v in w], f"Không gian mẫu có 36 kết quả. Các kết quả có tổng bằng {s}: " + ", ".join(f"$({i};{s-i})$" for i in range(1, 7) if 1 <= s-i <= 6) + f", có {m} kết quả. $P=\\dfrac{{{m}}}{{36}}" + ("" if p.q == 36 else f"={fr(p)}") + "$.", True)
+        tn(L10[8], 2, f"Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm trên hai con xúc xắc bằng {s} là", f"${fr(p)}$", [f"${fr(v)}$" for v in w], f"Không gian mẫu có 36 kết quả. Các kết quả có tổng bằng {s}: " + ", ".join(f"$({i};{s-i})$" for i in range(1, 7) if 1 <= s-i <= 6) + f", có {m} kết quả. $P=\\dfrac{{{m}}}{{36}}" + ("" if p.q == 36 else f"={fr(p)}") + "$.", True)
     else:
         n = r.choice([20, 25, 30, 40, 50]); d = r.choice([3, 4, 6, 7]); m = n//d; p = R_(m, n); w = [R_(m+1, n), R_(1, d), R_(d, n)]
-        tn(L10[8], 1, f"Chọn ngẫu nhiên một số nguyên từ 1 đến {n}. Xác suất để số được chọn chia hết cho {d} là", f"${fr(p)}$", [f"${fr(v)}$" for v in w], rf"Các số chia hết cho {d}: ${d};{2*d};\ldots;{d*m}$, có {m} số. $P=\dfrac{{{m}}}{{{n}}}" + ("" if p.q == n else f"={fr(p)}") + "$.", len([i for i in range(1, n+1) if i % d == 0]) == m)
+        tn(L10[8], 2, f"Chọn ngẫu nhiên một số nguyên từ 1 đến {n}. Xác suất để số được chọn chia hết cho {d} là", f"${fr(p)}$", [f"${fr(v)}$" for v in w], rf"Các số chia hết cho {d}: ${d};{2*d};\ldots;{d*m}$, có {m} số. $P=\dfrac{{{m}}}{{{n}}}" + ("" if p.q == n else f"={fr(p)}") + "$.", len([i for i in range(1, n+1) if i % d == 0]) == m)
 @tpl(10, 6)
 def t10b_xsln(r):
     a, b, k = r.randint(4, 8), r.randint(3, 7), 3; T = binomial(a+b, k); h = r.randrange(3)
@@ -206,13 +206,13 @@ def t11b_ghepnhom(r):
     e, f, (T, S_) = _bs(r, 1); n, h = sum(f), e[1]-e[0]; B = bang(T, iv(e), f, S_); k = kieu(r.randrange(3))
     if k == 0:
         m = gmean(e, f); need((m*100).q == 1); w = [m+h, m-h, m+R_(h, 2)]
-        tn(L11[2], 1, "Cho mẫu số liệu ghép nhóm sau." + B + "Số trung bình của mẫu số liệu là", f"${dv(m)}$", [f"${dv(v)}$" for v in w], rf"Dùng giá trị đại diện của mỗi nhóm: $\overline x=\dfrac{{{'+'.join(f'{c}{chr(92)}cdot{dv(R_(a+b, 2))}' for a, b, c in zip(e, e[1:], f))}}}{{{n}}}={dv(m)}$.", True)
+        tn(L11[2], 2, "Cho mẫu số liệu ghép nhóm sau." + B + "Số trung bình của mẫu số liệu là", f"${dv(m)}$", [f"${dv(v)}$" for v in w], rf"Dùng giá trị đại diện của mỗi nhóm: $\overline x=\dfrac{{{'+'.join(f'{c}{chr(92)}cdot{dv(R_(a+b, 2))}' for a, b, c in zip(e, e[1:], f))}}}{{{n}}}={dv(m)}$.", True)
     elif k == 1:
         i = f.index(max(f)); need(f.count(max(f)) == 1 and 0 < i < 4); m = e[i]+R_(f[i]-f[i-1], 2*f[i]-f[i-1]-f[i+1])*h; need((m*100).q == 1); w = [R_(e[i]+e[i+1], 2), Integer(max(f)), m+h]
         tn(L11[2], 2, "Cho mẫu số liệu ghép nhóm sau." + B + "Mốt của mẫu số liệu là", f"${dv(m)}$", [f"${dv(v)}$" for v in w], rf"Nhóm có tần số lớn nhất là $[{e[i]};{e[i+1]})$. $M_o={e[i]}+\dfrac{{{f[i]}-{f[i-1]}}}{{({f[i]}-{f[i-1]})+({f[i]}-{f[i+1]})}}\cdot{h}={dv(m)}$.", True)
     else:
         q, i, c, p = gq(e, f, r.choice([1, 2, 3])); kk = p*4/n; need(p != c+f[i])
-        tn(L11[2], 1, "Cho mẫu số liệu ghép nhóm sau." + B + {1: "Tứ phân vị thứ nhất", 2: "Trung vị", 3: "Tứ phân vị thứ ba"}[int(kk)] + " của mẫu số liệu thuộc nhóm nào?", iv(e)[i], [z for j, z in enumerate(iv(e)) if j != i][:3], rf"Cỡ mẫu $n={n}$, vị trí cần tìm là ${dv(p)}$. Tần số tích lũy đến hết nhóm trước là {c}, đến hết nhóm $[{e[i]};{e[i+1]})$ là {c+f[i]}. Vậy giá trị cần tìm thuộc nhóm $[{e[i]};{e[i+1]})$.", c < p <= c+f[i])
+        tn(L11[2], 2, "Cho mẫu số liệu ghép nhóm sau." + B + {1: "Tứ phân vị thứ nhất", 2: "Trung vị", 3: "Tứ phân vị thứ ba"}[int(kk)] + " của mẫu số liệu thuộc nhóm nào?", iv(e)[i], [z for j, z in enumerate(iv(e)) if j != i][:3], rf"Cỡ mẫu $n={n}$, vị trí cần tìm là ${dv(p)}$. Tần số tích lũy đến hết nhóm trước là {c}, đến hết nhóm $[{e[i]};{e[i+1]})$ là {c+f[i]}. Vậy giá trị cần tìm thuộc nhóm $[{e[i]};{e[i+1]})$.", c < p <= c+f[i])
 @tpl(11, 6)
 def t11b_ghepln(r):
     e, f, (T, S_) = _bs(r, 1); n, h = sum(f), e[1]-e[0]; B = bang(T, iv(e), f, S_); k = kieu(r.choice([1, 2, 3])); q, i, c, p = gq(e, f, k); v = rnd(q, 1); need(abs(q*10 % 1-R_(1, 2)) > R_(1, 50))
@@ -225,13 +225,13 @@ def t11b_gioihan(r):
         tn(L11[4], 1, rf"$\lim\limits_{{n\to+\infty}}\dfrac{{{a}n+{b}}}{{{c}n-{d}}}$ bằng", f"${fr(R_(a, c))}$", [f"${fr(-R_(b, d))}$", r"$+\infty$", "$0$"], rf"Chia cả tử và mẫu cho $n$: $\lim\limits_{{n\to+\infty}}\dfrac{{{a}+\frac{b}n}}{{{c}-\frac{d}n}}={fr(R_(a, c))}$.", limit((a*x+b)/(c*x-d), x, oo) == R_(a, c))
     elif k == 1:
         p, q = r.choice([-1, 1])*r.randint(1, 6), r.choice([-1, 1])*r.randint(1, 6); need(p != q and p+q and p*q); v = p-q
-        tn(L11[4], 1, rf"$\lim\limits_{{x\to{p}}}\dfrac{{{pl([1, -(p+q), p*q])}}}{{{pm('x', p)}}}$ bằng", f"${v}$", [f"${p+q}$", "$0$", r"$+\infty$"], rf"Tử số phân tích được thành $({pm('x', p)})({pm('x', q)})$. Rút gọn được $\lim\limits_{{x\to{p}}}({pm('x', q)})={v}$.", limit((x-p)*(x-q)/(x-p), x, p) == v)
+        tn(L11[4], 2, rf"$\lim\limits_{{x\to{p}}}\dfrac{{{pl([1, -(p+q), p*q])}}}{{{pm('x', p)}}}$ bằng", f"${v}$", [f"${p+q}$", "$0$", r"$+\infty$"], rf"Tử số phân tích được thành $({pm('x', p)})({pm('x', q)})$. Rút gọn được $\lim\limits_{{x\to{p}}}({pm('x', q)})={v}$.", limit((x-p)*(x-q)/(x-p), x, p) == v)
     elif k == 2:
         a, b, c = r.randint(1, 4), r.randint(-7, 9), r.randint(1, 5); s = r.choice(["+", "-"]); need(a*c+b); v = limit((a*x+b)/(x-c), x, c, s); w = oo if v == -oo else -oo; f = lambda z: r"$+\infty$" if z == oo else r"$-\infty$"
         tn(L11[4], 2, rf"$\lim\limits_{{x\to{c}^{s}}}\dfrac{{{pl([a, b])}}}{{x-{c}}}$ bằng", f(v), [f(w), f"${a}$", "$0$"], rf"Khi $x\to{c}^{s}$, tử số dần tới ${a*c+b}{'>' if a*c+b > 0 else '<'}0$, mẫu số dần tới $0$ và mang dấu {'dương' if s == '+' else 'âm'}. Vậy giới hạn bằng {f(v)}.", True)
     else:
         u, q = r.randint(1, 8), R_(1, r.randint(2, 5))*r.choice([-1, 1]); v = u/(1-q); need(v != u/(1+q)); w = [u/(1+q), u*q/(1-q), v+1]
-        tn(L11[4], 2, rf"Cấp số nhân lùi vô hạn có số hạng đầu $u_1={u}$ và công bội $q={fr(q)}$ có tổng bằng", f"${fr(v)}$", [f"${fr(z)}$" for z in w], rf"$S=\dfrac{{u_1}}{{1-q}}=\dfrac{{{u}}}{{1-\left({fr(q)}\right)}}={fr(v)}$.", True)
+        tn(L11[4], 1, rf"Cấp số nhân lùi vô hạn có số hạng đầu $u_1={u}$ và công bội $q={fr(q)}$ có tổng bằng", f"${fr(v)}$", [f"${fr(z)}$" for z in w], rf"$S=\dfrac{{u_1}}{{1-q}}=\dfrac{{{u}}}{{1-\left({fr(q)}\right)}}={fr(v)}$.", True)
 @tpl(11, 6)
 def t11b_vuonggoc(r):
     k = kieu(r.randrange(4))
@@ -244,7 +244,7 @@ def t11b_vuonggoc(r):
         a, b, c = r.choice([(3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 15, 17), (9, 12, 15), (15, 20, 25)]); d = R_(a*b, c)
         tn(L11[6], 2, rf"Cho hình chóp $S.ABC$ có $SA\perp(ABC)$, tam giác $ABC$ vuông tại $B$, $SA={a}$, $AB={b}$. Khoảng cách từ $A$ đến mặt phẳng $(SBC)$ bằng", f"${fr(d)}$", [f"${c}$", f"${min(a, b)}$", f"${fr(R_(a*b, 2*c))}$"], rf"$BC\perp AB$, $BC\perp SA$ nên $BC\perp(SAB)$. Kẻ $AH\perp SB$ thì $AH\perp(SBC)$. $AH=\dfrac{{SA\cdot AB}}{{SB}}=\dfrac{{{a}\cdot{b}}}{{{c}}}={fr(d)}$.", a*a+b*b == c*c)
     else:
-        a, h = r.choice([(2, 3), (4, 3), (6, 5), (2, 6), (4, 9), (6, 4)]); v = simplify(R_(a*a, 4)*sqrt(3)*h); tn(L11[6], 1, rf"Khối lăng trụ tam giác đều có cạnh đáy bằng ${a}$ và chiều cao bằng ${h}$ có thể tích bằng", f"${fr(v)}$", [f"${fr(v/3)}$", f"${fr(v*2)}$", f"${a*a*h}$"], rf"Diện tích đáy $\dfrac{{{a}^2\sqrt3}}4$. $V=\dfrac{{{a}^2\sqrt3}}4\cdot{h}={fr(v)}$.", True)
+        a, h = r.choice([(2, 3), (4, 3), (6, 5), (2, 6), (4, 9), (6, 4)]); v = simplify(R_(a*a, 4)*sqrt(3)*h); tn(L11[6], 2, rf"Khối lăng trụ tam giác đều có cạnh đáy bằng ${a}$ và chiều cao bằng ${h}$ có thể tích bằng", f"${fr(v)}$", [f"${fr(v/3)}$", f"${fr(v*2)}$", f"${a*a*h}$"], rf"Diện tích đáy $\dfrac{{{a}^2\sqrt3}}4$. $V=\dfrac{{{a}^2\sqrt3}}4\cdot{h}={fr(v)}$.", True)
 @tpl(11, 6)
 def t11b_xsln(r):
     a, b = R_(r.randint(5, 9), 10), R_(r.randint(4, 9), 10); need(a != b); k = kieu(r.randrange(3)); n1, n2 = r.choice([("Minh", "Nam"), ("An", "Bình"), ("Hà", "Lan")])
@@ -266,7 +266,7 @@ def t11b_dhln(r):
         tln(L11[8], 2, rf"Tiếp tuyến của đồ thị hàm số $y={pl([a, b, c])}$ tại điểm có hoành độ ${X}$ có phương trình $y=mx+n$. Tính $m+n$.", str(m+n), rf"$y'={pl([2*a, b])}$, $m=y'({X})={m}$; $y({X})={f.subs(x, X)}$. Tiếp tuyến: $y={lin([m], [''])}(x-({X}))+({f.subs(x, X)})$, tức là $y={pl([m, n])}$. Vậy $m+n={m+n}$.", (m*x+n).subs(x, 1))
     else:
         a, b, c, d = r.randint(1, 5), r.randint(-5, 5), 1, r.randint(1, 5); X = r.randint(0, 3); f = (a*x+b)/(x+d); v = diff(f, x).subs(x, X); need(b and a*d-b); 
-        tln(L11[8], 1, rf"Cho hàm số $f(x)=\dfrac{{{pl([a, b])}}}{{x+{d}}}$. Tính $f'({X})$.", exact(v, 2), rf"$f'(x)=\dfrac{{{a}\cdot{d}-({b})}}{{(x+{d})^2}}=\dfrac{{{a*d-b}}}{{(x+{d})^2}}$ nên $f'({X})={dv(v)}$.", v)
+        tln(L11[8], 2, rf"Cho hàm số $f(x)=\dfrac{{{pl([a, b])}}}{{x+{d}}}$. Tính $f'({X})$.", exact(v, 2), rf"$f'(x)=\dfrac{{{a}\cdot{d}-({b})}}{{(x+{d})^2}}=\dfrac{{{a*d-b}}}{{(x+{d})^2}}$ nên $f'({X})={dv(v)}$.", v)
 
 # ================= LỚP 12 =================
 @tpl(12, 6)
@@ -303,7 +303,7 @@ def giao(P, Q, R, A, B):  # giao điểm của AB với mặt phẳng PQR
 _S, _A, _B, _C, _D = V(1, 2, 6), V(0, 0, 0), V(4, 0, 0), V(6, 4, 0), V(2, 4, 0)   # đáy ABCD là hình bình hành
 par = lambda u, v: u.cross(v) == V(0, 0, 0)
 ptp = lambda P, Q, A, B, C: (Q-P).dot((B-A).cross(C-A)) == 0 and (P-A).dot((B-A).cross(C-A)) != 0   # đường PQ song song mp ABC
-tn(T4, 1, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của $SA$ và $SB$. Khẳng định nào sau đây đúng?", r"$MN\parallel(ABCD)$", [r"$MN\parallel(SAB)$", r"$MN\parallel(SBC)$", r"$MN\parallel(SAD)$"], r"$MN$ là đường trung bình của tam giác $SAB$ nên $MN\parallel AB$. Vì $AB\subset(ABCD)$ và $MN\not\subset(ABCD)$ nên $MN\parallel(ABCD)$. $MN$ nằm trong $(SAB)$ và cắt hai mặt phẳng $(SBC)$, $(SAD)$.", lambda: (lambda M, N_: [ptp(M, N_, *p) for p in ((_A, _B, _C), (_S, _A, _B), (_S, _B, _C), (_S, _A, _D))] == [True, False, False, False])((_S+_A)/2, (_S+_B)/2))
+tn(T4, 2, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của $SA$ và $SB$. Khẳng định nào sau đây đúng?", r"$MN\parallel(ABCD)$", [r"$MN\parallel(SAB)$", r"$MN\parallel(SBC)$", r"$MN\parallel(SAD)$"], r"$MN$ là đường trung bình của tam giác $SAB$ nên $MN\parallel AB$. Vì $AB\subset(ABCD)$ và $MN\not\subset(ABCD)$ nên $MN\parallel(ABCD)$. $MN$ nằm trong $(SAB)$ và cắt hai mặt phẳng $(SBC)$, $(SAD)$.", lambda: (lambda M, N_: [ptp(M, N_, *p) for p in ((_A, _B, _C), (_S, _A, _B), (_S, _B, _C), (_S, _A, _D))] == [True, False, False, False])((_S+_A)/2, (_S+_B)/2))
 tn(T4, 1, r"Trong không gian, khẳng định nào sau đây đúng?", r"Nếu đường thẳng $a$ không nằm trong mặt phẳng $(P)$ và song song với một đường thẳng nằm trong $(P)$ thì $a\parallel(P)$.", [r"Hai đường thẳng cùng song song với một mặt phẳng thì song song với nhau.", r"Hai mặt phẳng cùng song song với một đường thẳng thì song song với nhau.", r"Hai đường thẳng không cắt nhau thì song song với nhau."], r"Đó là dấu hiệu nhận biết đường thẳng song song với mặt phẳng. Ba khẳng định còn lại sai: hai đường thẳng cùng song song với một mặt phẳng có thể cắt nhau hoặc chéo nhau, hai mặt phẳng cùng song song với một đường thẳng có thể cắt nhau, hai đường thẳng không cắt nhau có thể chéo nhau.", True)
 tn(T4, 1, r"Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng $(ABB'A')$ song song với mặt phẳng nào sau đây?", r"$(CDD'C')$", [r"$(BCC'B')$", r"$(ABCD)$", r"$(ADD'A')$"], r"$AB\parallel CD$ và $AA'\parallel DD'$, hai cặp đường thẳng cắt nhau tương ứng nằm trong hai mặt phẳng nên $(ABB'A')\parallel(CDD'C')$. Đó là hai mặt đối diện của hình hộp.", True, fig=poly3d({"A": (95, 128), "B": (32, 190), "C": (182, 190), "D": (245, 128), "A'": (117, 34), "B'": (54, 96), "C'": (204, 96), "D'": (267, 34)}, solid=[("B", "C"), ("C", "D"), ("B", "B'"), ("C", "C'"), ("D", "D'"), ("A'", "B'"), ("B'", "C'"), ("C'", "D'"), ("D'", "A'")], hidden=[("A", "B"), ("A", "D"), ("A", "A'")], w=300, h=220), note="Hình hộp ABCD.A'B'C'D'")
 tn(T4, 2, r"Cho tứ diện $ABCD$. Gọi $G$ và $E$ lần lượt là trọng tâm của các tam giác $ABD$ và $ABC$. Khẳng định nào sau đây đúng?", r"$GE\parallel CD$", [r"$GE\parallel AB$", r"$GE$ cắt $CD$", r"$GE$ và $CD$ chéo nhau"], r"Gọi $M$ là trung điểm $AB$. Trọng tâm $G$ thuộc $MD$, $E$ thuộc $MC$ và $\dfrac{MG}{MD}=\dfrac{ME}{MC}=\dfrac13$. Theo định lí Thalès đảo, $GE\parallel CD$.", lambda: (lambda A, B, C, D: par((A+B+D)/3-(A+B+C)/3, D-C) and not par((A+B+D)/3-(A+B+C)/3, B-A))(V(0, 0, 0), V(3, 1, 0), V(1, 4, 0), V(1, 1, 5)))
@@ -321,16 +321,16 @@ ds(T4, 2, r"Cho hình hộp $ABCD.A'B'C'D'$ có $O$ là tâm của hình bình h
    [(r"$(ADD'A')\parallel(BCC'B')$.", True), (r"$OO'\parallel AA'$.", True), (r"$(AB'D')\parallel(BC'D)$.", True), (r"Đường thẳng $AC'$ song song với mặt phẳng $(BC'D)$.", False)],
    r"a) Hai mặt đối diện của hình hộp song song với nhau: **đúng**." "\n\n" r"b) $AOO'A'$ là hình bình hành vì $AO$ và $A'O'$ song song và bằng nhau: **đúng**." "\n\n" r"c) $AB'\parallel DC'$ và $B'D'\parallel BD$ nên $(AB'D')\parallel(BC'D)$: **đúng**." "\n\n" r"d) $AC'$ có điểm $C'$ thuộc $(BC'D)$ nên không thể song song: **sai**.",
    lambda: (lambda A, B, D, u: (lambda C: [True, par((A+C)/2+u-(A+C)/2, u), par((B+u-A).cross(D+u-A), (C+u-B).cross(D-B)), ptp(A, C+u, B, C+u, D)])(B+D-A))(V(0, 0, 0), V(4, 1, 0), V(1, 3, 0), V(1, 1, 5)))
-ds(T4, 3, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là trung điểm của $SC$, $K$ là giao điểm của đường thẳng $AM$ với mặt phẳng $(SBD)$.",
+ds(T4, 2, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là trung điểm của $SC$, $K$ là giao điểm của đường thẳng $AM$ với mặt phẳng $(SBD)$.",
    [(r"$SA\parallel(MBD)$.", True), (r"$K$ là trọng tâm của tam giác $SAC$.", True), (r"$AK=3KM$.", False), (r"$K$ thuộc đoạn thẳng $SO$ với $O$ là giao điểm của $AC$ và $BD$.", True)],
    r"a) $O$ là trung điểm $AC$, $M$ là trung điểm $SC$ nên $OM\parallel SA$, do đó $SA\parallel(MBD)$: **đúng**." "\n\n" r"b) Trong $(SAC)$, $AM$ và $SO$ là hai đường trung tuyến của tam giác $SAC$ và $SO\subset(SBD)$ nên giao điểm của chúng là $K$, trọng tâm tam giác $SAC$: **đúng**." "\n\n" r"c) Theo tính chất trọng tâm $AK=2KM$: **sai**." "\n\n" r"d) Theo ý b: **đúng**.",
    lambda: (lambda M, O: (lambda K: [ptp(_S, _A, M, _B, _D), K == (_S+_A+_C)/3, K-_A == 3*(M-K), par(K-_S, O-_S)])(giao(_S, _B, _D, _A, M)))((_S+_C)/2, (_A+_C)/2))
 tln(T4, 2, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành và $AB=6$. Mặt phẳng $(P)$ song song với đáy, cắt các cạnh $SA$, $SB$ lần lượt tại $M$, $N$. Biết $SM=2MA$, tính độ dài đoạn thẳng $MN$.", "4", r"$(P)\parallel(ABCD)$ nên $MN\parallel AB$. Từ $SM=2MA$ suy ra $\dfrac{SM}{SA}=\dfrac23$. Theo định lí Thalès, $MN=\dfrac23AB=4$.", R_(2, 3)*6)
-tln(T4, 3, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là trung điểm của $SB$, $G$ là trọng tâm của tam giác $SAD$. Đường thẳng $MG$ cắt mặt phẳng $(ABCD)$ tại $I$. Tỉ số $\dfrac{IG}{IM}$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?", "0,67",
+tln(T4, 4, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là trung điểm của $SB$, $G$ là trọng tâm của tam giác $SAD$. Đường thẳng $MG$ cắt mặt phẳng $(ABCD)$ tại $I$. Tỉ số $\dfrac{IG}{IM}$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?", "0,67",
     r"Gọi $h$ là khoảng cách từ $S$ đến $(ABCD)$. $M$ là trung điểm $SB$ nên cách đáy $\dfrac h2$. $G$ là trọng tâm tam giác $SAD$ nên cách đáy $\dfrac h3$." "\n\n" r"$M$, $G$ cùng phía với đáy và $M$, $G$, $I$ thẳng hàng nên $\dfrac{IG}{IM}=\dfrac{h/3}{h/2}=\dfrac23\approx0,67$.",
     lambda: (lambda M, G: (lambda I_: rnd((G-I_).norm()/(M-I_).norm(), 2))(giao(_A, _B, _C, M, G)))((_S+_B)/2, (_S+_A+_D)/3))
-tln(T4, 3, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $SC$. Đường thẳng $MN$ cắt mặt phẳng $(SBD)$ tại $J$. Tính tỉ số $\dfrac{MN}{MJ}$.", "2",
+tln(T4, 4, r"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $SC$. Đường thẳng $MN$ cắt mặt phẳng $(SBD)$ tại $J$. Tính tỉ số $\dfrac{MN}{MJ}$.", "2",
     r"Gọi $E=MC\cap BD$. Vì $MB\parallel CD$ và $MB=\dfrac12CD$ nên $\dfrac{ME}{EC}=\dfrac12$. Trong $(SMC)$, $J=MN\cap SE$." "\n\n" r"Kẻ $NF\parallel SE$ với $F\in EC$. $N$ là trung điểm $SC$ nên $F$ là trung điểm $EC$, suy ra $ME=EF=FC$." "\n\n" r"$E$ là trung điểm $MF$ và $EJ\parallel FN$ nên $J$ là trung điểm $MN$. Vậy $\dfrac{MN}{MJ}=2$.",
     lambda: (lambda M, N_: (N_-M).norm()/(giao(_S, _B, _D, M, N_)-M).norm())((_A+_B)/2, (_S+_C)/2))
-tln(T4, 2, r"Cho tứ diện $ABCD$ có $AB=8$ và $CD=6$. Điểm $M$ thuộc cạnh $BC$ sao cho $BM=\dfrac14BC$. Mặt phẳng qua $M$, song song với $AB$ và $CD$, cắt tứ diện theo một hình bình hành. Tính chu vi của hình bình hành đó.", "15",
+tln(T4, 3, r"Cho tứ diện $ABCD$ có $AB=8$ và $CD=6$. Điểm $M$ thuộc cạnh $BC$ sao cho $BM=\dfrac14BC$. Mặt phẳng qua $M$, song song với $AB$ và $CD$, cắt tứ diện theo một hình bình hành. Tính chu vi của hình bình hành đó.", "15",
     r"Cạnh qua $M$ song song với $CD$ có độ dài $\dfrac{BM}{BC}\cdot CD=\dfrac14\cdot6=1,5$." "\n\n" r"Cạnh qua $M$ song song với $AB$ có độ dài $\dfrac{CM}{CB}\cdot AB=\dfrac34\cdot8=6$." "\n\n" r"Chu vi hình bình hành: $2(1,5+6)=15$.", 2*(R_(6, 4)+R_(3*8, 4)))

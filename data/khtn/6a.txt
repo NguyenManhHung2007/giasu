@@ -18,13 +18,13 @@
 - Sinh học
 - Khoa học Trái Đất
 = Hoá học nghiên cứu các chất, tính chất và sự biến đổi giữa chúng.
-?2 Hoạt động nào sau đây là hoạt động nghiên cứu khoa học tự nhiên?
+?1 Hoạt động nào sau đây là hoạt động nghiên cứu khoa học tự nhiên?
 + Tìm hiểu vì sao lá cây chuyển vàng khi thiếu nước
 - Sáng tác một bài hát về mùa thu
 - Sưu tầm truyện cổ tích của các dân tộc
 - Lập bảng thu chi của gia đình
 = Tìm hiểu nguyên nhân của một hiện tượng tự nhiên (lá vàng khi thiếu nước) là nghiên cứu khoa học tự nhiên.
-?2 Dự báo thời tiết, dự báo bão chủ yếu thuộc lĩnh vực nào của khoa học tự nhiên?
+?1 Dự báo thời tiết, dự báo bão chủ yếu thuộc lĩnh vực nào của khoa học tự nhiên?
 + Khoa học Trái Đất
 - Sinh học
 - Hoá học
@@ -56,13 +56,13 @@ Vậy con gà là vật sống, xe đạp điện là vật không sống.
 - Nơi để dụng cụ cứu thương
 - Nơi có lối thoát hiểm
 = Hình tròn viền đỏ, gạch chéo là biển cấm, ví dụ cấm lửa, cấm ăn uống.
-?2 Khi lỡ làm dính hoá chất lên tay, việc cần làm đầu tiên là gì?
+?1 Khi lỡ làm dính hoá chất lên tay, việc cần làm đầu tiên là gì?
 + Rửa ngay tay dưới vòi nước sạch rồi báo giáo viên
 - Lấy khăn khô lau thật mạnh
 - Đợi hết tiết học rồi mới rửa
 - Bôi một hoá chất khác lên để trung hoà
 = Rửa ngay dưới vòi nước sạch để làm trôi hoá chất, sau đó báo giáo viên để được xử lí tiếp.
-#2 Hãy nêu ba việc cần làm và ba việc không được làm trong phòng thực hành để bảo đảm an toàn.
+#1 Hãy nêu ba việc cần làm và ba việc không được làm trong phòng thực hành để bảo đảm an toàn.
 = Cần làm: đeo kính và găng tay khi cần, làm theo hướng dẫn, thu gọn và rửa tay sau khi làm. Không được: ăn uống, nếm hoặc ngửi trực tiếp hoá chất, chạy nhảy đùa nghịch.
 == **Cần làm:** đọc nội quy và nghe giáo viên hướng dẫn; mặc áo choàng, đeo kính, găng tay khi dùng hoá chất, lửa; báo giáo viên khi có sự cố, thu dọn và rửa tay sau khi làm.
 **Không được làm:** ăn uống trong phòng thực hành; nếm, ngửi trực tiếp hoặc tự ý trộn hoá chất; chạy nhảy, đùa nghịch, cầm dụng cụ thuỷ tinh đi lại khi không cần thiết.
@@ -104,7 +104,7 @@ Vậy con gà là vật sống, xe đạp điện là vật không sống.
 - Bàn kính và kẹp mẫu
 - Đèn và màn chắn sáng
 = Hệ thống phóng đại gồm thị kính (sát mắt) và vật kính (sát vật).
-?2 Một kính hiển vi có thị kính $\times 10$, vật kính $\times 40$. Ảnh của vật được phóng to bao nhiêu lần?
+?1 Một kính hiển vi có thị kính $\times 10$, vật kính $\times 40$. Ảnh của vật được phóng to bao nhiêu lần?
 + $400$ lần
 - $50$ lần
 - $30$ lần
@@ -255,7 +255,7 @@ Vậy nhiệt độ là $25\,^\circ\text{C}$.
 - Cái bàn, dòng sông, ô tô
 - Chiếc cốc, ngôi nhà, cây cầu
 = Con mèo, ngọn núi, dòng sông đều có sẵn trong tự nhiên. Các dãy còn lại đều có vật do con người làm ra.
-?1 Tính chất nào sau đây là tính chất hoá học của đường?
+?2 Tính chất nào sau đây là tính chất hoá học của đường?
 + Khi đun nóng mạnh, đường cháy thành than
 - Đường tan được trong nước
 - Đường có vị ngọt
@@ -267,7 +267,7 @@ Vậy nhiệt độ là $25\,^\circ\text{C}$.
 - Lõi
 - Dây điện
 = Lõi dây điện là vật thể, còn đồng là chất tạo nên vật thể đó.
-#1 Cho các tính chất của sắt: màu trắng xám, dẫn điện tốt, bị gỉ trong không khí ẩm, nóng chảy ở $1\,538\,^\circ\text{C}$. Tính chất nào là tính chất vật lí, tính chất nào là tính chất hoá học?
+#2 Cho các tính chất của sắt: màu trắng xám, dẫn điện tốt, bị gỉ trong không khí ẩm, nóng chảy ở $1\,538\,^\circ\text{C}$. Tính chất nào là tính chất vật lí, tính chất nào là tính chất hoá học?
 = Vật lí: màu trắng xám, dẫn điện tốt, nóng chảy ở $1\,538\,^\circ\text{C}$. Hoá học: bị gỉ trong không khí ẩm.
 == - Màu trắng xám, dẫn điện tốt, nhiệt độ nóng chảy: sắt vẫn là sắt, không tạo chất mới nên là **tính chất vật lí**.
 - Bị gỉ trong không khí ẩm: sắt biến đổi thành gỉ sắt là chất khác nên là **tính chất hoá học**.
@@ -297,7 +297,7 @@ Vậy nhiệt độ là $25\,^\circ\text{C}$.
 - Kem chảy khi để ngoài tủ lạnh
 - Nước trong khay đông thành đá
 = Hơi nước trong không khí gặp lạnh chuyển thành những giọt sương, đó là khí → lỏng.
-?2 Trong thời gian nước đá đang tan, nhiệt độ của nước đá
+?1 Trong thời gian nước đá đang tan, nhiệt độ của nước đá
 + không thay đổi, bằng $0\,^\circ\text{C}$
 - tăng dần
 - giảm dần
@@ -383,7 +383,7 @@ Thể tích oxygen: $168 \times \dfrac{1}{5} = 33{,}6\ (\text{m}^3)$.
 - đất sét
 - quặng sắt
 = Nung đá vôi ở nhiệt độ cao thu được vôi sống.
-?2 Cách nào giúp nhận biết một mẫu đá là đá vôi?
+?1 Cách nào giúp nhận biết một mẫu đá là đá vôi?
 + Nhỏ dung dịch acid lên mẫu đá thấy sủi bọt khí
 - Đưa nam châm lại gần thấy bị hút
 - Thả vào nước thấy nổi lên
@@ -402,7 +402,7 @@ Thể tích oxygen: $168 \times \dfrac{1}{5} = 33{,}6\ (\text{m}^3)$.
 - Biogas, xăng, củi
 - Dầu mỏ, khí thiên nhiên, cồn
 = Than đá, dầu mỏ, khí thiên nhiên được tạo thành từ xác sinh vật qua hàng triệu năm.
-?2 Khi phát hiện rò rỉ khí gas trong bếp, việc nào KHÔNG được làm?
+?1 Khi phát hiện rò rỉ khí gas trong bếp, việc nào KHÔNG được làm?
 + Bật quạt điện để thổi bay khí gas
 - Khoá van bình gas
 - Mở cửa cho thoáng
@@ -432,7 +432,7 @@ Thể tích oxygen: $168 \times \dfrac{1}{5} = 33{,}6\ (\text{m}^3)$.
 - Gạo
 - Dưa hấu
 = Thịt, cá, trứng, sữa, đậu là những thực phẩm giàu protein.
-?2 Thiếu chất nào dễ gây bệnh bướu cổ?
+?1 Thiếu chất nào dễ gây bệnh bướu cổ?
 + Iodine
 - Vitamin C
 - Calcium

@@ -314,7 +314,7 @@ $I_2 = \dfrac{12}{6} = 2$ (A); $I_3 = \dfrac{12}{12} = 1$ (A). Kiểm tra: $2 + 
 - cường độ dòng điện qua đèn
 - điện năng đèn tiêu thụ mỗi giờ là 40 kW·h
 = Số vôn là hiệu điện thế định mức, số oát là công suất định mức.
-?2 Một ấm điện 220 V – 1 100 W hoạt động đúng định mức. Cường độ dòng điện qua ấm là
+?1 Một ấm điện 220 V – 1 100 W hoạt động đúng định mức. Cường độ dòng điện qua ấm là
 + 5 A
 - 0,2 A
 - 242 A
@@ -428,7 +428,7 @@ Thời gian đun: $t = \dfrac{Q}{\mathcal{P}} = \dfrac{787\,500}{1\,000} = 787{,
 - $\ce{Fe3O4}$
 - $\ce{FeCl}$
 = $\ce{2Fe + 3Cl2 ->[t^o] 2FeCl3}$.
-?2 Kim loại nào tác dụng với nước ngay ở nhiệt độ thường?
+?1 Kim loại nào tác dụng với nước ngay ở nhiệt độ thường?
 + Na
 - Cu
 - Fe

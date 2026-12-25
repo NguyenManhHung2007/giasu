@@ -2,7 +2,11 @@
 "use strict";
 
 let TOPICS = ["Phương trình và hệ phương trình bậc nhất hai ẩn", "Phương trình và bất phương trình bậc nhất một ẩn", "Căn bậc hai và căn bậc ba", "Hệ thức lượng trong tam giác vuông", "Đường tròn", "Hàm số y = ax² và phương trình bậc hai", "Tần số và tần số tương đối", "Xác suất", "Đường tròn ngoại tiếp và nội tiếp", "Đa giác đều và phép quay", "Hình trụ, hình nón, hình cầu", "Khác"];
-const DIFF = ["", "Cơ bản", "Vận dụng", "Nâng cao"];
+// Mức độ câu hỏi 1–4 theo bốn mức của Bộ GDĐT, cùng thang với functions/_level.js; tiêu chí ở README.md
+const MUC = ["", "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng cao"];
+const MUC_HELP = ["", "Nhận ra, nhắc lại kiến thức hoặc thay số một bước", "Làm đúng cách làm mẫu trong SGK", "Kết hợp nhiều kiến thức, nhiều bước hoặc tự lập mô hình", "Tình huống lạ, phải tự tìm ra ý tưởng giải"];
+const mucTag = (q) => (MUC[q.level] ? `<span class="tag d${q.level}" title="${MUC_HELP[q.level]}">${MUC[q.level]}</span>` : ""); // câu lấy từ đề gõ sẵn chưa chia mức thì không ghi
+const mucOptions = (sel, first) => (first ? `<option value="">${first}</option>` : "") + [1, 2, 3, 4].map((x) => `<option value="${x}" ${x === sel ? "selected" : ""}>${MUC[x]}</option>`).join("");
 // Huy hiệu hiện như con dấu đỏ của thầy cô: chữ ngắn trong vòng tròn
 const BADGES = { first: ["1 câu", "Bước đầu tiên"], p10: ["10 câu", "Chăm chỉ (10 câu)"], p50: ["50 câu", "Siêng năng (50 câu)"], c20: ["20 đúng", "Tay giải chuẩn"], s3: ["3 ngày", "Lửa 3 ngày"], s7: ["7 ngày", "Lửa 7 ngày"], xp500: ["500", "500 XP"], xp2000: ["2000", "Cao thủ 2000 XP"], perfect: ["10", "Điểm 10"], exam1: ["1 đề", "Luyện đề đầu tiên"], exam5: ["5 đề", "Luyện 5 đề"] };
 const LEVEL = (xp) => { let lv = 1, need = 100, x = xp; while (x >= need) { x -= need; lv++; need = Math.round(need * 1.25); } return { lv, cur: x, need }; };
@@ -170,7 +174,7 @@ const mdi = (t) => md(t).replace(/^<p>([\s\S]*)<\/p>\s*$/, "$1");
 
 function qHTML(q, i, opts = {}) {
   return `<div class="q" data-i="${i}">
-    <div class="qh"><b>${opts.label || "Câu " + (i + 1)}</b><span>${q.topic ? `<span class="tag gray">${esc(q.topic)}</span>` : ""}<span class="tag d${q.difficulty || 1}">${DIFF[q.difficulty || 1]}</span>${isTHPT(q.grade) && q.type ? `<span class="tag gray">${QT.NAME[q.type]}</span>` : ""}${q.hasFigure ? '<span class="tag warn" title="Bài gốc có hình vẽ trong tài liệu">có hình</span>' : ""}</span></div>
+    <div class="qh"><b>${opts.label || "Câu " + (i + 1)}</b><span>${q.topic ? `<span class="tag gray">${esc(q.topic)}</span>` : ""}${mucTag(q)}${isTHPT(q.grade) && q.type ? `<span class="tag gray">${QT.NAME[q.type]}</span>` : ""}${q.hasFigure ? '<span class="tag gray" title="Bài gốc có hình vẽ trong tài liệu">có hình</span>' : ""}</span></div>
     <div class="qt md">${md(q.question)}</div>${q.image ? `<img class="qimg" src="${q.image}" alt="Hình vẽ">` : q.figure ? `<div class="ex-fig">${renderFigure(q.figure)}</div>` : ""}
     ${q.source ? `<div class="small muted">Nguồn: ${esc(q.source)}</div>` : ""}
     ${opts.body || ""}
@@ -413,20 +417,20 @@ async function studentsPage() {
 // ---------- Kho bài tập / chọn câu ----------
 function bankFilterHTML() {
   return `<div class="row"><select id="ft"><option value="">Tất cả chủ đề</option>${TOPICS.map((t) => `<option>${t}</option>`).join("")}</select>
-  <select id="fd" class="auto"><option value="">Mọi mức độ</option><option value="1">Cơ bản</option><option value="2">Vận dụng</option><option value="3">Nâng cao</option></select>
+  <select id="fd" class="auto" aria-label="Mức độ">${mucOptions(0, "Mọi mức độ")}</select>
   <select id="fy" class="auto">${QT.options(isTHPT(), "", ["", "Mọi dạng"])}</select>
   <input type="text" id="fq" placeholder="Tìm trong đề…"><label class="auto small" style="margin:0"><input type="checkbox" id="fnf"> Bỏ bài có hình</label></div>`;
 }
 function applyFilter(bank) {
   const t = $("#ft").value, d = $("#fd").value, y = $("#fy").value, q = $("#fq").value.toLowerCase(), nf = $("#fnf").checked;
-  return bank.filter((x) => (!t || x.topic === t) && (!d || x.difficulty == d) && (!y || x.type === y) && (!q || x.question.toLowerCase().includes(q) || (x.source || "").toLowerCase().includes(q)) && (!nf || !x.hasFigure));
+  return bank.filter((x) => (!t || x.topic === t) && (!d || x.level == d) && (!y || x.type === y) && (!q || x.question.toLowerCase().includes(q) || (x.source || "").toLowerCase().includes(q)) && (!nf || !x.hasFigure));
 }
 
 async function bankPage() {
   view().innerHTML = loading("Đang tải kho bài…");
   const bank = await getBank(true);
   view().innerHTML = `<div class="top"><h1>Kho bài tập ${monLop()} <span class="tag">${bank.length} câu</span></h1><a class="btn ghost" href="#/generate">Tạo thêm bằng AI</a></div>
-  <div class="card">${bankFilterHTML()}</div>${!bank.length ? `<div class="fb info">Kho ${monLop()} chưa có câu nào. Bấm <a href="#/generate">Tạo thêm bằng AI</a> rồi lưu vào kho, hoặc dùng "Lấy câu hỏi từ file đề" ở <a href="#/assign">Giao bài mới</a>. Câu AI tạo khi học sinh luyện tập cũng tự lưu vào đây.</div>` : ""}<p class="small muted">Đáp án và lời giải trong kho ${isTHPT() ? "do mình soạn, đáp số đã tính lại bằng máy, một phần khác do AI tạo" : curSubj() === "khtn" ? "do mình soạn theo SGK và một phần do AI tạo" : "được Gemini trích và tự giải từ các file PDF"}, có thể có chỗ sai. Thầy cô bấm "Sửa" để chỉnh; AI chấm bài cũng tự kiểm tra lại chứ không tin tuyệt đối vào đáp án này.</p><div id="cnt" class="muted small"></div><div id="list"></div>`;
+  <div class="card">${bankFilterHTML()}</div>${!bank.length ? `<div class="fb info">Kho ${monLop()} chưa có câu nào. Bấm <a href="#/generate">Tạo thêm bằng AI</a> rồi lưu vào kho, hoặc dùng "Lấy câu hỏi từ file đề" ở <a href="#/assign">Giao bài mới</a>. Câu AI tạo khi học sinh luyện tập cũng tự lưu vào đây.</div>` : ""}<p class="small muted">Đáp án và lời giải trong kho ${isTHPT() ? "do mình soạn, đáp số đã tính lại bằng máy, một phần khác do AI tạo" : curSubj() === "khtn" ? "do mình soạn theo SGK và một phần do AI tạo" : "được Gemini trích và tự giải từ các file PDF"}, có thể có chỗ sai. Thầy cô bấm "Sửa" để chỉnh; AI chấm bài cũng tự kiểm tra lại chứ không tin tuyệt đối vào đáp án này. Mức độ chia theo bốn mức của Bộ Giáo dục, tính theo sức học sinh lớp ${curGrade()}; câu nào thầy cô thấy chưa đúng mức thì đổi luôn trong phần "Sửa".</p><div id="cnt" class="muted small"></div><div id="list"></div>`;
   let shown = 30;
   const draw = () => {
     const f = applyFilter(bank);
@@ -451,7 +455,7 @@ function editQuestion(q, done) {
     <label>Đáp án <span class="small muted" style="font-weight:400" id="eah"></span></label><input type="text" id="ea" value="${esc(q.answer)}">
     <label>Lời giải</label><textarea id="es" style="min-height:140px">${esc(q.solution)}</textarea>
     <div class="row"><div><label>Chủ đề</label><select id="et">${TOPICS.map((t) => `<option ${t === q.topic ? "selected" : ""}>${t}</option>`).join("")}</select></div>
-    <div class="auto"><label>Mức độ</label><select id="ed">${[1, 2, 3].map((x) => `<option value="${x}" ${x == q.difficulty ? "selected" : ""}>${DIFF[x]}</option>`).join("")}</select></div></div>
+    <div class="auto"><label>Mức độ</label><select id="ed">${mucOptions(q.level)}</select></div></div>
     <p class="small muted">Viết công thức trong $...$, ví dụ $x^2 - 5x + 6 = 0$.</p>
     <div class="row"><button class="btn ok auto" id="esv">Lưu</button><button class="btn ghost auto" id="eai">Nhờ AI giải lại</button><button class="btn white auto" id="ecl">Huỷ</button></div></div>`;
   document.body.appendChild(d);
@@ -467,7 +471,7 @@ function editQuestion(q, done) {
     const type = $("#ey").value;
     const f = QT.readForm(type, $("#ec").value, $("#ea").value);
     if (f.err) return toast(f.err);
-    const patch = { id: q.id, question: $("#eq").value, type, choices: f.choices, answer: f.answer, solution: $("#es").value, topic: $("#et").value, difficulty: +$("#ed").value };
+    const patch = { id: q.id, question: $("#eq").value, type, choices: f.choices, answer: f.answer, solution: $("#es").value, topic: $("#et").value, level: +$("#ed").value };
     try { await api("bank", { method: "PUT", body: patch }); Object.assign(q, patch, { edited: true }); d.remove(); toast("Đã lưu"); done && done(); } catch (e) { toast(e.message); }
   };
 }
@@ -475,7 +479,7 @@ function editQuestion(q, done) {
 // ---------- Tạo bài bằng AI ----------
 function genFormHTML(maxCount) {
   return `<div class="row"><div><label>Chủ đề</label><select id="gt">${TOPICS.slice(0, -1).map((t) => `<option>${t}</option>`).join("")}</select></div>
-  <div class="auto"><label>Mức độ</label><select id="gd"><option value="1">Cơ bản</option><option value="2" selected>Vận dụng</option><option value="3">Nâng cao</option></select></div>
+  <div class="auto"><label>Mức độ</label><select id="gd">${mucOptions(2)}</select></div>
   <div class="auto"><label>Dạng</label><select id="gy">${QT.options(isTHPT(), "", ["tron", "Trộn"])}</select></div>
   <div class="auto"><label>Số câu</label><input type="number" id="gn" value="${Math.min(5, maxCount)}" min="1" max="${maxCount}" style="width:80px"></div></div>`;
 }
@@ -488,7 +492,7 @@ async function generatePage() {
   $("#go").onclick = async () => {
     const btn = $("#go"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Gemini đang soạn…';
     try {
-      const { items } = await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value, extra: $("#gx").value }, { onCount: (n) => { btn.innerHTML = `<span class="spin"></span> Đã soạn ${n} câu…`; } });
+      const { items } = await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, level: $("#gd").value, type: $("#gy").value, count: $("#gn").value, extra: $("#gx").value }, { onCount: (n) => { btn.innerHTML = `<span class="spin"></span> Đã soạn ${n} câu…`; } });
       const keep = items.map(() => true);
       const draw = () => {
         $("#out").innerHTML = `<div class="card"><div class="row"><h2>${items.length} câu mới</h2><button class="btn ok auto" id="save">Lưu các câu đã chọn vào kho</button></div>
@@ -566,7 +570,7 @@ async function assignPage() {
   $("#all") && ($("#all").onchange = (e) => $$(".stu").forEach((c) => (c.checked = e.target.checked && +c.dataset.g === curGrade())));
   $("#gen").onclick = async () => {
     const b = $("#gen"); b.disabled = true; b.innerHTML = '<span class="spin"></span> Đang tạo…';
-    try { const { items } = await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, difficulty: $("#gd").value, type: $("#gy").value, count: $("#gn").value }, { onCount: (n) => { b.innerHTML = `<span class="spin"></span> Đã soạn ${n} câu…`; } }); picked.push(...items); drawPicked(); toast(`Đã thêm ${items.length} câu do AI tạo`); } catch (e) { toast(e.message, 5000); }
+    try { const { items } = await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: $("#gt").value, level: $("#gd").value, type: $("#gy").value, count: $("#gn").value }, { onCount: (n) => { b.innerHTML = `<span class="spin"></span> Đã soạn ${n} câu…`; } }); picked.push(...items); drawPicked(); toast(`Đã thêm ${items.length} câu do AI tạo`); } catch (e) { toast(e.message, 5000); }
     b.disabled = false; b.innerHTML = "Tạo và thêm vào bài";
   };
   // Giao đề từ tab Luyện đề
@@ -791,7 +795,7 @@ async function examToQuestions(e) {
     let image;
     if (q.figure) { try { image = await svgToPng(window.renderFigure(q.figure)); } catch {} }
     out.push({ id: `ex_${e.id}_${out.length}`, question: question.trim(), type: auto ? q.type : "tu_luan", choices: auto ? q.choices || [] : [], answer, solution, grade: e.grade,
-      topic: "", difficulty: 2, hasFigure: !!q.figure && !image, image, points: q.points || 1, source: `${e.title} – Câu ${q.num}` });
+      topic: "", level: q.level, hasFigure: !!q.figure && !image, image, points: q.points || 1, source: `${e.title} – Câu ${q.num}` });
   }
   return out;
 }
@@ -1085,9 +1089,9 @@ async function practicePage(topicArg, baiArg, book) {
   view().innerHTML = book ? '<div class="top"><h1>Làm lại câu sai</h1><a class="btn white sm" href="#/loisai">Về sổ lỗi sai</a></div><div id="pq"></div>' : `<div class="top"><h1>Luyện tập ${monLop()}</h1><span class="muted small">Mỗi câu đúng được XP, câu khó nhiều XP hơn</span></div>
   <div class="card row"><select id="pt"><option value="">Trộn tất cả chủ đề</option>${TOPICS.filter((t) => counts[t] || t !== "Khác").map((t) => `<option value="${esc(t)}" ${t === topic ? "selected" : ""}>${t} (${counts[t] ? counts[t] + " câu" : "AI soạn"})</option>`).join("")}</select>
   ${K ? '<select id="pb" class="auto" aria-label="Bài" hidden></select>' : ""}
-  <select id="pd" class="auto"><option value="">Mọi mức độ</option><option value="1">Cơ bản</option><option value="2">Vận dụng</option><option value="3">Nâng cao</option></select>
+  <select id="pd" class="auto" aria-label="Mức độ">${mucOptions(0, "Mọi mức độ")}</select>
   <button class="btn ghost auto" id="aiq">Câu mới do AI tạo</button></div><div id="pq"></div>`;
-  const pool = () => bank.filter((q) => !q.hasFigure && (!topic || q.topic === topic) && (!bai || q.bai === bai) && (!diff || q.difficulty == diff));
+  const pool = () => bank.filter((q) => !q.hasFigure && (!topic || q.topic === topic) && (!bai || q.bai === bai) && (!diff || q.level == diff));
   const drawBai = () => {
     const s = $("#pb"); if (!s) return;
     s.hidden = !topic;
@@ -1121,7 +1125,7 @@ async function practicePage(topicArg, baiArg, book) {
         if (r.newBadges?.length && !r.correct) celebrate(r.newBadges);
         if (r.correct && book?.includes(cur)) right++;
         $("#nx").onclick = () => next();
-        $("#sim").onclick = async () => { $("#sim").disabled = true; $("#sim").innerHTML = '<span class="spin"></span> AI đang soạn…'; try { const g = (await apiStream("ai/generate", { subj: subjOf(cur), grade: cur.grade || curGrade(), topic: cur.topic, difficulty: cur.difficulty, count: 1, type: cur.type, extra: "Cùng dạng với bài: " + cur.question.slice(0, 600) })).items; next(g[0]); } catch (e) { toast(e.message); const s = $("#sim"); if (s) { s.disabled = false; s.textContent = "Bài tương tự"; } } };
+        $("#sim").onclick = async () => { $("#sim").disabled = true; $("#sim").innerHTML = '<span class="spin"></span> AI đang soạn…'; try { const g = (await apiStream("ai/generate", { subj: subjOf(cur), grade: cur.grade || curGrade(), topic: cur.topic, level: cur.level, count: 1, type: cur.type, extra: "Cùng dạng với bài: " + cur.question.slice(0, 600) })).items; next(g[0]); } catch (e) { toast(e.message); const s = $("#sim"); if (s) { s.disabled = false; s.textContent = "Bài tương tự"; } } };
         $("#why").onclick = async () => { const w = $("#why"); w.disabled = true; await explainInto($("#more"), "fb info", { subj: subjOf(cur), grade: cur.grade, question: withOpts(cur), studentAnswer: text || sel, mode: r.correct ? "solution" : "mistake" }); w.disabled = false; };
       } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Kiểm tra"; }
     };
@@ -1134,7 +1138,7 @@ async function practicePage(topicArg, baiArg, book) {
     if (genBusy) return; genBusy = true;
     if (show) $("#pq").innerHTML = `<div class="card empty"><span class="spin"></span> Kho chủ đề này chưa có câu, AI đang soạn câu mới cho em…</div>`;
     try {
-      const g = (await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: topic || TOPICS[Math.floor(Math.random() * (TOPICS.length - 1))], difficulty: diff || 2, count: 3, save: true, extra: bai ? `Đúng nội dung bài "${lessons.find((l) => l.n === bai).t}"` : "" })).items;
+      const g = (await apiStream("ai/generate", { subj: curSubj(), grade: curGrade(), topic: topic || TOPICS[Math.floor(Math.random() * (TOPICS.length - 1))], level: diff || (Math.random() < 0.5 ? 2 : 3), count: 3, save: true, extra: bai ? `Đúng nội dung bài "${lessons.find((l) => l.n === bai).t}"` : "" })).items;
       if (bai) g.forEach((q) => (q.bai = bai));
       bank.push(...g); state.bank?.push(...g); genBusy = false; next(g[0]);
     } catch (e) { genBusy = false; $("#pq").innerHTML = `<div class="card empty">Không có câu nào phù hợp. ${esc(e.message)}</div>`; }

@@ -10,7 +10,7 @@
 - Carbon dioxide, mồ hôi
 - Oxygen, phân, nước tiểu
 = Người lấy oxygen, nước, chất dinh dưỡng và thải ra carbon dioxide, nước tiểu, mồ hôi, phân.
-?2 Khi thực vật quang hợp, năng lượng chuyển hoá
+?1 Khi thực vật quang hợp, năng lượng chuyển hoá
 + từ quang năng sang hoá năng
 - từ hoá năng sang quang năng
 - từ nhiệt năng sang động năng
@@ -135,7 +135,7 @@
 - Bảo quản nông sản là làm **giảm hô hấp**: bảo quản **khô** (thóc, đỗ), bảo quản **lạnh** (rau, quả), bảo quản trong điều kiện **nồng độ $\ce{CO2}$ cao, $\ce{O2}$ thấp**.
 ~ Phơi khô thóc trước khi cất kho để giảm lượng nước, hạn chế hô hấp nên hạt không bị nóng, mốc.
 ! Không để rau quả ở ngăn đá: nước trong tế bào đông lại làm vỡ tế bào, rau quả bị hỏng khi rã đông.
-?1 Phơi khô hạt lúa trước khi cất vào kho nhằm mục đích
+?2 Phơi khô hạt lúa trước khi cất vào kho nhằm mục đích
 + giảm hàm lượng nước để hô hấp giảm
 - tăng hô hấp cho hạt
 - tăng quang hợp cho hạt
@@ -256,7 +256,7 @@
 @ 32 | Thực hành: Chứng minh thân vận chuyển nước và lá thoát hơi nước
 - Cắm cành hoa trắng (cần tây) vào cốc nước màu: sau một thời gian cánh hoa, lá có màu; cắt ngang thân thấy **mạch gỗ** nhuộm màu.
 - Trùm túi nylon lên cây còn lá và cây đã ngắt hết lá: túi trùm cây còn lá mờ đi, có **giọt nước**, chứng tỏ lá thoát hơi nước.
-?1 Cắm cành hoa hồng trắng vào nước pha mực đỏ, sau vài giờ cánh hoa có màu đỏ. Điều này chứng tỏ
+?2 Cắm cành hoa hồng trắng vào nước pha mực đỏ, sau vài giờ cánh hoa có màu đỏ. Điều này chứng tỏ
 + nước và chất hoà tan được vận chuyển trong thân nhờ mạch gỗ
 - hoa quang hợp tạo ra màu đỏ
 - lá cây thoát hơi nước màu đỏ
@@ -327,13 +327,13 @@
 - Nòng nọc mọc chân thành ếch
 - Trứng nở thành sâu
 = Tăng kích thước là sinh trưởng; ba hiện tượng còn lại là phát triển (hình thành cơ quan mới, thay đổi hình thái).
-?2 Thân cây gỗ to ra theo chiều ngang nhờ hoạt động của
+?1 Thân cây gỗ to ra theo chiều ngang nhờ hoạt động của
 + mô phân sinh bên
 - mô phân sinh đỉnh
 - mô phân sinh lóng
 - lông hút
 = Mô phân sinh bên (tầng sinh trụ, tầng sinh vỏ) làm tăng đường kính thân.
-?2 Giai đoạn nào của bướm phá hoại cây trồng nhiều nhất?
+?1 Giai đoạn nào của bướm phá hoại cây trồng nhiều nhất?
 + Sâu bướm
 - Trứng
 - Nhộng
@@ -451,7 +451,7 @@
 - giảm lượng máu trong cơ thể
 - giảm nhu cầu năng lượng
 = Các hệ cơ quan phối hợp với nhau để đáp ứng nhu cầu năng lượng tăng của tế bào cơ.
-#2 Lấy ví dụ chứng minh cơ thể sinh vật là một thể thống nhất.
+#3 Lấy ví dụ chứng minh cơ thể sinh vật là một thể thống nhất.
 = Ví dụ: khi chạy, hệ vận động, hô hấp, tuần hoàn, bài tiết cùng thay đổi phối hợp với nhau.
 == Ví dụ khi chạy bộ:
 - Hệ vận động hoạt động mạnh, tế bào cơ cần nhiều năng lượng.

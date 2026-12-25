@@ -116,7 +116,7 @@ def t10_tamgiac(r):
 def t10_sin(r):
     d, A, B = r.randrange(30, 121, 10), r.randrange(40, 81, 5), r.randrange(40, 81, 5); C = 180-A-B; need(C >= 25 and A != B)
     v = rnd(d*sin(B*pi/180)/sin(C*pi/180))
-    tln(L10[2], 3, rf"Từ hai vị trí $A$ và $B$ trên bờ biển cách nhau {d} m, người ta cùng nhìn thấy một chiếc phao $C$. Biết $\widehat{{CAB}}={A}^\circ$ và $\widehat{{CBA}}={B}^\circ$. Khoảng cách từ $A$ đến phao là bao nhiêu mét (làm tròn đến hàng đơn vị)?", str(v),
+    tln(L10[2], 2, rf"Từ hai vị trí $A$ và $B$ trên bờ biển cách nhau {d} m, người ta cùng nhìn thấy một chiếc phao $C$. Biết $\widehat{{CAB}}={A}^\circ$ và $\widehat{{CBA}}={B}^\circ$. Khoảng cách từ $A$ đến phao là bao nhiêu mét (làm tròn đến hàng đơn vị)?", str(v),
         rf"$\widehat C=180^\circ-{A}^\circ-{B}^\circ={C}^\circ$. Định lí sin: $AC=\dfrac{{AB\sin B}}{{\sin C}}=\dfrac{{{d}\sin{B}^\circ}}{{\sin{C}^\circ}}\approx{v}$ (m).", v)
 @tpl(10, 5)
 def t10_vecto(r):
@@ -150,7 +150,7 @@ def t10_bpt2(r):
     ans, w = (rf"$[{a};\,{b}]$", rf"$(-\infty;\,{a}]\cup[{b};\,+\infty)$")
     ge = r.random() < 0.5
     if ge: ans, w = w, ans
-    tn(L10[5], 1, rf"Tập nghiệm của bất phương trình ${pl([1, -s, p])}\{'ge' if ge else 'le'}0$ là", ans, [w, rf"$[{-b};\,{-a}]$", rf"$({a};\,{b})$"],
+    tn(L10[5], 2, rf"Tập nghiệm của bất phương trình ${pl([1, -s, p])}\{'ge' if ge else 'le'}0$ là", ans, [w, rf"$[{-b};\,{-a}]$", rf"$({a};\,{b})$"],
        rf"Tam thức có hai nghiệm ${a}$ và ${b}$, hệ số $a=1>0$: âm giữa hai nghiệm, dương ở ngoài. Tập nghiệm là {ans}.", expand((x-a)*(x-b)-(x**2-s*x+p)) == 0)
 PY = [(3, 4, 5), (4, 3, 5), (6, 8, 10), (8, 6, 10), (5, 12, 13), (12, 5, 13)]
 @tpl(10, 5)
@@ -166,7 +166,7 @@ def t10_tron(r):
 @tpl(10, 4)
 def t10_kc(r):
     a, b, h = r.choice(PY); b *= r.choice([1, -1]); c, m, n = r.randint(-9, 9), r.randint(-5, 5), r.randint(-5, 5); need(c); s = a*m+b*n+c; d = R_(abs(s), h); need(d and (d*10).q == 1 and d.q != 1)
-    tln(L10[6], 2, rf"Trong mặt phẳng $Oxy$, tính khoảng cách từ điểm $M({m};\,{n})$ đến đường thẳng ${lin([a, b, c], ['x', 'y', ''])}=0$.", exact(d),
+    tln(L10[6], 1, rf"Trong mặt phẳng $Oxy$, tính khoảng cách từ điểm $M({m};\,{n})$ đến đường thẳng ${lin([a, b, c], ['x', 'y', ''])}=0$.", exact(d),
         rf"$d=\dfrac{{|{a}\cdot({m})+({b})\cdot({n})+({c})|}}{{\sqrt{{{a*a}+{b*b}}}}}=\dfrac{{{abs(s)}}}{{{h}}}={dv(d)}$.", d)
 @tpl(10, 5)
 def t10_chon(r):
@@ -195,12 +195,12 @@ def t10_bi(r):
 def t11_cos(r):
     a, b, c = r.choice([(3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 15, 17), (15, 8, 17)])
     neg = r.random() < 0.6; q = r"\dfrac\pi2<\alpha<\pi" if neg else r"0<\alpha<\dfrac\pi2"; s = "-" if neg else ""; o = "" if neg else "-"
-    tn(L11[0], 1, rf"Cho $\sin\alpha=\dfrac{{{a}}}{{{c}}}$ với ${q}$. Giá trị của $\cos\alpha$ là", rf"${s}\dfrac{{{b}}}{{{c}}}$", [rf"${o}\dfrac{{{b}}}{{{c}}}$", rf"${s}\dfrac{{{a}}}{{{b}}}$", rf"${s}\dfrac{{{b*b}}}{{{c*c}}}$"],
+    tn(L11[0], 2, rf"Cho $\sin\alpha=\dfrac{{{a}}}{{{c}}}$ với ${q}$. Giá trị của $\cos\alpha$ là", rf"${s}\dfrac{{{b}}}{{{c}}}$", [rf"${o}\dfrac{{{b}}}{{{c}}}$", rf"${s}\dfrac{{{a}}}{{{b}}}$", rf"${s}\dfrac{{{b*b}}}{{{c*c}}}$"],
        rf"$\cos^2\alpha=1-\dfrac{{{a*a}}}{{{c*c}}}=\dfrac{{{b*b}}}{{{c*c}}}$. Vì ${q}$ nên $\cos\alpha{'<' if neg else '>'}0$, $\cos\alpha={s}\dfrac{{{b}}}{{{c}}}$.", a*a+b*b == c*c)
 @tpl(11, 5)
 def t11_trieu(r):
     A, B = r.randint(6, 12), r.randint(2, 5); need(A > B+1); t0 = r.choice([2, 4, 8, 10]); v = A+B*cos(pi*t0/6)
-    dsv(r, L11[0], 3, rf"Mực nước tại một bến cảng lúc $t$ giờ trong ngày ($0\le t\le24$) là $h(t)={A}+{B}\cos\left(\dfrac{{\pi t}}6\right)$ (mét).", [
+    dsv(r, L11[0], 2, rf"Mực nước tại một bến cảng lúc $t$ giờ trong ngày ($0\le t\le24$) là $h(t)={A}+{B}\cos\left(\dfrac{{\pi t}}6\right)$ (mét).", [
         (f"Lúc 0 giờ mực nước cao {A+B} m.", f"Lúc 0 giờ mực nước cao {A} m.", f"$h(0)={A}+{B}={A+B}$"),
         (f"Mực nước thấp nhất trong ngày là {A-B} m.", f"Mực nước thấp nhất trong ngày là {A} m.", rf"$\cos\ge-1$ nên $h\ge{A-B}$, dấu bằng khi $t=6$; $t=18$"),
         (f"Lúc {t0} giờ mực nước cao {vn(v)} m.", f"Lúc {t0} giờ mực nước cao {vn(2*A-v)} m.", rf"$h({t0})={A}+{B}\cos\dfrac{{{t0}\pi}}6={dv(v)}$"),
@@ -210,7 +210,7 @@ def t11_nghiem(r):
     f, k, m = r.choice(["sin", "cos"]), r.choice([1, 2, 3]), r.choice([-1, R_(1, 2), -R_(1, 2), 0]); b = r.choice([1, 2]); F = sin if f == "sin" else cos
     s = list(solveset(F(k*x)-m, x, Interval(0, b*pi))); need(1 <= len(s) <= 8); n = len(s); s.sort(key=N)
     arg = "x" if k == 1 else f"{k}x"
-    tln(L11[0], 3, rf"Phương trình $\{f} {arg}={fr(m)}$ có bao nhiêu nghiệm trên đoạn $[0;\,{b if b > 1 else ''}\pi]$?", str(n),
+    tln(L11[0], 2, rf"Phương trình $\{f} {arg}={fr(m)}$ có bao nhiêu nghiệm trên đoạn $[0;\,{b if b > 1 else ''}\pi]$?", str(n),
         "Các nghiệm trên đoạn đã cho: "+"; ".join(f"${latex(v).replace(chr(92)+'frac', chr(92)+'dfrac')}$" for v in s)+f". Có {n} nghiệm.", Integer(sum(1 for i in range(12*k*b+1) if F(k*pi*i/(12*k)) == m)))
 @tpl(11, 5)
 def t11_csc(r):
@@ -271,7 +271,7 @@ def t11_ptmu(r):
 @tpl(11, 4)
 def t11_vikhuan(r):
     N0, k = r.choice([200, 300, 500, 800]), r.choice([2, 3, 4, 5]); m = r.choice([2, 3]); M = r.choice([10, 20, 50]); T = ceiling(k*log(M, 2)); need(T-k*log(M, 2) > 0.05)
-    dsv(r, L11[5], 3, rf"Số vi khuẩn trong một mẫu nuôi cấy sau $t$ giờ là $N(t)={N0}\cdot2^{{\frac t{k}}}$ (con).", [
+    dsv(r, L11[5], 2, rf"Số vi khuẩn trong một mẫu nuôi cấy sau $t$ giờ là $N(t)={N0}\cdot2^{{\frac t{k}}}$ (con).", [
         (f"Lúc đầu mẫu có {N0} vi khuẩn.", f"Lúc đầu mẫu có {2*N0} vi khuẩn.", f"$N(0)={N0}$"),
         (f"Cứ sau {k} giờ số vi khuẩn lại tăng gấp đôi.", f"Cứ sau 2 giờ số vi khuẩn lại tăng gấp {k if k != 2 else 4} lần.", rf"$N(t+{k})={N0}\cdot2^{{\frac t{k}+1}}=2N(t)$"),
         (f"Sau {k*m} giờ mẫu có {N0*2**m} vi khuẩn.", f"Sau {k*m} giờ mẫu có {N0*2*m if m != 2 else N0*2} vi khuẩn.", rf"$N({k*m})={N0}\cdot2^{m}={N0*2**m}$"),
@@ -295,7 +295,7 @@ def t11_cheo(r):
 def t11_doclap(r):
     a, b = R_(r.randint(5, 9), 10), R_(r.randint(4, 9), 10); need(a != b); ab, o, un, one = a*b, a*(1-b), a+b-a*b, a*(1-b)+b*(1-a); need(len({ab, o, un, one, b*(1-a), 1-un}) == 6)
     A, B, act = r.choice([("Minh", "Tuấn", "ném trúng rổ"), ("Lan", "Hoa", "trả lời đúng câu hỏi"), ("Xạ thủ 1", "xạ thủ 2", "bắn trúng bia")])
-    dsv(r, L11[7], 3, f"{A} và {B} mỗi người thực hiện một lượt, độc lập với nhau. Xác suất {A[0].lower()+A[1:] if A[0] == 'X' else A} {act} là ${dv(a)}$, xác suất {B} {act} là ${dv(b)}$.", [
+    dsv(r, L11[7], 2, f"{A} và {B} mỗi người thực hiện một lượt, độc lập với nhau. Xác suất {A[0].lower()+A[1:] if A[0] == 'X' else A} {act} là ${dv(a)}$, xác suất {B} {act} là ${dv(b)}$.", [
         (f"Xác suất cả hai cùng {act} là ${dv(ab)}$.", f"Xác suất cả hai cùng {act} là ${dv(un)}$.", rf"${dv(a)}\cdot{dv(b)}={dv(ab)}$"),
         (f"Xác suất chỉ {A[0].lower()+A[1:] if A[0] == 'X' else A} {act} là ${dv(o)}$.", f"Xác suất chỉ {A[0].lower()+A[1:] if A[0] == 'X' else A} {act} là ${dv(b*(1-a))}$.", rf"${dv(a)}\cdot{dv(1-b)}={dv(o)}$"),
         (f"Xác suất có ít nhất một người {act} là ${dv(un)}$.", f"Xác suất có ít nhất một người {act} là ${dv(1-un)}$.", rf"$1-{dv(1-a)}\cdot{dv(1-b)}={dv(un)}$"),
@@ -309,7 +309,7 @@ def t11_hop(r):
 def t11_cd(r):
     p, q = sorted(r.sample(range(1, 7), 2)); need((p+q) % 2 == 0); s = [1, -R_(3*(p+q), 2), 3*p*q, 0]; v = [3, -3*(p+q), 3*p*q]; m = R_(p+q, 2); vm = 3*m*m-3*(p+q)*m+3*p*q; T = q+r.randint(0, 2)
     F = sum(c*t**(3-i) for i, c in enumerate(s)); assert expand(diff(F, t)-(3*(t-p)*(t-q))) == 0
-    dsv(r, L11[8], 3, rf"Một chất điểm chuyển động thẳng với phương trình $s(t)={pl(s, 't')}$ ($t\ge0$ tính bằng giây, $s$ tính bằng mét).", [
+    dsv(r, L11[8], 2, rf"Một chất điểm chuyển động thẳng với phương trình $s(t)={pl(s, 't')}$ ($t\ge0$ tính bằng giây, $s$ tính bằng mét).", [
         (f"Vận tốc tức thời của chất điểm là $v(t)={pl(v, 't')}$.", f"Vận tốc tức thời của chất điểm là $v(t)={pl([1, v[1], v[2]], 't')}$.", f"$v(t)=s'(t)={pl(v, 't')}$"),
         (f"Chất điểm có vận tốc bằng 0 tại $t={p}$ và $t={q}$.", f"Chất điểm chỉ có vận tốc bằng 0 tại $t={q}$.", rf"$v(t)=3(t-{p})(t-{q})=0\Leftrightarrow t={p}$ hoặc $t={q}$"),
         (f"Gia tốc của chất điểm tại $t={T}$ bằng ${6*T-3*(p+q)}$ m/s².", f"Gia tốc của chất điểm tại $t={T}$ bằng ${6*T-3*(p+q)+3}$ m/s².", f"$a(t)=v'(t)={pl([6, -3*(p+q)], 't')}$, $a({T})={6*T-3*(p+q)}$"),
@@ -368,7 +368,7 @@ def t12_oxyz(r):
 @tpl(12, 4)
 def t12_dodai(r):
     A, B = v3(r, 6), v3(r, 6); n = (B-A).dot(B-A); s = sqrt(n); need(n > 9 and all(B-A) and s.is_Integer)
-    tln(L12[1], 1, rf"Trong không gian $Oxyz$ (đơn vị trên mỗi trục là mét), một sợi cáp căng thẳng nối hai điểm $A{pt(A)}$ và $B{pt(B)}$. Sợi cáp dài bao nhiêu mét?", str(s),
+    tln(L12[1], 2, rf"Trong không gian $Oxyz$ (đơn vị trên mỗi trục là mét), một sợi cáp căng thẳng nối hai điểm $A{pt(A)}$ và $B{pt(B)}$. Sợi cáp dài bao nhiêu mét?", str(s),
         rf"$AB=\sqrt{{({B[0]-A[0]})^2+({B[1]-A[1]})^2+({B[2]-A[2]})^2}}=\sqrt{{{n}}}={s}$ (m).", (A-B).norm())
 @tpl(12, 5)
 def t12_ghep(r):
@@ -384,7 +384,7 @@ def t12_ghep(r):
 def t12_tp(r):
     a, b, c = r.choice([3, 6, -3]), r.choice([-4, -2, 2, 4]), r.randint(-5, 5); lo, hi = r.choice([(0, 1), (0, 2), (1, 2), (1, 3), (-1, 1)]); need(c); F = [R_(a, 3), R_(b, 2), c, 0]; f = a*x*x+b*x+c; v = integrate(f, (x, lo, hi))
     G = lambda s: sum(k*s**(3-i) for i, k in enumerate(F)); w = [G(hi)+G(lo) if G(lo) else v+1, f.subs(x, hi)-f.subs(x, lo), -v]; need(len({v, *w}) == 4)
-    tn(L12[3], 1, rf"Giá trị của $\displaystyle\int_{{{lo}}}^{{{hi}}}({pl([a, b, c])})\,dx$ bằng", f"${v}$", [f"${k}$" for k in w],
+    tn(L12[3], 2, rf"Giá trị của $\displaystyle\int_{{{lo}}}^{{{hi}}}({pl([a, b, c])})\,dx$ bằng", f"${v}$", [f"${k}$" for k in w],
        rf"Một nguyên hàm là $F(x)={pl(F)}$. Tích phân bằng $F({hi})-F({lo})={G(hi)}-({G(lo)})={v}$.", G(hi)-G(lo) == v)
 @tpl(12, 5)
 def t12_dientich(r):
@@ -397,7 +397,7 @@ def t12_dientich(r):
 @tpl(12, 5)
 def t12_phanh(r):
     v0, a = r.choice([10, 12, 15, 16, 18, 20, 24]), r.choice([2, 3, 4, 5]); need(R_(v0, a) <= 8); T = R_(v0, a); S = R_(v0*v0, 2*a); need((T*2).q == 1 and T > 2); L = floor(S)+r.choice([3, 5]); k = R_(18, 5)*v0; need(k.q == 1)
-    dsv(r, L12[3], 3, rf"Một ô tô đang chạy với tốc độ {k} km/h thì người lái đạp phanh, từ đó xe chạy chậm dần đều với tốc độ $v(t)={v0}-{a}t$ (m/s), $t$ là số giây kể từ lúc đạp phanh.", [
+    dsv(r, L12[3], 2, rf"Một ô tô đang chạy với tốc độ {k} km/h thì người lái đạp phanh, từ đó xe chạy chậm dần đều với tốc độ $v(t)={v0}-{a}t$ (m/s), $t$ là số giây kể từ lúc đạp phanh.", [
         (f"Tốc độ của xe lúc bắt đầu đạp phanh là {v0} m/s.", f"Tốc độ của xe lúc bắt đầu đạp phanh là {a} m/s.", rf"$v(0)={v0}$, đúng bằng {k} km/h"),
         (f"Xe dừng hẳn sau {vn(T)} giây.", f"Xe dừng hẳn sau {vn(T+1)} giây.", rf"${v0}-{a}t=0\Leftrightarrow t={dv(T)}$"),
         (rf"Quãng đường xe đi được sau $t$ giây (khi chưa dừng) là $s(t)={v0}t-{fr(R_(a, 2)) if a != 2 else ''}t^2$ (m).", rf"Quãng đường xe đi được sau $t$ giây (khi chưa dừng) là $s(t)={v0}t-{a}t^2$ (m).", rf"$s(t)=\int_0^t({v0}-{a}u)\,du={v0}t-{fr(R_(a, 2)) if a != 2 else ''}t^2$"),
@@ -414,7 +414,7 @@ def t12_cau(r):
     c = I_.dot(I_)-R*R; need(c); H = I_-n*R_(n.dot(I_)+D, 9)
     rel = ["cắt", "tiếp xúc với", "không cắt"][k]; bad = ["không cắt", "không có điểm chung với", "cắt"][k]
     lhs = lin([-2*v for v in I_]+[c], ["x", "y", "z", ""]); lhs = lhs if lhs[0] == "-" else "+"+lhs
-    dsv(r, L12[4], 3, rf"Trong không gian $Oxyz$, cho mặt cầu $(S)$: $x^2+y^2+z^2{lhs}=0$ và mặt phẳng $(P)$: ${lin([*n, D], ['x', 'y', 'z', ''])}=0$.", [
+    dsv(r, L12[4], 2, rf"Trong không gian $Oxyz$, cho mặt cầu $(S)$: $x^2+y^2+z^2{lhs}=0$ và mặt phẳng $(P)$: ${lin([*n, D], ['x', 'y', 'z', ''])}=0$.", [
         (f"$(S)$ có tâm $I{pt(I_)}$.", f"$(S)$ có tâm $I{pt(-I_)}$.", f"$(S)$: ${sq('x', I_[0])}+{sq('y', I_[1])}+{sq('z', I_[2])}={R*R}$, tâm $I{pt(I_)}$"),
         (f"$(S)$ có bán kính $R={R}$.", f"$(S)$ có bán kính $R={R*R}$.", f"$R=\\sqrt{{{R*R}}}={R}$"),
         (f"Khoảng cách từ $I$ đến $(P)$ bằng ${dd}$.", f"Khoảng cách từ $I$ đến $(P)$ bằng ${3*dd}$.", rf"$d=\dfrac{{|{n.dot(I_)+D}|}}{{\sqrt{{{n[0]**2}+{n[1]**2}+{n[2]**2}}}}}={dd}$"),

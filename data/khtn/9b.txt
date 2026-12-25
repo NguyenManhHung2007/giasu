@@ -17,7 +17,7 @@
 - $\ce{CH3COOH}$
 - $\ce{CH3Cl}$
 = Hydrocarbon chỉ gồm hai nguyên tố C và H.
-?2 Trong hợp chất hữu cơ, carbon có hoá trị
+?1 Trong hợp chất hữu cơ, carbon có hoá trị
 + IV
 - II
 - III
@@ -296,7 +296,7 @@ Số mắt xích: $n = \dfrac{420\,000}{28} = 15\,000$.
 - $\ce{Al2O3}$
 - $\ce{NaCl}$
 = Cát trắng chứa chủ yếu silicon dioxide, dùng để sản xuất thuỷ tinh.
-?2 Nung 1 tấn đá vôi chứa 90% $\ce{CaCO3}$, hiệu suất 85%. Khối lượng $\ce{CaO}$ thu được là
+?3 Nung 1 tấn đá vôi chứa 90% $\ce{CaCO3}$, hiệu suất 85%. Khối lượng $\ce{CaO}$ thu được là
 + 428,4 kg
 - 504 kg
 - 765 kg
@@ -314,7 +314,7 @@ Số mắt xích: $n = \dfrac{420\,000}{28} = 15\,000$.
 - Phá rừng
 - Chạy xe xăng
 = Cây hấp thụ $\ce{CO2}$ khi quang hợp.
-?2 Quá trình nào đưa carbon từ khí quyển vào sinh vật?
+?1 Quá trình nào đưa carbon từ khí quyển vào sinh vật?
 + Quang hợp
 - Hô hấp
 - Đốt nhiên liệu
@@ -454,7 +454,7 @@ Vàng trơn: $\dfrac{3}{4} \cdot \dfrac{3}{4} = \dfrac{9}{16}$. Xanh nhăn: $\df
 - trong màng tế bào
 - về kiểu hình do môi trường
 = Đột biến gene làm thay đổi trình tự nucleotide của gene.
-?2 Gene ban đầu có 1 200 cặp nucleotide, sau đột biến còn 1 199 cặp. Đây là dạng đột biến
+?1 Gene ban đầu có 1 200 cặp nucleotide, sau đột biến còn 1 199 cặp. Đây là dạng đột biến
 + mất một cặp nucleotide
 - thêm một cặp nucleotide
 - thay thế một cặp nucleotide
@@ -545,7 +545,7 @@ Số NST môi trường cung cấp: $14 \cdot (32 - 1) = 434$ (NST).
 - 46
 - 48
 = Thừa một NST số 21.
-?2 Dưa hấu không hạt thường là thể
+?1 Dưa hấu không hạt thường là thể
 + tam bội ($3n$)
 - lưỡng bội ($2n$)
 - đơn bội ($n$)
@@ -624,7 +624,7 @@ Số NST môi trường cung cấp: $14 \cdot (32 - 1) = 434$ (NST).
 - động vật có vú
 - nấm
 = Hoá thạch cổ nhất là vết tích của sinh vật nhân sơ, khoảng 3,5 tỉ năm trước.
-?2 Các giai đoạn phát sinh sự sống theo thứ tự là
+?1 Các giai đoạn phát sinh sự sống theo thứ tự là
 + tiến hoá hoá học, tiến hoá tiền sinh học, tiến hoá sinh học
 - tiến hoá sinh học, tiến hoá hoá học, tiến hoá tiền sinh học
 - tiến hoá tiền sinh học, tiến hoá sinh học, tiến hoá hoá học

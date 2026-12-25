@@ -21,13 +21,13 @@ tn(T6, 2, r"Tập nghiệm của bất phương trình $x^2-5x+6\le0$ là", r"$[
 tn(T6, 2, r"Đồ thị trong hình là của hàm số nào?", r"$y=x^2-2x-3$", [r"$y=x^2+2x-3$", r"$y=-x^2+2x+3$", r"$y=x^2-2x+3$"],
    r"Parabol quay bề lõm lên trên ($a>0$), cắt $Oy$ tại $(0;-3)$, đỉnh $(1;-4)$. Hàm số $y=x^2-2x-3$ thỏa mãn.", lambda: sorted(solve(x**2-2*x-3)) == [-1, 3] and (x**2-2*x-3).subs(x, 1) == -4,
    fig=graph([(lambda v: v*v-2*v-3, -2, 4)], x=(-2.6, 4.6), y=(-4.8, 2.4), u=36, ticks=[-1, (1, "1"), 3], yticks=[-3, -4], pts=[(1, -4)]), note="Parabol có đỉnh (1; −4), cắt trục Ox tại −1 và 3, cắt Oy tại −3")
-tn(T6, 2, r"Tất cả các giá trị của $m$ để $x^2-2mx+m+6>0$ với mọi $x\in\mathbb{R}$ là", r"$-2<m<3$", [r"$m<-2$ hoặc $m>3$", r"$-2\le m\le3$", r"$-3<m<2$"], r"$\Delta'=m^2-m-6<0\Leftrightarrow-2<m<3$ (hệ số $a=1>0$).", lambda: solveset(x**2-x-6 < 0, x, S.Reals) == Interval.open(-2, 3))
+tn(T6, 3, r"Tất cả các giá trị của $m$ để $x^2-2mx+m+6>0$ với mọi $x\in\mathbb{R}$ là", r"$-2<m<3$", [r"$m<-2$ hoặc $m>3$", r"$-2\le m\le3$", r"$-3<m<2$"], r"$\Delta'=m^2-m-6<0\Leftrightarrow-2<m<3$ (hệ số $a=1>0$).", lambda: solveset(x**2-x-6 < 0, x, S.Reals) == Interval.open(-2, 3))
 ds(T6, 3, r"Một cửa hàng bán một loại áo. Nếu bán giá $x$ (nghìn đồng), $100\le x\le300$, thì mỗi tháng bán được $300-x$ chiếc. Giá nhập mỗi chiếc là 100 nghìn đồng.",
    [(r"Lợi nhuận mỗi tháng (nghìn đồng) là $L(x)=-x^2+400x-30000$.", True), (r"Nếu bán giá 150 nghìn đồng thì lợi nhuận là 7,5 triệu đồng.", True), (r"Lợi nhuận lớn nhất đạt được khi bán giá 220 nghìn đồng.", False), (r"Lợi nhuận lớn nhất mỗi tháng là 10 triệu đồng.", True)],
    r"a) $L=(x-100)(300-x)=-x^2+400x-30000$: **đúng**." "\n\n" r"b) $L(150)=50\cdot150=7500$: **đúng**." "\n\n" r"c) Đỉnh parabol $x=200$: **sai**." "\n\n" r"d) $L(200)=100\cdot100=10000$ nghìn đồng: **đúng**.",
    lambda: (lambda L: [expand((x-100)*(300-x)-L) == 0, L.subs(x, 150) == 7500, solve(diff(L, x)) == [220], maximum(L, x, Interval(100, 300)) == 10000])(-x**2+400*x-30000))
 tln(T6, 2, r"Phương trình $\sqrt{2x+3}=x$ có nghiệm $x$ bằng bao nhiêu?", "3", r"Bình phương: $2x+3=x^2\Leftrightarrow x=-1$ hoặc $x=3$. Thử lại: $x=-1$ loại vì vế phải âm; $x=3$ thỏa mãn.", lambda: (lambda s: s[0] if len(s) == 1 else None)(solve(sqrt(2*x+3)-x)))
-tln(T6, 3, r"Một quả bóng được ném lên từ độ cao 1,5 m, độ cao sau $t$ giây là $h(t)=-5t^2+10t+1{,}5$ (mét). Độ cao lớn nhất của quả bóng là bao nhiêu mét?", "6,5", r"$h$ lớn nhất khi $t=\dfrac{10}{2\cdot5}=1$; $h(1)=-5+10+1{,}5=6{,}5$ (m).", lambda: maximum(-5*x**2+10*x+R_(3, 2), x, Interval(0, 3)))
+tln(T6, 2, r"Một quả bóng được ném lên từ độ cao 1,5 m, độ cao sau $t$ giây là $h(t)=-5t^2+10t+1{,}5$ (mét). Độ cao lớn nhất của quả bóng là bao nhiêu mét?", "6,5", r"$h$ lớn nhất khi $t=\dfrac{10}{2\cdot5}=1$; $h(1)=-5+10+1{,}5=6{,}5$ (m).", lambda: maximum(-5*x**2+10*x+R_(3, 2), x, Interval(0, 3)))
 tln(T6, 3, r"Cổng một trường học có dạng parabol, chân cổng rộng 8 m, chiều cao lớn nhất 6 m. Một ô tô có thùng hình hộp rộng 4 m đi đúng giữa cổng. Thùng xe cao tối đa bao nhiêu mét thì vừa chạm cổng?", "4,5",
     r"Chọn gốc tọa độ tại điểm giữa hai chân cổng: $y=6-ax^2$, $y(4)=0\Rightarrow a=\dfrac38$. Tại $x=2$: $y=6-\dfrac38\cdot4=4{,}5$ (m).", lambda: 6-R_(6, 16)*4)
 
@@ -35,7 +35,7 @@ tln(T6, 3, r"Cổng một trường học có dạng parabol, chân cổng rộn
 tn(T7, 1, r"Đường thẳng $2x-3y+1=0$ có một vectơ pháp tuyến là", r"$\vec n=(2;\,-3)$", [r"$\vec n=(3;\,2)$", r"$\vec n=(2;\,3)$", r"$\vec n=(-3;\,2)$"], r"Đường thẳng $ax+by+c=0$ có vectơ pháp tuyến $(a;b)$.", True)
 tn(T7, 1, r"Đường tròn $(x-1)^2+(y+2)^2=9$ có tâm và bán kính là", r"$I(1;\,-2)$, $R=3$", [r"$I(-1;\,2)$, $R=3$", r"$I(1;\,-2)$, $R=9$", r"$I(-1;\,2)$, $R=9$"], r"Dạng $(x-a)^2+(y-b)^2=R^2$ với $a=1$, $b=-2$, $R=3$.", True)
 tn(T7, 2, r"Phương trình đường thẳng đi qua $A(1;\,2)$ và vuông góc với đường thẳng $x+3y-1=0$ là", r"$3x-y-1=0$", [r"$x+3y-7=0$", r"$3x+y-5=0$", r"$3x-y+1=0$"], r"Đường thẳng cần tìm nhận $(3;-1)$ làm vectơ pháp tuyến: $3(x-1)-(y-2)=0\Leftrightarrow3x-y-1=0$.", lambda: 3*1-2-1 == 0 and 3*1+(-1)*3 == 0)
-tn(T7, 2, r"Khoảng cách từ $M(3;\,-1)$ đến đường thẳng $3x-4y+2=0$ là", r"$3$", [r"$15$", r"$\dfrac{7}{5}$", r"$\dfrac{3}{5}$"], r"$d=\dfrac{|9+4+2|}{\sqrt{9+16}}=\dfrac{15}5=3$.", lambda: R_(abs(9+4+2), 5) == 3)
+tn(T7, 1, r"Khoảng cách từ $M(3;\,-1)$ đến đường thẳng $3x-4y+2=0$ là", r"$3$", [r"$15$", r"$\dfrac{7}{5}$", r"$\dfrac{3}{5}$"], r"$d=\dfrac{|9+4+2|}{\sqrt{9+16}}=\dfrac{15}5=3$.", lambda: R_(abs(9+4+2), 5) == 3)
 tn(T7, 1, r"Elip $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$ có tiêu cự bằng", r"$8$", [r"$4$", r"$10$", r"$2\sqrt{34}$"], r"$c^2=25-9=16\Rightarrow c=4$. Tiêu cự $2c=8$.", lambda: 2*sqrt(25-9) == 8)
 tn(T7, 1, r"Parabol $y^2=8x$ có tiêu điểm là", r"$F(2;\,0)$", [r"$F(4;\,0)$", r"$F(8;\,0)$", r"$F(0;\,2)$"], r"$2p=8\Rightarrow p=4$, tiêu điểm $F\left(\dfrac p2;0\right)=(2;0)$.", lambda: R_(8, 4) == 2)
 ds(T7, 2, r"Trong mặt phẳng $Oxy$, cho đường tròn $(C)$: $x^2+y^2-2x+4y-20=0$.",
@@ -50,7 +50,7 @@ tln(T7, 3, r"Một mái vòm hầm có mặt cắt là nửa elip, rộng 20 m, 
     r"$\dfrac{x^2}{100}+\dfrac{y^2}{36}=1$. Với $x=8$: $\dfrac{y^2}{36}=1-0{,}64=0{,}36\Rightarrow y=3{,}6$ (m).", lambda: sqrt(36*(1-R_(64, 100))))
 tln(T7, 2, r"Tính số đo (độ) của góc giữa hai đường thẳng $x-2y+1=0$ và $3x-y-4=0$.", "45",
     r"$\cos\varphi=\dfrac{|1\cdot3+(-2)(-1)|}{\sqrt5\cdot\sqrt{10}}=\dfrac5{5\sqrt2}=\dfrac{\sqrt2}2\Rightarrow\varphi=45^\circ$.", lambda: acos(5/(sqrt(5)*sqrt(10)))*180/pi)
-tln(T7, 3, r"Hai trạm phát tín hiệu đặt tại $F_1$, $F_2$ cách nhau 100 km. Một con tàu nhận tín hiệu từ $F_2$ sớm hơn từ $F_1$, chứng tỏ tàu gần $F_2$ hơn $F_1$ đúng 60 km. Tàu nằm trên một hypebol có hai tiêu điểm $F_1$, $F_2$, phương trình chính tắc $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ (đơn vị km). Tính $b$.", "40",
+tln(T7, 2, r"Hai trạm phát tín hiệu đặt tại $F_1$, $F_2$ cách nhau 100 km. Một con tàu nhận tín hiệu từ $F_2$ sớm hơn từ $F_1$, chứng tỏ tàu gần $F_2$ hơn $F_1$ đúng 60 km. Tàu nằm trên một hypebol có hai tiêu điểm $F_1$, $F_2$, phương trình chính tắc $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ (đơn vị km). Tính $b$.", "40",
     r"$2a=60\Rightarrow a=30$; $2c=100\Rightarrow c=50$; $b=\sqrt{c^2-a^2}=\sqrt{2500-900}=40$.", lambda: sqrt(2500-900))
 
 # ---------- Đại số tổ hợp ----------
@@ -73,12 +73,12 @@ D2 = lambda: product(range(1, 7), repeat=2)
 tn(T9, 1, r"Gieo một con xúc xắc cân đối hai lần. Số phần tử của không gian mẫu là", r"$36$", [r"$12$", r"$6$", r"$64$"], r"$n(\Omega)=6\cdot6=36$.", lambda: len(list(D2())) == 36)
 tn(T9, 1, r"Gieo một con xúc xắc cân đối. Xác suất xuất hiện mặt có số chấm là số nguyên tố là", r"$\dfrac12$", [r"$\dfrac23$", r"$\dfrac13$", r"$\dfrac16$"], r"Các mặt nguyên tố: 2, 3, 5. Xác suất $\dfrac36=\dfrac12$.", lambda: P(range(1, 7), isprime) == R_(1, 2))
 tn(T9, 2, r"Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm bằng 7 là", r"$\dfrac16$", [r"$\dfrac7{36}$", r"$\dfrac1{12}$", r"$\dfrac5{36}$"], r"Các kết quả: $(1;6),(2;5),(3;4),(4;3),(5;2),(6;1)$: 6 kết quả, xác suất $\dfrac6{36}=\dfrac16$.", lambda: P(D2(), lambda w: sum(w) == 7) == R_(1, 6))
-tn(T9, 2, r"Cho biến cố $A$ có $P(A)=0{,}35$. Xác suất của biến cố đối $\overline A$ là", r"$0{,}65$", [r"$0{,}35$", r"$-0{,}35$", r"$1{,}35$"], r"$P(\overline A)=1-P(A)=0{,}65$.", lambda: 1-R_(35, 100) == R_(65, 100))
+tn(T9, 1, r"Cho biến cố $A$ có $P(A)=0{,}35$. Xác suất của biến cố đối $\overline A$ là", r"$0{,}65$", [r"$0{,}35$", r"$-0{,}35$", r"$1{,}35$"], r"$P(\overline A)=1-P(A)=0{,}65$.", lambda: 1-R_(35, 100) == R_(65, 100))
 ds(T9, 2, r"Một hộp có 4 bi đỏ, 3 bi xanh và 2 bi vàng. Lấy ngẫu nhiên đồng thời 2 bi.",
    [(r"$n(\Omega)=36$.", True), (r"Xác suất lấy được 2 bi đỏ là $\dfrac16$.", True), (r"Xác suất lấy được 2 bi cùng màu là $\dfrac13$.", False), (r"Xác suất lấy được 2 bi khác màu là $\dfrac{13}{18}$.", True)],
    r"a) $C_9^2=36$: **đúng**." "\n\n" r"b) $\dfrac{C_4^2}{36}=\dfrac6{36}=\dfrac16$: **đúng**." "\n\n" r"c) $\dfrac{6+3+1}{36}=\dfrac5{18}$: **sai**." "\n\n" r"d) $1-\dfrac5{18}=\dfrac{13}{18}$: **đúng**.",
    lambda: (lambda b: (lambda s: [len(s) == 36, P(s, lambda w: b[w[0]] == b[w[1]] == "D") == R_(1, 6), P(s, lambda w: b[w[0]] == b[w[1]]) == R_(1, 3), P(s, lambda w: b[w[0]] != b[w[1]]) == R_(13, 18)])(list(combinations(range(9), 2))))("DDDDXXXVV"))
 tln(T9, 2, r"Chọn ngẫu nhiên một số nguyên dương không vượt quá 50. Tính xác suất để số được chọn chia hết cho 6 (viết dưới dạng số thập phân).", "0,16", r"Các số chia hết cho 6: $6;12;\ldots;48$, có 8 số. Xác suất $\dfrac8{50}=0{,}16$.", lambda: P(range(1, 51), lambda v: v % 6 == 0))
-tln(T9, 3, r"Gieo một đồng xu cân đối 4 lần. Xác suất để có đúng 2 lần xuất hiện mặt ngửa là bao nhiêu (làm tròn đến hàng phần trăm)?", "0,38", r"$n(\Omega)=2^4=16$, số kết quả có đúng 2 mặt ngửa: $C_4^2=6$. $P=\dfrac6{16}=0{,}375\approx0{,}38$.", lambda: rnd(P(product("NS", repeat=4), lambda w: w.count("N") == 2), 2))
+tln(T9, 2, r"Gieo một đồng xu cân đối 4 lần. Xác suất để có đúng 2 lần xuất hiện mặt ngửa là bao nhiêu (làm tròn đến hàng phần trăm)?", "0,38", r"$n(\Omega)=2^4=16$, số kết quả có đúng 2 mặt ngửa: $C_4^2=6$. $P=\dfrac6{16}=0{,}375\approx0{,}38$.", lambda: rnd(P(product("NS", repeat=4), lambda w: w.count("N") == 2), 2))
 tln(T9, 3, r"Xếp ngẫu nhiên 3 bạn nam và 3 bạn nữ thành một hàng ngang. Xác suất để nam và nữ đứng xen kẽ nhau bằng bao nhiêu?", "0,1", r"$n(\Omega)=6!=720$. Xen kẽ: nam đứng đầu hoặc nữ đứng đầu, mỗi trường hợp $3!\cdot3!=36$ cách, tổng 72. $P=\dfrac{72}{720}=0{,}1$.",
     lambda: P(permutations(range(6)), lambda p: all((p[i] < 3) != (p[i+1] < 3) for i in range(5))))

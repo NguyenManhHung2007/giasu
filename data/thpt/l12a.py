@@ -28,11 +28,11 @@ tn(T1, 2, r"Tiệm cận xiên của đồ thị hàm số $y=\dfrac{x^2-3x+4}{x
    r"$y=x-2$", [r"$y=x-3$", r"$y=x+2$", r"$y=x-1$"],
    r"Chia đa thức: $\dfrac{x^2-3x+4}{x-1}=x-2+\dfrac{2}{x-1}$." "\n\n" r"Vì $\lim\limits_{x\to\pm\infty}\left[y-(x-2)\right]=\lim\limits_{x\to\pm\infty}\dfrac{2}{x-1}=0$ nên tiệm cận xiên là $y=x-2$.",
    lambda: limit((x**2-3*x+4)/(x-1)-(x-2), x, oo) == 0)
-tn(T1, 1, r"Giá trị lớn nhất của hàm số $f(x)=x^3-3x+2$ trên đoạn $[0;\,2]$ bằng",
+tn(T1, 2, r"Giá trị lớn nhất của hàm số $f(x)=x^3-3x+2$ trên đoạn $[0;\,2]$ bằng",
    r"$4$", [r"$2$", r"$0$", r"$6$"],
    r"$f'(x)=3x^2-3=0\Leftrightarrow x=\pm1$, chỉ $x=1\in(0;\,2)$." "\n\n" r"$f(0)=2$, $f(1)=0$, $f(2)=4$. Vậy $\max\limits_{[0;\,2]}f(x)=4$ khi $x=2$.",
    lambda: maximum(x**3-3*x+2, x, Interval(0, 2)) == 4)
-tn(T1, 1, r"Đường cong trong hình vẽ là đồ thị của hàm số nào dưới đây?",
+tn(T1, 2, r"Đường cong trong hình vẽ là đồ thị của hàm số nào dưới đây?",
    r"$y=x^3-3x+1$", [r"$y=-x^3+3x+1$", r"$y=x^3-3x^2+1$", r"$y=x^3+3x+1$"],
    r"Nhánh cuối bên phải đi lên nên hệ số $a>0$, loại $y=-x^3+3x+1$. Đồ thị có hai điểm cực trị $x=\pm1$; $y=x^3+3x+1$ không có cực trị, còn $y=x^3-3x^2+1$ có cực trị tại $x=0$ và $x=2$. Vậy hàm số là $y=x^3-3x+1$.",
    lambda: solve(diff(x**3-3*x+1, x)) == [-1, 1], fig=graph([(lambda t: t**3-3*t+1, -2.3, 2.3)], (-3, 3), (-3, 4.5), ticks=[-1, 1], yticks=[3, -1], pts=[(-1, 3), (1, -1)]),
@@ -46,7 +46,7 @@ tn(T1, 2, r"Cho hàm số $f(x)$ có đạo hàm $f'(x)=x(x-1)^2(x+2)^3$ với m
    r"$2$", [r"$3$", r"$1$", r"$6$"],
    r"$f'(x)=0$ có nghiệm $x=0$ (bội 1), $x=1$ (bội 2), $x=-2$ (bội 3). Đạo hàm chỉ đổi dấu khi qua nghiệm bội lẻ là $x=0$ và $x=-2$. Vậy hàm số có 2 điểm cực trị.",
    lambda: sum(1 for r, m in roots(Poly(x*(x-1)**2*(x+2)**3, x)).items() if m % 2) == 2)
-tn(T1, 2, r"Cho hàm số $y=x^3-3mx^2+3x+1$ ($m$ là tham số). Tất cả các giá trị của $m$ để hàm số đồng biến trên $\mathbb{R}$ là",
+tn(T1, 3, r"Cho hàm số $y=x^3-3mx^2+3x+1$ ($m$ là tham số). Tất cả các giá trị của $m$ để hàm số đồng biến trên $\mathbb{R}$ là",
    r"$-1\le m\le 1$", [r"$-1<m<1$", r"$m\le -1$ hoặc $m\ge 1$", r"$m\ge 1$"],
    r"$y'=3x^2-6mx+3$. Hàm số đồng biến trên $\mathbb{R}$ khi $y'\ge 0$ với mọi $x$, tức là $\Delta'=9m^2-9\le 0\Leftrightarrow -1\le m\le 1$." "\n\n" r"Khi $m=\pm1$, $y'$ chỉ bằng 0 tại một điểm nên hàm số vẫn đồng biến.",
    lambda: solveset(9*t**2-9 <= 0, t, S.Reals) == Interval(-1, 1))
@@ -87,13 +87,13 @@ tln(T1, 3, r"Một hộ dân muốn rào một mảnh vườn hình chữ nhật
 tln(T1, 3, r"Người ta cần làm một thùng hình trụ có nắp, thể tích $54\pi$ dm³, bằng tôn. Bán kính đáy của thùng là bao nhiêu đề-xi-mét để tốn ít tôn nhất?", "3",
     r"Gọi bán kính đáy là $r$ (dm), $r>0$, chiều cao $h=\dfrac{54}{r^2}$." "\n\n" r"Diện tích tôn: $S(r)=2\pi r^2+2\pi rh=2\pi\left(r^2+\dfrac{54}{r}\right)$. $S'(r)=2\pi\left(2r-\dfrac{54}{r^2}\right)=0\Leftrightarrow r^3=27\Leftrightarrow r=3$." "\n\n" r"$S'$ đổi dấu từ âm sang dương khi qua $r=3$ nên $S$ nhỏ nhất khi $r=3$ dm.",
     lambda: real_roots(2*x**3-54)[0])
-tln(T1, 3, r"Một bệnh nhân được tiêm thuốc. Nồng độ thuốc trong máu sau $t$ giờ là $C(t)=\dfrac{0{,}28t}{t^2+4}$ (mg/L), $t\ge0$. Nồng độ thuốc trong máu lớn nhất là bao nhiêu mg/L?", "0,07",
+tln(T1, 2, r"Một bệnh nhân được tiêm thuốc. Nồng độ thuốc trong máu sau $t$ giờ là $C(t)=\dfrac{0{,}28t}{t^2+4}$ (mg/L), $t\ge0$. Nồng độ thuốc trong máu lớn nhất là bao nhiêu mg/L?", "0,07",
     r"$C'(t)=\dfrac{0{,}28(4-t^2)}{(t^2+4)^2}=0\Leftrightarrow t=2$ (vì $t\ge0$). $C'$ đổi dấu từ dương sang âm khi qua $t=2$ nên $\max C=C(2)=\dfrac{0{,}56}{8}=0{,}07$ mg/L.",
     lambda: (R_(28, 100)*x/(x**2+4)).subs(x, 2))
 tln(T1, 2, r"Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $x^3-3x^2=m$ có ba nghiệm phân biệt?", "3",
     r"Xét $f(x)=x^3-3x^2$, $f'(x)=3x^2-6x=0\Leftrightarrow x=0$ hoặc $x=2$; $f(0)=0$, $f(2)=-4$." "\n\n" r"Phương trình có ba nghiệm phân biệt khi $-4<m<0$, tức là $m\in\{-3;\,-2;\,-1\}$: có 3 giá trị.",
     lambda: Integer(sum(1 for m in range(-10, 10) if len(set(real_roots(x**3-3*x**2-m))) == 3)))
-tln(T1, 3, r"Một con đường thẳng nối hai điểm $A$, $B$ cách nhau 10 km. Một nhà máy ở điểm $C$ cách đường $AB$ là 3 km, hình chiếu của $C$ trên $AB$ là $A$. Người ta làm đường ống từ $C$ đến điểm $M$ trên đoạn $AB$ rồi dọc theo đường đến $B$. Chi phí đoạn $CM$ là 5 tỉ đồng/km, đoạn $MB$ là 4 tỉ đồng/km. Chi phí thấp nhất là bao nhiêu tỉ đồng?", "49",
+tln(T1, 4, r"Một con đường thẳng nối hai điểm $A$, $B$ cách nhau 10 km. Một nhà máy ở điểm $C$ cách đường $AB$ là 3 km, hình chiếu của $C$ trên $AB$ là $A$. Người ta làm đường ống từ $C$ đến điểm $M$ trên đoạn $AB$ rồi dọc theo đường đến $B$. Chi phí đoạn $CM$ là 5 tỉ đồng/km, đoạn $MB$ là 4 tỉ đồng/km. Chi phí thấp nhất là bao nhiêu tỉ đồng?", "49",
     r"Đặt $AM=x$ (km), $0\le x\le10$. Chi phí: $T(x)=5\sqrt{x^2+9}+4(10-x)$ (tỉ đồng)." "\n\n" r"$T'(x)=\dfrac{5x}{\sqrt{x^2+9}}-4=0\Leftrightarrow 25x^2=16(x^2+9)\Leftrightarrow x=4$." "\n\n" r"$T(0)=55$, $T(4)=25+24=49$, $T(10)=5\sqrt{109}\approx52{,}2$. Chi phí thấp nhất là 49 tỉ đồng.",
     lambda: (5*sqrt(x**2+9)+4*(10-x)).subs(x, solve(25*x**2-16*(x**2+9))[1]))
 tn(T1, 2, r"Số đường tiệm cận (đứng và ngang) của đồ thị hàm số $y=\dfrac{x-2}{x^2-4}$ là",
@@ -115,7 +115,7 @@ tn(T2, 1, r"Cho hình hộp $ABCD.A'B'C'D'$. Vectơ $\overrightarrow{AB}+\overri
 tn(T2, 1, r"Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(3;\,-1;\,5)$ trên mặt phẳng $(Oxy)$ là điểm",
    r"$(3;\,-1;\,0)$", [r"$(0;\,0;\,5)$", r"$(3;\,0;\,5)$", r"$(0;\,-1;\,5)$"],
    r"Chiếu vuông góc lên $(Oxy)$ thì giữ nguyên hoành độ, tung độ, còn cao độ bằng 0.", True)
-tn(T2, 2, r"Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1;\,2;\,-1)$, $B(3;\,0;\,2)$, $C(2;\,1;\,5)$. Tọa độ trọng tâm $G$ của tam giác là",
+tn(T2, 1, r"Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1;\,2;\,-1)$, $B(3;\,0;\,2)$, $C(2;\,1;\,5)$. Tọa độ trọng tâm $G$ của tam giác là",
    r"$(2;\,1;\,2)$", [r"$(3;\,\tfrac32;\,3)$", r"$(6;\,3;\,6)$", r"$(2;\,1;\,3)$"],
    r"$G\left(\dfrac{1+3+2}{3};\,\dfrac{2+0+1}{3};\,\dfrac{-1+2+5}{3}\right)=(2;\,1;\,2)$.", lambda: list((V(1, 2, -1)+V(3, 0, 2)+V(2, 1, 5))/3) == [2, 1, 2])
 tn(T2, 2, r"Trong không gian $Oxyz$, góc giữa hai vectơ $\vec u=(1;\,0;\,1)$ và $\vec v=(0;\,-1;\,-1)$ bằng",
@@ -142,7 +142,7 @@ tln(T2, 2, r"Trong không gian $Oxyz$, cho $\vec a=(1;\,m;\,-2)$ và $\vec b=(4;
     r"$\vec a\perp\vec b\Leftrightarrow 4-m-6=0\Leftrightarrow m=-2$.", lambda: solve(V(1, x, -2).dot(V(4, -1, 3)))[0])
 tln(T2, 2, r"Trong không gian $Oxyz$ (đơn vị trên mỗi trục là ki-lô-mét), một chiếc máy bay ở vị trí $A(3;\,4;\,1)$ và trạm kiểm soát đặt tại gốc tọa độ. Khoảng cách từ máy bay đến trạm là bao nhiêu ki-lô-mét (làm tròn đến hàng phần mười)?", "5,1",
     r"$OA=\sqrt{3^2+4^2+1^2}=\sqrt{26}\approx5{,}1$ km.", lambda: rnd(sqrt(26), 1))
-tln(T2, 3, r"Trong không gian $Oxyz$, một drone bay thẳng với vận tốc không đổi từ điểm $A(10;\,20;\,5)$ đến điểm $B(40;\,80;\,35)$ trong 3 phút (đơn vị trên mỗi trục là mét). Sau 2 phút kể từ khi rời $A$, drone ở độ cao bao nhiêu mét so với mặt đất $(Oxy)$?", "25",
+tln(T2, 2, r"Trong không gian $Oxyz$, một drone bay thẳng với vận tốc không đổi từ điểm $A(10;\,20;\,5)$ đến điểm $B(40;\,80;\,35)$ trong 3 phút (đơn vị trên mỗi trục là mét). Sau 2 phút kể từ khi rời $A$, drone ở độ cao bao nhiêu mét so với mặt đất $(Oxy)$?", "25",
     r"Sau 2 phút drone ở điểm $M$ với $\overrightarrow{AM}=\dfrac23\overrightarrow{AB}=\dfrac23(30;\,60;\,30)=(20;\,40;\,20)$. Suy ra $M(30;\,60;\,25)$, độ cao là 25 m.",
     lambda: 5+R_(2, 3)*(35-5))
 
@@ -174,7 +174,7 @@ ds(T3, 2, r"Cân nặng (kg) của 20 quả dưa hấu được ghi lại trong 
    [(r"Khoảng biến thiên của mẫu số liệu là $4$ kg.", True), (r"Số trung bình của mẫu số liệu là $4$ kg.", True), (r"Phương sai của mẫu số liệu bằng $0{,}85$.", True), (r"Khoảng tứ phân vị của mẫu số liệu lớn hơn $1{,}5$ kg.", False)],
    r"a) $6-2=4$: **đúng**." "\n\n" r"b) $\overline x=\dfrac{3\cdot2{,}5+7\cdot3{,}5+7\cdot4{,}5+3\cdot5{,}5}{20}=4$: **đúng**." "\n\n" r"c) $s^2=\dfrac{3\cdot1{,}5^2+7\cdot0{,}5^2+7\cdot0{,}5^2+3\cdot1{,}5^2}{20}=0{,}85$: **đúng**." "\n\n" r"d) $Q_1=3+\dfrac{5-3}{7}=\dfrac{23}{7}$, $Q_3=4+\dfrac{15-10}{7}=\dfrac{33}{7}$, $\Delta_Q=\dfrac{10}{7}\approx1{,}43$: **sai**.",
    lambda: (lambda e, n: [e[-1]-e[0] == 4, gmean(e, n) == 4, gvar(e, n) == R_(85, 100), gquart(e, n, 3)-gquart(e, n, 1) > R_(3, 2)])([2, 3, 4, 5, 6], [3, 7, 7, 3]))
-ds(T3, 3, r"Điểm khảo sát của hai lớp 12A và 12B (mỗi lớp 40 học sinh) được cho trong bảng." "\n\n" r"| Điểm | $[5;\,6)$ | $[6;\,7)$ | $[7;\,8)$ | $[8;\,9)$ | $[9;\,10)$ |" "\n|---|---|---|---|---|---|\n" "| 12A | 4 | 8 | 16 | 8 | 4 |\n| 12B | 8 | 8 | 8 | 8 | 8 |\n",
+ds(T3, 2, r"Điểm khảo sát của hai lớp 12A và 12B (mỗi lớp 40 học sinh) được cho trong bảng." "\n\n" r"| Điểm | $[5;\,6)$ | $[6;\,7)$ | $[7;\,8)$ | $[8;\,9)$ | $[9;\,10)$ |" "\n|---|---|---|---|---|---|\n" "| 12A | 4 | 8 | 16 | 8 | 4 |\n| 12B | 8 | 8 | 8 | 8 | 8 |\n",
    [(r"Điểm trung bình của hai lớp bằng nhau và bằng $7{,}5$.", True), (r"Phương sai điểm của lớp 12A bằng $1{,}2$.", True), (r"Độ lệch chuẩn điểm của lớp 12B nhỏ hơn của lớp 12A.", False), (r"Điểm của lớp 12A đồng đều hơn lớp 12B.", True)],
    r"a) Cả hai bảng đối xứng qua nhóm $[7;\,8)$ nên trung bình đều là $7{,}5$: **đúng**." "\n\n" r"b) $s_A^2=\dfrac{4\cdot4+8\cdot1+16\cdot0+8\cdot1+4\cdot4}{40}=1{,}2$: **đúng**." "\n\n" r"c) $s_B^2=\dfrac{8(4+1+0+1+4)}{40}=2>1{,}2$ nên $s_B>s_A$: **sai**." "\n\n" r"d) Độ lệch chuẩn của 12A nhỏ hơn nên điểm đồng đều hơn: **đúng**.",
    lambda: (lambda e, a, b: [gmean(e, a) == gmean(e, b) == R_(15, 2), gvar(e, a) == R_(12, 10), gvar(e, b) < gvar(e, a), gvar(e, a) < gvar(e, b)])([5, 6, 7, 8, 9, 10], [4, 8, 16, 8, 4], [8]*5))

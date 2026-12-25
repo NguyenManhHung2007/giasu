@@ -23,7 +23,7 @@
 - thay đổi cả lượng nước và loại đất ở mỗi chậu
 - chỉ trồng một cây rồi tưới thật nhiều nước
 = Chỉ thay đổi yếu tố cần tìm hiểu (lượng nước), giữ nguyên các điều kiện khác thì mới kết luận được.
-#2 Có ý kiến cho rằng nước nóng đông đá nhanh hơn nước lạnh. Em hãy lập kế hoạch kiểm tra ý kiến này theo các bước của phương pháp tìm hiểu tự nhiên.
+#3 Có ý kiến cho rằng nước nóng đông đá nhanh hơn nước lạnh. Em hãy lập kế hoạch kiểm tra ý kiến này theo các bước của phương pháp tìm hiểu tự nhiên.
 = Đề xuất câu hỏi, dự đoán, chuẩn bị hai cốc nước cùng thể tích khác nhiệt độ ban đầu, đặt cùng ngăn đá, đo thời gian đông, làm lại nhiều lần, viết báo cáo.
 == 1. **Đề xuất vấn đề**: nước nóng có đông đá nhanh hơn nước lạnh không?
 2. **Dự đoán**: nêu một dự đoán, ví dụ "nước lạnh đông trước vì có nhiệt độ gần 0 °C hơn".
@@ -60,7 +60,7 @@
 - 8
 - 3
 = Có 11 electron, xếp thành các lớp 2, 8, 1 nên lớp ngoài cùng có 1 electron.
-?2 Một nguyên tử có 8 proton và 8 neutron. Khối lượng gần đúng của nguyên tử đó là
+?1 Một nguyên tử có 8 proton và 8 neutron. Khối lượng gần đúng của nguyên tử đó là
 + 16 amu
 - 8 amu
 - 24 amu
@@ -157,7 +157,7 @@ A là **sulfur (S)**, một phi kim.
 - Muối ăn ($\ce{NaCl}$)
 - Khí carbon dioxide ($\ce{CO2}$)
 = Nitrogen chỉ được tạo nên từ một nguyên tố N nên là đơn chất.
-?1 Khối lượng phân tử của $\ce{CO2}$ là (C = 12, O = 16)
+?2 Khối lượng phân tử của $\ce{CO2}$ là (C = 12, O = 16)
 + 44 amu
 - 28 amu
 - 32 amu
@@ -224,7 +224,7 @@ Vậy X là **iron (Fe)**, công thức hợp chất là $\ce{Fe2O3}$.
 * Phần trăm khối lượng nguyên tố A trong $\ce{A_xB_y}$ :: $\%A = \dfrac{x \cdot M_A}{M_{\ce{A_xB_y}}} \cdot 100\%$
 ~ Lập công thức của Al (III) và O (II): $x \cdot 3 = y \cdot 2$ nên $\dfrac{x}{y} = \dfrac{2}{3}$, công thức là $\ce{Al2O3}$.
 ! Khi lập công thức, tỉ lệ $x : y$ phải tối giản: S (VI) và O (II) cho $\ce{SO3}$ chứ không phải $\ce{S2O6}$.
-?1 Hoá trị của nitrogen trong hợp chất $\ce{NH3}$ là
+?2 Hoá trị của nitrogen trong hợp chất $\ce{NH3}$ là
 + III
 - I
 - II
@@ -341,7 +341,7 @@ Thời điểm đến B: 7 giờ + 1 giờ 30 phút = **8 giờ 30 phút**.
 - chuyển động với tốc độ lớn nhất
 - chuyển động ngược lại
 = Thời gian trôi qua mà quãng đường không tăng thì vật đứng yên.
-?2 Một vật có bảng số liệu: $t$ = 0, 1, 2, 3 (h), $s$ = 0, 15, 30, 45 (km). Tốc độ của vật là
+?1 Một vật có bảng số liệu: $t$ = 0, 1, 2, 3 (h), $s$ = 0, 15, 30, 45 (km). Tốc độ của vật là
 + 15 km/h
 - 45 km/h
 - 30 km/h
@@ -431,7 +431,7 @@ Thời gian âm truyền đến: $t = \dfrac{s}{v} = \dfrac{1\,700}{340} = 5$ (s
 - A phát ra âm to hơn B
 - hai âm có độ cao bằng nhau
 = $f_A = 250$ Hz, $f_B = 240$ Hz. Tần số A lớn hơn nên âm cao hơn. Chưa biết biên độ nên không so được độ to.
-?2 Dơi phát ra siêu âm. Tai người không nghe được âm này vì tần số của nó
+?1 Dơi phát ra siêu âm. Tai người không nghe được âm này vì tần số của nó
 + lớn hơn 20 000 Hz
 - nhỏ hơn 20 Hz
 - trong khoảng 20 Hz đến 20 000 Hz
@@ -487,7 +487,7 @@ Thời gian âm truyền đến: $t = \dfrac{s}{v} = \dfrac{1\,700}{340} = 5$ (s
 - nhận được toàn bộ ánh sáng
 - nằm giữa nguồn sáng và vật cản
 = Vùng tối ở phía sau vật cản, hoàn toàn không có ánh sáng từ nguồn truyền tới.
-?2 Thiết bị nào chuyển hoá năng lượng ánh sáng thành điện năng?
+?1 Thiết bị nào chuyển hoá năng lượng ánh sáng thành điện năng?
 + Pin mặt trời
 - Bóng đèn LED
 - Bếp gas
@@ -570,7 +570,7 @@ Khoảng cách giữa ngọn cây và ảnh: $2 \cdot 4{,}5 = 9$ (m).
 - không tác dụng lên nhau
 - lúc hút lúc đẩy
 = Hai cực cùng tên đẩy nhau.
-?2 Có hai thanh thép giống hệt nhau, một thanh là nam châm. Đưa đầu thanh A vào **giữa** thanh B thấy hút mạnh. Kết luận nào đúng?
+?3 Có hai thanh thép giống hệt nhau, một thanh là nam châm. Đưa đầu thanh A vào **giữa** thanh B thấy hút mạnh. Kết luận nào đúng?
 + Thanh A là nam châm
 - Thanh B là nam châm
 - Cả hai đều là nam châm
