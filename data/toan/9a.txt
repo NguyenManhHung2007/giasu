@@ -1,0 +1,368 @@
+@@ Phương trình và hệ hai phương trình bậc nhất hai ẩn | Phương trình và hệ phương trình bậc nhất hai ẩn
+@ 1 | Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn
+- **Phương trình bậc nhất hai ẩn** $x$, $y$ có dạng $ax + by = c$, trong đó $a$, $b$, $c$ là các số đã biết, $a \ne 0$ hoặc $b \ne 0$.
+- Cặp số $(x_0; y_0)$ là **nghiệm** nếu $ax_0 + by_0 = c$ là khẳng định đúng. Mỗi phương trình bậc nhất hai ẩn có **vô số nghiệm**, biểu diễn bởi một đường thẳng $ax + by = c$.
+- **Hệ hai phương trình bậc nhất hai ẩn**: $\begin{cases} ax + by = c \\ a'x + b'y = c' \end{cases}$. Nghiệm của hệ là **nghiệm chung** của hai phương trình.
+* Nghiệm tổng quát (khi $b \ne 0$) :: $\left(x;\ \dfrac{c - ax}{b}\right)$ với $x \in \mathbb{R}$ tuỳ ý
+* Trường hợp đặc biệt :: $0x + by = c$: đường thẳng $y = \dfrac{c}{b}$ song song hoặc trùng $Ox$; $\ ax + 0y = c$: đường thẳng $x = \dfrac{c}{a}$ song song hoặc trùng $Oy$
+[ he_1 | Hai đường thẳng cắt nhau: hệ có một nghiệm
+[ he_2 | Song song: hệ vô nghiệm
+& Kiểm tra một cặp số có là nghiệm
+> Thay $x$, $y$ vào **từng** phương trình. Đúng cả hai thì mới là nghiệm của hệ.
+: Cặp số nào là nghiệm của hệ $\begin{cases} 2x - y = 5 \\ x + 3y = -1 \end{cases}$: $(2; -1)$ hay $(3; 1)$?
+= $(2; -1)$: $2 \cdot 2 - (-1) = 5$ (đúng); $2 + 3 \cdot (-1) = -1$ (đúng). Là nghiệm của hệ.
+$(3; 1)$: $2 \cdot 3 - 1 = 5$ (đúng); $3 + 3 \cdot 1 = 6 \ne -1$ (sai). Không là nghiệm của hệ.
+=? he([2*x-y-5,x+3*y+1],[2,-1])
+& Viết nghiệm tổng quát, tìm nghiệm nguyên
+: Viết nghiệm tổng quát của phương trình $3x + y = 7$ và tìm các nghiệm nguyên dương.
+= $y = 7 - 3x$. Nghiệm tổng quát: $(x; 7 - 3x)$ với $x \in \mathbb{R}$ tuỳ ý.
+$x$ nguyên dương và $7 - 3x > 0$ nên $x = 1$ hoặc $x = 2$. Các nghiệm nguyên dương: $(1; 4)$ và $(2; 1)$.
+=? 3+4 == 7 and 6+1 == 7
+^ linsys
+! Mỗi phương trình trong hệ phải là phương trình bậc nhất hai ẩn: hệ có $0x + 0y = 0$ hoặc có $xy$, $x^2$ thì không phải.
+@ 2 | Giải hệ hai phương trình bậc nhất hai ẩn
+- Có hai phương pháp: **thế** và **cộng đại số**. Cả hai đều đưa hệ về phương trình một ẩn.
+- Khi khử một ẩn mà được $0x = m$ ($m \ne 0$) thì hệ **vô nghiệm**; được $0x = 0$ thì hệ **vô số nghiệm**.
+& Phương pháp thế (dùng khi có ẩn hệ số 1 hoặc $-1$)
+> Từ một phương trình, biểu diễn ẩn này theo ẩn kia.
+> Thế vào phương trình còn lại, giải phương trình một ẩn.
+> Thay ngược lại tìm ẩn kia, kết luận nghiệm $(x; y)$.
+: Giải hệ $\begin{cases} x - 3y = 2 \\ -2x + 5y = 1 \end{cases}$.
+= Từ phương trình thứ nhất: $x = 3y + 2$. Thế vào phương trình thứ hai:
+$-2(3y + 2) + 5y = 1$
+$-y - 4 = 1$, suy ra $y = -5$.
+$x = 3 \cdot (-5) + 2 = -13$.
+Vậy hệ có nghiệm $(-13; -5)$.
+=? he([x-3*y-2,-2*x+5*y-1],[-13,-5])
+& Phương pháp cộng đại số
+> Nhân hai vế của mỗi phương trình với số thích hợp để hệ số của một ẩn bằng nhau hoặc đối nhau.
+> Bằng nhau thì **trừ**, đối nhau thì **cộng** từng vế.
+> Giải phương trình một ẩn rồi tìm ẩn còn lại.
+: Giải hệ $\begin{cases} 4x + 3y = 6 \\ -5x + 2y = 4 \end{cases}$.
+= Nhân phương trình thứ nhất với 5, phương trình thứ hai với 4: $\begin{cases} 20x + 15y = 30 \\ -20x + 8y = 16 \end{cases}$
+Cộng từng vế: $23y = 46$, suy ra $y = 2$.
+Thay vào $4x + 3y = 6$: $4x = 0$, $x = 0$.
+Vậy hệ có nghiệm $(0; 2)$.
+=? he([4*x+3*y-6,-5*x+2*y-4],[0,2])
+& Tìm hệ số chưa biết của hệ, của đường thẳng
+> Thay toạ độ đã biết vào để được hệ hai ẩn mới.
+: Tìm $a$, $b$ để đường thẳng $y = ax + b$ đi qua $A(2; -2)$ và $B(-1; 3)$.
+= Thay toạ độ: $\begin{cases} 2a + b = -2 \\ -a + b = 3 \end{cases}$. Trừ từng vế: $3a = -5$, $a = -\dfrac{5}{3}$.
+$b = 3 + a = \dfrac{4}{3}$. Vậy $y = -\dfrac{5}{3}x + \dfrac{4}{3}$.
+=? he([2*a+b+2,-a+b-3],[-R(5,3),R(4,3)],[a,b])
+^ linsys
+! Nhân một phương trình với một số thì phải nhân **cả vế phải**.
+! Trừ hai phương trình: cẩn thận dấu khi trừ số âm, $3y - (-2y) = 5y$.
+% Máy tính cầm tay (Casio fx-580VN X): Menu, 9 (Equation), 1, 2 rồi nhập hệ số để kiểm tra nghiệm. Bài tự luận vẫn phải trình bày các bước.
+@ 3 | Giải bài toán bằng cách lập hệ phương trình
+- **Bước 1. Lập hệ**: chọn hai ẩn, ghi đơn vị và điều kiện; biểu diễn các đại lượng chưa biết theo ẩn; lập hai phương trình từ hai dữ kiện.
+- **Bước 2.** Giải hệ phương trình.
+- **Bước 3.** Đối chiếu điều kiện rồi kết luận.
+* Số có hai chữ số :: $\overline{ab} = 10a + b$
+* Làm chung công việc :: Một mình làm xong trong $x$ giờ thì mỗi giờ làm được $\dfrac{1}{x}$ công việc
+* Tăng, giảm phần trăm :: Tăng $p\,\%$ thành $x(1 + p\,\%)$; giảm $p\,\%$ còn $x(1 - p\,\%)$
+& Bài toán năng suất, làm chung làm riêng
+> Đặt ẩn là thời gian làm một mình, viết "phần việc mỗi giờ" rồi lập phương trình. Đặt ẩn phụ $u = \dfrac{1}{x}$, $v = \dfrac{1}{y}$ để giải.
+: Hai vòi nước cùng chảy vào bể cạn thì đầy sau 6 giờ. Nếu vòi I chảy 2 giờ, vòi II chảy 3 giờ thì được $\dfrac{2}{5}$ bể. Mỗi vòi chảy một mình đầy bể trong bao lâu?
+= Gọi thời gian chảy một mình đầy bể của vòi I, vòi II là $x$, $y$ (giờ), $x, y > 6$.
+Mỗi giờ hai vòi chảy được $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{6}$ (bể). Theo dữ kiện sau: $\dfrac{2}{x} + \dfrac{3}{y} = \dfrac{2}{5}$.
+Đặt $u = \dfrac{1}{x}$, $v = \dfrac{1}{y}$: $\begin{cases} u + v = \dfrac{1}{6} \\ 2u + 3v = \dfrac{2}{5} \end{cases}$. Nhân phương trình đầu với 2 rồi trừ: $v = \dfrac{2}{5} - \dfrac{1}{3} = \dfrac{1}{15}$, $u = \dfrac{1}{6} - \dfrac{1}{15} = \dfrac{1}{10}$.
+$x = 10$, $y = 15$ (thoả mãn).
+Vậy vòi I chảy một mình trong 10 giờ, vòi II trong 15 giờ thì đầy bể.
+=? he([u+v-R(1,6),2*u+3*v-R(2,5)],[R(1,10),R(1,15)],[u,v])
+& Bài toán phần trăm
+: Tháng thứ nhất hai tổ làm được 900 sản phẩm. Tháng thứ hai tổ I vượt 15 %, tổ II vượt 10 % nên cả hai tổ làm được 1 010 sản phẩm. Tháng thứ nhất mỗi tổ làm được bao nhiêu sản phẩm?
+= Gọi số sản phẩm tháng thứ nhất của tổ I, tổ II là $x$, $y$ ($x, y \in \mathbb{N}^*$).
+$x + y = 900$. Phần vượt thêm: $0{,}15x + 0{,}1y = 1\,010 - 900 = 110$.
+Từ $y = 900 - x$: $0{,}15x + 90 - 0{,}1x = 110$, $0{,}05x = 20$, $x = 400$, $y = 500$ (thoả mãn).
+Vậy tháng thứ nhất tổ I làm 400, tổ II làm 500 sản phẩm.
+=? near(0.15*400+0.1*500,110,1e-9)
+! Thiếu điều kiện của ẩn hoặc thiếu câu "thoả mãn điều kiện" thường bị trừ 0,25 điểm.
+% Với bài phần trăm, lập phương trình theo **phần tăng thêm** ($0{,}15x + 0{,}1y = 110$) thì số nhỏ, dễ tính hơn $1{,}15x + 1{,}1y = 1\,010$.
+@@ Phương trình và bất phương trình bậc nhất một ẩn
+@ 4 | Phương trình quy về phương trình bậc nhất một ẩn
+- **Phương trình tích** $(ax + b)(cx + d) = 0$: giải $ax + b = 0$ và $cx + d = 0$ rồi lấy tất cả các nghiệm.
+- **Phương trình chứa ẩn ở mẫu**: phải tìm **điều kiện xác định (ĐKXĐ)** là điều kiện của ẩn để mọi mẫu khác 0.
+* Phương trình tích :: $A \cdot B = 0 \Leftrightarrow A = 0$ hoặc $B = 0$
+& Giải phương trình đưa về dạng tích
+> Chuyển hết về vế trái, vế phải bằng 0.
+> Phân tích vế trái thành nhân tử rồi cho từng nhân tử bằng 0.
+: Giải phương trình $(2x + 1)^2 - 9x^2 = 0$.
+= $(2x + 1 - 3x)(2x + 1 + 3x) = 0$
+$(1 - x)(5x + 1) = 0$
+$1 - x = 0$ hoặc $5x + 1 = 0$
+$x = 1$ hoặc $x = -\dfrac{1}{5}$.
+Vậy phương trình có hai nghiệm $x = 1$ và $x = -\dfrac{1}{5}$.
+=? nghiem((2*x+1)**2-9*x**2,[1,-R(1,5)])
+& Giải phương trình chứa ẩn ở mẫu
+> Bước 1: tìm ĐKXĐ. Bước 2: quy đồng rồi khử mẫu. Bước 3: giải phương trình vừa nhận được. Bước 4: đối chiếu ĐKXĐ rồi kết luận.
+: Giải phương trình $\dfrac{2}{x + 1} + \dfrac{1}{x - 2} = \dfrac{3}{(x + 1)(x - 2)}$.
+= ĐKXĐ: $x \ne -1$ và $x \ne 2$.
+Quy đồng và khử mẫu: $2(x - 2) + (x + 1) = 3$
+$3x - 3 = 3$, suy ra $x = 2$.
+Giá trị $x = 2$ không thoả mãn ĐKXĐ. Vậy phương trình vô nghiệm.
+=? nghiem(2*(x-2)+(x+1)-3,[2])
+! Không so với ĐKXĐ là lỗi mất điểm nhiều nhất: ở ví dụ trên $x = 2$ phải loại.
+! Không chia hai vế cho biểu thức chứa $x$ (sẽ mất nghiệm), hãy chuyển vế rồi đặt nhân tử chung.
+@ 5 | Bất đẳng thức và tính chất
+- Hệ thức dạng $a > b$ ($a < b$, $a \ge b$, $a \le b$) là **bất đẳng thức**.
+- Tính chất bắc cầu: $a < b$ và $b < c$ thì $a < c$.
+* Cộng hai vế với cùng một số :: $a < b \Rightarrow a + c < b + c$
+* Nhân với số dương ($c > 0$) :: $a < b \Rightarrow ac < bc$
+* Nhân với số âm ($c < 0$) :: $a < b \Rightarrow ac > bc$ (**đổi chiều**)
+& So sánh hai biểu thức
+> Xuất phát từ bất đẳng thức đã cho, nhân rồi cộng từng bước để tạo ra hai biểu thức cần so sánh.
+: Cho $a > b$. So sánh: a) $3a - 5$ và $3b - 5$; b) $7 - 2a$ và $7 - 2b$.
+= a) $a > b$ nên $3a > 3b$ (nhân với $3 > 0$), suy ra $3a - 5 > 3b - 5$.
+b) $a > b$ nên $-2a < -2b$ (nhân với $-2 < 0$, đổi chiều), suy ra $7 - 2a < 7 - 2b$.
+& Chứng minh bất đẳng thức
+> Xét hiệu hai vế, đưa về dạng bình phương (luôn không âm).
+: Chứng minh $a^2 + b^2 \ge 2ab$ với mọi số thực $a$, $b$.
+= Xét hiệu $a^2 + b^2 - 2ab = (a - b)^2 \ge 0$ với mọi $a$, $b$.
+Vậy $a^2 + b^2 \ge 2ab$. Dấu "=" xảy ra khi $a = b$.
+=? eq((a-b)**2,a**2+b**2-2*a*b)
+! Nhân hoặc chia hai vế với **số âm** thì phải đổi chiều.
+% "Ít nhất 5", "không nhỏ hơn 5", "tối thiểu 5" viết là $\ge 5$; "nhiều nhất", "không quá", "tối đa" viết là $\le$.
+@ 6 | Bất phương trình bậc nhất một ẩn
+- **Bất phương trình bậc nhất một ẩn** có dạng $ax + b < 0$ (hoặc $>$, $\le$, $\ge$) với $a \ne 0$.
+- Giải: chuyển vế (đổi dấu số hạng), rồi chia hai vế cho hệ số $a$; nếu $a < 0$ thì **đổi chiều** bất phương trình.
+* Nghiệm của $ax + b < 0$ :: $a > 0$: $x < -\dfrac{b}{a}$; $\ a < 0$: $x > -\dfrac{b}{a}$
+& Giải bất phương trình
+> Quy đồng, khử mẫu dương (không đổi chiều), bỏ ngoặc, chuyển vế, thu gọn.
+> Chia cho hệ số của $x$, chú ý dấu.
+: Giải bất phương trình $\dfrac{x - 1}{2} - \dfrac{2x + 3}{3} \ge 1$.
+= Nhân hai vế với 6: $3(x - 1) - 2(2x + 3) \ge 6$
+$3x - 3 - 4x - 6 \ge 6$
+$-x \ge 15$
+$x \le -15$.
+Vậy nghiệm của bất phương trình là $x \le -15$.
+=? nghiem((x-1)/2-(2*x+3)/3>=1, Interval(-oo,-15))
+& Bài toán thực tế dẫn đến bất phương trình
+: Một bạn có 100 nghìn đồng, mua một hộp bút 28 nghìn đồng và một số quyển vở giá 9 nghìn đồng một quyển. Bạn mua được nhiều nhất bao nhiêu quyển vở?
+= Gọi số vở là $x$ ($x \in \mathbb{N}^*$). Ta có $28 + 9x \le 100$, suy ra $9x \le 72$, $x \le 8$.
+Vậy bạn mua được nhiều nhất 8 quyển vở.
+=? nghiem(28+9*x<=100, Interval(-oo,8))
+! $-x \ge 15$ thành $x \le -15$: quên đổi chiều là lỗi hay gặp nhất.
+% Kiểm tra nhanh: thay một số thuộc tập nghiệm vào bất phương trình ban đầu. Với $x = -21$: $-11 + 13 = 2 \ge 1$ (đúng).
+@@ Căn bậc hai và căn bậc ba
+@ 7 | Căn bậc hai và căn thức bậc hai
+- **Căn bậc hai** của số thực không âm $a$ là số $x$ sao cho $x^2 = a$. Số dương $a$ có **hai** căn bậc hai là $\sqrt{a}$ và $-\sqrt{a}$. Số 0 có một căn bậc hai là 0. Số âm không có căn bậc hai.
+- **Căn thức bậc hai** $\sqrt{A}$ xác định khi $A \ge 0$.
+* Hằng đẳng thức :: $\sqrt{A^2} = |A|$; $\ \left(\sqrt{A}\right)^2 = A$ ($A \ge 0$)
+* So sánh :: $0 \le a < b \Leftrightarrow \sqrt{a} < \sqrt{b}$
+& Tìm điều kiện xác định của căn thức
+> $\sqrt{A}$: giải $A \ge 0$. $\dfrac{1}{\sqrt{A}}$: giải $A > 0$.
+: Tìm điều kiện xác định của $\sqrt{6 - 2x}$ và $\dfrac{5}{\sqrt{x + 3}}$.
+= $\sqrt{6 - 2x}$ xác định khi $6 - 2x \ge 0$, tức là $x \le 3$.
+$\dfrac{5}{\sqrt{x + 3}}$ xác định khi $x + 3 > 0$, tức là $x > -3$.
+& Rút gọn biểu thức có dạng $\sqrt{A^2}$
+> Viết biểu thức dưới căn thành bình phương, đưa ra ngoài thành $|A|$, xét dấu của $A$ rồi bỏ dấu giá trị tuyệt đối.
+: Rút gọn: a) $\sqrt{(2 - \sqrt{5})^2} + 2$; b) $\sqrt{x^2 - 6x + 9}$ với $x < 3$.
+= a) $|2 - \sqrt{5}| + 2 = \sqrt{5} - 2 + 2 = \sqrt{5}$ (vì $2 < \sqrt{5}$).
+b) $\sqrt{(x - 3)^2} = |x - 3| = 3 - x$ (vì $x < 3$ nên $x - 3 < 0$).
+=? eq(sqrt((2-sqrt(5))**2)+2,sqrt(5))
+^ sqrt
+! $\sqrt{(2 - \sqrt{5})^2} = \sqrt{5} - 2$, không phải $2 - \sqrt{5}$ (số âm).
+! "Căn bậc hai của 9" là $3$ và $-3$, còn $\sqrt{9}$ chỉ là $3$.
+@ 8 | Khai căn bậc hai với phép nhân và phép chia
+* Với $A \ge 0$, $B \ge 0$ :: $\sqrt{A} \cdot \sqrt{B} = \sqrt{AB}$
+* Với $A \ge 0$, $B > 0$ :: $\dfrac{\sqrt{A}}{\sqrt{B}} = \sqrt{\dfrac{A}{B}}$
+- **Khai căn một tích**: khai căn từng thừa số không âm rồi nhân. **Khai căn một thương**: khai căn tử và mẫu rồi chia.
+& Tính nhờ khai căn một tích, một thương
+: Tính: a) $\sqrt{12} \cdot \sqrt{75}$; b) $\dfrac{\sqrt{98}}{\sqrt{2}}$; c) $\left(\sqrt{20} - \sqrt{5}\right) \cdot \sqrt{5}$.
+= a) $\sqrt{12 \cdot 75} = \sqrt{900} = 30$.
+b) $\sqrt{\dfrac{98}{2}} = \sqrt{49} = 7$.
+c) $\sqrt{100} - \sqrt{25} = 10 - 5 = 5$.
+=? eq(sqrt(12)*sqrt(75),30) and eq(sqrt(98)/sqrt(2),7) and eq((sqrt(20)-sqrt(5))*sqrt(5),5)
+& Rút gọn căn thức chứa chữ
+: Rút gọn $\dfrac{\sqrt{48a^3b}}{\sqrt{3ab}}$ với $a > 0$, $b > 0$.
+= $= \sqrt{\dfrac{48a^3b}{3ab}} = \sqrt{16a^2} = 4|a| = 4a$ (vì $a > 0$).
+! **Không** có công thức $\sqrt{A + B} = \sqrt{A} + \sqrt{B}$: $\sqrt{9 + 16} = 5$ chứ không phải 7.
+! Hai biểu thức cùng âm thì $\sqrt{AB} \ne \sqrt{A} \cdot \sqrt{B}$ vì $\sqrt{A}$ không xác định.
+@ 9 | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+- **Đưa thừa số ra ngoài dấu căn**: tách thừa số là số chính phương. **Đưa thừa số vào trong dấu căn**: làm ngược lại.
+- **Trục căn thức ở mẫu**: nhân cả tử và mẫu với căn thức ở mẫu, hoặc với **biểu thức liên hợp**.
+* Đưa ra ngoài ($B \ge 0$) :: $\sqrt{A^2B} = |A|\sqrt{B}$
+* Đưa vào trong ($B \ge 0$) :: $A\sqrt{B} = \sqrt{A^2B}$ nếu $A \ge 0$; $\ A\sqrt{B} = -\sqrt{A^2B}$ nếu $A < 0$
+* Trục căn thức ở mẫu :: $\dfrac{A}{\sqrt{B}} = \dfrac{A\sqrt{B}}{B}$ ($B > 0$); $\ \dfrac{C}{\sqrt{A} \pm B} = \dfrac{C(\sqrt{A} \mp B)}{A - B^2}$; $\ \dfrac{C}{\sqrt{A} \pm \sqrt{B}} = \dfrac{C(\sqrt{A} \mp \sqrt{B})}{A - B}$
+& Rút gọn biểu thức số
+> Đưa về cùng căn thức $\sqrt{2}$, $\sqrt{3}$, … rồi cộng trừ các hệ số. Mẫu có căn thì trục căn thức.
+: Rút gọn $A = 2\sqrt{27} - \sqrt{48} + \dfrac{2}{\sqrt{3} + 1}$.
+= $2\sqrt{27} = 6\sqrt{3}$; $\sqrt{48} = 4\sqrt{3}$; $\dfrac{2}{\sqrt{3} + 1} = \dfrac{2(\sqrt{3} - 1)}{3 - 1} = \sqrt{3} - 1$.
+$A = 6\sqrt{3} - 4\sqrt{3} + \sqrt{3} - 1 = 3\sqrt{3} - 1$.
+=? eq(2*sqrt(27)-sqrt(48)+2/(sqrt(3)+1),3*sqrt(3)-1)
+& Rút gọn biểu thức chứa chữ và câu hỏi phụ
+> Phân tích các mẫu thành nhân tử: $x - 4 = (\sqrt{x} - 2)(\sqrt{x} + 2)$; $x - \sqrt{x} = \sqrt{x}(\sqrt{x} - 1)$.
+> Quy đồng, thu gọn tử, rút gọn nhân tử chung.
+> Câu hỏi phụ (tính giá trị, tìm $x$): đối chiếu với điều kiện đề cho.
+: Cho $P = \left(\dfrac{\sqrt{x}}{\sqrt{x} - 2} + \dfrac{\sqrt{x}}{\sqrt{x} + 2}\right) : \dfrac{2\sqrt{x}}{x - 4}$ với $x > 0$, $x \ne 4$. a) Rút gọn $P$. b) Tìm $x$ để $P = 3$.
+= a) $\dfrac{\sqrt{x}(\sqrt{x} + 2) + \sqrt{x}(\sqrt{x} - 2)}{x - 4} = \dfrac{2x}{x - 4}$.
+$P = \dfrac{2x}{x - 4} \cdot \dfrac{x - 4}{2\sqrt{x}} = \sqrt{x}$.
+b) $\sqrt{x} = 3$ nên $x = 9$ (thoả mãn điều kiện).
+=? near((3/(3-2)+3/(3+2))/(6/(9-4)),3,1e-9)
+! $x = (\sqrt{x})^2$ khi $x \ge 0$: nhờ đó $x - 4$, $x - 1$, $x + 2\sqrt{x} + 1$ đều phân tích được theo $\sqrt{x}$.
+! Đưa số âm vào trong dấu căn: $-3\sqrt{2} = -\sqrt{18}$, dấu "$-$" ở lại bên ngoài.
+% Kiểm tra bài rút gọn: chọn một giá trị $x$ đẹp (như $x = 9$, $16$) thỏa điều kiện, bấm máy biểu thức ban đầu và kết quả, hai số phải bằng nhau.
+@ 10 | Căn bậc ba và căn thức bậc ba
+- **Căn bậc ba** của số thực $a$ là số thực $x$ thoả mãn $x^3 = a$, kí hiệu $\sqrt[3]{a}$. Mỗi số thực có **đúng một** căn bậc ba.
+- Căn bậc ba của số dương là số dương, của số âm là số âm. Căn thức bậc ba $\sqrt[3]{A}$ xác định với mọi giá trị của $A$ (khi $A$ xác định).
+* Tính chất :: $\left(\sqrt[3]{A}\right)^3 = \sqrt[3]{A^3} = A$
+& Tính căn bậc ba
+: Tính: a) $\sqrt[3]{-64}$; b) $\sqrt[3]{0{,}125}$; c) $\sqrt[3]{(1 - \sqrt{2})^3} + \sqrt{2}$.
+= a) $\sqrt[3]{-64} = \sqrt[3]{(-4)^3} = -4$.
+b) $\sqrt[3]{0{,}125} = \sqrt[3]{0{,}5^3} = 0{,}5$.
+c) $1 - \sqrt{2} + \sqrt{2} = 1$.
+=? (-4)**3 == -64 and near(0.5**3,0.125,1e-9)
+& Bài toán thực tế: cạnh hình lập phương
+: Bể nước hình lập phương chứa được 1 728 lít. Tính cạnh của bể.
+= $1\,728$ lít $= 1\,728$ dm³. Cạnh bể là $\sqrt[3]{1\,728} = 12$ (dm) $= 1{,}2$ (m).
+=? 12**3 == 1728
+! $\sqrt[3]{A^3} = A$, **không** có dấu giá trị tuyệt đối, khác với $\sqrt{A^2} = |A|$.
+% Lập phương nên thuộc: $2^3 = 8$; $3^3 = 27$; $4^3 = 64$; $5^3 = 125$; $6^3 = 216$; $7^3 = 343$; $8^3 = 512$; $9^3 = 729$; $10^3 = 1\,000$.
+@@ Hệ thức lượng trong tam giác vuông
+@ 11 | Tỉ số lượng giác của góc nhọn
+- Cho góc nhọn $\alpha$ trong tam giác vuông: **cạnh đối** là cạnh đối diện với góc $\alpha$, **cạnh kề** là cạnh góc vuông kề với góc $\alpha$.
+- Với góc nhọn $\alpha$: $0 < \sin\alpha < 1$, $0 < \cos\alpha < 1$.
+- Hai góc **phụ nhau**: sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia.
+* Định nghĩa :: $\sin\alpha = \dfrac{\text{đối}}{\text{huyền}}$; $\ \cos\alpha = \dfrac{\text{kề}}{\text{huyền}}$; $\ \tan\alpha = \dfrac{\text{đối}}{\text{kề}}$; $\ \cot\alpha = \dfrac{\text{kề}}{\text{đối}}$
+* Hai góc phụ nhau :: $\sin(90^\circ - \alpha) = \cos\alpha$; $\ \tan(90^\circ - \alpha) = \cot\alpha$
+* Góc đặc biệt :: $\sin 30^\circ = \dfrac{1}{2}$, $\sin 45^\circ = \dfrac{\sqrt{2}}{2}$, $\sin 60^\circ = \dfrac{\sqrt{3}}{2}$; $\ \tan 30^\circ = \dfrac{\sqrt{3}}{3}$, $\tan 45^\circ = 1$, $\tan 60^\circ = \sqrt{3}$
+[ ti_so_luong_giac | Cạnh đối, cạnh kề, cạnh huyền của góc α
+& Tính tỉ số lượng giác của một góc
+> Tính cạnh còn thiếu bằng định lí Pythagore, xác định đối, kề, huyền **theo góc đang xét**.
+: Tam giác $ABC$ vuông tại $A$, $AB = 5$, $AC = 12$ (cm). Tính các tỉ số lượng giác của góc $B$ và số đo góc $B$ (làm tròn đến phút).
+= $BC = \sqrt{5^2 + 12^2} = 13$ (cm). Với góc $B$: cạnh đối $AC$, cạnh kề $AB$.
+$\sin B = \dfrac{12}{13}$; $\cos B = \dfrac{5}{13}$; $\tan B = \dfrac{12}{5}$; $\cot B = \dfrac{5}{12}$.
+$\tan B = 2{,}4$ nên $\widehat{B} \approx 67^\circ 23'$.
+=? near(arcdo(atan(2.4)),67+23/60,0.01)
+& Tính giá trị biểu thức, so sánh
+> Dùng góc phụ nhau để đổi về cùng một tỉ số, dùng bảng góc đặc biệt.
+: Tính $A = \sin 35^\circ - \cos 55^\circ + 2\tan 45^\circ - \dfrac{\tan 27^\circ}{\cot 63^\circ}$.
+= $35^\circ + 55^\circ = 90^\circ$ nên $\sin 35^\circ = \cos 55^\circ$; $27^\circ + 63^\circ = 90^\circ$ nên $\tan 27^\circ = \cot 63^\circ$.
+$A = 0 + 2 \cdot 1 - 1 = 1$.
+^ trig
+! Đối, kề phụ thuộc vào góc: cạnh $AC$ là cạnh đối của góc $B$ nhưng là cạnh kề của góc $C$.
+% Câu dễ nhớ: "Sin đi học (đối : huyền), cos không hư (kề : huyền), tan đoàn kết (đối : kề), cot kết đoàn (kề : đối)".
+% Máy tính phải ở chế độ độ (D). Tìm góc khi biết $\tan B = 2{,}4$: SHIFT, tan, 2,4, =, rồi bấm phím độ phút giây.
+@ 12 | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+- Trong tam giác vuông, mỗi cạnh góc vuông bằng **cạnh huyền nhân sin góc đối** (hoặc nhân côsin góc kề).
+- Mỗi cạnh góc vuông bằng **cạnh góc vuông kia nhân tang góc đối** (hoặc nhân côtang góc kề).
+- **Giải tam giác vuông** là tìm các cạnh và góc còn lại khi biết hai cạnh, hoặc biết một cạnh và một góc nhọn.
+* Tam giác $ABC$ vuông tại $A$, $BC = a$, $AC = b$, $AB = c$ :: $b = a\sin B = a\cos C$; $\ c = a\sin C = a\cos B$; $\ b = c\tan B = c\cot C$; $\ c = b\tan C = b\cot B$
+[ goc_nang | Góc nâng: góc giữa tia nhìn lên và phương nằm ngang
+& Giải tam giác vuông
+: Giải tam giác $ABC$ vuông tại $A$, biết $BC = 10$ cm, $\widehat{B} = 40^\circ$ (cạnh làm tròn đến hàng phần mười).
+= $\widehat{C} = 90^\circ - 40^\circ = 50^\circ$.
+$AC = BC \cdot \sin B = 10 \cdot \sin 40^\circ \approx 6{,}4$ (cm); $AB = BC \cdot \cos B = 10 \cdot \cos 40^\circ \approx 7{,}7$ (cm).
+=? near(10*sin(do(40)),6.4,0.05) and near(10*cos(do(40)),7.7,0.05)
+& Bài toán thực tế đo chiều cao, khoảng cách
+> Vẽ hình, đánh dấu góc vuông, ghi số đo đã biết.
+> Chọn tỉ số nối cạnh **đã biết** với cạnh **cần tìm** (có cạnh huyền thì sin, cos; không có thì tan, cot).
+> Cộng thêm phần chiều cao bị bỏ qua (chiều cao mắt người, chiều cao giác kế).
+: Một người mắt cao 1,6 m đứng cách chân tháp 30 m, nhìn đỉnh tháp với góc nâng $52^\circ$. Tính chiều cao tháp (làm tròn đến hàng phần mười mét).
+= Phần tháp phía trên tầm mắt: $30 \cdot \tan 52^\circ \approx 38{,}4$ (m).
+Chiều cao tháp: $38{,}4 + 1{,}6 = 40{,}0$ (m).
+=? near(30*tan(do(52)),38.4,0.05)
+& Hai lần quan sát (hai tam giác vuông chung một cạnh)
+> Đặt $h$ là chiều cao, tính hai cạnh nằm ngang theo $h$ bằng cot, rồi dùng hiệu (hoặc tổng) khoảng cách.
+: Từ hai vị trí $A$, $B$ cách nhau 40 m trên mặt đất, thẳng hàng với chân cột $H$ ($A$ ở xa hơn), nhìn đỉnh cột $C$ với góc nâng $30^\circ$ và $60^\circ$. Tính chiều cao cột.
+= Gọi $CH = h$ (m). $AH = h\cot 30^\circ = h\sqrt{3}$; $BH = h\cot 60^\circ = \dfrac{h\sqrt{3}}{3}$.
+$AB = AH - BH = h\sqrt{3} - \dfrac{h\sqrt{3}}{3} = \dfrac{2h\sqrt{3}}{3} = 40$
+$h = \dfrac{40 \cdot 3}{2\sqrt{3}} = 20\sqrt{3} \approx 34{,}6$ (m).
+=? near(20*sqrt(3),34.6,0.05) and eq(20*sqrt(3)*(sqrt(3)-1/sqrt(3)),40)
+^ trig
+! Làm tròn ở **bước cuối cùng**. Làm tròn sớm rồi nhân tiếp sẽ lệch đáp số.
+! Quên cộng chiều cao của mắt người hoặc của giác kế.
+% Góc hạ từ trên cao nhìn xuống bằng góc nâng từ dưới nhìn lên (hai góc so le trong).
+@@ Đường tròn
+@ 13 | Mở đầu về đường tròn
+- **Đường tròn** tâm $O$ bán kính $R$ ($R > 0$), kí hiệu $(O; R)$, là hình gồm tất cả các điểm cách $O$ một khoảng bằng $R$.
+- Điểm $M$ nằm trên đường tròn nếu $OM = R$; nằm trong nếu $OM < R$; nằm ngoài nếu $OM > R$.
+- Đường tròn có **tâm đối xứng** là tâm của nó, có vô số **trục đối xứng** là các đường thẳng đi qua tâm.
+[ vi_tri_diem | A nằm trên, B nằm ngoài, C nằm trong đường tròn (O)
+& Chứng minh các điểm cùng thuộc một đường tròn
+> Tìm một điểm $O$ rồi chứng minh các điểm đã cho cách đều $O$.
+> Hay dùng: tam giác vuông có ba đỉnh thuộc đường tròn **đường kính là cạnh huyền** (tâm là trung điểm cạnh huyền).
+: Tam giác $ABC$ có hai đường cao $BD$, $CE$. Chứng minh bốn điểm $B$, $C$, $D$, $E$ cùng thuộc một đường tròn.
+= Gọi $M$ là trung điểm của $BC$.
+$\Delta BDC$ vuông tại $D$ có $DM$ là trung tuyến ứng với cạnh huyền nên $MD = MB = MC$.
+$\Delta BEC$ vuông tại $E$ có $EM$ là trung tuyến ứng với cạnh huyền nên $ME = MB = MC$.
+Do đó $MB = MC = MD = ME$, bốn điểm $B$, $C$, $D$, $E$ cùng thuộc đường tròn tâm $M$ đường kính $BC$.
+& Tính bán kính
+: Hình chữ nhật $ABCD$ có $AB = 6$, $BC = 8$ (cm). Tính bán kính đường tròn đi qua bốn đỉnh.
+= Hai đường chéo bằng nhau và cắt nhau tại trung điểm $O$ nên $OA = OB = OC = OD = \dfrac{AC}{2}$.
+$AC = \sqrt{6^2 + 8^2} = 10$ (cm) nên $R = 5$ cm.
+=? sqrt(100)/2 == 5
+! Muốn nói "cùng thuộc đường tròn" phải chỉ rõ tâm và chứng minh các khoảng cách bằng nhau.
+@ 14 | Cung và dây của một đường tròn
+- **Dây** là đoạn thẳng nối hai điểm trên đường tròn; dây đi qua tâm là **đường kính**. Đường kính là **dây lớn nhất**.
+- **Góc ở tâm** là góc có đỉnh trùng với tâm. **Số đo cung nhỏ** bằng số đo góc ở tâm chắn cung đó; số đo cung lớn bằng $360^\circ$ trừ số đo cung nhỏ có chung hai mút; nửa đường tròn có số đo $180^\circ$.
+- Nếu $B$ là một điểm nằm trên cung $AC$ thì $\text{sđ}\overset{\frown}{AC} = \text{sđ}\overset{\frown}{AB} + \text{sđ}\overset{\frown}{BC}$.
+[ goc_o_tam | Góc ở tâm AOB chắn cung nhỏ AmB
+& Tính số đo cung, độ dài dây
+> Kẻ đường cao từ tâm $O$ xuống dây $AB$: tam giác $OAB$ cân tại $O$ nên chân đường cao là trung điểm của dây.
+: Đường tròn $(O; 6\text{ cm})$ có dây $AB = 6\sqrt{3}$ cm. Tính số đo cung nhỏ và cung lớn $AB$.
+= Kẻ $OH \perp AB$, $\Delta OAB$ cân tại $O$ nên $H$ là trung điểm của $AB$, $AH = 3\sqrt{3}$ cm và $OH$ là phân giác góc $AOB$.
+$\sin\widehat{AOH} = \dfrac{AH}{OA} = \dfrac{3\sqrt{3}}{6} = \dfrac{\sqrt{3}}{2}$ nên $\widehat{AOH} = 60^\circ$, $\widehat{AOB} = 120^\circ$.
+Số đo cung nhỏ $AB$ là $120^\circ$, cung lớn $AB$ là $360^\circ - 120^\circ = 240^\circ$.
+=? eq(sin(pi/3),sqrt(3)/2)
+& So sánh dây với đường kính
+: Trong đường tròn $(O; 5\text{ cm})$, dây $AB$ có thể dài 11 cm không?
+= Đường kính dài $2 \cdot 5 = 10$ (cm) là dây lớn nhất, nên không có dây nào dài 11 cm.
+! Phân biệt **số đo cung** (đơn vị độ) với **độ dài cung** (đơn vị cm, m).
+@ 15 | Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên
+- **Hình quạt tròn** giới hạn bởi một cung tròn và hai bán kính đi qua hai mút của cung đó.
+- **Hình vành khuyên** nằm giữa hai đường tròn cùng tâm (đồng tâm).
+* Chu vi, diện tích hình tròn :: $C = 2\pi R$; $\ S = \pi R^2$
+* Độ dài cung $n^\circ$ :: $l = \dfrac{n}{180}\pi R$
+* Diện tích hình quạt tròn $n^\circ$ :: $S_q = \dfrac{n}{360}\pi R^2 = \dfrac{l \cdot R}{2}$
+* Diện tích hình vành khuyên ($R > r$) :: $S_v = \pi(R^2 - r^2)$
+[ quat_vanh | Hình quạt tròn và hình vành khuyên
+& Tính độ dài cung, diện tích quạt
+: Một chiếc quạt giấy khi xoè ra là hình quạt tròn bán kính 30 cm, góc $150^\circ$, phần giấy bắt đầu cách tâm 10 cm. Tính diện tích phần giấy một mặt (làm tròn đến hàng đơn vị).
+= Diện tích quạt lớn trừ quạt nhỏ: $\dfrac{150}{360}\pi \cdot 30^2 - \dfrac{150}{360}\pi \cdot 10^2 = \dfrac{150}{360}\pi \cdot 800 = \dfrac{1\,000\pi}{3} \approx 1\,047$ (cm²).
+=? near(1000*pi/3,1047,0.5)
+& Tính diện tích hình viên phân, phần tô màu
+> Hình viên phân (giữa dây và cung) $=$ hình quạt trừ tam giác.
+: Tính diện tích hình viên phân ứng với dây $AB$, bán kính 6 cm, $\widehat{AOB} = 90^\circ$ (làm tròn đến hàng phần mười).
+= Quạt: $\dfrac{90}{360}\pi \cdot 6^2 = 9\pi$ (cm²). Tam giác vuông $OAB$: $\dfrac{1}{2} \cdot 6 \cdot 6 = 18$ (cm²).
+Viên phân: $9\pi - 18 \approx 10{,}3$ (cm²).
+=? near(9*pi-18,10.3,0.05)
+^ circle
+! Độ dài cung chia cho **180**, diện tích quạt chia cho **360**.
+! Đề cho đường kính thì phải chia đôi để có bán kính.
+@ 16 | Vị trí tương đối của đường thẳng và đường tròn
+- Gọi $d$ là khoảng cách từ tâm $O$ đến đường thẳng $a$. $d < R$: **cắt nhau** (2 điểm chung); $d = R$: **tiếp xúc** (1 điểm chung); $d > R$: **không giao nhau**.
+- **Tiếp tuyến** vuông góc với bán kính đi qua tiếp điểm.
+- **Dấu hiệu nhận biết tiếp tuyến**: đường thẳng đi qua một điểm nằm trên đường tròn và **vuông góc với bán kính** đi qua điểm đó.
+- **Hai tiếp tuyến cắt nhau** tại $P$: $PA = PB$; $PO$ là phân giác của góc tạo bởi hai tiếp tuyến; $OP$ là phân giác của góc tạo bởi hai bán kính $OA$, $OB$.
+[ hai_tiep_tuyen | PA, PB là hai tiếp tuyến: PA = PB, PO ⊥ AB
+& Chứng minh tiếp tuyến
+> Chỉ ra điểm $A$ thuộc đường tròn, chứng minh $\widehat{OAx} = 90^\circ$ (thường bằng hai tam giác bằng nhau).
+: Từ điểm $P$ nằm ngoài $(O)$ kẻ tiếp tuyến $PA$ ($A$ là tiếp điểm). Kẻ dây $AB$ vuông góc với $PO$ tại $H$. Chứng minh $PB$ là tiếp tuyến của $(O)$.
+= $\Delta OAB$ cân tại $O$ ($OA = OB$), $OH$ là đường cao nên cũng là phân giác, do đó $\widehat{AOP} = \widehat{BOP}$.
+Xét $\Delta OAP$ và $\Delta OBP$ có: $OA = OB$; $\widehat{AOP} = \widehat{BOP}$; $OP$ chung.
+Do đó $\Delta OAP = \Delta OBP$ (c.g.c), suy ra $\widehat{OBP} = \widehat{OAP} = 90^\circ$.
+$B$ thuộc $(O)$ và $PB \perp OB$ nên $PB$ là tiếp tuyến của $(O)$.
+& Tính độ dài với tiếp tuyến
+: Điểm $P$ cách tâm $O$ 10 cm, bán kính 6 cm, tiếp tuyến $PA$, $PB$. Tính $PA$ và $AB$.
+= $PA \perp OA$ nên $PA = \sqrt{10^2 - 6^2} = 8$ (cm).
+$PA = PB$, $OA = OB$ nên $PO$ là trung trực của $AB$. Gọi $H$ là giao điểm của $PO$ và $AB$. $\Delta OAP$ vuông tại $A$ có $\sin\widehat{APO} = \dfrac{6}{10} = 0{,}6$.
+$AH = PA \cdot \sin\widehat{APO} = 8 \cdot 0{,}6 = 4{,}8$ (cm), $AB = 9{,}6$ (cm).
+=? sqrt(100-36) == 8 and near(8*0.6*2,9.6,1e-9)
+^ tangent
+! Chứng minh tiếp tuyến phải có đủ **hai ý**: điểm thuộc đường tròn và vuông góc với bán kính tại điểm đó.
+% Thấy hai tiếp tuyến cắt nhau, ghi ngay ba điều: hai đoạn tiếp tuyến bằng nhau, hai góc vuông tại tiếp điểm, đường nối tâm là trung trực của dây nối hai tiếp điểm.
+@ 17 | Vị trí tương đối của hai đường tròn
+- Hai đường tròn phân biệt: **cắt nhau** (2 điểm chung), **tiếp xúc nhau** (1 điểm chung: tiếp xúc ngoài hoặc tiếp xúc trong), **không giao nhau** (ở ngoài nhau hoặc đựng nhau).
+- Khi hai đường tròn tiếp xúc, tiếp điểm nằm trên đường nối tâm.
+* Cắt nhau ($R \ge r$) :: $R - r < OO' < R + r$
+* Tiếp xúc ngoài, tiếp xúc trong :: $OO' = R + r$; $\ OO' = R - r > 0$
+* Ở ngoài nhau, đựng nhau :: $OO' > R + r$; $\ OO' < R - r$
+[ hai_duong_tron | Cắt nhau, tiếp xúc ngoài, tiếp xúc trong
+& Xác định vị trí tương đối
+> Tính $R + r$ và $R - r$ rồi so sánh với $OO'$.
+: Cho $(O; 5\text{ cm})$ và $(O'; 3\text{ cm})$. Xác định vị trí tương đối khi $OO'$ bằng: a) 8 cm; b) 6 cm; c) 1 cm.
+= $R + r = 8$ cm; $R - r = 2$ cm.
+a) $OO' = R + r$: tiếp xúc ngoài. b) $2 < 6 < 8$: cắt nhau. c) $1 < 2$: đựng nhau.
+! So sánh với cả **tổng** và **hiệu** hai bán kính; chỉ so với tổng thì không phân biệt được cắt nhau và đựng nhau.

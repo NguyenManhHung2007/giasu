@@ -1,0 +1,548 @@
+@ 1
+& Phân biệt vật sống, vật không sống
+> Hỏi lần lượt: vật có trao đổi chất, lớn lên, sinh sản, cảm ứng không? Có đủ thì là vật sống.
+: Trong các vật: cây rêu, đám mây, con gà con, ngọn lửa, vật nào là vật sống?
+= Cây rêu và con gà con là vật sống vì có trao đổi chất, lớn lên, sinh sản.
+Đám mây chỉ di chuyển theo gió, ngọn lửa chỉ lan ra khi có chất cháy, chúng không sinh sản, không cảm ứng nên là vật không sống.
+& Xếp hoạt động vào lĩnh vực khoa học tự nhiên
+> Xem đối tượng nghiên cứu là gì: năng lượng, lực, ánh sáng (Vật lí); chất và sự biến đổi chất (Hoá học); sinh vật (Sinh học); đất, nước, không khí của Trái Đất (Khoa học Trái Đất); bầu trời, thiên thể (Thiên văn học).
+: Xếp vào lĩnh vực: (1) tìm hiểu vì sao sắt gỉ, (2) đo tốc độ xe, (3) quan sát Mặt Trăng, (4) nuôi cấy nấm.
+= (1) Hoá học; (2) Vật lí học; (3) Thiên văn học; (4) Sinh học.
+% Đề hay gài vật "có chuyển động" hoặc "có dùng năng lượng" (xe máy, robot). Chỉ nhớ một câu: không lớn lên và không sinh sản thì không phải vật sống.
+@ 2
+& Đọc kí hiệu cảnh báo
+> Nhìn hình dạng và màu trước, rồi mới nhìn hình vẽ bên trong: tam giác hoặc hình thoi viền đỏ là cảnh báo nguy hiểm; tròn viền đỏ gạch chéo là cấm; tròn nền xanh là bắt buộc làm.
+: Biển tròn nền xanh vẽ hình găng tay và biển tròn viền đỏ gạch chéo vẽ ngọn lửa có nghĩa gì?
+= Biển nền xanh: bắt buộc đeo găng tay. Biển viền đỏ gạch chéo: cấm lửa.
+& Xử lí tình huống mất an toàn
+> Trả lời theo ba bước: dừng việc đang làm và tránh xa nguy hiểm; sơ cứu đúng cách; báo ngay cho giáo viên.
+: Một bạn làm vỡ ống nghiệm đựng hoá chất, hoá chất bắn vào tay. Bạn cần làm gì?
+= Rửa ngay tay dưới vòi nước sạch nhiều lần, báo cho giáo viên. Không dùng tay không nhặt mảnh vỡ, không tự ý lau hoá chất.
+% Câu nào có "nếm", "ngửi trực tiếp", "tự ý", "đùa nghịch" thì gần như chắc chắn là việc sai.
+@ 3
+& Chọn kính lúp hay kính hiển vi
+> Vật nhìn thấy bằng mắt nhưng nhỏ, khó rõ chi tiết: dùng kính lúp. Vật mắt không nhìn thấy (tế bào, vi khuẩn): dùng kính hiển vi.
+: Chọn dụng cụ để quan sát: gân lá, tế bào vảy hành, chữ in rất nhỏ, vi khuẩn trong sữa chua.
+= Kính lúp: gân lá, chữ in rất nhỏ. Kính hiển vi: tế bào vảy hành, vi khuẩn.
+& Nêu cách sử dụng kính lúp
+: Khi quan sát một con kiến bằng kính lúp, ảnh bị mờ. Cần làm gì?
+= Đặt kính sát con kiến, mắt nhìn vào mặt kính, từ từ đưa kính ra xa vật cho đến khi nhìn thấy ảnh rõ nét.
+% Số ghi 3x, 5x trên kính là số lần phóng to. Kính lúp thông thường phóng to khoảng 3 đến 20 lần.
+@ 4
+& Tính số lần phóng to
+> Nhân số ghi trên thị kính với số ghi trên vật kính đang dùng.
+: Thị kính ghi $\times 15$, các vật kính ghi $\times 4$, $\times 10$, $\times 40$. Tính số lần phóng to nhỏ nhất và lớn nhất.
+= Nhỏ nhất: $15 \times 4 = 60$ lần. Lớn nhất: $15 \times 40 = 600$ lần.
+=? 15*4 == 60 and 15*40 == 600
+& Sắp xếp các bước sử dụng kính hiển vi
+> Nhớ thứ tự: chọn vật kính, chỉnh ánh sáng, đặt tiêu bản, hạ vật kính (mắt nhìn từ ngoài), nhìn vào thị kính và vặn ốc to theo chiều ngược lại, vặn ốc nhỏ cho rõ.
+: Vì sao khi hạ vật kính phải nhìn từ bên ngoài chứ không nhìn vào thị kính?
+= Để vật kính không chạm vào tiêu bản, tránh làm vỡ tiêu bản và hỏng kính.
+% Ốc to để tìm ảnh, ốc nhỏ để làm rõ ảnh. Luôn bắt đầu với vật kính nhỏ nhất.
+@ 5
+& Xác định GHĐ và ĐCNN của thước
+> GHĐ là số lớn nhất ghi trên thước. ĐCNN $=$ (số lớn $-$ số nhỏ của hai số liền nhau) chia cho số khoảng chia giữa chúng.
+: Một thước dây có số lớn nhất là 150 cm, giữa số 1 và số 2 có 5 khoảng chia. Tìm GHĐ, ĐCNN.
+= GHĐ là 150 cm. ĐCNN là $(2 - 1) : 5 = 0{,}2$ (cm).
+=? near(1/5,0.2,1e-9)
+& Chọn thước, đọc kết quả đo
+> Ước lượng trước, chọn thước có GHĐ lớn hơn độ dài cần đo và ĐCNN phù hợp. Kết quả đo phải là bội của ĐCNN.
+: Dùng thước có ĐCNN 0,2 cm để đo. Trong các kết quả 12,4 cm; 12,5 cm; 13 cm, kết quả nào ghi sai?
+= $12{,}5 : 0{,}2 = 62{,}5$ không phải số nguyên nên 12,5 cm ghi sai. $12{,}4 : 0{,}2 = 62$ và $13 : 0{,}2 = 65$ thì hợp lí.
+=? near(12.4/0.2,62,1e-9) and near(13/0.2,65,1e-9)
+& Đổi đơn vị
+: Đổi: 2,5 km ra m; 45 mm ra cm; 3 dm ra m.
+= $2{,}5\ \text{km} = 2\,500\ \text{m}$; $45\ \text{mm} = 4{,}5\ \text{cm}$; $3\ \text{dm} = 0{,}3\ \text{m}$.
+% Vật không đặt đúng vạch 0: lấy số ở đầu này trừ số ở đầu kia. Đặt từ vạch 3 đến vạch 11 thì dài 8 cm.
+@ 6
+& Đọc số chỉ và cân Roberval
+> Cân thăng bằng: tổng các quả cân (cộng số chỉ con mã) bằng khối lượng của vật. Nếu quả cân nằm cả hai bên thì khối lượng hai bên bằng nhau.
+: Cân Roberval thăng bằng khi đĩa trái có vật và quả cân 20 g, đĩa phải có quả cân 100 g và 50 g. Tính khối lượng của vật.
+= $m + 20 = 100 + 50$ nên $m = 130$ (g).
+=? 100+50-20 == 130
+& Đo khối lượng bằng cách trừ bì
+> Khối lượng chất lỏng, chất bột $=$ khối lượng cả bình trừ khối lượng bình rỗng.
+: Cốc rỗng nặng 120 g, cốc đựng nước nặng 0,37 kg. Tính khối lượng nước.
+= $0{,}37\ \text{kg} = 370\ \text{g}$. Khối lượng nước: $370 - 120 = 250$ (g).
+=? 370-120 == 250
+% Đổi về cùng một đơn vị trước khi cộng, trừ. 1 lạng $= 100$ g, 1 yến $= 10$ kg, 1 tạ $= 100$ kg.
+@ 7
+& Đổi đơn vị thời gian
+> 1 giờ $= 60$ phút, 1 phút $= 60$ giây. Số thập phân của giờ phải nhân 60 mới ra phút.
+: Đổi 1,25 giờ ra phút; 210 giây ra phút.
+= $1{,}25 \times 60 = 75$ (phút). $210 : 60 = 3{,}5$ (phút), tức là 3 phút 30 giây.
+=? 1.25*60 == 75 and 210/60 == 3.5
+& Tính khoảng thời gian
+: Một bộ phim bắt đầu lúc 19 giờ 45 phút, kết thúc lúc 21 giờ 20 phút. Phim dài bao nhiêu phút?
+= 21 giờ 20 phút $=$ 20 giờ 80 phút. 20 giờ 80 phút $-$ 19 giờ 45 phút $=$ 1 giờ 35 phút $= 95$ phút.
+=? (21*60+20)-(19*60+45) == 95
+! 1,5 giờ là 1 giờ 30 phút, không phải 1 giờ 5 phút hay 1 giờ 50 phút.
+% Chọn đồng hồ: đo cỡ giây và phần giây dùng đồng hồ bấm giây; đo cỡ phút, giờ dùng đồng hồ đeo tay, treo tường.
+@ 8
+& Đổi giữa độ C, độ F và kelvin
+> Từ độ C sang độ F: nhân 1,8 rồi cộng 32. Từ độ F sang độ C: trừ 32 rồi chia 1,8.
+: Đổi $25\,^\circ\text{C}$ ra độ F và ra kelvin; đổi $104\,^\circ\text{F}$ ra độ C.
+= $25 \times 1{,}8 + 32 = 77\,^\circ\text{F}$; $25 + 273 = 298\ \text{K}$.
+$(104 - 32) : 1{,}8 = 40\,^\circ\text{C}$.
+=? near(25*1.8+32,77,1e-9) and near((104-32)/1.8,40,1e-9)
+& Chọn nhiệt kế
+> Nhiệt độ cần đo phải nằm trong giới hạn đo của nhiệt kế.
+: Nhiệt kế y tế có giới hạn đo từ $35\,^\circ\text{C}$ đến $42\,^\circ\text{C}$. Có dùng để đo nhiệt độ nước đang sôi được không?
+= Không, vì nước sôi ở $100\,^\circ\text{C}$, vượt quá giới hạn đo, nhiệt kế sẽ hỏng. Phải dùng nhiệt kế có giới hạn đo trên $100\,^\circ\text{C}$.
+% Hai mốc của thang Celsius: nước đá đang tan $0\,^\circ\text{C}$, hơi nước đang sôi $100\,^\circ\text{C}$ (ứng với $32\,^\circ\text{F}$ và $212\,^\circ\text{F}$).
+@ 9
+& Phân biệt vật thể và chất
+> Vật thể có hình dạng cụ thể, dùng hoặc nhìn thấy được; chất là thứ tạo nên vật thể. Thử hỏi "vật này làm bằng gì?", câu trả lời là chất.
+: Chỉ ra vật thể và chất: "Lốp xe làm bằng cao su", "Quả chanh có nước và citric acid".
+= Vật thể: lốp xe, quả chanh. Chất: cao su, nước, citric acid.
+& Phân biệt tính chất vật lí và tính chất hoá học
+> Có tạo thành chất mới (cháy, gỉ, phân huỷ, lên men) thì đó là tính chất hoá học. Còn lại (màu, mùi, thể, tan, dẫn điện, nhiệt độ sôi) là tính chất vật lí.
+: Đường màu trắng, tan trong nước, đun nóng mạnh thì hoá đen. Đâu là tính chất vật lí, hoá học?
+= Tính chất vật lí: màu trắng, tan trong nước. Tính chất hoá học: đun nóng mạnh bị phân huỷ thành than (màu đen) và nước.
+% Đường **tan** trong nước là tính chất vật lí vì cô cạn vẫn thu lại được đường.
+@ 10
+& Nhận biết sự chuyển thể
+> Rắn sang lỏng: nóng chảy; lỏng sang rắn: đông đặc; lỏng sang hơi: bay hơi (trên bề mặt) hoặc sôi (cả trong lòng); hơi sang lỏng: ngưng tụ.
+: Gọi tên sự chuyển thể: (1) băng tan; (2) quần áo ướt khô dần; (3) sương đọng trên lá; (4) đúc tượng đồng, đồng lỏng nguội đi.
+= (1) nóng chảy; (2) bay hơi; (3) ngưng tụ; (4) đông đặc.
+& Đọc đồ thị nhiệt độ theo thời gian
+> Đoạn **nằm ngang** của đồ thị là lúc đang nóng chảy (đông đặc) hoặc đang sôi: nhiệt độ không đổi.
+: Đun nước đá từ $-5\,^\circ\text{C}$: phút 0 đến 2 nhiệt độ tăng lên $0\,^\circ\text{C}$, phút 2 đến 6 vẫn là $0\,^\circ\text{C}$, sau đó tăng tiếp. Phút thứ 4 nước ở thể nào?
+= Phút 2 đến 6 nước đá đang nóng chảy nên ở phút thứ 4 có cả thể rắn và thể lỏng.
+& Giải thích yếu tố ảnh hưởng đến bay hơi
+: Vì sao phơi quần áo ở nơi có nắng, có gió và phải căng rộng ra?
+= Nhiệt độ cao, gió mạnh, diện tích mặt thoáng lớn đều làm nước bay hơi nhanh hơn nên quần áo mau khô.
+! Bay hơi xảy ra ở mọi nhiệt độ, còn sôi chỉ xảy ra ở nhiệt độ sôi.
+@ 11
+& Tính thể tích oxygen trong không khí
+> Oxygen chiếm khoảng $\dfrac{1}{5}$ (21 %) thể tích không khí.
+: Phòng học dài 8 m, rộng 6 m, cao 4 m. Tính thể tích oxygen trong phòng (coi oxygen chiếm $\dfrac{1}{5}$).
+= Thể tích phòng: $8 \cdot 6 \cdot 4 = 192$ (m³). Thể tích oxygen: $192 : 5 = 38{,}4$ (m³).
+=? 8*6*4 == 192 and near(192/5,38.4,1e-9)
+& Giải thích hiện tượng cháy, dập cháy
+> Sự cháy cần ba yếu tố: chất cháy, oxygen, nhiệt độ đủ cao. Muốn dập lửa thì bỏ đi một yếu tố.
+: Vì sao có thể dập lửa chảo dầu bằng cách đậy nắp kín mà không được đổ nước?
+= Đậy nắp ngăn dầu tiếp xúc với oxygen nên lửa tắt. Dầu nhẹ hơn nước, đổ nước vào thì dầu đang cháy nổi lên và bắn ra ngoài làm lửa lan rộng.
+& Nêu nguyên nhân, biện pháp giảm ô nhiễm không khí
+: Nêu hai nguyên nhân gây ô nhiễm không khí ở thành phố và biện pháp giảm.
+= Khí thải xe cộ: đi xe buýt, xe đạp, xe điện. Khói bụi từ nhà máy, công trường: lắp bộ lọc, che chắn, trồng thêm cây xanh.
+% Câu hỏi "chất khí nào duy trì sự cháy và sự sống" là oxygen; "chất khí nào chiếm nhiều nhất trong không khí" là nitrogen (78 %).
+@ 12
+& Chọn vật liệu theo công dụng
+> Nêu công dụng của đồ vật cần tính chất gì, rồi chọn vật liệu có tính chất đó.
+: Chọn vật liệu làm: (1) lõi dây điện; (2) vỏ dây điện; (3) lốp xe; (4) cửa kính.
+= (1) đồng, vì dẫn điện tốt; (2) nhựa, vì cách điện, dẻo; (3) cao su, vì đàn hồi, bền; (4) thuỷ tinh, vì trong suốt.
+& Nêu cách sử dụng vật liệu an toàn, tiết kiệm
+> Trả lời theo 3R: giảm thiểu, tái sử dụng, tái chế.
+: Đề xuất cách giảm rác thải nhựa trong gia đình.
+= Giảm thiểu: mang túi vải khi đi chợ, không dùng ống hút nhựa. Tái sử dụng: dùng lại chai lọ để đựng đồ, trồng cây. Tái chế: phân loại rác nhựa để đưa đi tái chế.
+% Kim loại dẫn điện, dẫn nhiệt tốt; nhựa, cao su, gỗ, sứ cách điện, cách nhiệt.
+@ 13
+& Nối nguyên liệu với sản phẩm
+> Phân biệt: nguyên liệu là chất **tự nhiên chưa qua xử lí**, phải chế biến mới thành sản phẩm; vật liệu là chất đã dùng để làm vật dụng.
+: Các nguyên liệu quặng bauxite, đá vôi, cát, quặng sắt dùng để sản xuất gì?
+= Quặng bauxite: nhôm. Đá vôi: vôi sống, xi măng. Cát: thuỷ tinh. Quặng sắt: gang, thép.
+& Nhận ra đá vôi
+: Có hai mẫu đá trông giống nhau. Làm thế nào để biết mẫu nào là đá vôi?
+= Nhỏ vài giọt giấm hoặc dung dịch hydrochloric acid lên từng mẫu. Mẫu sủi bọt khí là đá vôi (khí thoát ra là carbon dioxide).
+% Khai thác nguyên liệu khoáng sản phải có kế hoạch vì khoáng sản không tái tạo được, khai thác bừa bãi còn làm sạt lở, ô nhiễm.
+@ 14
+& Phân loại nhiên liệu
+> Theo thể: rắn (than, củi), lỏng (xăng, dầu, cồn), khí (gas, khí thiên nhiên). Theo nguồn gốc: hoá thạch (than, dầu, khí) hoặc sinh học (cồn, biogas).
+: Xếp than đá, cồn, biogas, dầu hoả vào nhóm nhiên liệu tái tạo và không tái tạo.
+= Không tái tạo: than đá, dầu hoả. Tái tạo: cồn, biogas.
+& Giải thích cách dùng nhiên liệu an toàn, hiệu quả
+> Nhiên liệu cháy tốt khi: đủ không khí (oxygen), diện tích tiếp xúc lớn, điều chỉnh lửa vừa phải.
+: Vì sao khi ngửi thấy mùi gas trong bếp phải mở cửa và không được bật công tắc điện?
+= Gas trộn với không khí tạo hỗn hợp dễ nổ. Mở cửa để gas thoát ra. Bật công tắc có thể sinh tia lửa điện làm nổ.
+% Than cháy trong phòng kín sinh khí carbon monoxide rất độc, không màu, không mùi: không đốt than sưởi trong phòng kín.
+@ 15
+& Xếp thực phẩm vào nhóm chất dinh dưỡng
+> Bốn nhóm: carbohydrate (cơm, bánh mì, khoai); protein (thịt, cá, trứng, đậu); lipid (dầu, mỡ, bơ); vitamin và chất khoáng (rau, quả, sữa).
+: Bữa ăn gồm cơm, cá kho, rau muống luộc, đậu rán. Bữa ăn này cung cấp những nhóm chất nào?
+= Cơm: carbohydrate. Cá, đậu: protein. Dầu rán đậu: lipid. Rau muống: vitamin, chất khoáng, chất xơ. Bữa ăn có đủ bốn nhóm.
+& Nêu cách bảo quản thực phẩm
+> Hạn chế vi khuẩn, nấm mốc phát triển: để lạnh, làm khô, ướp muối, ướp đường, hút chân không.
+: Vì sao thức ăn để ngoài trời nóng nhanh bị hỏng hơn để trong tủ lạnh?
+= Nhiệt độ ấm giúp vi khuẩn, nấm mốc phát triển nhanh làm thức ăn ôi thiu. Trong tủ lạnh nhiệt độ thấp nên chúng phát triển rất chậm.
+% Nhu cầu tính theo người: lứa tuổi, giới tính, mức vận động. Thiếu hay thừa một nhóm chất đều có hại.
+@ 16
+& Phân biệt chất tinh khiết và hỗn hợp, dung dịch, huyền phù, nhũ tương
+> Một chất duy nhất là chất tinh khiết. Hỗn hợp trong suốt, đồng nhất là dung dịch; có hạt rắn lơ lửng là huyền phù; có giọt chất lỏng phân tán là nhũ tương.
+: Xếp loại: nước muối, nước phù sa, dầu ăn lắc với nước, nước cất.
+= Nước muối: dung dịch. Nước phù sa: huyền phù. Dầu ăn lắc với nước: nhũ tương. Nước cất: chất tinh khiết.
+& Làm cho chất rắn tan nhanh hơn
+> Ba cách: khuấy, đun nóng, nghiền nhỏ.
+: Muốn hoà tan nhanh một viên đường phèn vào nước, em làm thế nào?
+= Đập nhỏ viên đường, cho vào nước ấm và khuấy đều.
+% Để yên một lúc: huyền phù có cặn lắng xuống, nhũ tương tách thành hai lớp, dung dịch không thay đổi.
+@ 17
+& Chọn cách tách chất
+> Hạt rắn không tan trong chất lỏng: **lọc** (hoặc lắng, gạn). Chất rắn tan trong nước: **cô cạn**. Hai chất lỏng không tan vào nhau: **chiết** bằng phễu chiết. Lẫn sắt: dùng nam châm.
+: Nêu cách tách: (1) cát lẫn trong nước; (2) muối tan trong nước; (3) dầu ăn và nước.
+= (1) Lọc bằng giấy lọc. (2) Cô cạn cho nước bay hơi hết, còn lại muối. (3) Dùng phễu chiết, mở khoá cho nước (ở lớp dưới) chảy ra trước.
+& Tách hỗn hợp nhiều chất
+> Tìm chất có tính chất khác biệt nhất để tách trước, lần lượt từng chất.
+: Hỗn hợp gồm muối ăn, cát và mạt sắt. Nêu cách tách riêng từng chất.
+= Bước 1: đưa nam châm (bọc giấy) lại gần để hút mạt sắt. Bước 2: hoà tan phần còn lại vào nước, khuấy đều rồi lọc, cát ở trên giấy lọc. Bước 3: cô cạn nước lọc thu được muối.
+% Trả lời câu tách chất phải nêu đủ hai ý: **cách làm** và **tính chất khác nhau** mà cách đó dựa vào (tan hay không tan, nhiệt độ sôi, bị nam châm hút).
+@ 18
+& Tính, so sánh kích thước tế bào
+> $1\ \text{mm} = 1\,000\ \mu\text{m}$. Số tế bào xếp thành hàng $=$ độ dài chia cho kích thước một tế bào.
+: Tế bào vi khuẩn dài khoảng $2\ \mu\text{m}$. Xếp bao nhiêu vi khuẩn nối tiếp nhau thì được 1 mm?
+= $1\ \text{mm} = 1\,000\ \mu\text{m}$. Cần $1\,000 : 2 = 500$ (vi khuẩn).
+=? 1000/2 == 500
+& Giải thích hình dạng tế bào phù hợp chức năng
+: Vì sao nói tế bào hồng cầu hình đĩa lõm hai mặt phù hợp với việc vận chuyển oxygen?
+= Hình đĩa lõm hai mặt làm tăng diện tích bề mặt nên trao đổi được nhiều oxygen hơn, lại mềm nên dễ đi qua các mạch máu nhỏ.
+% "Tế bào là đơn vị cơ bản của sự sống" vì mọi cơ thể đều cấu tạo từ tế bào và mọi hoạt động sống đều diễn ra trong tế bào.
+@ 19
+& So sánh tế bào nhân sơ và nhân thực, tế bào thực vật và động vật
+> Kẻ bảng hai cột, so lần lượt: màng, tế bào chất, nhân (vùng nhân), thành tế bào, lục lạp, không bào.
+: Nêu ba điểm khác nhau giữa tế bào thực vật và tế bào động vật.
+= Tế bào thực vật có thành tế bào (cellulose), có lục lạp, có không bào trung tâm lớn. Tế bào động vật không có thành tế bào, không có lục lạp, không bào nhỏ hoặc không có.
+& Xác định loại tế bào từ mô tả
+: Một tế bào có thành tế bào, chưa có nhân hoàn chỉnh, vật chất di truyền nằm ở vùng nhân. Đó là tế bào nhân sơ hay nhân thực?
+= Tế bào nhân sơ (ví dụ vi khuẩn), vì vật chất di truyền chưa có màng nhân bao bọc.
+% Nhớ theo chức năng: màng bảo vệ và kiểm soát chất ra vào; tế bào chất là nơi diễn ra hoạt động sống; nhân điều khiển mọi hoạt động.
+@ 20
+& Tính số tế bào sau nhiều lần phân chia
+> Từ 1 tế bào sau $n$ lần: $2^n$ tế bào. Từ $a$ tế bào: $a \cdot 2^n$.
+: Có 5 tế bào mô phân sinh, mỗi tế bào phân chia 4 lần liên tiếp. Tạo ra tất cả bao nhiêu tế bào con?
+= $5 \cdot 2^4 = 80$ (tế bào).
+=? 5*2**4 == 80
+& Tìm số lần phân chia
+: Một tế bào sau một số lần phân chia liên tiếp tạo ra 64 tế bào con. Tế bào đó phân chia mấy lần?
+= $64 = 2^6$ nên tế bào phân chia 6 lần.
+=? 2**6 == 64
+& Giải thích ý nghĩa
+: Vì sao đuôi thằn lằn bị đứt có thể mọc lại?
+= Các tế bào ở chỗ đứt lớn lên và sinh sản tạo ra tế bào mới thay thế phần đã mất.
+! Cơ thể lớn lên nhờ **cả hai**: tăng số lượng tế bào (sinh sản) và tăng kích thước tế bào.
+@ 21
+& Trình bày các bước làm tiêu bản
+> Viết theo thứ tự: chuẩn bị mẫu mỏng, đặt lên lam kính có giọt nước, nhuộm (nếu cần), đậy lamen tránh bọt khí, quan sát từ vật kính nhỏ đến lớn.
+: Vì sao khi làm tiêu bản tế bào biểu bì vảy hành phải bóc lớp rất mỏng?
+= Lớp mỏng cho ánh sáng truyền qua và chỉ có một lớp tế bào, nhờ đó nhìn rõ hình dạng từng tế bào, không bị chồng lên nhau.
+& Vẽ và chú thích hình quan sát được
+> Vẽ bằng bút chì, đường nét liền, chú thích bằng đường kẻ thẳng, ghi số lần phóng to.
+: Khi vẽ tế bào vảy hành nhìn thấy dưới kính, cần chú thích những thành phần nào?
+= Thành tế bào, tế bào chất, nhân tế bào (màng tế bào nằm sát thành nên khó thấy).
+% Tế bào trứng cá nhìn được bằng mắt thường hoặc kính lúp; tế bào vảy hành, cà chua phải dùng kính hiển vi.
+@ 22
+& Phân biệt cơ thể đơn bào và đa bào
+> Đếm số loại tế bào: một tế bào làm mọi việc là đơn bào; nhiều tế bào, có phân công là đa bào.
+: Xếp vào nhóm: trùng roi, cây bưởi, vi khuẩn lam, con ếch, nấm men.
+= Đơn bào: trùng roi, vi khuẩn lam, nấm men. Đa bào: cây bưởi, con ếch.
+& Nêu các quá trình sống
+> Bảy quá trình: dinh dưỡng, hô hấp, bài tiết, vận động, cảm ứng, sinh trưởng, sinh sản.
+: Cây hoa hướng dương quay về phía Mặt Trời thể hiện quá trình sống nào?
+= Cảm ứng (và vận động) của cơ thể thực vật.
+! Nhìn thấy bằng mắt thường không có nghĩa là đa bào: tế bào trứng, một số loài tảo đơn bào nhìn thấy được.
+@ 23
+& Sắp xếp cấp độ tổ chức cơ thể
+> Từ nhỏ đến lớn: tế bào, mô, cơ quan, hệ cơ quan, cơ thể.
+: Sắp xếp theo thứ tự từ nhỏ đến lớn: dạ dày, tế bào cơ, hệ tiêu hoá, mô cơ, cơ thể người.
+= Tế bào cơ, mô cơ, dạ dày (cơ quan), hệ tiêu hoá (hệ cơ quan), cơ thể người.
+& Xác định hệ cơ quan
+: Ở thực vật, rễ, thân, lá, hoa, quả, hạt thuộc hệ cơ quan nào?
+= Rễ thuộc hệ rễ. Thân, lá, hoa, quả, hạt thuộc hệ chồi.
+% Mô là nhóm tế bào **cùng loại**, cùng làm một việc. Cơ quan gồm **nhiều loại mô**.
+@ 24
+& Trình bày kết quả quan sát
+> Ghi đủ: tên mẫu vật, dụng cụ dùng, hình vẽ có chú thích, nhận xét số lượng tế bào.
+: Quan sát giọt nước ao hồ dưới kính hiển vi thấy sinh vật có roi, màu xanh, tự bơi. Sinh vật đó có thể là gì, thuộc loại cơ thể nào?
+= Có thể là trùng roi xanh, là cơ thể đơn bào.
+& Mô tả cơ quan của cây
+: Kể các cơ quan của một cây hành và cho biết cây hành là cơ thể đơn bào hay đa bào.
+= Cây hành có rễ, thân (rất ngắn), lá (phần bẹ lá phình ra thành củ hành). Cây hành là cơ thể đa bào.
+% Mẫu nước ao hồ nên lấy ở chỗ có váng xanh, đợi lắng rồi lấy một giọt ở lớp bề mặt.
+@ 25
+& Sắp xếp bậc phân loại
+> Từ nhỏ đến lớn: loài, chi (giống), họ, bộ, lớp, ngành, giới.
+: Hai loài cùng họ và hai loài cùng bộ, cặp nào giống nhau nhiều hơn?
+= Cặp cùng họ giống nhau nhiều hơn, vì họ là bậc nhỏ hơn bộ, bậc càng nhỏ thì đặc điểm chung càng nhiều.
+& Đọc tên khoa học
+> Tên khoa học gồm tên chi (viết hoa chữ đầu) đứng trước, tên loài (viết thường) đứng sau.
+: Tên khoa học của người là *Homo sapiens*. Chỉ ra tên chi, tên loài.
+= Tên chi: *Homo*. Tên loài: *sapiens*.
+& Xếp sinh vật vào năm giới
+> Khởi sinh (vi khuẩn), Nguyên sinh (trùng roi, tảo), Nấm, Thực vật, Động vật.
+: Xếp nấm rơm, trùng biến hình, rêu, vi khuẩn lao vào các giới.
+= Nấm rơm: giới Nấm. Trùng biến hình: giới Nguyên sinh. Rêu: giới Thực vật. Vi khuẩn lao: giới Khởi sinh.
+% Mẹo nhớ bảy bậc từ nhỏ đến lớn: "loài, chi, họ, bộ, lớp, ngành, giới".
+@ 26
+& Xây dựng khoá lưỡng phân
+> Mỗi bước chọn **một** đặc điểm đối lập để chia thành đúng hai nhóm. Làm tiếp cho đến khi mỗi nhóm chỉ còn một sinh vật.
+: Lập khoá lưỡng phân cho: con chó, con cá vàng, con chim sẻ, con rắn.
+= Bước 1: sống hoàn toàn dưới nước (cá vàng); sống trên cạn (sang bước 2).
+Bước 2: không có chân (rắn); có chân (sang bước 3).
+Bước 3: có cánh, có lông vũ (chim sẻ); không có cánh (chó).
+& Sử dụng khoá để gọi tên
+> Đọc từng cặp đặc điểm, chọn một vế đúng, đi theo số chỉ dẫn đến khi gặp tên.
+: Theo khoá trên, sinh vật sống trên cạn, có chân, không có cánh là con gì?
+= Con chó.
+! Đặc điểm "to, nhỏ", "đẹp, xấu" không rõ ràng, không dùng để phân chia.
+% Với $n$ sinh vật cần $n - 1$ bước phân chia.
+@ 27
+& Nêu vai trò, tác hại của vi khuẩn
+> Có lợi: phân huỷ xác sinh vật, cố định đạm, lên men thực phẩm, trong ruột người. Có hại: gây bệnh, làm hỏng thức ăn.
+: Kể hai ứng dụng có lợi và hai bệnh do vi khuẩn gây ra ở người.
+= Ứng dụng: làm sữa chua, muối dưa. Bệnh: lao phổi, tả.
+& Giải thích cách phòng bệnh do vi khuẩn
+: Vì sao phải uống đủ liều kháng sinh theo chỉ dẫn của bác sĩ, không tự ý dừng thuốc?
+= Dừng thuốc sớm thì vi khuẩn chưa bị diệt hết, những vi khuẩn còn sống có thể trở nên kháng thuốc, lần sau dùng thuốc đó sẽ không khỏi.
+% Vi khuẩn có cấu tạo tế bào **nhân sơ**; dùng kháng sinh để chữa bệnh do vi khuẩn, không dùng để chữa bệnh do virus.
+@ 28
+& Giải thích các bước làm sữa chua
+> Gắn mỗi bước với điều kiện sống của vi khuẩn lactic.
+: Vì sao khi làm sữa chua phải để sữa nguội còn ấm (khoảng $40\,^\circ\text{C}$ đến $50\,^\circ\text{C}$) rồi mới cho sữa chua cái vào, và phải ủ ấm?
+= Sữa quá nóng sẽ làm chết vi khuẩn lactic có trong sữa chua cái. Ủ ấm tạo nhiệt độ thích hợp cho vi khuẩn phát triển, lên men sữa.
+: Vì sao sữa chua phải bảo quản trong tủ lạnh?
+= Nhiệt độ thấp làm vi khuẩn lactic hoạt động chậm lại nên sữa không bị chua thêm và các vi khuẩn gây hỏng cũng khó phát triển.
+% Vị chua và trạng thái đặc của sữa chua là do vi khuẩn lactic biến đường trong sữa thành lactic acid làm đông tụ protein.
+@ 29
+& So sánh virus và vi khuẩn
+> So theo: cấu tạo tế bào, kích thước, cách sống, cách chữa bệnh.
+: Nêu ba điểm khác nhau giữa virus và vi khuẩn.
+= Virus chưa có cấu tạo tế bào (chỉ có vỏ protein và lõi vật chất di truyền), vi khuẩn có cấu tạo tế bào nhân sơ. Virus nhỏ hơn vi khuẩn nhiều lần. Virus chỉ sống kí sinh trong tế bào sinh vật khác, nhiều vi khuẩn sống tự do.
+& Nêu cách phòng bệnh do virus
+: Kể ba biện pháp phòng bệnh cúm.
+= Tiêm vaccine, đeo khẩu trang nơi đông người, rửa tay thường xuyên bằng xà phòng.
+% Bệnh do virus: cúm, sởi, thuỷ đậu, quai bị, dại, sốt xuất huyết, viêm gan B, COVID-19. Kháng sinh **không** chữa được các bệnh này.
+@ 30
+& Nhận biết nguyên sinh vật
+> Phần lớn là cơ thể đơn bào, tế bào **nhân thực**, sống ở nơi có nước hoặc kí sinh.
+: Trùng sốt rét và vi khuẩn lao đều là cơ thể đơn bào. Điểm khác nhau cơ bản về cấu tạo tế bào là gì?
+= Trùng sốt rét là nguyên sinh vật có tế bào nhân thực, vi khuẩn lao có tế bào nhân sơ.
+& Nêu con đường lây bệnh, cách phòng
+: Bệnh sốt rét và bệnh kiết lị lây qua đường nào? Phòng bệnh ra sao?
+= Sốt rét do trùng sốt rét, lây qua muỗi Anopheles đốt: ngủ màn, diệt muỗi, diệt bọ gậy. Kiết lị do trùng kiết lị, lây qua đường ăn uống: ăn chín, uống sôi, rửa tay sạch.
+% Tảo là nguyên sinh vật có lợi: tạo oxygen, làm thức ăn cho động vật dưới nước, chế biến thực phẩm (tảo xoắn).
+@ 31
+& Ghi kết quả quan sát nguyên sinh vật
+> Ghi hình dạng, màu sắc, cách di chuyển của từng loài thấy được.
+: Dưới kính hiển vi thấy một sinh vật hình giống đế giày, bơi nhanh nhờ nhiều lông mỏng. Đó là loài nào? Loài có hình dạng luôn thay đổi là loài nào?
+= Hình đế giày, bơi bằng lông bơi là trùng giày. Hình dạng luôn thay đổi, di chuyển bằng chân giả là trùng biến hình.
+% Nhỏ thêm ít sợi bông vào giọt nước để trùng giày bơi chậm lại, dễ quan sát hơn.
+@ 32
+& Phân loại nấm
+> Nấm đảm (nấm rơm, nấm hương, linh chi), nấm túi (nấm men, nấm mốc), nấm tiếp hợp (mốc bánh mì).
+: Vì sao nấm không được xếp vào giới Thực vật?
+= Nấm không có diệp lục nên không tự tổng hợp được chất hữu cơ, sống dị dưỡng (hoại sinh, kí sinh), thành tế bào bằng chitin chứ không phải cellulose.
+& Giải thích hiện tượng đời sống liên quan đến nấm
+: Vì sao để bánh mì lâu ở nơi ẩm thì bị mốc? Nêu cách bảo quản.
+= Bào tử nấm mốc có sẵn trong không khí, rơi vào bánh, gặp ẩm và ấm thì phát triển. Bảo quản nơi khô ráo, bọc kín hoặc để tủ lạnh.
+! Nấm **màu sặc sỡ**, có vòng cuống, bao gốc thường là nấm độc, nhưng nấm không sặc sỡ vẫn có thể độc: chỉ ăn nấm biết rõ nguồn gốc.
+% Nấm men dùng làm bánh mì, rượu, bia; nấm mốc Penicillium dùng sản xuất thuốc kháng sinh penicillin.
+@ 33
+& Mô tả cấu tạo nấm từ mẫu vật
+> Nấm quả (nấm rơm): mũ nấm, phiến nấm, cuống nấm, vòng cuống, bao gốc, sợi nấm.
+: Quan sát nấm rơm, phần nào có nhiệm vụ sinh sản? Phần nào hút chất dinh dưỡng?
+= Mũ nấm có phiến nấm chứa bào tử, làm nhiệm vụ sinh sản. Sợi nấm (cơ quan sinh dưỡng) hút chất dinh dưỡng.
+& Bảo đảm an toàn khi quan sát nấm mốc
+: Vì sao phải đeo khẩu trang, găng tay khi quan sát nấm mốc?
+= Bào tử nấm mốc rất nhẹ, dễ bay theo không khí vào đường hô hấp, có thể gây dị ứng, viêm phổi.
+@ 34
+& Xếp cây vào nhóm thực vật
+> Hỏi lần lượt: có mạch dẫn không (không: **rêu**); có hạt không (không: **dương xỉ**); hạt có nằm trong quả không (không: **hạt trần**; có: **hạt kín**).
+: Xếp cây thông, cây rêu tường, cây ổi, cây dương xỉ vào nhóm thích hợp.
+= Rêu tường: Rêu. Dương xỉ: Dương xỉ. Thông: Hạt trần (hạt nằm trên lá noãn hở của nón). Ổi: Hạt kín (hạt nằm trong quả).
+& Nêu vai trò của thực vật
+: Vì sao trồng rừng đầu nguồn giúp hạn chế lũ lụt?
+= Tán lá cản bớt sức nước mưa, rễ cây giữ đất, lớp lá mục giữ nước nên nước chảy chậm, ngấm dần vào đất, hạn chế lũ quét, xói mòn.
+! Rêu có rễ **giả**, chưa có mạch dẫn, nên chỉ sống nơi ẩm và rất nhỏ bé.
+% Dương xỉ và rêu sinh sản bằng **bào tử**, hạt trần và hạt kín sinh sản bằng **hạt**.
+@ 35
+& Quan sát và phân nhóm mẫu vật
+> Lập bảng: tên cây, có rễ thật không, có mạch dẫn không, cơ quan sinh sản (bào tử, nón, hoa quả), nhóm.
+: Quan sát mặt dưới lá dương xỉ già thấy nhiều đốm nâu. Các đốm đó là gì?
+= Là các ổ túi bào tử, chứa bào tử dùng để sinh sản.
+: Một cây có lá hình kim, có nón, không có hoa. Cây thuộc nhóm nào?
+= Hạt trần (ví dụ cây thông).
+@ 36
+& Phân biệt động vật không xương sống và có xương sống
+> Có xương sống: Cá, Lưỡng cư, Bò sát, Chim, Thú. Còn lại (giun, thân mềm, chân khớp, ruột khoang…) là không xương sống.
+: Xếp vào nhóm: tôm, ếch, cá chép, giun đất, dơi, mực.
+= Không xương sống: tôm (Chân khớp), giun đất (Giun đốt), mực (Thân mềm). Có xương sống: ếch (Lưỡng cư), cá chép (Cá), dơi (Thú).
+& Nhận biết các lớp động vật có xương sống
+> Cá: thở bằng mang, có vây. Lưỡng cư: da trần, ẩm, sống cả ở nước và cạn. Bò sát: da khô, vảy sừng. Chim: lông vũ, có cánh, đẻ trứng. Thú: lông mao, nuôi con bằng sữa.
+: Vì sao cá voi sống dưới nước nhưng được xếp vào lớp Thú?
+= Cá voi thở bằng phổi, đẻ con và nuôi con bằng sữa, là các đặc điểm của lớp Thú.
+! Dơi biết bay nhưng là Thú, chim cánh cụt không biết bay nhưng là Chim, cá sấu là Bò sát.
+@ 37
+& Lập phiếu quan sát động vật
+> Mỗi loài ghi: tên, nơi gặp, hình dạng, cách di chuyển, nhóm phân loại, vai trò. Chỉ quan sát, chụp ảnh, không bắt giữ.
+: Trong vườn trường, em gặp bướm, ốc sên, chim sâu, giun đất. Xếp chúng vào nhóm và nêu vai trò của một loài.
+= Bướm: Chân khớp. Ốc sên: Thân mềm. Chim sâu: Chim. Giun đất: Giun đốt. Vai trò: chim sâu ăn sâu hại cây; giun đất làm đất tơi xốp.
+@ 38
+& Nêu vai trò của đa dạng sinh học
+> Chia ý: với tự nhiên (điều hoà khí hậu, giữ đất, giữ nước, cân bằng) và với con người (lương thực, thuốc, nguyên liệu, du lịch).
+: Vì sao rừng nhiệt đới có đa dạng sinh học cao còn hoang mạc có đa dạng sinh học thấp?
+= Rừng nhiệt đới có nhiệt độ, độ ẩm thích hợp, thức ăn dồi dào nên nhiều loài sống được. Hoang mạc quá khô, nóng nên chỉ ít loài thích nghi được.
+& Đề xuất biện pháp bảo vệ
+> Nêu nguyên nhân suy giảm trước, sau đó nêu biện pháp tương ứng.
+: Nêu hai nguyên nhân làm suy giảm đa dạng sinh học và biện pháp khắc phục.
+= Phá rừng: trồng cây gây rừng, lập khu bảo tồn. Săn bắt động vật hoang dã: cấm săn bắt, buôn bán, tuyên truyền cho mọi người.
+@ 39
+& Làm báo cáo tìm hiểu sinh vật
+> Đủ các mục: mục tiêu, địa điểm, dụng cụ, cách làm, bảng kết quả, nhận xét, đề xuất bảo vệ.
+: Khi đi tìm hiểu thiên nhiên cần mang theo dụng cụ gì và chú ý điều gì?
+= Mang: kính lúp, máy ảnh, sổ bút, găng tay, bản đồ, nước uống, túi cứu thương. Chú ý: đi theo nhóm, mặc áo dài tay, không bứt cây, không bắt động vật, không vứt rác.
+% Ảnh chụp nên có vật để so kích thước (thước, đồng xu) và chụp cả cây, cả từng bộ phận lá, hoa, quả.
+@ 40
+& Tìm kết quả tác dụng của lực
+> Xem vật bị đổi **tốc độ** hoặc **hướng chuyển động** (biến đổi chuyển động), hay bị đổi **hình dạng** (biến dạng), hay cả hai.
+: Chỉ ra kết quả tác dụng của lực: (1) bóp quả bóng bay; (2) phanh xe đạp; (3) dùng vợt đánh trả quả bóng tennis.
+= (1) Bóng biến dạng. (2) Xe thay đổi chuyển động (chậm lại, dừng). (3) Bóng vừa đổi hướng chuyển động vừa bị biến dạng.
+& Phân biệt lực tiếp xúc và lực không tiếp xúc
+> Vật gây lực có chạm vào vật chịu lực không?
+: Nam châm hút đinh sắt từ xa, tay đẩy cửa, Trái Đất hút quả táo. Đâu là lực không tiếp xúc?
+= Lực nam châm hút đinh từ xa và lực Trái Đất hút quả táo là lực không tiếp xúc. Tay đẩy cửa là lực tiếp xúc.
+@ 41
+& Biểu diễn lực bằng mũi tên
+> Gốc mũi tên: điểm đặt. Phương và chiều mũi tên: phương và chiều của lực. Độ dài: độ lớn theo tỉ xích.
+: Biểu diễn lực kéo theo phương ngang, chiều từ trái sang phải, độ lớn 200 N, tỉ xích 1 cm ứng với 50 N.
+= Từ điểm đặt trên vật, vẽ mũi tên nằm ngang, hướng sang phải, dài $200 : 50 = 4$ (cm).
+=? 200/50 == 4
+& Đọc lực từ hình vẽ
+: Một mũi tên thẳng đứng hướng xuống dài 3 cm, tỉ xích 1 cm ứng với 5 N. Mô tả lực đó.
+= Lực có phương thẳng đứng, chiều từ trên xuống dưới, độ lớn $3 \cdot 5 = 15$ (N).
+=? 3*5 == 15
+% Nói "phương" thì chỉ nói đường (thẳng đứng, nằm ngang); nói "chiều" thì mới có từ trái sang phải, từ trên xuống dưới.
+@ 42
+& Tính độ dãn, chiều dài lò xo
+> Độ dãn **tỉ lệ thuận** với khối lượng vật treo: khối lượng gấp bao nhiêu lần thì độ dãn gấp bấy nhiêu lần (trong giới hạn đàn hồi).
+> Chiều dài lúc sau $=$ chiều dài tự nhiên $+$ độ dãn.
+: Lò xo dài tự nhiên 12 cm, treo vật 100 g thì dài 14 cm. Treo vật 250 g thì lò xo dài bao nhiêu?
+= Treo 100 g dãn $14 - 12 = 2$ (cm). Treo 250 g dãn $2 \cdot \dfrac{250}{100} = 5$ (cm). Chiều dài: $12 + 5 = 17$ (cm).
+=? 12+2*250/100 == 17
+& Tìm khối lượng vật từ độ dãn
+: Với lò xo trên, treo vật $X$ thì lò xo dài 15 cm. Tính khối lượng của $X$.
+= Độ dãn $15 - 12 = 3$ (cm). Khối lượng: $100 \cdot \dfrac{3}{2} = 150$ (g).
+=? 100*3/2 == 150
+! Tỉ lệ là với **độ dãn**, không phải với chiều dài của lò xo.
+@ 43
+& Tính trọng lượng, khối lượng
+> Đổi khối lượng ra kg rồi nhân 10 được trọng lượng (N). Từ trọng lượng chia 10 được khối lượng (kg).
+: Tính trọng lượng của quả tạ 5 kg và gói mì 80 g; tính khối lượng của vật có trọng lượng 25 N.
+= Quả tạ: $10 \cdot 5 = 50$ (N). Gói mì: $0{,}08$ kg, $10 \cdot 0{,}08 = 0{,}8$ (N). Vật: $25 : 10 = 2{,}5$ (kg).
+=? near(10*0.08,0.8,1e-9) and 25/10 == 2.5
+& Phân biệt khối lượng và trọng lượng
+: Một phi hành gia khối lượng 60 kg lên Mặt Trăng (lực hút bằng khoảng $\dfrac{1}{6}$ của Trái Đất). Khối lượng và trọng lượng của người đó thay đổi thế nào?
+= Khối lượng không đổi, vẫn 60 kg. Trọng lượng giảm khoảng 6 lần: từ 600 N còn khoảng 100 N.
+=? 600/6 == 100
+! Khối lượng đo bằng kg (dùng cân), trọng lượng đo bằng N (dùng lực kế).
+@ 44
+& Nhận biết loại lực ma sát
+> Vật **trượt** trên bề mặt: ma sát trượt. Vật bị kéo, đẩy mà **vẫn đứng yên**: ma sát nghỉ. Vật **lăn**: ma sát lăn (nhỏ hơn).
+: Xác định lực ma sát: (1) đẩy tủ mà tủ chưa nhúc nhích; (2) kéo lê thùng hàng trên sàn; (3) viết phấn lên bảng.
+= (1) Ma sát nghỉ. (2) Ma sát trượt. (3) Ma sát trượt.
+& Lực ma sát có lợi hay có hại, cách tăng giảm
+> Tăng: làm bề mặt nhám, tăng lực ép. Giảm: bôi trơn, làm nhẵn, thay trượt bằng lăn (ổ bi, bánh xe).
+: Vì sao lốp xe có rãnh? Vì sao phải tra dầu vào xích xe?
+= Rãnh làm tăng ma sát với mặt đường, xe không bị trượt (ma sát có lợi). Tra dầu làm giảm ma sát giữa các mắt xích, xe đi nhẹ, đỡ mòn (ma sát có hại).
+@ 45
+& Nhận biết yếu tố ảnh hưởng đến lực cản
+> Diện tích mặt cản và tốc độ càng lớn thì lực cản càng lớn.
+: Vì sao tàu ngầm, cá, tàu thuyền có mũi nhọn, thân thuôn dài?
+= Hình dạng đó làm giảm diện tích mặt cản nên giảm lực cản của nước, di chuyển nhanh và đỡ tốn sức.
+: Vì sao khi chạy bộ dưới bể bơi khó hơn chạy trên cạn?
+= Nước cản trở chuyển động mạnh hơn không khí rất nhiều nên phải dùng lực lớn hơn.
+% Thí nghiệm so sánh lực cản: chỉ thay đổi **một** yếu tố (diện tích), giữ nguyên tốc độ kéo và vật kéo.
+@ 46
+& Nhận biết sự truyền năng lượng
+> Năng lượng truyền từ vật này sang vật khác qua **tác dụng lực** hoặc qua **truyền nhiệt**.
+: Bạn đẩy xe đồ chơi chạy và hơ tay trên bếp lửa. Năng lượng được truyền theo cách nào?
+= Đẩy xe: năng lượng truyền từ tay sang xe qua tác dụng lực. Hơ tay: năng lượng truyền từ bếp lửa sang tay qua truyền nhiệt.
+& Đổi đơn vị năng lượng
+: Một gói bánh cung cấp 120 kcal. Đổi ra kJ (lấy 1 cal $= 4{,}2$ J).
+= $120\ \text{kcal} = 120\,000\ \text{cal} = 504\,000\ \text{J} = 504\ \text{kJ}$.
+=? near(120*4.2,504,1e-9)
+% Năng lượng của vật càng lớn thì lực tác dụng càng mạnh hoặc thời gian tác dụng càng dài.
+@ 47
+& Gọi tên dạng năng lượng
+> Vật chuyển động: động năng. Vật ở trên cao: thế năng hấp dẫn. Vật bị nén, dãn: thế năng đàn hồi. Trong thức ăn, nhiên liệu, pin: hoá năng. Còn có: nhiệt năng, điện năng, quang năng, năng lượng âm, năng lượng hạt nhân.
+: Gọi tên năng lượng có trong: (1) dây cao su bị kéo căng; (2) nước trên hồ thuỷ điện; (3) ô tô đang chạy; (4) que diêm.
+= (1) Thế năng đàn hồi. (2) Thế năng hấp dẫn. (3) Động năng. (4) Hoá năng.
+: Máy bay đang bay có những dạng năng lượng nào?
+= Động năng (đang chuyển động), thế năng hấp dẫn (ở trên cao), hoá năng (nhiên liệu trong bình).
+! Vật có thể có **nhiều dạng** năng lượng cùng lúc.
+@ 48
+& Viết chuỗi chuyển hoá năng lượng
+> Trả lời hai câu: vật **nhận vào** năng lượng gì, biến thành **những dạng nào**?
+: Viết sự chuyển hoá năng lượng khi dùng: bếp điện, quạt điện, máy phát điện gió, đèn pin.
+= Bếp điện: điện năng thành nhiệt năng (và quang năng). Quạt điện: điện năng thành động năng, nhiệt năng, năng lượng âm. Máy phát điện gió: động năng của gió thành điện năng. Đèn pin: hoá năng thành điện năng rồi thành quang năng, nhiệt năng.
+& Giải thích bằng định luật bảo toàn năng lượng
+: Thả quả bóng rơi, bóng nảy lên thấp dần rồi dừng. Năng lượng của bóng đi đâu?
+= Năng lượng không mất đi mà chuyển dần thành nhiệt năng làm nóng bóng, mặt sàn, không khí và thành năng lượng âm.
+! Không nói "năng lượng bị mất", hãy nói "chuyển hoá thành dạng khác hoặc truyền sang vật khác".
+@ 49
+& Xác định năng lượng có ích, hao phí
+> Có ích là phần dùng **đúng mục đích** của thiết bị, phần còn lại là hao phí.
+: Khi đun nước bằng bếp gas, đâu là năng lượng có ích, đâu là hao phí?
+= Có ích: nhiệt làm nóng nước. Hao phí: nhiệt làm nóng ấm, bếp và không khí xung quanh, quang năng của ngọn lửa.
+& Tính phần năng lượng có ích, hao phí
+: Động cơ nhận 5 000 J điện năng, thực hiện được 4 000 J có ích. Tính năng lượng hao phí và tỉ lệ có ích.
+= Hao phí: $5\,000 - 4\,000 = 1\,000$ (J). Tỉ lệ có ích: $\dfrac{4\,000}{5\,000} = 80\,\%$.
+=? 5000-4000 == 1000 and 4000/5000 == 0.8
+@ 50
+& Phân loại nguồn năng lượng
+> Tự bổ sung lại nhanh chóng (Mặt Trời, gió, nước, sinh khối, địa nhiệt, thuỷ triều): tái tạo. Mất hàng triệu năm mới hình thành (than, dầu, khí): không tái tạo.
+: Chọn nguồn năng lượng tái tạo phù hợp cho vùng nhiều nắng ở Ninh Thuận và cho hộ chăn nuôi ở nông thôn.
+= Ninh Thuận nhiều nắng, gió: điện mặt trời, điện gió. Hộ chăn nuôi: khí biogas từ phân gia súc.
+& Nêu ưu điểm, nhược điểm
+: Nêu một ưu điểm và một nhược điểm của điện gió.
+= Ưu điểm: không phát thải khí gây ô nhiễm, không hết. Nhược điểm: phụ thuộc thời tiết, chi phí xây dựng cao.
+@ 51
+& Tính tiền điện tiết kiệm
+> Điện năng (kWh) $=$ công suất (kW) $\times$ thời gian (h).
+: Thay bóng đèn 60 W bằng bóng LED 10 W, mỗi ngày dùng 5 giờ. Trong 30 ngày tiết kiệm bao nhiêu kWh?
+= Mỗi giờ tiết kiệm $60 - 10 = 50\ \text{W} = 0{,}05\ \text{kW}$. Trong 30 ngày: $0{,}05 \cdot 5 \cdot 30 = 7{,}5$ (kWh).
+=? near(0.05*5*30,7.5,1e-9)
+& Đề xuất biện pháp tiết kiệm năng lượng
+: Nêu ba việc em làm ở trường để tiết kiệm điện.
+= Tắt đèn, quạt khi ra khỏi lớp; mở cửa sổ để dùng ánh sáng tự nhiên; để điều hoà từ $26\,^\circ\text{C}$ và đóng kín cửa khi bật.
+% Mỗi biện pháp nên nói rõ **làm gì** và **vì sao tiết kiệm được**, như vậy mới đủ điểm.
+@ 52
+& Giải thích ngày và đêm, chuyển động nhìn thấy của Mặt Trời
+> Trái Đất tự quay quanh trục từ **tây sang đông** nên ta thấy Mặt Trời mọc ở phía đông, lặn ở phía tây.
+: Vì sao có ngày và đêm luân phiên nhau?
+= Trái Đất hình cầu nên Mặt Trời chỉ chiếu sáng một nửa. Trái Đất tự quay quanh trục nên mọi nơi lần lượt được chiếu sáng (ngày) rồi khuất ánh sáng (đêm).
+& Xác định giờ theo múi giờ
+> Trái Đất quay một vòng $360^\circ$ hết 24 giờ, mỗi giờ quay được $15^\circ$. Nơi ở phía đông thấy Mặt Trời mọc sớm hơn.
+: Việt Nam ở múi giờ $+7$, Nhật Bản ở múi giờ $+9$. Ở Việt Nam là 8 giờ sáng thì ở Nhật Bản là mấy giờ?
+= $8 + (9 - 7) = 10$ giờ sáng.
+=? 8+9-7 == 10
+! Sao (ngôi sao) tự phát sáng. Hành tinh, vệ tinh, Mặt Trăng chỉ phản chiếu ánh sáng.
+@ 53
+& Nhận biết các pha của Mặt Trăng
+> Thứ tự: không trăng, trăng lưỡi liềm đầu tháng, bán nguyệt đầu tháng, trăng khuyết, **trăng tròn**, rồi khuyết dần đến không trăng. Một chu kì khoảng 29,5 ngày.
+: Từ hôm không trăng đến hôm trăng tròn khoảng bao nhiêu ngày?
+= Bằng khoảng nửa chu kì: $29{,}5 : 2 \approx 15$ (ngày).
+=? near(29.5/2,14.75,1e-9)
+& Giải thích vì sao Mặt Trăng có hình dạng khác nhau
+: Vì sao hình dạng nhìn thấy của Mặt Trăng thay đổi dù Mặt Trăng luôn là hình cầu?
+= Mặt Trời luôn chiếu sáng một nửa Mặt Trăng. Khi Mặt Trăng quay quanh Trái Đất, phần được chiếu sáng mà ta nhìn thấy thay đổi theo từng ngày.
+! Các pha của Mặt Trăng **không** phải do bóng của Trái Đất che (đó là nguyệt thực).
+@ 54
+& Nêu thứ tự và đặc điểm các hành tinh
+> Từ trong ra ngoài: Thuỷ, Kim, Trái Đất, Hoả, Mộc, Thổ, Thiên Vương, Hải Vương.
+: Hành tinh nào lớn nhất, gần Mặt Trời nhất, xa Mặt Trời nhất?
+= Lớn nhất: Mộc tinh. Gần nhất: Thuỷ tinh. Xa nhất: Hải Vương tinh.
+& So sánh chu kì quay
+> Hành tinh càng xa Mặt Trời thì chu kì quay quanh Mặt Trời càng **dài**.
+: Hoả tinh cách Mặt Trời 1,52 AU. Một năm trên Hoả tinh dài hơn hay ngắn hơn một năm trên Trái Đất? Khoảng cách đó bằng bao nhiêu triệu km?
+= Hoả tinh xa Mặt Trời hơn nên một năm dài hơn. Khoảng cách: $1{,}52 \cdot 150 = 228$ (triệu km).
+=? near(1.52*150,228,1e-9)
+% Mẹo nhớ: "Thuỷ, Kim, Trái, Hoả, Mộc, Thổ, Thiên, Hải".
+@ 55
+& Phân biệt Hệ Mặt Trời, Ngân Hà, vũ trụ
+> Từ nhỏ đến lớn: Trái Đất, Hệ Mặt Trời, Ngân Hà, vũ trụ.
+: Vì sao từ Trái Đất ta chỉ nhìn thấy Ngân Hà như một dải sáng?
+= Trái Đất nằm **trong** Ngân Hà nên ta chỉ nhìn thấy một phần của nó theo chiều ngang, trông như một dải sáng vắt ngang bầu trời.
+& Tính khoảng cách theo năm ánh sáng
+> 1 năm ánh sáng là quãng đường ánh sáng đi được trong một năm (khoảng 9 500 tỉ km).
+: Ngôi sao gần Hệ Mặt Trời nhất cách ta khoảng 4,2 năm ánh sáng. Ánh sáng từ đó đến Trái Đất mất bao lâu?
+= Khoảng 4,2 năm.
+! Năm ánh sáng là đơn vị đo **khoảng cách**, không phải đơn vị đo thời gian.

@@ -305,6 +305,7 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .md li { margin: 0.2em 0; }
 .md hr { margin: 14px 0; border: 0; border-top: 1px solid var(--rule-2); }
 .katex { position: relative; font-size: 1.06em; } /* relative: giữ phần chữ ẩn của KaTeX nằm trong khung cuộn, nếu không trang dài thừa ra và đẩy ô nhập trôi lên */
+.nb { white-space: nowrap; } /* công thức ngắn dính với dấu câu theo sau */
 .mathfb { font-family: KaTeX_Main, "Times New Roman", serif; font-size: 1.06em; } /* công thức hỏng: hiện dạng chữ dễ đọc */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
@@ -626,7 +627,7 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .topic:hover { color: var(--link); }
 .topic:hover span { color: var(--pri); }
 
-/* Kiến thức từng bài (KHTN) */
+/* Kiến thức từng bài */
 .ktc { border-bottom: 1px solid var(--rule); }
 .ktc:last-child { border-bottom: 0; }
 .ktc summary { display: flex; gap: 12px; align-items: baseline; padding: 12px 2px; cursor: pointer; list-style: none; }
@@ -642,6 +643,7 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .ktc li a { display: flex; gap: 10px; padding: 7px 0; color: var(--ink); text-decoration: none; font-size: 15px; }
 .ktc li a span { flex: 0 0 3.6em; color: var(--muted); }
 .ktc li a:hover { color: var(--link); }
+.ktp { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding-left: calc(1.6em + 14px); }
 .lesgrid { display: grid; grid-template-columns: minmax(0, 820px) minmax(220px, 300px); gap: 28px; align-items: start; }
 .lesside { position: sticky; top: 20px; padding-top: 6px; }
 .lesside h2 { margin: 0 0 6px; font-size: 16px; }
@@ -658,6 +660,44 @@ img.thumb { display: block; max-width: 260px; max-height: 260px; margin-top: 6px
 .lk li::marker { color: var(--pri); }
 .lk.lw { padding: 10px 16px 10px 34px; background: var(--warn-soft); border-radius: var(--r-ctl); }
 .lk.lw li::marker { color: var(--warn); }
+.lk.lm { padding: 10px 16px 10px 34px; background: var(--ok-soft); border-radius: var(--r-ctl); }
+.lk.lm li::marker { color: var(--ok); }
+.lact { margin-top: 24px; }
+/* Nút nhảy tới từng phần của bài */
+.ltoc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.ltoc button { padding: 2px 0; border: 0; background: none; color: var(--link); cursor: pointer; font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lesson [data-sec] { scroll-margin-top: 16px; }
+.formula.nw .katex { white-space: nowrap; }
+.lesson .katex .base:has(.mfrac) { margin-block: 3px; } /* phân số trong dòng chữ: không chạm dòng trên, dòng dưới */
+/* Dạng bài: tên dạng, các bước, ví dụ có lời giải gập lại */
+.dang + .dang { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.dang h3 { margin: 0 0 6px; font-size: 16.5px; }
+.vd { margin: 12px 0 0; padding: 10px 16px; background: var(--link-soft); border-radius: var(--r-ctl); }
+.vd > .md > :first-child { margin-top: 0; }
+.vd > .md > :last-child { margin-bottom: 0; }
+.vd details { margin-top: 6px; }
+.vd summary { width: fit-content; padding: 4px 0; cursor: pointer; color: var(--link); font-weight: 500; }
+/* Hình minh hoạ trong bài (scripts/toan_figs.py) */
+.lfigs { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-end; justify-content: center; margin: 18px 0 6px; }
+.lfigs figure { flex: 0 1 auto; max-width: 100%; margin: 0; text-align: center; }
+.lfigs figcaption { max-width: 30em; margin: 4px auto 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+.kf { max-width: 100%; height: auto; text-anchor: middle; }
+.kf text { font: italic 15px "KaTeX_Main", "Times New Roman", serif; dominant-baseline: central; }
+.kf .s { font: 13px "Onest", system-ui, sans-serif; }
+.kf .n { font-style: normal; font-size: 14px; }
+/* Khung Kiến thức mở trong lúc làm bài: cột bên phải, trang bài làm vẫn dùng được */
+.ktpop { position: fixed; inset: 0 0 0 auto; z-index: 90; width: min(500px, 100%); }
+.ktpop aside { display: flex; flex-direction: column; height: 100%; background: var(--paper); border-left: 1px solid var(--rule-2); box-shadow: -12px 0 32px rgba(20, 33, 61, 0.14); animation: ktin 0.18s ease-out; }
+.ktpop header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px 8px; }
+.ktpop header b { font-size: 18px; }
+.ktpick { padding: 0 18px 12px; border-bottom: 1px solid var(--rule); }
+.ktpick select { width: 100%; }
+.ktpick p { margin: 6px 0 0; }
+.ktb { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 18px 32px; }
+.ktb .lesson h2 { font-size: 17px; }
+@keyframes ktin { from { transform: translateX(24px); opacity: 0; } }
+@keyframes ktup { from { transform: translateY(40px); opacity: 0; } }
+.ktr { margin-top: 10px; }
 .lesnav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .lesnav a { padding: 12px 16px; color: var(--ink); text-decoration: none; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-box); font-size: 15px; }
 .lesnav a:hover { border-color: var(--rule-2); }
@@ -793,6 +833,12 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
   .paper { border: 0; padding: 0; }
   body { background: #fff; }
   details { display: none; }
+  /* Trang bài học: in cả lời giải của các ví dụ (kienthuc.js mở sẵn trước khi in) */
+  .lesson details { display: block; }
+  .lesson summary { display: none; }
+  .vd details > .md::before { content: "Lời giải"; font-weight: 600; }
+  .vd, .lfigs figure, .fi { break-inside: avoid; }
+  .lesson h2, .lesson h3 { break-after: avoid; }
 }
 
 /* ---- Công thức làm bài (Luyện đề) ---- */
@@ -803,9 +849,9 @@ html.guard img, html.guard svg { -webkit-user-drag: none; }
 .ex-hint li,.db-box li{margin:3px 0}
 .hint-ct,.hint-b,.hint-l{margin-top:8px}
 .hint-tags .tag{text-decoration:none}
-.nohint .ex-hint{display:none}
+.nohint .ex-hint,.nohint .ktr{display:none}
 .hint-sw{display:flex;gap:8px;align-items:center;margin:0 0 10px;font-weight:400}
-.hint-sw input{width:auto}
+.hint-sw input{width:auto;flex:none}
 .flash{animation:flash 1.6s ease}
 @keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--pri)}100%{box-shadow:none}}
 a.db-cta{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule-2);border-left:3px solid var(--pri);margin-bottom:12px}
@@ -944,7 +990,7 @@ a.db-cta:hover{border-color:var(--pri)}
   #pt ~ .auto { flex: 1 1 auto; padding-inline: 10px; }
   input.otp { font-size: 32px; }
   input[type=checkbox], input[type=radio] { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; }
-  label:not(.mode, .chk, .btn, .tln):has(> input[type=checkbox]) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 42px; margin: 0; font-size: 15px; }
+  label:not(.mode, .chk, .btn, .tln, .hint-sw):has(> input[type=checkbox]) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 42px; margin: 0; font-size: 15px; }
   .mode { padding: 12px; gap: 2px 12px; }
   .mode input { margin-top: 2px; }
   label.chk input { margin-top: 1px; }
@@ -1130,8 +1176,20 @@ a.db-cta:hover{border-color:var(--pri)}
   .gtitle .row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
   .topics, .ktc ol { grid-template-columns: minmax(0, 1fr); }
   .topic, .ktc li a, .lesside a { min-height: 44px; align-items: center; }
-  .ktc ol { padding-left: 0; }
+  .ktc ol, .ktp { padding-left: 0; }
+  .ktp .btn { max-width: 100%; white-space: normal; text-align: left; } /* tên chủ đề dài thì xuống dòng trong nút */
   .lesson h1 { font-size: 23px; }
+  .ltoc { gap: 0 18px; padding-bottom: 6px; }
+  .ltoc button { min-height: 40px; }
+  .vd { padding: 10px 12px; }
+  .vd summary { padding: 8px 0; }
+  .lk.lw, .lk.lm { padding: 8px 12px 8px 30px; }
+  /* Khung Kiến thức: trượt từ dưới lên, chừa lại phần trên của trang bài làm */
+  .ktpop { inset: 0; width: auto; display: flex; align-items: flex-end; background: rgba(20, 33, 61, 0.45); }
+  .ktpop aside { width: 100%; height: 86dvh; border-left: 0; border-radius: 16px 16px 0 0; box-shadow: none; animation-name: ktup; }
+  .ktpop header { padding: 12px var(--edge) 8px; }
+  .ktpick { padding: 0 var(--edge) 10px; }
+  .ktb { padding: 0 var(--edge) calc(28px + env(safe-area-inset-bottom, 0px)); }
 
   /* Hộp nổi, thông báo */
   .toast { left: 16px; right: 16px; bottom: calc(12px + var(--tab)); max-width: none; }

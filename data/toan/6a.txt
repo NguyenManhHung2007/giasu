@@ -1,0 +1,469 @@
+@@ Tập hợp các số tự nhiên
+@ 1 | Tập hợp
+- Một **tập hợp** gồm các **phần tử** của nó. Viết $x \in A$ nếu $x$ là phần tử của $A$, viết $y \notin A$ nếu $y$ không là phần tử của $A$.
+- Đặt tên tập hợp bằng chữ cái in hoa. Các phần tử viết trong dấu ngoặc nhọn $\{\ \}$, cách nhau bởi dấu chấm phẩy, **mỗi phần tử chỉ viết một lần**, thứ tự tuỳ ý.
+- Có hai cách mô tả một tập hợp: **liệt kê các phần tử**, hoặc **nêu dấu hiệu đặc trưng** cho các phần tử.
+- $\mathbb{N} = \{0; 1; 2; 3; \ldots\}$ là tập hợp các số tự nhiên, $\mathbb{N}^* = \{1; 2; 3; \ldots\}$ là tập hợp các số tự nhiên khác 0.
+& Viết tập hợp bằng hai cách
+> Đọc kĩ dấu $<$ hay $\le$ để biết số ở hai đầu có thuộc tập hợp không.
+> Cách liệt kê: viết lần lượt các phần tử, cách nhau bởi dấu ";".
+> Cách nêu dấu hiệu đặc trưng: viết dạng $\{x \mid x \in \mathbb{N},\ \text{điều kiện của } x\}$.
+: Viết tập hợp $A$ các số tự nhiên lớn hơn 4 và không vượt quá 9 bằng hai cách.
+= "Lớn hơn 4" nên không lấy số 4; "không vượt quá 9" nên lấy cả số 9.
+Liệt kê: $A = \{5; 6; 7; 8; 9\}$.
+Nêu dấu hiệu đặc trưng: $A = \{x \mid x \in \mathbb{N},\ 4 < x \le 9\}$.
+& Điền kí hiệu $\in$, $\notin$
+> Viết tập hợp ra dạng liệt kê (nếu đề cho bằng dấu hiệu đặc trưng).
+> Có mặt trong danh sách thì điền $\in$, không có thì điền $\notin$.
+: Cho $B = \{x \mid x \in \mathbb{N}^*,\ x < 5\}$. Điền kí hiệu thích hợp: $0 \ldots B$; $3 \ldots B$; $5 \ldots B$.
+= Vì $x \in \mathbb{N}^*$ nên $x \ne 0$. Ta có $B = \{1; 2; 3; 4\}$.
+Vậy $0 \notin B$; $3 \in B$; $5 \notin B$.
+! Chữ lặp lại chỉ viết một lần: tập hợp các chữ cái trong từ "TOÁN HỌC" là $\{T; O; A; N; H; C\}$, chữ O chỉ ghi một lần.
+! $\mathbb{N}^*$ không có số 0, còn $\mathbb{N}$ có số 0.
+% Không cần đếm từng số: từ $a$ đến $b$ (số tự nhiên liên tiếp) có $b - a + 1$ số.
+@ 2 | Cách ghi số tự nhiên
+- Trong **hệ thập phân**, mỗi số tự nhiên được ghi bằng các chữ số từ 0 đến 9. Cứ 10 đơn vị ở một hàng thì bằng 1 đơn vị ở hàng liền trước nó.
+- Giá trị của một chữ số **phụ thuộc vị trí** của nó: trong số 525, chữ số 5 bên trái có giá trị 500, chữ số 5 bên phải có giá trị 5.
+- **Số La Mã**: I = 1, V = 5, X = 10; IV = 4, IX = 9. Các số từ 1 đến 30 ghép từ các thành phần này; giá trị của số bằng **tổng** giá trị các thành phần.
+* Viết số thành tổng giá trị các chữ số :: $\overline{ab} = a \cdot 10 + b$; $\ \overline{abc} = a \cdot 100 + b \cdot 10 + c$ (với $a \ne 0$)
+& Lập số từ các chữ số cho trước
+> Chữ số đầu tiên (bên trái) phải khác 0.
+> Muốn số lớn nhất: xếp các chữ số giảm dần. Muốn số nhỏ nhất: chữ số khác 0 nhỏ nhất đứng đầu, các chữ số còn lại xếp tăng dần.
+: Từ bốn chữ số 0; 3; 5; 7, viết số lớn nhất và số nhỏ nhất có bốn chữ số khác nhau.
+= Số lớn nhất: xếp giảm dần được $7\,530$.
+Số nhỏ nhất: số 0 không đứng đầu nên chữ số đầu là 3, rồi đến 0, 5, 7. Ta được $3\,057$.
+& Đọc và viết số La Mã
+> Tách số cần viết thành chục và đơn vị.
+> Viết phần chục (X, XX) trước, phần đơn vị (I đến IX) sau.
+: Viết các số 14 và 29 bằng số La Mã; đọc số XXVI.
+= $14 = 10 + 4$ nên viết là XIV.
+$29 = 10 + 10 + 9$ nên viết là XXIX.
+XXVI $= 10 + 10 + 5 + 1 = 26$.
+! Không viết IIII cho số 4 hay VIIII cho số 9; phải viết IV và IX.
+% Thêm một chữ số 0 vào bên phải một số tự nhiên khác 0 thì số đó gấp lên 10 lần; thêm chữ số $a$ thì được $10$ lần số cũ cộng $a$.
+@ 3 | Thứ tự trong tập hợp các số tự nhiên
+- Trên **tia số**, số nhỏ hơn nằm bên trái số lớn hơn (tia số nằm ngang, mũi tên hướng sang phải).
+- Mỗi số tự nhiên có đúng một **số liền sau** (hơn nó 1 đơn vị). Số 0 không có số liền trước.
+- Tính chất **bắc cầu**: nếu $a < b$ và $b < c$ thì $a < c$.
+- $a \le b$ nghĩa là $a < b$ hoặc $a = b$.
+[ tia_so | Tia số: điểm 3 nằm bên trái điểm 5 nên 3 < 5
+& So sánh, sắp xếp các số tự nhiên
+> Số nào có nhiều chữ số hơn thì lớn hơn.
+> Nếu cùng số chữ số, so từng hàng từ trái sang phải; gặp hàng khác nhau đầu tiên thì chữ số lớn hơn cho số lớn hơn.
+: Sắp xếp theo thứ tự tăng dần: $12\,036$; $9\,987$; $12\,306$; $12\,063$.
+= $9\,987$ có bốn chữ số nên nhỏ nhất.
+Ba số còn lại cùng bắt đầu bằng 12, so hàng trăm: $12\,036$ và $12\,063$ có chữ số 0, $12\,306$ có chữ số 3 nên $12\,306$ lớn nhất.
+So hàng chục: $3 < 6$ nên $12\,036 < 12\,063$.
+Vậy $9\,987 < 12\,036 < 12\,063 < 12\,306$.
+& Tìm số tự nhiên thoả mãn điều kiện
+> Viết các số thoả mãn từ nhỏ đến lớn, chú ý dấu $\le$, $\ge$ thì lấy cả số ở đầu.
+: Tìm các số tự nhiên $x$ biết $13 \le x < 17$.
+= $x$ bắt đầu từ 13 (lấy cả 13) và nhỏ hơn 17 (không lấy 17).
+Vậy $x \in \{13; 14; 15; 16\}$.
+! "Không lớn hơn 5" là $x \le 5$; "nhỏ hơn 5" là $x < 5$. Hai câu này khác nhau ở số 5.
+@ 4 | Phép cộng và phép trừ số tự nhiên
+- Phép cộng có tính chất **giao hoán** $a + b = b + a$ và **kết hợp** $(a + b) + c = a + (b + c)$. Cộng với 0: $a + 0 = a$.
+- Trong tập hợp số tự nhiên, phép trừ $a - b$ chỉ thực hiện được khi $a \ge b$.
+* Số bị trừ, số trừ, hiệu :: $a - b = c$ thì $a = b + c$ và $b = a - c$
+* Tìm số hạng chưa biết :: $x + a = b \Rightarrow x = b - a$
+& Tính nhanh, tính hợp lí
+> Tìm các cặp số có tổng tròn chục, tròn trăm.
+> Đổi chỗ (giao hoán) rồi nhóm (kết hợp) các cặp đó lại.
+: Tính hợp lí: $117 + 68 + 23 + 32$.
+= $117 + 68 + 23 + 32 = (117 + 23) + (68 + 32)$
+$= 140 + 100 = 240$.
+=? 117+68+23+32 == 240
+& Tìm số chưa biết
+> Coi biểu thức trong ngoặc chứa $x$ là một số chưa biết, tìm nó trước.
+> Dùng quan hệ giữa các thành phần của phép tính rồi tìm $x$.
+> Thử lại bằng cách thay $x$ vào đề.
+: Tìm $x$, biết $124 - (x + 15) = 60$.
+= $x + 15 = 124 - 60$
+$x + 15 = 64$
+$x = 64 - 15$
+$x = 49$.
+Thử lại: $124 - (49 + 15) = 124 - 64 = 60$ (đúng).
+=? 124-(49+15) == 60
+& Tính tổng dãy số cách đều
+> Số số hạng $=$ (số cuối $-$ số đầu) $:$ khoảng cách $+ 1$.
+> Tổng $=$ (số đầu $+$ số cuối) $\cdot$ số số hạng $: 2$.
+: Tính $S = 2 + 5 + 8 + \ldots + 98$.
+= Số số hạng: $(98 - 2) : 3 + 1 = 33$.
+$S = (2 + 98) \cdot 33 : 2 = 1\,650$.
+=? sum(range(2,99,3)) == 1650
+! $124 - (x + 15) = 60$: $x + 15$ là **số trừ** nên lấy $124 - 60$, không phải $124 + 60$.
+% Thêm bớt cho tròn: $254 + 98 = 254 + 100 - 2 = 352$; $325 - 97 = 325 - 100 + 3 = 228$.
+@ 5 | Phép nhân và phép chia số tự nhiên
+- Phép nhân có tính chất **giao hoán**, **kết hợp** và **phân phối** đối với phép cộng.
+- Có thể viết $a \cdot b$ hoặc $ab$ thay cho $a \times b$ (với chữ, hoặc số với chữ).
+- **Phép chia có dư**: $a = b \cdot q + r$ với $0 \le r < b$. Khi $r = 0$ ta có phép chia hết.
+* Tính chất phân phối :: $a \cdot (b + c) = a \cdot b + a \cdot c$; $\ a \cdot (b - c) = a \cdot b - a \cdot c$
+* Phép chia có dư :: $a = b \cdot q + r$, trong đó $0 \le r < b$
+& Tính hợp lí bằng tính chất phân phối
+> Tìm **thừa số chung** ở các tích.
+> Đặt thừa số chung ra ngoài, cộng trừ trong ngoặc trước.
+: Tính hợp lí: $37 \cdot 64 + 37 \cdot 46 - 37 \cdot 10$.
+= $37 \cdot 64 + 37 \cdot 46 - 37 \cdot 10$
+$= 37 \cdot (64 + 46 - 10)$
+$= 37 \cdot 100 = 3\,700$.
+=? 37*64+37*46-37*10 == 3700
+& Bài toán thực tế có phép chia dư
+> Thực hiện phép chia, tìm thương và số dư.
+> Xem số dư có cần "thêm một lần nữa" không (chở hết người, xếp hết hàng) rồi trả lời.
+: Một trường có 397 học sinh đi tham quan, mỗi xe chở 45 học sinh. Cần ít nhất bao nhiêu xe để chở hết?
+= $397 = 45 \cdot 8 + 37$.
+8 xe chở được 360 em, còn dư 37 em nên cần thêm 1 xe.
+Vậy cần ít nhất $8 + 1 = 9$ xe.
+=? 397 == 45*8+37
+! Số dư luôn **nhỏ hơn số chia**. Nếu ra số dư lớn hơn hoặc bằng số chia thì thương còn thiếu.
+% Các cặp hay gặp: $4 \cdot 25 = 100$; $8 \cdot 125 = 1\,000$; $5 \cdot 2 = 10$. Thấy 25 thì tìm 4, thấy 125 thì tìm 8.
+@ 6 | Luỹ thừa với số mũ tự nhiên
+- $a^n$ là tích của $n$ thừa số $a$. $a$ gọi là **cơ số**, $n$ gọi là **số mũ**.
+- $a^2$ đọc là $a$ bình phương; $a^3$ đọc là $a$ lập phương. Quy ước $a^1 = a$ và $a^0 = 1$ ($a \ne 0$).
+- Các số chính phương nhỏ: 0; 1; 4; 9; 16; 25; 36; 49; 64; 81; 100.
+* Định nghĩa :: $a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n \text{ thừa số}}$ ($n \in \mathbb{N}^*$)
+* Nhân hai luỹ thừa cùng cơ số :: $a^m \cdot a^n = a^{m+n}$
+* Chia hai luỹ thừa cùng cơ số :: $a^m : a^n = a^{m-n}$ ($a \ne 0$, $m \ge n$)
+& Viết kết quả dưới dạng một luỹ thừa
+> Đưa các luỹ thừa về **cùng cơ số** (ví dụ $4 = 2^2$, $9 = 3^2$, $125 = 5^3$).
+> Nhân thì cộng số mũ, chia thì trừ số mũ.
+: Viết dưới dạng một luỹ thừa: a) $5^7 \cdot 25$; b) $3^{10} : 3^4 \cdot 9$.
+= a) $5^7 \cdot 25 = 5^7 \cdot 5^2 = 5^9$.
+b) $3^{10} : 3^4 \cdot 9 = 3^6 \cdot 3^2 = 3^8$.
+=? 5**7*25 == 5**9 and 3**10//3**4*9 == 3**8
+& Tìm số mũ, tìm cơ số
+> Viết hai vế thành hai luỹ thừa cùng cơ số rồi cho số mũ bằng nhau, hoặc cùng số mũ rồi cho cơ số bằng nhau.
+: Tìm số tự nhiên $x$, biết: a) $2^x = 32$; b) $x^3 = 64$.
+= a) $32 = 2^5$ nên $2^x = 2^5$, suy ra $x = 5$.
+b) $64 = 4^3$ nên $x^3 = 4^3$, suy ra $x = 4$.
+=? 2**5 == 32 and 4**3 == 64
+! $2^3 = 2 \cdot 2 \cdot 2 = 8$, không phải $2 \cdot 3 = 6$.
+! Chỉ cộng số mũ khi **nhân** hai luỹ thừa cùng cơ số. $2^3 + 2^2 = 8 + 4 = 12$, không phải $2^5$.
+% Nên thuộc: $2^{10} = 1\,024$; $10^n$ là chữ số 1 kèm $n$ chữ số 0.
+@ 7 | Thứ tự thực hiện các phép tính
+- Không có ngoặc, chỉ có cộng trừ (hoặc chỉ có nhân chia): tính **từ trái sang phải**.
+- Không có ngoặc, đủ các phép tính: **luỹ thừa**, rồi **nhân và chia**, cuối cùng **cộng và trừ**.
+- Có ngoặc: tính trong ngoặc tròn $(\ )$ trước, rồi ngoặc vuông $[\ ]$, cuối cùng ngoặc nhọn $\{\ \}$.
+* Thứ tự :: Luỹ thừa, đến nhân và chia, đến cộng và trừ. Ngoặc: $(\ )$ rồi $[\ ]$ rồi $\{\ \}$
+& Tính giá trị biểu thức
+> Nhìn cả biểu thức, xác định phép tính phải làm trước.
+> Mỗi dòng chỉ làm một, hai phép tính, chép lại đủ phần còn lại.
+: Tính $80 - \left[130 - (12 - 4)^2\right]$.
+= $80 - \left[130 - (12 - 4)^2\right]$
+$= 80 - \left[130 - 8^2\right]$
+$= 80 - \left[130 - 64\right]$
+$= 80 - 66 = 14$.
+=? 80-(130-(12-4)**2) == 14
+& Tính giá trị biểu thức chứa chữ
+> Thay chữ bằng số (đặt trong ngoặc nếu cần) rồi tính theo đúng thứ tự.
+: Tính giá trị của $3x^2 - 2y$ khi $x = 4$, $y = 5$.
+= Thay số: $3 \cdot 4^2 - 2 \cdot 5 = 3 \cdot 16 - 10 = 48 - 10 = 38$.
+=? 3*4**2-2*5 == 38
+! $3 \cdot 4^2 = 3 \cdot 16 = 48$, không phải $12^2$: luỹ thừa làm trước phép nhân.
+! $36 : 4 \cdot 3 = 9 \cdot 3 = 27$ (từ trái sang phải), không phải $36 : 12$.
+@@ Tính chia hết trong tập hợp các số tự nhiên
+@ 8 | Quan hệ chia hết và tính chất
+- Nếu có số tự nhiên $k$ sao cho $a = k \cdot b$ ($b \ne 0$) thì $a$ **chia hết cho** $b$, viết $a \,\vdots\, b$; khi đó $b$ là **ước** của $a$ và $a$ là **bội** của $b$.
+- Kí hiệu: $\text{Ư}(a)$ là tập hợp các ước của $a$; $\text{B}(b)$ là tập hợp các bội của $b$.
+* Tính chất 1 :: Nếu $a \,\vdots\, m$ và $b \,\vdots\, m$ thì $(a + b) \,\vdots\, m$ và $(a - b) \,\vdots\, m$
+* Tính chất 2 :: Nếu $a \not\vdots\, m$ và $b \,\vdots\, m$ thì $(a + b) \not\vdots\, m$ và $(a - b) \not\vdots\, m$
+& Tìm ước, tìm bội
+> Tìm ước của $a$: chia $a$ lần lượt cho 1; 2; 3; … Mỗi lần chia hết được **một cặp** ước.
+> Tìm bội của $b$: nhân $b$ lần lượt với 0; 1; 2; 3; …
+: Tìm tập hợp các ước của 18 và các bội nhỏ hơn 30 của 7.
+= $18 = 1 \cdot 18 = 2 \cdot 9 = 3 \cdot 6$ nên $\text{Ư}(18) = \{1; 2; 3; 6; 9; 18\}$.
+Các bội nhỏ hơn 30 của 7 là 0; 7; 14; 21; 28.
+=? [d for d in range(1,19) if 18%d==0] == [1,2,3,6,9,18]
+& Xét một tổng, một hiệu có chia hết không
+> Xét từng số hạng có chia hết cho $m$ không.
+> Mọi số hạng đều chia hết thì tổng chia hết; đúng **một** số hạng không chia hết thì tổng không chia hết.
+: Không tính tổng, xét xem $24 + 36 + 45$ có chia hết cho 6 không.
+= $24 \,\vdots\, 6$ và $36 \,\vdots\, 6$, còn $45 \not\vdots\, 6$.
+Chỉ có một số hạng không chia hết cho 6 nên tổng không chia hết cho 6.
+=? (24+36+45)%6 != 0
+! Nếu có từ **hai** số hạng không chia hết thì chưa kết luận được, phải tính: $5 \not\vdots\, 4$, $7 \not\vdots\, 4$ nhưng $5 + 7 = 12 \,\vdots\, 4$.
+! Số 0 là bội của mọi số tự nhiên khác 0, nhưng 0 không là ước của số nào.
+@ 9 | Dấu hiệu chia hết
+- Chia hết cho **2**: chữ số tận cùng là 0; 2; 4; 6; 8.
+- Chia hết cho **5**: chữ số tận cùng là 0 hoặc 5.
+- Chia hết cho **3**: **tổng các chữ số** chia hết cho 3. Chia hết cho **9**: tổng các chữ số chia hết cho 9.
+- Số chia hết cho 9 thì chia hết cho 3; điều ngược lại chưa chắc đúng.
+& Tìm chữ số để số chia hết
+> Điều kiện về 2 và 5: xét chữ số tận cùng trước.
+> Điều kiện về 3 và 9: xét tổng các chữ số.
+: Tìm các chữ số $a$, $b$ để $\overline{63a2b}$ chia hết cho cả 2; 5 và 9.
+= Chia hết cho cả 2 và 5 nên $b = 0$. Số có dạng $\overline{63a20}$.
+Tổng các chữ số: $6 + 3 + a + 2 + 0 = 11 + a$ phải chia hết cho 9.
+$a$ là chữ số nên $11 + a = 18$, suy ra $a = 7$.
+Vậy $a = 7$, $b = 0$ (số 63 720).
+=? 63720%90 == 0 and all((63020+100*i)%9 != 0 for i in range(10) if i != 7)
+& Xét tổng, hiệu có chia hết cho 2, 3, 5, 9
+> Dùng dấu hiệu chia hết cho từng số hạng rồi áp dụng tính chất chia hết của một tổng.
+: Hiệu $2\,025 - 135$ có chia hết cho 9 không?
+= $2 + 0 + 2 + 5 = 9 \,\vdots\, 9$ nên $2\,025 \,\vdots\, 9$; $1 + 3 + 5 = 9 \,\vdots\, 9$ nên $135 \,\vdots\, 9$.
+Vậy $(2\,025 - 135) \,\vdots\, 9$.
+=? (2025-135)%9 == 0
+! Chia hết cho 2 và 5 nhìn **chữ số cuối**; chia hết cho 3 và 9 nhìn **tổng các chữ số**. Đừng dùng lẫn: 13 có tận cùng là 3 nhưng không chia hết cho 3.
+% Chia hết cho cả 2 và 5 thì tận cùng là 0. Chia hết cho cả 2 và 3 thì chia hết cho 6.
+@ 10 | Số nguyên tố
+- **Số nguyên tố** là số tự nhiên lớn hơn 1, chỉ có **hai ước** là 1 và chính nó. **Hợp số** là số tự nhiên lớn hơn 1 có nhiều hơn hai ước.
+- Số 0 và số 1 không là số nguyên tố, cũng không là hợp số. Số 2 là số nguyên tố nhỏ nhất và là số nguyên tố chẵn duy nhất.
+- Mọi hợp số đều **phân tích được thành tích các thừa số nguyên tố**.
+- Các số nguyên tố nhỏ hơn 30: 2; 3; 5; 7; 11; 13; 17; 19; 23; 29.
+& Kiểm tra một số là nguyên tố hay hợp số
+> Dùng dấu hiệu chia hết cho 2, 3, 5 trước.
+> Thử chia cho các số nguyên tố 7; 11; 13; … đến khi bình phương của số nguyên tố đó lớn hơn số đang xét. Không chia hết cho số nào thì là số nguyên tố.
+: Các số 97 và 91 là số nguyên tố hay hợp số?
+= 97 không chia hết cho 2; 3; 5; 7, mà $11^2 = 121 > 97$ nên 97 là số nguyên tố.
+$91 = 7 \cdot 13$ có ước là 7 khác 1 và khác 91 nên 91 là hợp số.
+=? isprime(97) and 91 == 7*13
+& Phân tích một số ra thừa số nguyên tố
+> Chia số đó cho ước nguyên tố nhỏ nhất, lấy thương chia tiếp cho đến khi thương bằng 1 (viết theo cột dọc).
+> Viết tích dưới dạng luỹ thừa, các cơ số xếp từ nhỏ đến lớn.
+: Phân tích 360 ra thừa số nguyên tố.
+= $360 : 2 = 180$; $180 : 2 = 90$; $90 : 2 = 45$; $45 : 3 = 15$; $15 : 3 = 5$; $5 : 5 = 1$.
+Vậy $360 = 2^3 \cdot 3^2 \cdot 5$.
+=? 2**3*3**2*5 == 360
+^ sieve
+! Phân tích phải dừng ở các thừa số **nguyên tố**: $60 = 4 \cdot 15$ chưa phải kết quả, đúng là $60 = 2^2 \cdot 3 \cdot 5$.
+% Số nào có tổng chữ số chia hết cho 3 (và lớn hơn 3) thì chắc chắn là hợp số: 51, 57, 87, 111.
+@ 11 | Ước chung. Ước chung lớn nhất
+- **Ước chung** của hai hay nhiều số là ước của tất cả các số đó. **ƯCLN** là số lớn nhất trong các ước chung.
+- Tìm được ƯCLN thì các ước chung chính là **các ước của ƯCLN**.
+- Hai số có ƯCLN bằng 1 gọi là hai số **nguyên tố cùng nhau**. Phân số có tử và mẫu nguyên tố cùng nhau là **phân số tối giản**.
+- Nếu $a \,\vdots\, b$ thì $\text{ƯCLN}(a, b) = b$; $\text{ƯCLN}(a, 1) = 1$.
+& Tìm ƯCLN
+> Phân tích mỗi số ra thừa số nguyên tố.
+> Chọn các thừa số nguyên tố **chung**.
+> Lập tích các thừa số đã chọn, mỗi thừa số lấy với **số mũ nhỏ nhất**.
+: Tìm $\text{ƯCLN}(84, 120)$ rồi tìm $\text{ƯC}(84, 120)$.
+= $84 = 2^2 \cdot 3 \cdot 7$; $120 = 2^3 \cdot 3 \cdot 5$.
+Thừa số chung là 2 và 3. $\text{ƯCLN}(84, 120) = 2^2 \cdot 3 = 12$.
+$\text{ƯC}(84, 120) = \text{Ư}(12) = \{1; 2; 3; 4; 6; 12\}$.
+=? gcd(84,120) == 12
+& Toán thực tế: chia đều, chia nhiều nhất, cạnh lớn nhất
+> Gọi số cần tìm là $x$. "Chia đều" nghĩa là các số lượng đều chia hết cho $x$, nên $x$ là ước chung.
+> "Nhiều nhất", "lớn nhất" thì $x$ là ƯCLN.
+: Có 48 quyển vở và 36 cái bút, chia đều vào các phần thưởng như nhau. Chia được nhiều nhất bao nhiêu phần? Mỗi phần có mấy vở, mấy bút?
+= Gọi số phần là $x$. Ta có $48 \,\vdots\, x$, $36 \,\vdots\, x$ và $x$ lớn nhất nên $x = \text{ƯCLN}(48, 36)$.
+$48 = 2^4 \cdot 3$; $36 = 2^2 \cdot 3^2$ nên $x = 2^2 \cdot 3 = 12$.
+Mỗi phần có $48 : 12 = 4$ quyển vở và $36 : 12 = 3$ cái bút.
+=? gcd(48,36) == 12
+^ tile
+! ƯCLN chọn thừa số **chung** với số mũ **nhỏ nhất**; BCNN chọn thừa số **chung và riêng** với số mũ **lớn nhất**.
+% Tìm nhanh bằng phép chia có dư (thuật toán Euclid): $120 = 84 \cdot 1 + 36$; $84 = 36 \cdot 2 + 12$; $36 = 12 \cdot 3$. Số dư khác 0 cuối cùng là 12 chính là ƯCLN. Dùng cách này để kiểm tra lại.
+@ 12 | Bội chung. Bội chung nhỏ nhất
+- **Bội chung** của hai hay nhiều số là bội của tất cả các số đó. **BCNN** là số nhỏ nhất khác 0 trong các bội chung.
+- Mọi bội chung đều là **bội của BCNN**.
+- Quy đồng mẫu các phân số: chọn mẫu chung là BCNN của các mẫu.
+* Liên hệ ƯCLN và BCNN của hai số :: $\text{ƯCLN}(a, b) \cdot \text{BCNN}(a, b) = a \cdot b$
+& Tìm BCNN
+> Phân tích mỗi số ra thừa số nguyên tố.
+> Chọn các thừa số nguyên tố **chung và riêng**.
+> Lập tích các thừa số đã chọn, mỗi thừa số lấy với **số mũ lớn nhất**.
+: Tìm $\text{BCNN}(12, 18, 30)$.
+= $12 = 2^2 \cdot 3$; $18 = 2 \cdot 3^2$; $30 = 2 \cdot 3 \cdot 5$.
+$\text{BCNN}(12, 18, 30) = 2^2 \cdot 3^2 \cdot 5 = 180$.
+=? ilcm(12,18,30) == 180
+& Toán thực tế: gặp lại nhau, xếp hàng vừa đủ
+> Gọi số cần tìm là $x$. "Xếp hàng 4, hàng 6 đều vừa đủ", "cứ 4 ngày, 6 ngày lại đến" thì $x$ là bội chung.
+> "Ít nhất", "lần đầu tiên" thì $x$ là BCNN; nếu đề cho khoảng thì viết các bội của BCNN rồi chọn.
+: Số học sinh khối 6 của một trường trong khoảng từ 200 đến 280, xếp hàng 10, hàng 12, hàng 15 đều vừa đủ. Tính số học sinh.
+= Gọi số học sinh là $x$ ($200 \le x \le 280$). Ta có $x \in \text{BC}(10, 12, 15)$.
+$10 = 2 \cdot 5$; $12 = 2^2 \cdot 3$; $15 = 3 \cdot 5$ nên $\text{BCNN}(10, 12, 15) = 2^2 \cdot 3 \cdot 5 = 60$.
+$\text{BC}(10, 12, 15) = \{0; 60; 120; 180; 240; 300; \ldots\}$.
+Trong khoảng từ 200 đến 280 chỉ có số 240. Vậy khối 6 có 240 học sinh.
+=? ilcm(10,12,15) == 60
+: Một số học sinh khi xếp hàng 4, hàng 5, hàng 6 đều thừa 1 em. Tìm số học sinh, biết số đó nhỏ hơn 100.
+= Gọi số học sinh là $x$. Khi bớt 1 em thì xếp vừa đủ, nên $x - 1 \in \text{BC}(4, 5, 6)$.
+$\text{BCNN}(4, 5, 6) = 60$ nên $x - 1 \in \{0; 60; 120; \ldots\}$.
+$x < 100$ nên $x - 1 = 60$ (loại $x - 1 = 0$ vì khi đó chỉ có 1 em), suy ra $x = 61$.
+=? [i for i in range(2,100) if i%4==1 and i%5==1 and i%6==1] == [61]
+! "Thừa 1" thì xét $x - 1$; "thiếu 1" thì xét $x + 1$.
+! Khi tìm bội chung, đừng quên điều kiện của đề (khoảng cho trước, số người khác 0).
+% Các số đôi một nguyên tố cùng nhau thì BCNN là tích của chúng: $\text{BCNN}(5, 7, 8) = 280$. Số lớn nhất chia hết cho các số còn lại thì BCNN là số đó: $\text{BCNN}(12, 16, 48) = 48$.
+@@ Số nguyên
+@ 13 | Tập hợp các số nguyên
+- **Số nguyên âm** là số $-1; -2; -3; \ldots$ Tập hợp số nguyên $\mathbb{Z} = \{\ldots; -3; -2; -1; 0; 1; 2; 3; \ldots\}$. Số 0 không là số nguyên âm, cũng không là số nguyên dương.
+- Trên trục số nằm ngang, điểm $a$ nằm **bên trái** điểm $b$ thì $a < b$.
+- Mọi số nguyên âm đều nhỏ hơn 0, nên nhỏ hơn mọi số nguyên dương.
+- Số âm dùng để chỉ nhiệt độ dưới 0 °C, độ sâu dưới mực nước biển, tiền nợ, lỗ vốn, thời gian trước Công nguyên.
+[ truc_so_nguyen | Trên trục số, −4 nằm bên trái −2 nên −4 < −2
+& So sánh hai số nguyên
+> Khác dấu: số âm nhỏ hơn số dương.
+> Cùng âm: số nào bỏ dấu "$-$" đi mà **lớn hơn** thì số nguyên âm đó **nhỏ hơn**.
+: Sắp xếp theo thứ tự tăng dần: $5$; $-12$; $0$; $-7$; $3$.
+= Các số âm: $12 > 7$ nên $-12 < -7$.
+Vậy $-12 < -7 < 0 < 3 < 5$.
+=? sorted([5,-12,0,-7,3]) == [-12,-7,0,3,5]
+& Liệt kê số nguyên trong một khoảng
+> Vẽ nhanh trục số, lấy các số nằm giữa hai số đã cho; chú ý dấu $\le$.
+: Tìm các số nguyên $x$ thoả mãn $-4 < x \le 2$.
+= $x$ lớn hơn $-4$ (không lấy $-4$) và không vượt quá 2 (lấy cả 2).
+$x \in \{-3; -2; -1; 0; 1; 2\}$.
+! $-12 < -7$ chứ không phải $-12 > -7$. Càng về bên trái trục số thì số càng nhỏ, dù phần số trông lớn hơn.
+@ 14 | Phép cộng và phép trừ số nguyên
+- Hai số **đối nhau** nằm hai phía của gốc 0 và cách 0 một khoảng bằng nhau; tổng của chúng bằng 0. Số đối của $a$ là $-a$.
+- Phép cộng số nguyên cũng có tính chất giao hoán và kết hợp.
+- Muốn **trừ** số nguyên $b$, ta **cộng với số đối** của $b$.
+* Cộng hai số nguyên âm :: Cộng hai phần số tự nhiên rồi đặt dấu "$-$" đằng trước: $(-5) + (-8) = -(5 + 8) = -13$
+* Cộng hai số nguyên khác dấu (không đối nhau) :: Lấy số lớn trừ số nhỏ (phần số tự nhiên) rồi đặt dấu của số có phần số tự nhiên lớn hơn
+* Phép trừ :: $a - b = a + (-b)$
+& Cộng, trừ số nguyên
+> Đổi phép trừ thành phép cộng với số đối.
+> Cùng dấu: cộng phần số, giữ dấu. Khác dấu: trừ phần số, lấy dấu của số "nặng" hơn.
+: Tính: a) $(-17) + (-25)$; b) $(-38) + 15$; c) $12 - (-9)$; d) $-6 - 14$.
+= a) $(-17) + (-25) = -(17 + 25) = -42$.
+b) $(-38) + 15 = -(38 - 15) = -23$.
+c) $12 - (-9) = 12 + 9 = 21$.
+d) $-6 - 14 = (-6) + (-14) = -20$.
+=? -17-25 == -42 and -38+15 == -23 and 12+9 == 21 and -6-14 == -20
+& Bài toán thực tế với số âm
+> Tăng, lên, có thêm thì cộng; giảm, xuống, bớt đi thì trừ.
+: Lúc 6 giờ sáng nhiệt độ ở Sa Pa là $-2$ °C, đến trưa tăng thêm 7 °C, đến tối giảm 8 °C. Hỏi nhiệt độ buổi tối?
+= Buổi trưa: $-2 + 7 = 5$ (°C).
+Buổi tối: $5 - 8 = -3$ (°C).
+=? -2+7-8 == -3
+^ intline
+! $a - (-b) = a + b$: hai dấu trừ đứng cạnh nhau (qua ngoặc) thành dấu cộng.
+% Nghĩ theo tiền: số dương là tiền có, số âm là tiền nợ. Nợ 38 nghìn, có 15 nghìn thì còn nợ 23 nghìn: $-38 + 15 = -23$.
+@ 15 | Quy tắc dấu ngoặc
+- Bỏ dấu ngoặc có dấu "$+$" đằng trước: **giữ nguyên** dấu các số hạng trong ngoặc.
+- Bỏ dấu ngoặc có dấu "$-$" đằng trước: **đổi dấu tất cả** các số hạng trong ngoặc ("$+$" thành "$-$", "$-$" thành "$+$").
+- Trong một biểu thức chỉ có cộng trừ, có thể đổi chỗ các số hạng **kèm theo dấu của chúng**, và đặt dấu ngoặc để nhóm tuỳ ý (trước ngoặc là dấu "$-$" thì đổi dấu các số hạng bên trong).
+* Quy tắc dấu ngoặc :: $a + (b - c) = a + b - c$; $\ a - (b - c) = a - b + c$
+& Bỏ ngoặc rồi tính hợp lí
+> Bỏ ngoặc theo quy tắc.
+> Nhóm các số đối nhau, các cặp có tổng tròn chục, tròn trăm.
+: Tính hợp lí: $(134 - 167 + 45) - (134 + 45)$.
+= $(134 - 167 + 45) - (134 + 45)$
+$= 134 - 167 + 45 - 134 - 45$
+$= (134 - 134) + (45 - 45) - 167$
+$= -167$.
+=? (134-167+45)-(134+45) == -167
+! Dấu "$-$" trước ngoặc đổi dấu **mọi** số hạng, không chỉ số hạng đầu: $10 - (4 - 7) = 10 - 4 + 7 = 13$.
+! Số hạng đầu trong ngoặc không ghi dấu nghĩa là mang dấu "$+$".
+@ 16 | Phép nhân số nguyên
+- Tích của hai số nguyên **khác dấu** là số nguyên **âm**; tích của hai số nguyên **cùng dấu** là số nguyên **dương**.
+- Phép nhân số nguyên có tính chất giao hoán, kết hợp, phân phối đối với phép cộng. $a \cdot 0 = 0$; $a \cdot 1 = a$.
+* Dấu của tích :: $(+)(+) = (+)$; $\ (-)(-) = (+)$; $\ (+)(-) = (-)$; $\ (-)(+) = (-)$
+& Tính tích, tính hợp lí
+> Đếm số thừa số âm: **chẵn** thì tích dương, **lẻ** thì tích âm.
+> Nhân các phần số tự nhiên, nhóm $25 \cdot 4$, $125 \cdot 8$ cho nhanh.
+: Tính hợp lí: a) $(-4) \cdot 7 \cdot (-25)$; b) $(-13) \cdot 36 + (-13) \cdot 64$.
+= a) Có hai thừa số âm nên tích dương: $(-4) \cdot 7 \cdot (-25) = (4 \cdot 25) \cdot 7 = 700$.
+b) $(-13) \cdot 36 + (-13) \cdot 64 = (-13) \cdot (36 + 64) = (-13) \cdot 100 = -1\,300$.
+=? (-4)*7*(-25) == 700 and -13*36-13*64 == -1300
+& Tìm số chưa biết trong tích bằng 0
+> Tích bằng 0 thì có ít nhất một thừa số bằng 0.
+: Tìm số nguyên $x$, biết $(x - 5)(x + 3) = 0$.
+= $x - 5 = 0$ hoặc $x + 3 = 0$.
+$x = 5$ hoặc $x = -3$.
+=? nghiem((x-5)*(x+3), [5,-3])
+! $(-3)^2 = (-3) \cdot (-3) = 9$, còn $-3^2 = -(3 \cdot 3) = -9$.
+% Luỹ thừa của số âm: số mũ chẵn cho kết quả dương, số mũ lẻ cho kết quả âm. Ví dụ $(-1)^{2026} = 1$, $(-1)^{2027} = -1$.
+@ 17 | Phép chia hết. Ước và bội của một số nguyên
+- Với $a, b \in \mathbb{Z}$, $b \ne 0$: nếu có số nguyên $q$ sao cho $a = bq$ thì $a : b = q$, ta nói $a$ chia hết cho $b$.
+- Dấu của thương giống dấu của tích: cùng dấu thì thương dương, khác dấu thì thương âm.
+- Khi $a \,\vdots\, b$, ta gọi $a$ là **bội** của $b$, $b$ là **ước** của $a$. Nếu $b$ là ước của $a$ thì $-b$ cũng là ước của $a$.
+& Tìm các ước của một số nguyên
+> Tìm các ước tự nhiên trước.
+> Thêm các số đối của chúng.
+: Tìm tất cả các ước của $-10$.
+= Các ước tự nhiên của 10 là 1; 2; 5; 10.
+Vậy các ước của $-10$ là $\pm 1; \pm 2; \pm 5; \pm 10$ (tám ước).
+& Tìm số nguyên $x$ để biểu thức chia hết
+> Viết số chia là ước của một số cụ thể (tách phần chứa $x$ ra nếu cần).
+> Lập bảng các trường hợp, cả ước âm lẫn ước dương.
+: Tìm số nguyên $x$ sao cho $(x + 5) \,\vdots\, (x + 2)$ (với $x \ne -2$).
+= $x + 5 = (x + 2) + 3$, mà $(x + 2) \,\vdots\, (x + 2)$ nên cần $3 \,\vdots\, (x + 2)$.
+$x + 2 \in \{1; -1; 3; -3\}$, suy ra $x \in \{-1; -3; 1; -5\}$.
+=? sorted([i for i in range(-50,50) if i != -2 and (i+5)%(i+2)==0]) == [-5,-3,-1,1]
+! Tìm ước của số nguyên mà chỉ ghi ước dương là thiếu một nửa.
+@@ Một số hình phẳng trong thực tiễn
+@ 18 | Hình tam giác đều. Hình vuông. Hình lục giác đều
+- **Tam giác đều**: ba cạnh bằng nhau, ba góc bằng nhau và bằng $60^\circ$.
+- **Hình vuông**: bốn cạnh bằng nhau, bốn góc bằng nhau và bằng $90^\circ$, hai đường chéo bằng nhau.
+- **Lục giác đều**: sáu cạnh bằng nhau, sáu góc bằng nhau và bằng $120^\circ$, ba đường chéo chính bằng nhau.
+- Lục giác đều ghép từ **sáu tam giác đều** có cạnh bằng cạnh lục giác, nên đường chéo chính dài gấp đôi cạnh.
+[ ba_hinh_deu | Tam giác đều, hình vuông, lục giác đều (đường chéo chính chia lục giác đều thành sáu tam giác đều)
+& Vẽ hình bằng thước và compa
+> Tam giác đều cạnh $a$: vẽ đoạn $AB = a$; vẽ hai đường tròn tâm $A$ và tâm $B$ cùng bán kính $a$; chúng cắt nhau tại $C$; nối $CA$, $CB$.
+> Hình vuông cạnh $a$: vẽ $AB = a$, dùng ê ke kẻ hai đường vuông góc với $AB$ tại $A$ và $B$, lấy $AD = BC = a$ rồi nối $CD$.
+> Lục giác đều cạnh $a$: vẽ đường tròn bán kính $a$, giữ nguyên khẩu độ compa rồi chia đường tròn thành 6 phần, nối các điểm chia.
+& Tính độ dài từ tính chất các cạnh
+> Dựa vào các cạnh bằng nhau, đường chéo chính bằng hai lần cạnh để tính.
+: Lục giác đều $ABCDEG$ có đường chéo chính $AD = 12$ cm. Tính chu vi lục giác.
+= Đường chéo chính gấp đôi cạnh nên cạnh lục giác là $12 : 2 = 6$ (cm).
+Chu vi: $6 \cdot 6 = 36$ (cm).
+! Hình có bốn cạnh bằng nhau chưa chắc là hình vuông (có thể là hình thoi), phải có thêm góc vuông.
+@ 19 | Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân
+- **Hình chữ nhật**: bốn góc vuông, các cạnh đối bằng nhau và song song, hai đường chéo **bằng nhau** và cắt nhau tại trung điểm mỗi đường.
+- **Hình thoi**: bốn cạnh bằng nhau, các cạnh đối song song, các góc đối bằng nhau, hai đường chéo **vuông góc**.
+- **Hình bình hành**: các cạnh đối bằng nhau và song song, các góc đối bằng nhau, hai đường chéo cắt nhau tại **trung điểm** mỗi đường.
+- **Hình thang cân**: hai cạnh đáy song song, hai cạnh bên bằng nhau, hai đường chéo bằng nhau, hai góc kề một đáy bằng nhau.
+[ bon_tu_giac | Hình chữ nhật, hình thoi, hình bình hành, hình thang cân
+& Nhận biết hình và nêu yếu tố bằng nhau
+> Kiểm tra góc vuông, cạnh bằng nhau, cạnh song song bằng ê ke và compa.
+> Đối chiếu với đặc điểm của từng hình rồi mới gọi tên.
+: Hình bình hành $ABCD$ có $AB = 7$ cm, $BC = 4$ cm, $\widehat{A} = 110^\circ$, hai đường chéo cắt nhau tại $O$, $OA = 3$ cm. Tính $CD$, $AD$, $\widehat{C}$, $AC$.
+= Các cạnh đối bằng nhau: $CD = AB = 7$ cm; $AD = BC = 4$ cm.
+Các góc đối bằng nhau: $\widehat{C} = \widehat{A} = 110^\circ$.
+$O$ là trung điểm của $AC$ nên $AC = 2 \cdot 3 = 6$ (cm).
+! Hai đường chéo bằng nhau là của hình chữ nhật, hình vuông, hình thang cân; hình bình hành và hình thoi nói chung **không** có tính chất này.
+% Hình vuông vừa là hình chữ nhật (có bốn góc vuông) vừa là hình thoi (có bốn cạnh bằng nhau), nên có đủ tính chất của cả hai.
+@ 20 | Chu vi và diện tích của một số tứ giác đã học
+- Chu vi là tổng độ dài các cạnh; diện tích là phần mặt phẳng bên trong hình.
+- Các kích thước phải **cùng đơn vị** trước khi tính. $1\ \text{m}^2 = 100\ \text{dm}^2 = 10\,000\ \text{cm}^2$.
+* Hình vuông cạnh $a$ :: $C = 4a$; $\ S = a^2$
+* Hình chữ nhật cạnh $a$, $b$ :: $C = 2(a + b)$; $\ S = a \cdot b$
+* Hình thang (đáy $a$, $b$; cạnh bên $c$, $d$; chiều cao $h$) :: $C = a + b + c + d$; $\ S = \dfrac{(a + b) \cdot h}{2}$
+* Hình bình hành (cạnh $a$, $b$; chiều cao $h$ ứng với cạnh $a$) :: $C = 2(a + b)$; $\ S = a \cdot h$
+* Hình thoi (cạnh $m$; hai đường chéo $a$, $b$) :: $C = 4m$; $\ S = \dfrac{a \cdot b}{2}$
+& Tính diện tích hình ghép
+> Chia hình thành các hình đã có công thức (hoặc bổ sung thành hình lớn rồi trừ phần thừa).
+> Tính từng phần rồi cộng, trừ.
+: Mảnh vườn hình chữ nhật dài 20 m, rộng 12 m, bên trong có một bồn hoa hình thoi có hai đường chéo 6 m và 4 m. Tính diện tích phần đất còn lại.
+= Diện tích mảnh vườn: $20 \cdot 12 = 240$ (m²).
+Diện tích bồn hoa: $\dfrac{6 \cdot 4}{2} = 12$ (m²).
+Diện tích còn lại: $240 - 12 = 228$ (m²).
+=? 20*12-6*4/2 == 228
+& Bài toán lát nền, sơn tường
+> Đổi về cùng đơn vị.
+> Số viên gạch $=$ diện tích nền $:$ diện tích một viên.
+: Nền nhà hình chữ nhật dài 6 m, rộng 4 m, lát bằng gạch vuông cạnh 40 cm. Cần bao nhiêu viên gạch (coi mạch vữa không đáng kể)?
+= Diện tích nền: $6 \cdot 4 = 24$ (m²) $= 240\,000$ (cm²).
+Diện tích một viên: $40 \cdot 40 = 1\,600$ (cm²).
+Số viên gạch: $240\,000 : 1\,600 = 150$ (viên).
+=? 240000/1600 == 150
+^ area6
+! Diện tích hình bình hành là **cạnh nhân chiều cao** ứng với cạnh đó, không phải nhân hai cạnh.
+! Diện tích hình thang và hình thoi có **chia 2**, học sinh hay quên.
+@@ Tính đối xứng của hình phẳng trong tự nhiên
+@ 21 | Hình có trục đối xứng
+- Hình có **trục đối xứng** $d$ nếu gấp hình theo $d$ thì hai phần chồng khít lên nhau.
+- Đường tròn có vô số trục đối xứng (mỗi đường thẳng đi qua tâm). Hình vuông có **4** trục, hình chữ nhật có **2**, hình thoi có **2**, tam giác đều có **3**, lục giác đều có **6**, hình thang cân có **1**.
+- Hình bình hành (không phải hình chữ nhật, hình thoi) **không** có trục đối xứng.
+[ truc_doi_xung | Trục đối xứng của hình vuông, hình chữ nhật, tam giác đều, hình thang cân
+& Tìm trục đối xứng
+> Thử các đường: nối trung điểm hai cạnh đối, đường chéo, đường nối đỉnh với trung điểm cạnh đối diện.
+> Tưởng tượng gấp hình theo đường đó, xem hai nửa có chồng khít không.
+: Trong các chữ cái in hoa A, H, N, B, chữ nào có trục đối xứng?
+= A có một trục dọc; H có hai trục (dọc và ngang); B có một trục ngang.
+N không có trục đối xứng (nhưng có tâm đối xứng).
+^ mirror
+! Đường chéo của hình chữ nhật (không phải hình vuông) **không** là trục đối xứng: gấp theo đường chéo thì hai nửa không chồng khít.
+% Vẽ nốt nửa hình: từ mỗi đỉnh đếm số ô đến trục, rồi đếm đúng từng ấy ô sang phía bên kia.
+@ 22 | Hình có tâm đối xứng
+- Hình có **tâm đối xứng** $O$ nếu quay hình nửa vòng ($180^\circ$) quanh $O$ thì hình vừa quay chồng khít lên hình cũ.
+- Hình bình hành, hình chữ nhật, hình thoi, hình vuông có tâm đối xứng là **giao điểm hai đường chéo**. Hình tròn có tâm đối xứng là tâm; lục giác đều có tâm đối xứng là giao điểm các đường chéo chính.
+- Tam giác đều và hình thang cân **không** có tâm đối xứng.
+& Kiểm tra hình có tâm đối xứng
+> Lấy một điểm bất kì của hình, nối với $O$ và kéo dài thêm một đoạn bằng đúng như thế.
+> Nếu với mọi điểm ta luôn gặp một điểm của hình thì $O$ là tâm đối xứng.
+: Trong các chữ cái in hoa H, I, S, T, chữ nào có tâm đối xứng? Chữ nào vừa có tâm vừa có trục đối xứng?
+= Quay nửa vòng, các chữ H, I, S vẫn như cũ nên có tâm đối xứng; T bị lộn ngược nên không có.
+H và I vừa có tâm vừa có trục đối xứng; S chỉ có tâm đối xứng.
+^ mirror
+! Có trục đối xứng không có nghĩa là có tâm đối xứng: tam giác đều có 3 trục nhưng không có tâm; hình bình hành có tâm nhưng không có trục.
+% Muốn biết nhanh, xoay ngược tờ giấy lại (quay nửa vòng) rồi nhìn: hình trông y như cũ thì có tâm đối xứng.
