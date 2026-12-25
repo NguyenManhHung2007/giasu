@@ -5,9 +5,15 @@ Web gia sư cho giáo viên và học sinh lớp 6 đến 12, chạy trên **Clo
 ## Hai môn: Toán và Khoa học tự nhiên
 
 - Nút đổi môn ở thanh bên (máy tính) và thanh trên (điện thoại). Kho bài, luyện tập, đề, sổ công thức, mô phỏng, thư viện, gia sư AI đều theo môn đang chọn. Dữ liệu cũ không ghi môn được hiểu là Toán.
-- KHTN soạn theo mục lục SGK Kết nối tri thức với cuộc sống: 195 bài có tóm tắt kiến thức và câu tự kiểm tra (`#/khtn/<lớp>/<bài>`), 575 câu trong kho, 24 đề (18 đề giữa kì, cuối kì và 6 đề học sinh giỏi lớp 6, 7 tự soạn), 19 mô phỏng (`khtnsims.js`). Nguồn và cách sửa: `data/khtn/README.md`.
+- KHTN soạn theo mục lục SGK Kết nối tri thức với cuộc sống: 195 bài có kiến thức, các dạng bài kèm lời giải mẫu và câu tự kiểm tra (`#/khtn/<lớp>/<bài>`), 575 câu trong kho, 24 đề (18 đề giữa kì, cuối kì và 6 đề học sinh giỏi lớp 6, 7 tự soạn), 19 mô phỏng (`khtnsims.js`). Nguồn và cách sửa: `data/khtn/README.md`.
 - Thư viện KHTN ở `public/tl/khtn/<lớp>/`: file tự soạn (dòng `"w":1` trong `index.json`, sinh bằng `scripts/khtn_pdf.mjs`) và 412 đề, tài liệu lấy về: đề giữa kì, cuối kì, đề cương của các trường, đề học sinh giỏi, đề vào lớp 10 (chung, chuyên, thi thử).
 - Danh sách chương của cả hai môn ở `functions/_grades.js`.
+
+## Kiến thức từng bài
+
+- Đủ 425 bài theo SGK Kết nối tri thức: 230 bài Toán lớp 6 đến 12 (`#/lop/<lớp>/<bài>`), 195 bài KHTN lớp 6 đến 9 (`#/khtn/<lớp>/<bài>`). Mỗi bài có kiến thức cần nhớ, công thức, hình vẽ (Toán), các dạng bài với bước làm và ví dụ giải mẫu, chỗ hay nhầm, mẹo làm bài. Xem được khi chưa đăng nhập, in được.
+- Nút **Kiến thức** nằm dưới mỗi câu khi luyện tập, làm bài thầy cô giao, luyện đề và xem lại kết quả. Khung mở ngay trong trang nên không bị tính là rời trang. Câu có ghi số bài thì mở đúng bài đó, câu khác thì chọn bài có lời văn gần nhất (`ktFor` trong `public/js/kienthuc.js`), học sinh đổi bài ở đầu khung được.
+- Nguồn: `data/toan/*.txt` (cách viết: `data/toan/README.md`), `data/khtn/*.txt` và `data/khtn/cach-lam/*.txt`. Sửa xong chạy `python3 scripts/build_toan.py`, `python3 scripts/build_khtn.py` (cần `pip install sympy`): script tính lại đáp số các ví dụ, sai một chỗ là dừng.
 
 ## Toán cấp 3 (lớp 10, 11, 12)
 
@@ -61,8 +67,9 @@ Cũng có thể cấu hình bằng biến môi trường Cloudflare: `MAIL_WEBHO
 public/            giao diện (HTML/CSS/JS thuần, không cần build)
 functions/api/     API chạy trên Cloudflare Pages Functions
 functions/_data/   kho bài tập và đề (tự sinh; all.js gộp hai môn)
-data/khtn/         nguồn môn KHTN: kiến thức, câu hỏi, đề
-public/kt/khtn/    kiến thức từng bài KHTN (tự sinh)
+data/toan/         nguồn kiến thức từng bài Toán 6–12
+data/khtn/         nguồn môn KHTN: kiến thức, cách làm bài, câu hỏi, đề
+public/kt/         kiến thức từng bài Toán, KHTN (tự sinh)
 public/tl/         thư viện PDF (Toán: tl/<lớp>, KHTN: tl/khtn/<lớp>)
 scripts/           công cụ trích bài từ PDF bằng Gemini
 ```

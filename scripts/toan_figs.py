@@ -692,7 +692,7 @@ def chop_tam_giac():
     f.h_(A, C); f.h_(A, M); f.l(S, O, CO, 1.7, "5 4"); f.l(S, M, GR, 1.9)
     f.p([S, A, B, C], INK, 1.8); f.l(S, B)
     f.ra(O, M, S, 8, CO); f.dot(O, CO)
-    f.t(S, "S", 0, 12); f.t(A, "A", -10, 0); f.t(B, "B", 0, -13); f.t(C, "C", 11, 0); f.t(O, "O", -9, -10); f.t(M, "M", 9, -10)
+    f.t(S, "S", 0, 12); f.t(A, "A", -10, 0); f.t(B, "B", 0, -13); f.t(C, "C", 11, 0); f.t(O, "O", 1, -11); f.t(M, "M", 9, -10)
     return f.svg()
 
 
@@ -707,7 +707,7 @@ def chop_tu_giac():
     f.l(S, O, CO, 1.7, "5 4"); f.l(S, M, GR, 1.9)
     f.p([S, B, C, D], INK, 1.8); f.l(S, C)
     f.ra(O, M, S, 8, CO); f.dot(O, CO)
-    f.t(S, "S", 0, 12); f.t(A, "A", -9, 7); f.t(B, "B", -8, -9); f.t(C, "C", 5, -12); f.t(D, "D", 11, 0); f.t(O, "O", 0, -13); f.t(M, "M", 11, -6)
+    f.t(S, "S", 0, 12); f.t(A, "A", 1, -14); f.t(B, "B", -8, -9); f.t(C, "C", 5, -12); f.t(D, "D", 11, 0); f.t(O, "O", 0, -13); f.t(M, "M", 11, -6)
     return f.svg()
 
 
@@ -718,7 +718,7 @@ def he_1():
     f.ax()
     f.cv(lambda x: .5 * x + .5, -.9, 4.1, BL, 2.2, 2); f.cv(lambda x: -x + 3.5, .35, 4.1, CO, 2.2, 2)
     f.proj((2, 1.5)); f.dot((2, 1.5), INK, 4.5)
-    f.t((2, 1.5), "(x₀; y₀)", 6, 24)
+    f.t((2, 1.5), "(x₀; y₀)", 14, 29)
     return f.svg()
 
 
@@ -726,7 +726,7 @@ def he_1():
 def he_2():
     f = F(-1, 4.4, -1, 3.6, 32)
     f.ax()
-    f.cv(lambda x: .5 * x + 1.4, -.9, 4.1, BL, 2.2, 2); f.cv(lambda x: .5 * x - .3, -.9, 4.1, CO, 2.2, 2)
+    f.cv(lambda x: .5 * x + 1.9, -.9, 3.3, BL, 2.2, 2); f.cv(lambda x: .5 * x + .7, -.9, 4.1, CO, 2.2, 2)
     return f.svg()
 
 
@@ -914,7 +914,7 @@ def noi_tiep():
     q = foot(I, B, C)
     f.l(I, q, BL, 1.5); f.ra(q, C, I, 7); f.t(mid(I, q), "r", 9, 0, BL)
     f.am(B, C, I, 22); f.am(B, I, A, 26)
-    f.dot(I, CO, 4); f.t(I, "I", 0, 12, CO)
+    f.dot(I, CO, 4); f.t(I, "I", -8, 14, CO)
     f.t(A, "A", 0, 12); f.t(B, "B", -9, -8); f.t(C, "C", 9, -8)
     return f.svg()
 
@@ -1156,8 +1156,8 @@ def duong_tron_luong_giac():
     f.ax()
     O = (0, 0)
     f.c(O, 2)
-    M = pol(O, 2, 30)
-    f.l(O, M, CO, 2); f.arc(O, .6, 0, 30, CO, 1.6); f.t(pol(O, .85, 14), "α", 0, 0, CO)
+    M = pol(O, 2, 24)
+    f.l(O, M, CO, 2); f.arc(O, .6, 0, 24, CO, 1.6); f.t(pol(O, .9, 12), "α", 0, 0, CO)
     f.l(M, (M[0], 0), MU, 1.2, "3 3"); f.l(M, (0, M[1]), MU, 1.2, "3 3"); f.dot(M, CO, 4); f.t(M, "M", 10, 7)
     for x, y, s in ((1.05, 1.62, "sin + cos +"), (-1, .85, "sin + cos −"), (-1, -.9, "sin − cos −"), (1, -.9, "sin − cos +")):
         a, b = s[:5], s[6:]
@@ -1180,7 +1180,7 @@ def luong_giac(g, s):
         zero = abs(g(v)) < .1  # ở chỗ đồ thị cắt trục, đẩy số sang bên phải, về phía trống
         up = g(v) < -.5 or (zero and g(v + .3) < 0)
         f.n((v, 0), t, 15 if zero and v < 6 else -9 if v > 6 and zero else 0, (12 if up else -12) if not (zero and v > 6) else 12)
-    f.t((0, 0), "O", -8, -11)
+    f.t((0, 0), "O", 9 if s == "sin" else -8, -11)
     return f.svg()
 
 
@@ -1365,7 +1365,7 @@ def mat_phang_n():
     M = (2.5, .75)
     f.ar(M, (2.5, 2.9), CO, 2.4, 11); f.l(M, (3.8, .75), MU, 1.4); f.l(M, (2, .2), MU, 1.4)
     f.ra(M, (3.8, .75), (2.5, 2.9)); f.ra(M, (2, .2), (2.5, 2.9), 8)
-    f.dot(M); f.t(M, "M", -11, 6); f.t((2.5, 2.8), "n", 12, 0, CO); f.t((.55, .2), "P")
+    f.dot(M); f.t(M, "M", 11, -11); f.t((2.5, 2.8), "n", 12, 0, CO); f.t((.55, .2), "P")
     f.path(f"M{num(float(f.X(2.5)) + 7)},{num(float(f.Y(2.8)) - 8)}h10m-3,-2.5l3,2.5l-3,2.5", CO, 1.1)
     return f.svg()
 

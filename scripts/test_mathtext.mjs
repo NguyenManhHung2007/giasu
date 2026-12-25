@@ -20,10 +20,11 @@ function render(src) {
   s = s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_, a, b) => { maths.push([a ?? b, true]); return `@@M${maths.length - 1}@@`; });
   s = s.replace(/\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g, (_, a, b) => { maths.push([a ?? b, false]); return `@@M${maths.length - 1}@@`; });
   s = s.replace(/[^\s@$]*\\[a-zA-Z][^\s@$]*/g, (t) => M.toPlain(t));
+  s = s.replace(/<(?=[\s\d=])/g, "&lt;");
   const html = marked.parse(s, { breaks: true });
   const ok = [], plain = [];
   for (const [tex, d] of maths) {
-    try { katex.renderToString(tex, { displayMode: d, throwOnError: true, strict: false }); ok.push(tex); } catch { plain.push(M.toPlain(tex)); }
+    try { katex.renderToString(d ? tex : M.breakable(tex), { displayMode: d, throwOnError: true, strict: false }); ok.push(tex); } catch { plain.push(M.toPlain(tex)); }
   }
   return { text: html.replace(/<[^>]+>/g, "").replace(/@@M\d+@@/g, "▢"), ok, plain, fixed: M.fixTex(src) };
 }
@@ -73,6 +74,15 @@ noRaw("phương trình hoá học không có $", R`Ta có \ce{Fe + 2HCl -> FeCl2
 noRaw("công thức hoá học trong câu", R`Chất $\ce{H2SO4}$ tác dụng với \ce{Al2O3}.`, (r) => r.ok.length === 2 && !r.plain.length);
 noRaw("ion, điều kiện phản ứng", R`$\ce{CaCO3 ->[t^o] CaO + CO2 ^}$, ion $\ce{SO4^{2-}}$, $\ce{CH3COOH <=> CH3COO- + H+}$`, (r) => r.ok.length === 3 && !r.plain.length);
 noRaw("độ C sau dấu cách nhỏ", R`Nước sôi ở $100\,^\circ\text{C}$, $R = 5\,\Omega$`, (r) => r.ok.length === 2 && !r.plain.length);
+// 9c. Chữ đậm nằm giữa dấu < và > vẫn đậm
+noRaw("đậm giữa hai dấu so sánh", "pH < 7 là **acid** (mạnh), pH = 7 **trung tính**, pH > 7 **base**", (r) => !r.text.includes("**") && r.text.includes("pH &lt; 7"));
+// 9d. Phương trình hoá học dài: tách ở dấu + và mũi tên để xuống dòng được trên điện thoại, chất và điều kiện giữ nguyên
+const BR = [
+  [R`\ce{2CH3COOH + Na2CO3 -> 2CH3COONa + CO2 ^ + H2O}`, R`\ce{2CH3COOH}+\ce{Na2CO3}\;\allowbreak\ce{-> 2CH3COONa}+\ce{CO2 ^}+\ce{H2O}`],
+  [R`\ce{CH3COOH + C2H5OH <=>[H2SO4\text{ đặc}][t^o] CH3COOC2H5 + H2O}`, R`\ce{CH3COOH}+\ce{C2H5OH}\;\allowbreak\ce{<=>[H2SO4\text{ đặc}][t^o] CH3COOC2H5}+\ce{H2O}`],
+  [R`\ce{2H2 + O2 -> 2H2O}`, R`\ce{2H2 + O2 -> 2H2O}`], [R`n_{\ce{HCl}} = 0{,}2`, R`n_{\ce{HCl}} = 0{,}2`], [R`\ce{Fe + 2HCl -> FeCl2`, R`\ce{Fe + 2HCl -> FeCl2`],
+];
+for (const [a, b] of BR) t("xuống dòng " + a, M.breakable(a) === b, M.breakable(a));
 // 10. Đổi sang chữ dễ đọc
 const P = [[R`\frac{AB}{AC}`, "AB/AC"], [R`\widehat{ACB} \approx 23^\circ`, "∠ACB ≈ 23°"], [R`BC^2 = AB^2 + AC^2`, "BC² = AB² + AC²"],
   [R`\sqrt{x+1} \le \dfrac{a+b}{2}`, "√(x+1) ≤ (a+b)/2"], [R`x_1 + x_2 = \sqrt[3]{8}`, "x₁ + x₂ = ³√8"], [R`x \in \mathbb{R}, x \ne 2`, "x ∈ ℝ, x ≠ 2"],

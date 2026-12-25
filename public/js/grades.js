@@ -165,16 +165,14 @@ function gradePageHTML(g, inApp, s = curSubj()) {
   const x = gInfo(g, s), K = s === "khtn", T = state.me?.role === "teacher";
   const go = (h) => (inApp ? h : "#/dang-nhap");
   return `<div class="gtitle"><div class="num" aria-hidden="true">${g}</div><div class="gtext"><h1>${SUBJ[s].name} lớp&nbsp;${g}</h1><p>${esc(x.tagline)}</p>
-      <div class="row">${inApp && T && curGrade() !== g ? `<button class="btn ok auto" id="usegrade">Dạy khối ${g}</button>` : ""}<a class="btn auto" href="${go(`#/practice`)}" data-g="${g}">Luyện tập</a><a class="btn white auto" href="${go("#/exams")}" data-g="${g}">Luyện đề</a>${K ? `<a class="btn white auto" href="#bai" id="tobai">Kiến thức từng bài</a>` : `<a class="btn white auto" href="${go("#/formulas")}" data-g="${g}">Công thức</a>`}<a class="btn white auto" href="#docs" id="todocs">${K || isTHPT(g) ? "Đề thi, tài liệu" : "Đề thi các tỉnh"}</a></div></div></div>
-    ${K ? `<div class="card" id="bai"><h2>Các bài trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự <a href="${SGK_KHTN[g]}" target="_blank" rel="noopener">SGK Kết nối tri thức với cuộc sống</a>. Bấm một chương để xem các bài, bấm một bài để đọc kiến thức cần nhớ, công thức và ví dụ.</p><div id="ktl"><div class="muted small">Đang tải…</div></div></div>`
-    : `<div class="card"><h2>Chủ đề trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự SGK Kết nối tri thức với cuộc sống. Bấm một chủ đề để luyện tập${inApp ? "" : " (cần đăng nhập)"}.</p>
-      <ol class="topics">${x.topics.filter((t) => t !== "Khác").map((t, i) => `<li><a class="topic" href="${go("#/practice/" + encodeURIComponent(t))}" data-g="${g}"><span>${i + 1}</span>${esc(t)}</a></li>`).join("")}</ol></div>`}
+      <div class="row">${inApp && T && curGrade() !== g ? `<button class="btn ok auto" id="usegrade">Dạy khối ${g}</button>` : ""}<a class="btn auto" href="${go(`#/practice`)}" data-g="${g}">Luyện tập</a><a class="btn white auto" href="${go("#/exams")}" data-g="${g}">Luyện đề</a><a class="btn white auto" href="#bai" id="tobai">Kiến thức từng bài</a>${K ? "" : `<a class="btn white auto" href="${go("#/formulas")}" data-g="${g}">Công thức</a>`}<a class="btn white auto" href="#docs" id="todocs">${K || isTHPT(g) ? "Đề thi, tài liệu" : "Đề thi các tỉnh"}</a></div></div></div>
+    <div class="card" id="bai"><h2>Các bài trong năm học</h2><p class="small muted" style="margin-top:-6px">Theo thứ tự ${sgkLinks(g, s)}. Bấm một chương để xem các bài. Mỗi bài có ${lessonsWord}.</p><div id="ktl"><div class="muted small">Đang tải…</div></div></div>
     ${docsHTML(g, s)}`;
 }
 function bindGradePage(g, s = curSubj()) {
   bindDocs(g, s);
-  if (s === "khtn") bindLessons($("#ktl"), g);
-  $("#tobai") && ($("#tobai").onclick = (e) => { e.preventDefault(); $("#bai").scrollIntoView({ behavior: "smooth" }); });
+  bindLessons($("#ktl"), g, s, { inApp: !!state.me });
+  $("#tobai").onclick = (e) => { e.preventDefault(); $("#bai").scrollIntoView({ behavior: "smooth" }); };
   $("#todocs").onclick = (e) => { e.preventDefault(); $("#docs").scrollIntoView({ behavior: "smooth" }); };
   // Giáo viên bấm luyện tập/luyện đề ở khối nào thì chuyển sang khối đó
   $$("[data-g]").forEach((a) => a.addEventListener("click", () => { if (state.me?.role === "teacher") setGrade(g); }));
@@ -217,9 +215,9 @@ async function publicPage() {
     : `<nav class="mons" aria-label="Môn học"><a href="#/toan">Toán</a><a href="#/khtn">Khoa học tự nhiên</a></nav>`}${AUTH_PAGES.includes(page) ? "" : `<div class="pub-auth"><a class="reg-link" href="#/dang-ky">Đăng ký</a><a class="btn sm login-btn" href="#/dang-nhap">Đăng nhập</a></div>`}</header>`;
   const foot = `<footer class="pubfoot">Dạy Tốt Học Tốt. Toán lớp 6 đến 12 và Khoa học tự nhiên lớp 6 đến 9 theo SGK Kết nối tri thức với cuộc sống.</footer>`;
   if (onGrade) {
-    const lesson = mon === "khtn" && +b;
+    const lesson = +b;
     $("#app").innerHTML = `<div class="pub"><div class="pubhead">${header}</div><main class="pubmain">${lesson ? '<div id="les"></div>' : gradePageHTML(+a, false, mon)}</main>${foot}</div>`;
-    if (lesson) await lessonView($("#les"), +a, +b, false);
+    if (lesson) await lessonView($("#les"), +a, +b, false, mon);
     else bindGradePage(+a, mon);
     return scrollTo(0, 0);
   }
@@ -243,7 +241,8 @@ async function publicPage() {
       ${Object.keys(SUBJ).map((k) => `<h2 class="sec-title" id="mon-${k}">${SUBJ[k].name}</h2>${gradeCardsHTML(k)}`).join("")}
       <div class="who">
         <section><h2>Học sinh</h2><ul>
-          <li>Luyện tập theo từng chủ đề trong SGK, bí thì xin gợi ý.</li>
+          <li>Mỗi bài trong SGK có kiến thức cần nhớ, công thức, cách làm từng dạng bài kèm lời giải mẫu.</li>
+          <li>Luyện tập theo từng chủ đề, bí thì mở kiến thức của bài hoặc xin gợi ý.</li>
           <li>Luyện đề có bấm giờ, làm ra giấy rồi chụp ảnh nộp.</li>
           <li>Cấp 3 luyện đề đúng cấu trúc thi tốt nghiệp: trắc nghiệm, đúng/sai, trả lời ngắn, nộp xong có điểm.</li>
           <li>Xem mô phỏng theo từng chương, từ đường tròn lớp 9 đến khối tròn xoay, tích phân lớp 12.</li>

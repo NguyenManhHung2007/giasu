@@ -19,6 +19,7 @@ export async function onRequestPost(ctx) {
   const topics = topicsOf(subj, grade);
   const topic = topics.includes(b.topic) ? b.topic : topics[Math.floor(Math.random() * (topics.length - 1))];
   const difficulty = Math.max(1, Math.min(3, +b.difficulty || 2));
+  const bai = Number.isInteger(+b.bai) && +b.bai > 0 && +b.bai < 100 ? +b.bai : 0; // luyện riêng một bài trong SGK: ghi lại số bài để lần sau lọc được
   const TYPES = thpt ? QTYPES : ["trac_nghiem", "tu_luan"]; // đúng/sai và trả lời ngắn chỉ có ở đề cấp 3
   const type = TYPES.includes(b.type) ? b.type : "tron";
   const TYPE_NAME = { trac_nghiem: "trắc nghiệm 4 phương án", dung_sai: "đúng/sai 4 ý", tra_loi_ngan: "trả lời ngắn", tu_luan: "tự luận", tron: thpt ? "trộn trắc nghiệm 4 phương án, đúng/sai 4 ý và trả lời ngắn" : "trộn trắc nghiệm 4 phương án và tự luận" };
@@ -67,7 +68,7 @@ export async function onRequestPost(ctx) {
     let items = await make(count);
     if (items.length < (sess.role === "student" ? 1 : count)) items = items.concat(await make(count - items.length).catch(() => [])).slice(0, count);
     if (!items.length) throw new Error("AI tạo câu chưa đạt (đáp án không khớp lời giải). Bấm tạo lại nhé.");
-    const out = items.map((q, i) => ({ ...q, id: "g_" + Date.now().toString(36) + i, topic, difficulty, grade, subj, hasFigure: false, source: "Gemini tạo" }));
+    const out = items.map((q, i) => ({ ...q, id: "g_" + Date.now().toString(36) + i, topic, difficulty, grade, subj, ...(bai ? { bai } : {}), hasFigure: false, source: "Gemini tạo" }));
     // Luyện tập: lưu câu AI vừa tạo vào kho chung của khối để lần sau dùng lại, đỡ tốn lượt gọi Gemini.
     if (b.save) {
       out.forEach((q) => { q.id = "c_" + q.id.slice(2); q.source = "AI tạo khi luyện tập (cần kiểm tra)"; });
