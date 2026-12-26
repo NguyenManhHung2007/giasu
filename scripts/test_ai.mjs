@@ -60,6 +60,13 @@ await test("tất cả đều bận thì chờ rồi thử lại đúng một l�
   await assert.rejects(gemini(env, { prompt: "x", prefer: ["q1"], pause: 5 }), /thử lại sau một phút/);
   assert.equal(calls.length, 12);
 });
+await test("mọi model đều hết lượt trong ngày thì báo luôn, không chờ gọi lại", async () => {
+  mock(() => err(429, "GenerateRequestsPerDay"));
+  await assert.rejects(gemini(env, { prompt: "x", prefer: ["d1"], pause: 5000 }), (e) => /hết lượt miễn phí trong ngày/.test(e.message) && e.day);
+  assert.equal(calls.length, 6);
+  mock((m, b, s, k) => (k === 1 ? err(503) : k <= 6 ? err(429, "GenerateRequestsPerDay") : reply(ans("được")))); // còn model chỉ bận nhất thời: vẫn thử lại
+  assert.equal(await gemini(env, { prompt: "x", prefer: ["d2"], pause: 5 }), "được");
+});
 await test("JSON bị cắt vì hết token thì sang model khác", async () => {
   mock((m) => (m === "cut" ? reply(ans('[{"a":1', "MAX_TOKENS")) : reply(ans('[{"a":2}]'))));
   assert.deepEqual(await gemini(env, { prompt: "x", prefer: ["cut", "du"], schema: { type: "ARRAY" } }), [{ a: 2 }]);

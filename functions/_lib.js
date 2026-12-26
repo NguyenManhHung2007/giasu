@@ -140,19 +140,19 @@ const cooling = (m) => (COOL.get(m) || 0) > Date.now();
 export function race(models, run, hedge = 0) {
   return new Promise((resolve, reject) => {
     const live = new Map();
-    let i = 0, over = false, timer, lastErr = null, owner = null, busy = false;
+    let i = 0, over = false, timer, lastErr = null, owner = null, busy = false, soon = false; // soon: có model chỉ bận nhất thời, chờ chút gọi lại là được
     const stop = (keep) => { clearTimeout(timer); for (const [k, c] of live) if (k !== keep) { live.delete(k); c.abort(); } };
     const next = () => {
       clearTimeout(timer);
       if (over || owner !== null || live.size >= 3) return;
-      if (i >= models.length) { if (!live.size) { over = true; reject(Object.assign(lastErr || new Error("Không có model AI nào dùng được."), { busy })); } return; }
+      if (i >= models.length) { if (!live.size) { over = true; reject(Object.assign(lastErr || new Error("Không có model AI nào dùng được."), { busy, day: busy && !soon })); } return; }
       const k = i++, m = models[k], c = new AbortController(); // k: thứ tự trong danh sách (một model có thể có mặt hai lần)
       live.set(k, c);
       if (hedge && i < models.length && live.size < 3) timer = setTimeout(next, hedge);
       const claim = () => { if (over || !live.has(k) || (owner !== null && owner !== k)) return false; if (owner === null) { owner = k; stop(k); } return true; };
       run(m, c.signal, claim).then((v) => { if (over || !live.has(k)) return; over = true; stop(k); resolve(v); }, (e) => {
         if (over || !live.has(k)) return; // đã bị huỷ
-        live.delete(k); lastErr = e; busy ||= !!e.busy;
+        live.delete(k); lastErr = e; busy ||= !!e.busy; soon ||= !!e.busy && !e.day;
         if (owner === k) owner = null;
         if (e.fatal) { over = true; stop(); reject(e); } else next();
       });
@@ -269,7 +269,7 @@ export async function gemini(env, opts) {
         onText(schema ? JSON.stringify(out.data) : out.data);
         return withModel ? out : out.data;
       }
-      if (round || !e.busy) throw e;
+      if (round || !e.busy || e.day) throw e; // hết lượt cả ngày thì gọi lại cũng vậy, báo luôn
       await new Promise((res) => setTimeout(res, pause)); // cả loạt đều bận: chờ một chút rồi thử lại đúng một lần
     }
   }

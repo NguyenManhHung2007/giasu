@@ -9,6 +9,7 @@
 # - test_wrong: sổ lỗi sai ghi, hẹn, xoá câu đúng lúc và lấy lại được mọi câu trong đề; đếm ngược ngày thi
 # - test_level: câu nào cũng có mức độ 1–4 (nhận biết, thông hiểu, vận dụng, vận dụng cao), dữ liệu cũ vẫn hiện đúng mức
 # - test_ai: gọi AI (Gemini giả): đổi model khi lỗi hoặc chậm, trả lời dần, nhớ câu trả lời, đọc ảnh rồi mới chấm
+# - test_chamnen: chấm bài chạy nền: nộp xong trả lời ngay, chấm sau, bị ngắt thì chấm tiếp, không cộng XP hai lần
 # - test_kienthuc: nút Kiến thức dưới mỗi câu mở đúng bài, mô phỏng và link SGK của mọi bài đều có
 # - build_khtn, build_toan: file nguồn đúng cách viết, tính lại mọi đáp số ví dụ đều đúng, đã build lại sau khi sửa
 name: Kiểm tra công thức
@@ -33,6 +34,7 @@ jobs:
       - run: node scripts/test_wrong.mjs
       - run: node scripts/test_level.mjs
       - run: node scripts/test_ai.mjs
+      - run: node scripts/test_chamnen.mjs
       - run: node scripts/test_kienthuc.mjs
       - run: pip install sympy
       - run: python3 scripts/build_khtn.py && python3 scripts/build_toan.py && git diff --exit-code -- public/kt functions/_data

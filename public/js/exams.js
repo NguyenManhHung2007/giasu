@@ -56,6 +56,7 @@
         const aiLine = aiS != null ? `<div class="fb info small md"><b>AI chấm: ${pts(aiS)} / ${pts(points)}</b>${aiF ? `<details><summary>Nhận xét của AI</summary>${md(aiF)}</details>` : ""}</div>` : "";
         if (mode === "grade") return `<div class="ex-review">${work}${solHTML}${aiLine}<div class="tgrade" data-key="${key}" data-max="${points}"><div class="qsrow"><b class="small">Điểm (tối đa ${pts(points)}):</b><input type="number" step="0.25" min="0" max="${points}" class="tg" value="${got ?? ""}" style="width:90px">${[0, points / 2, points].map((v) => `<button class="btn sm white" data-v="${v}">${v}</button>`).join("")}</div><textarea class="tf" placeholder="Nhận xét cho ý này (không bắt buộc)" style="min-height:50px;margin-top:6px">${esc(att.gradedBy === "teacher" ? fb || "" : "")}</textarea></div></div>`;
         const aiDone = att.gradedBy === "ai" && !(att.pendingKeys || []).includes(key) && got != null;
+        if (att.status === "grading") return `<div class="ex-review">${work}${solHTML}<div class="fb info small">AI đang chấm ý này.</div></div>`;
         if (att.status === "teacher") return `<div class="ex-review">${work}${solHTML}<div class="fb warn small">Chờ thầy cô chấm điểm ý này. Em xem đáp án và lời giải ở trên để tự kiểm tra trước nhé.</div></div>`;
         const tag = att.gradedBy === "ai" ? ` <span class="tag">AI chấm</span>${att.teacherPending ? ' <span class="tag warn">chờ thầy cô chấm lại</span>' : ""}` : att.gradedBy === "teacher" ? ' <span class="tag ok">Thầy cô chấm</span>' : "";
         const aiAlso = att.gradedBy === "teacher" && aiS != null ? `<div class="fb info small md">AI chấm: <b>${pts(aiS)}</b>${aiS !== got ? " (khác điểm thầy cô)" : ""}${aiF ? `<details><summary>Nhận xét của AI</summary>${md(aiF)}</details>` : ""}</div>` : "";
@@ -73,7 +74,7 @@
       let mcqReview = "";
       if (QT.isAuto(q) && (mode === "review" || mode === "teacher" || mode === "grade")) {
         const a = att?.answers?.[key] || "", seen = mode !== "teacher", got = att?.auto?.[key] ?? 0;
-        const line = !a ? "Bỏ trống" : got >= q.points ? "Đúng" : got > 0 ? "Đúng một phần" : "Sai";
+        const line = !a ? (att?.status === "grading" && att.pageCount ? "AI đang đọc đáp án trong ảnh" : "Bỏ trống") : got >= q.points ? "Đúng" : got > 0 ? "Đúng một phần" : "Sai";
         mcqReview = `${QT.resultHTML(q, seen ? a : null, mdi)}
           ${seen ? `<div class="small qpts"><b>${line}</b>, ${pts(got)} trên ${pts(q.points)}</div>` : ""}${q.solution ? `<details class="ex-sol"><summary>Lời giải</summary><div class="md">${md(q.solution)}</div></details>` : ""}`;
       } else if (QT.isAuto(q) && mode === "view") mcqReview = QT.plainHTML(q, mdi);
@@ -105,6 +106,12 @@
     view().innerHTML = loading("Đang tải đề…");
     const T = state.me.role === "teacher";
     const data = await api("exams");
+    if (!T) for (const e of data) { // vừa chấm xong mà máy chủ còn trả bản cũ thì lấy điểm trong máy
+      const x = e.grading && Cham.fresh("exams/" + e.id, e.grading);
+      if (!x) continue;
+      if (x.status === "done") { e.best = Math.max(e.best ?? 0, x.score); e.attempts++; if (x.teacherPending) e.waiting = x.id; } else e[x.status === "teacher" ? "waiting" : "pending"] = x.id;
+      e.grading = null;
+    }
     const G = ctx.curGrade(), M = ctx.curSubj(), ML = ctx.monLop(G, M);
     const allEx = T ? data.exams : data, exams = allEx.filter((e) => (e.grade || 9) === G && ctx.subjOf(e) === M);
     const groups = [...new Set(exams.map((e) => e.group))];
@@ -113,14 +120,15 @@
     let html = `<div class="top"><h1>Luyện đề ${ML}</h1><span class="muted small">${ed ? (ed.left ? `Còn <b>${ed.left} ngày</b> đến kì thi tốt nghiệp THPT, dự kiến ${ed.days}` : "Đang trong kì thi tốt nghiệp THPT") : exams.length ? `${exams.length} đề, có đáp án và lời giải chi tiết` : ""}</span></div>
       ${!exams.length ? `<div class="card empty">Luyện đề ${ML} chưa có đề gõ sẵn.${T ? " Thầy cô có thể giao đề " + ML + " cho học sinh bằng mục \"Lấy câu hỏi từ file đề\" ở Giao bài mới (AI đọc PDF/ảnh đề)." : " Trong lúc chờ, em xem đề thi các trường ở dưới nhé."}</div>${ctx.docsHTML(G)}` : ""}
       ${G === 9 && M !== "khtn" && window.DANG_BAI ? `<a class="card db-cta" href="#/dangbai"><span><b>Công thức làm bài & các dạng bài</b><br><span class="small muted">21 đề (15 đề Sở TP.HCM + 6 đề Đăng Phong) cùng khuôn 6 câu: mỗi câu là dạng gì, công thức, các bước làm, bẫy hay gặp. Trong đề, mỗi câu có nút Công thức làm bài.</span></span></a>` : ""}
-      <div class="fb info small">Bấm <b>Làm bài</b> ${ctx.isTHPT(G) ? "để bắt đầu tính giờ như thi thật. Đề theo cấu trúc thi tốt nghiệp THPT có ba phần: trắc nghiệm, đúng/sai và trả lời ngắn, chọn và điền đáp án ngay trên web, nộp xong có điểm và lời giải. Điểm câu đúng/sai tính như thi thật: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.</div><p></p>" : `để bắt đầu tính giờ như thi thật. Làm ra giấy rồi <b>chụp ảnh nộp cả bài</b> (hoặc gõ nếu muốn), sau đó chọn <b>AI chấm</b> ngay hoặc <b>gửi thầy cô chấm</b>. Trắc nghiệm bấm chọn trên web, chấm tự động. Mỗi đề làm xong được XP.</div><p></p>`}`;
+      <div class="fb info small">Bấm <b>Làm bài</b> ${ctx.isTHPT(G) ? "để bắt đầu tính giờ như thi thật. Đề theo cấu trúc thi tốt nghiệp THPT có ba phần: trắc nghiệm, đúng/sai và trả lời ngắn, chọn và điền đáp án ngay trên web, nộp xong có điểm và lời giải. Điểm câu đúng/sai tính như thi thật: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.</div><p></p>" : `để bắt đầu tính giờ như thi thật. Làm ra giấy rồi <b>chụp ảnh nộp cả bài</b> (hoặc gõ nếu muốn), sau đó chọn <b>AI chấm</b> hoặc <b>gửi thầy cô chấm</b>. Nộp xong em làm việc khác được ngay, có điểm web sẽ báo. Trắc nghiệm bấm chọn trên web, chấm tự động. Mỗi đề làm xong được XP.</div><p></p>`}`;
     if (MIX && M === "toan") html += `<div class="card mixcard"><div><h2>Tạo đề mới theo đúng cấu trúc thi</h2><p class="muted">Máy ghép 12 câu trắc nghiệm, 4 câu đúng/sai và 6 câu trả lời ngắn từ kho câu ${ML}, rải đều các chương. Mỗi lần bấm là một đề khác, mọi câu đều có lời giải.</p></div><div class="row">${MIX.map(([k, n], i) => `<button class="btn${i ? " ghost" : ""}" data-mix="${k}">${n}</button>`).join("")}</div></div>`;
     if (T && data.queue?.length) html += `<div class="card"><h2>Bài luyện đề chờ thầy cô chấm (${data.queue.length})</h2><table class="tcards que-t">${data.queue.map((q) => `<tr><td><b>${esc(q.name)}</b></td><td>${esc(allEx.find((e) => e.id === q.examId)?.title || q.examId)}</td><td class="small muted">nộp ${new Date(q.submittedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}${q.pageCount ? `, ${q.pageCount} trang` : ""}${q.aiScore != null ? `, AI chấm ${q.aiScore}${q.total ? "/" + q.total : ""}` : ""}</td><td><a class="btn sm" href="#/exam/${q.examId}/g/${q.studentId}/${q.id}">Chấm bài</a></td></tr>`).join("")}</table></div>`;
+    if (T && data.running?.some((q) => !q.split)) html += `<p class="fb info small">AI đang chấm ${data.running.filter((q) => !q.split).map((q) => `bài ${esc(allEx.find((e) => e.id === q.examId)?.title || "")} của <b>${esc(q.name)}</b>`).join(", ")}. Có điểm thì bài hiện ở phần kết quả.</p>`;
     for (const g of groups) {
       html += `<h2 class="exgroup">${esc(g)}</h2><div class="exlist">${exams.filter((e) => e.group === g).map((e) => `<div class="exrow">
         <div><h3>${esc(e.title)}</h3><div class="small muted">${e.duration} phút, ${e.questionCount} câu, ${pts(e.totalPoints)}${e.auto ? ", chấm ngay trên web" : e.hasMcq ? ", có trắc nghiệm" : ""}</div></div>
-        <div class="st">${!T ? `${e.best != null ? `<span class="mark" title="Điểm cao nhất">${e.best}</span> <span class="small muted">${e.attempts} lần làm</span>` : '<span class="small muted">Chưa làm</span>'}${e.pending ? ' <span class="tag warn">chưa chấm xong</span>' : ""}${e.waiting ? ' <span class="tag warn">chờ thầy cô chấm</span>' : ""}` : ""}</div>
-        <div class="act"><a class="btn sm" href="#/exam/${e.id}/take">Làm bài</a><a class="btn sm white" href="#/exam/${e.id}">Xem đề</a>${e.pending ? `<a class="btn sm white" href="#/exam/${e.id}/r/${e.pending}">Chấm tiếp</a>` : ""}${e.waiting ? `<a class="btn sm white" href="#/exam/${e.id}/r/${e.waiting}">Xem bài đã nộp</a>` : ""}</div></div>`).join("")}</div>`;
+        <div class="st">${!T ? `${e.best != null ? `<span class="mark" title="Điểm cao nhất">${e.best}</span> <span class="small muted">${e.attempts} lần làm</span>` : '<span class="small muted">Chưa làm</span>'}${e.grading ? ' <span class="tag"><span class="spin"></span> AI đang chấm</span>' : ""}${e.pending ? ' <span class="tag warn">chưa chấm xong</span>' : ""}${e.waiting ? ' <span class="tag warn">chờ thầy cô chấm</span>' : ""}` : ""}</div>
+        <div class="act"><a class="btn sm" href="#/exam/${e.id}/take">Làm bài</a><a class="btn sm white" href="#/exam/${e.id}">Xem đề</a>${e.pending ? `<a class="btn sm white" href="#/exam/${e.id}/r/${e.pending}">Chấm tiếp</a>` : ""}${e.waiting || e.grading ? `<a class="btn sm white" href="#/exam/${e.id}/r/${e.grading || e.waiting}">Xem bài đã nộp</a>` : ""}</div></div>`).join("")}</div>`;
     }
     if (T) {
       const rows = data.results.filter((r) => r.attempts.length);
@@ -134,7 +142,13 @@
     view().innerHTML = html;
     view().querySelectorAll("[data-mix]").forEach((b) => (b.onclick = () => { location.hash = `#/exam/mix-${b.dataset.mix}-3${Math.random().toString(36).slice(2, 8).padEnd(6, "0")}`; }));
     if (document.getElementById("docs")) ctx.bindDocs(G);
+    const again = () => listPage(ctx);
+    if (!T) for (const e of allEx) if (e.grading) Cham.watch(attJob(e, e.grading), again);
+    const stuck = T ? (data.running || []).filter((q) => q.due) : [];
+    if (stuck.length) Cham.sweep(stuck.map((q) => ({ path: "exams/" + q.examId, att: q.id, sid: q.studentId, name: q.name })), again);
   }
+  // Bài luyện đề đang chờ AI chấm, để chambai.js theo dõi
+  const attJob = (e, att, at) => ({ path: "exams/" + e.id, att, title: e.title, link: `#/exam/${e.id}/r/${att}`, at });
 
   async function examPage(ctx, id, mode, attId) {
     const { api, view, loading, state, md, mdi, toast, celebrate, confetti } = ctx;
@@ -147,7 +161,7 @@
     ctx.workOn(ctx.subjOf(e));
     const P = { md, mdi };
     if (mode === "r" && attId === "local" && state.teacherAttempt) return reviewPage(ctx, d.exam, state.teacherAttempt, state.teacherPages || []);
-    if (mode === "r" && d.attempt) return reviewPage(ctx, e, d.attempt, d.pages || []);
+    if (mode === "r" && d.attempt) return reviewPage(ctx, e, (d.attempt.running && Cham.fresh("exams/" + e.id, d.attempt.id)) || d.attempt, d.pages || []);
     const hasHint = e.sections.some((s) => s.questions.some((q) => q.method || q.parts?.some((p) => p.method)));
     if (mode !== "take") {
       view().innerHTML = `<div class="top no-print"><a href="#/exams" class="btn white sm">← Danh sách đề</a><div class="row" style="flex:0 0 auto">${hasHint ? '<a class="btn sm white auto" href="#/dangbai">Các dạng bài</a>' : ""}<button class="btn sm white auto" onclick="print()">In đề</button><a class="btn sm auto" href="#/exam/${id}/take">Làm bài</a></div></div>
@@ -176,9 +190,9 @@
       <div id="takepaper"${localStorage.getItem("exhint") ? "" : ' class="nohint"'}>${paper(e, "take", { ...P, answers })}</div>
       <div class="card">
         <h3>Nộp bài và chấm điểm</h3>
-        ${AUTO ? `<p class="small muted" style="margin:0">Đề này chấm tự động, nộp xong em thấy điểm từng phần và lời giải ngay.</p>` : `<p class="small muted" style="margin:0 0 6px">Tích một hoặc cả hai. Tích cả hai thì em có điểm AI ngay, sau đó thầy cô chấm lại; hai điểm được lưu riêng, <b>điểm thầy cô là điểm chính thức</b>.</p>
+        ${AUTO ? `<p class="small muted" style="margin:0">Đề này chấm tự động, nộp xong em thấy điểm từng phần và lời giải ngay.</p>` : `<p class="small muted" style="margin:0 0 6px">Tích một hoặc cả hai. Tích cả hai thì em có điểm AI trước, sau đó thầy cô chấm lại; hai điểm được lưu riêng, <b>điểm thầy cô là điểm chính thức</b>.</p>
         <div class="modes">
-          <label class="mode"><input type="checkbox" id="g-ai" checked><b>AI chấm ngay</b><span class="small muted">Có điểm, nhận xét từng ý và lời giải ngay sau khi nộp.</span></label>
+          <label class="mode"><input type="checkbox" id="g-ai" checked><b>AI chấm</b><span class="small muted">Có điểm và nhận xét từng ý, thường trong vòng một phút. ${T ? "" : "Nộp xong em làm việc khác được ngay, có điểm web sẽ báo."}</span></label>
           ${T ? "" : `<label class="mode"><input type="checkbox" id="g-tc"><b>Gửi thầy cô chấm</b><span class="small muted">Thầy cô xem ảnh bài làm và cho điểm; em sẽ thấy điểm khi thầy cô chấm xong.</span></label>`}
         </div>
         <p class="small muted" style="margin:6px 0 0">Bỏ tích cả hai thì em tự chấm theo lời giải.</p>`}
@@ -239,17 +253,19 @@
       const ga = AUTO || $("#g-ai")?.checked, gt = $("#g-tc")?.checked;
       const gm = ga && gt ? "both" : ga ? "ai" : gt ? "teacher" : "self";
       const empty = S.filter((s) => !did(s)).length;
-      const label = { ai: "AI chấm", teacher: "gửi thầy cô chấm", both: "AI chấm ngay + gửi thầy cô chấm lại", self: "tự chấm" }[gm];
+      const label = { ai: "AI chấm", teacher: "gửi thầy cô chấm", both: "AI chấm, rồi gửi thầy cô chấm lại", self: "tự chấm" }[gm];
       proc && proc.allow();
       if (!force && !confirm(pages.length ? `Nộp bài kèm ${pages.length} trang ảnh và ${label}?` : AUTO ? (empty ? `Còn ${empty} câu chưa làm xong. Vẫn nộp bài?` : "Nộp bài? Nộp rồi thì không sửa được nữa.") : empty ? `Em chưa chụp ảnh bài làm và còn ${empty} ý chưa gõ/chọn. Vẫn nộp bài (${label})?` : `Nộp bài và ${label}?`)) return;
       submitted = true; clearInterval(timer);
-      const btns = [$("#sub"), $("#sub2")]; btns.forEach((b) => { b.disabled = true; b.innerHTML = `<span class="spin"></span> ${AUTO ? "Đang chấm…" : gm === "ai" || gm === "both" ? (pages.length ? "AI đang đọc và chấm bài…" : "AI đang chấm…") : gm === "teacher" && pages.length ? "Đang tách bài theo câu…" : "Đang nộp…"}`; });
+      const btns = [$("#sub"), $("#sub2")]; btns.forEach((b) => { b.disabled = true; b.innerHTML = `<span class="spin"></span> ${AUTO ? "Đang chấm…" : !T ? "Đang gửi bài…" : gm === "ai" ? (pages.length ? "AI đang đọc và chấm bài…" : "AI đang chấm…") : "Đang nộp…"}`; });
       try {
-        const r = await api(`exams/${id}`, { body: { action: "submit", answers, pages, mode: gm, startedAt, timeUsed: Math.round((Date.now() - startedAt) / 1000), proctor: proc ? proc.data() : undefined } });
+        const body = { action: "submit", answers, pages, mode: gm, startedAt, timeUsed: Math.round((Date.now() - startedAt) / 1000), proctor: proc ? proc.data() : undefined };
+        const r = T ? await api(`exams/${id}`, { body }) : await Cham.submit(`exams/${id}`, body, (o) => attJob(o.exam, o.attempt.id));
         localStorage.removeItem(draftKey);
         if (proc) { proc.clear(); Proctor.stop(); }
         if (r.xp) celebrate(r.newBadges || [], r.xp);
         if (r.attempt.status === "done" && r.attempt.score / r.attempt.total >= 0.8) confetti();
+        if (r.attempt.running) Cham.note(ctx.sentNote(e.title, r.attempt.status === "teacher"));
         if (T) { state.teacherAttempt = r.attempt; state.teacherPages = pages; reviewPage(ctx, r.exam, r.attempt, pages); history.replaceState(null, "", `#/exam/${id}/r/local`); }
         else location.hash = `#/exam/${id}/r/${r.attempt.id}`;
       } catch (err) { submitted = false; toast(err.message, 6000); btns.forEach((b) => { b.disabled = false; b.textContent = "Nộp bài"; }); }
@@ -273,25 +289,36 @@
     const { api, view, md, mdi, toast, celebrate, confetti, state } = ctx;
     ctx.focusMode(false);
     const S = slots(e);
-    const done = att.status === "done", waiting = att.status === "teacher";
+    const done = att.status === "done", waiting = att.status === "teacher", running = att.status === "grading";
     const auto = Object.values(att.auto || {}).reduce((a, x) => a + x, 0);
     const aiPart = att.gradedBy === "ai" && (att.pendingKeys || []).length;
     let note = "";
-    if (waiting) note = `<div class="fb info">Em đã nộp bài. Bài đang <b>chờ thầy cô chấm</b>; điểm sẽ hiện khi thầy cô chấm xong. <b>Đáp án và lời giải đã mở</b> ngay dưới mỗi câu để em tự đối chiếu. ${Object.keys(att.auto || {}).length ? `Trắc nghiệm đã chấm tự động: <b>${pts(auto)}</b>.` : ""} Thời gian làm: ${mmss(att.timeUsed || 0)}.</div><p></p>`;
-    else if (!done) note = `<div class="fb warn">${att.aiError ? `AI chưa chấm được (${esc(att.aiError)}). Em có thể <b>gửi thầy cô chấm</b> hoặc tự chấm theo lời giải. ` : aiPart ? "AI đã chấm phần lớn bài, còn vài ý AI chưa chấm được, em tự chấm nốt nhé. " : "Đối chiếu bài làm với lời giải rồi <b>tự chấm</b> từng ý tự luận (trung thực nhé!). "}${Object.keys(att.auto || {}).length ? `Trắc nghiệm đã chấm tự động: <b>${pts(auto)}</b>.` : ""} Thời gian làm: ${mmss(att.timeUsed || 0)}.</div><p></p>`;
+    const canRetry = !done && !waiting && !running && state.me.role === "student" && (att.mode === "ai" || att.mode === "both") && (att.aiError || aiPart);
+    if (running) note = `<div class="fb info">${ctx.RUN_NOTE} Đáp án và lời giải đã mở dưới mỗi câu để em tự đối chiếu.${Object.keys(att.auto || {}).length && !att.pageCount ? ` Trắc nghiệm đã chấm tự động: <b>${pts(auto)}</b>.` : ""}</div><p></p>`;
+    else if (waiting) note = `<div class="fb info">Em đã nộp bài. Bài đang <b>chờ thầy cô chấm</b>; điểm sẽ hiện khi thầy cô chấm xong. <b>Đáp án và lời giải đã mở</b> ngay dưới mỗi câu để em tự đối chiếu. ${Object.keys(att.auto || {}).length ? `Trắc nghiệm đã chấm tự động: <b>${pts(auto)}</b>.` : ""} Thời gian làm: ${mmss(att.timeUsed || 0)}.</div><p></p>`;
+    else if (!done) note = `<div class="fb warn">${att.aiError ? `AI chưa chấm được (${esc(att.aiError)}). Em có thể <b>nhờ AI chấm lại</b>, <b>gửi thầy cô chấm</b> hoặc tự chấm theo lời giải. ` : aiPart ? `${aiPart < S.filter((s) => !QT.isAuto(s.q)).length ? "Còn vài ý AI chưa chấm được. Em nhờ" : "AI chưa chấm được bài này. Em nhờ"} AI chấm lại, gửi thầy cô chấm hoặc tự chấm theo lời giải nhé. ` : "Đối chiếu bài làm với lời giải rồi <b>tự chấm</b> từng ý tự luận (trung thực nhé!). "}${Object.keys(att.auto || {}).length ? `Trắc nghiệm đã chấm tự động: <b>${pts(auto)}</b>.` : ""} Thời gian làm: ${mmss(att.timeUsed || 0)}.</div><p></p>`;
     else if (att.gradedBy === "teacher") note = `<div class="fb ok">Thầy cô đã chấm bài này: <b>${att.score}/${att.total}</b> (điểm chính thức).${att.ai ? ` AI đã chấm: ${att.ai.score}/${att.total}.` : ""}${att.comment ? `<div class="md">${md(att.comment)}</div>` : ""}</div><p></p>`;
     else if (att.teacherPending) note = `<div class="fb info small">Đây là <b>điểm AI chấm</b> (tạm thời). Em đã gửi thầy cô chấm lại; khi thầy cô chấm xong, điểm thầy cô là điểm chính thức và em vẫn xem được cả hai điểm.</div><p></p>`;
     else if (allAuto(e)) note = scoreBySection(e, att, ctx.canUse("loisai"));
     else if (att.gradedBy === "ai") note = `<div class="fb info small">Phần tự luận do AI chấm, có thể chưa hoàn toàn chính xác. Thấy chưa hợp lý thì hỏi lại thầy cô nhé.</div><p></p>`;
-    view().innerHTML = `<div class="top"><a href="#/exams" class="btn white sm">← Danh sách đề</a>${done ? `<span>${att.gradedBy === "teacher" && att.ai ? `<span class="tag gray">AI: ${att.ai.score}</span> ` : ""}${att.teacherPending ? '<span class="tag warn">chờ thầy cô</span> ' : ""}<span class="tag ${att.score / att.total >= 0.8 ? "ok" : att.score / att.total >= 0.5 ? "warn" : "bad"}" style="font-size:20px;padding:6px 14px">${att.gradedBy === "teacher" ? "" : att.gradedBy === "ai" ? "" : ""}${so(att.score)} / ${so(att.total)}</span></span>` : waiting ? '<span class="tag warn" style="font-size:16px;padding:6px 14px">Chờ thầy cô chấm</span>' : ""}</div>
+    view().innerHTML = `<div class="top"><a href="#/exams" class="btn white sm">← Danh sách đề</a>${done ? `<span>${att.gradedBy === "teacher" && att.ai ? `<span class="tag gray">AI: ${att.ai.score}</span> ` : ""}${att.teacherPending ? '<span class="tag warn">chờ thầy cô</span> ' : ""}<span class="tag ${att.score / att.total >= 0.8 ? "ok" : att.score / att.total >= 0.5 ? "warn" : "bad"}" style="font-size:20px;padding:6px 14px">${att.gradedBy === "teacher" ? "" : att.gradedBy === "ai" ? "" : ""}${so(att.score)} / ${so(att.total)}</span></span>` : running ? '<span class="tag" style="font-size:16px;padding:6px 14px"><span class="spin"></span> AI đang chấm</span>' : waiting ? '<span class="tag warn" style="font-size:16px;padding:6px 14px">Chờ thầy cô chấm</span>' : ""}</div>
       ${note}
       ${ctx.pagesHTML(pages, "Bài làm đã nộp")}
       ${paper(e, "review", { md, mdi, attempt: att })}
-      ${done || waiting ? `<div class="card row"><a class="btn auto" href="#/exam/${e.id}/take">Làm lại đề này</a><a class="btn ghost auto" href="#/exams">Chọn đề khác</a></div>` : `<div class="card row stickbar"><span id="sum" class="muted"></span>${state.me.role === "student" ? '<button class="btn white auto" id="tot">Gửi thầy cô chấm</button>' : ""}<button class="btn ok auto" id="fin">Hoàn tất chấm điểm</button></div>`}`;
+      ${done || waiting || running ? `<div class="card row"><a class="btn auto" href="#/exam/${e.id}/take">Làm lại đề này</a><a class="btn ghost auto" href="#/exams">Chọn đề khác</a></div>` : `<div class="card row stickbar"><span id="sum" class="muted"></span>${canRetry ? '<button class="btn white auto" id="rai">Nhờ AI chấm lại</button>' : ""}${state.me.role === "student" ? '<button class="btn white auto" id="tot">Gửi thầy cô chấm</button>' : ""}<button class="btn ok auto" id="fin">Hoàn tất chấm điểm</button></div>`}`;
     ctx.bindPages(pages);
     bindKT(ktMap(e));
     $$("[data-goq]").forEach((x) => (x.onclick = (ev) => { ev.preventDefault(); document.getElementById(x.dataset.goq).scrollIntoView({ behavior: "smooth" }); }));
-    if (done || waiting) return;
+    if (att.running) Cham.watch(attJob(e, att.id, att.submittedAt), (x) => reviewPage(ctx, e, x, pages));
+    if (done || waiting || running) return;
+    $("#rai") && ($("#rai").onclick = async () => {
+      const b = $("#rai"); b.disabled = true;
+      try {
+        const r = await Cham.submit(`exams/${e.id}`, { action: "run", retry: true, attemptId: att.id }, () => attJob(e, att.id));
+        reviewPage(ctx, e, r.attempt, pages); scrollTo(0, 0);
+        if (r.attempt.running) Cham.note({ ...ctx.sentNote(e.title), head: "AI đang chấm lại" });
+      } catch (err) { toast(err.message); b.disabled = false; }
+    });
     $("#tot") && ($("#tot").onclick = async () => {
       try { await api(`exams/${e.id}`, { body: { action: "toTeacher", attemptId: att.id } }); toast("Đã gửi bài cho thầy cô"); location.hash = "#/exams"; } catch (err) { toast(err.message); }
     });

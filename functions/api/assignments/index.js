@@ -2,6 +2,7 @@ import { json, bad, readBody, getJSON, putJSON, uid, getSession, requireRole } f
 import { canSeeAssignment, canSeeStudent } from "../../_accounts.js";
 import { subjOf } from "../../_grades.js";
 import { levelOf } from "../../_level.js";
+import { due } from "../../_job.js";
 
 // Cách chấm: "ai" | "teacher" | "both" (AI chấm ngay + giáo viên chấm lại, lưu cả hai điểm)
 const modeOf = (a) => (a.grading === "teacher" || a.grading === "both" ? a.grading : "ai");
@@ -21,7 +22,8 @@ export async function onRequestGet({ request, env }) {
         const m = modeOf(a);
         status[sid] = s ? { submittedAt: s.submittedAt, score: s.finalScore ?? s.score, reviewed: !!s.reviewed, pages: s.pageCount || 0, leaves: s.leaves || 0,
           aiScore: s.ai?.score ?? (m !== "teacher" && !s.reviewed ? s.score : null), teacherScore: s.reviewed ? s.finalScore ?? s.score : null,
-          pending: (s.grading?.some((g) => g.pending) || m !== "ai") && !s.reviewed } : null;
+          running: !!s.job, due: due(s.job), // AI đang chấm; due: lượt chấm bị ngắt giữa chừng, trang của thầy cô gọi chấm tiếp
+          pending: !s.job && (s.grading?.some((g) => g.pending) || m !== "ai") && !s.reviewed } : null;
       });
       return { ...a, questions: undefined, questionCount: a.questions.length, subj: subjOf(a), status };
     }));
@@ -33,7 +35,7 @@ export async function onRequestGet({ request, env }) {
     return { id: a.id, subj: subjOf(a), title: a.title, description: a.description, dueAt: a.dueAt, createdAt: a.createdAt, questionCount: a.questions.length,
       grading: modeOf(a),
       submitted: s ? { submittedAt: s.submittedAt, score: modeOf(a) === "teacher" && !s.reviewed ? null : s.finalScore ?? s.score,
-        aiScore: modeOf(a) === "teacher" && !s.reviewed ? null : s.ai?.score ?? null, teacherScore: s.reviewed ? s.finalScore ?? s.score : null,
+        aiScore: modeOf(a) === "teacher" && !s.reviewed ? null : s.ai?.score ?? null, teacherScore: s.reviewed ? s.finalScore ?? s.score : null, running: !!s.job && modeOf(a) !== "teacher",
         waiting: modeOf(a) !== "ai" && !s.reviewed } : null };
   }));
   return json(out);

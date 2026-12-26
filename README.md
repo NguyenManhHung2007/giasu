@@ -51,6 +51,7 @@ Mỗi câu trong kho có `level` 1–4 theo bốn mức của Bộ GDĐT, tính 
 - Giao bài: chọn câu từ kho (lọc theo chủ đề, mức độ, dạng), chọn ngẫu nhiên, hoặc để AI tạo; đặt hạn nộp.
 - Theo dõi: bảng ai đã làm / chưa làm / quá hạn, điểm từng bài.
 - Chấm bài: Gemini chấm sơ bộ (cho điểm từng phần, đọc được ảnh bài viết tay); giáo viên sửa điểm, nhận xét, cho làm lại.
+- Chấm chạy nền: học sinh nộp xong là làm việc khác được ngay, có điểm thì web hiện thông báo và trang đang mở tự cập nhật. Bài đang chấm có trường `job` (`functions/_job.js`); phần trình duyệt ở `public/js/chambai.js`. Cloudflare chỉ cho máy chủ chạy thêm 30 giây sau khi học sinh đóng trang, nên lượt chấm bị ngắt thì lần mở web kế tiếp của học sinh hoặc giáo viên sẽ chấm tiếp. Kiểm tra: `node scripts/test_chamnen.mjs`.
 - Kho bài tập ~900 câu trích từ các đề cương, đề thi và SGK Toán 9 Kết nối tri thức (công thức LaTeX). Sửa được đáp án/lời giải.
 - Tạo bài bằng AI theo chủ đề, mức độ; trợ lý AI soạn đề, giáo án, nhận xét.
 
