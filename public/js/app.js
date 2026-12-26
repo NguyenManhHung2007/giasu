@@ -56,9 +56,9 @@ function typist(show) {
   };
 }
 /* Gọi API AI kiểu trả lời dần (máy chủ gửi từng dòng JSON, xem streamReply trong functions/_lib.js).
-   onText(chữ đã hiện): gọi mỗi khi hiện thêm chữ; onCount(n): số câu AI đã viết xong. Trả về kết quả cuối khi đã hiện hết chữ. */
+   onText(chữ đã hiện): gọi mỗi khi hiện thêm chữ; onCount(n): số câu AI đã viết xong; onSaved(bài): máy chủ đã nhận bài, AI bắt đầu chấm. Trả về kết quả cuối khi đã hiện hết chữ. */
 const askedAI = new Set(); // bấm lại đúng yêu cầu cũ thì AI viết câu trả lời mới thay vì lấy câu đã nhớ
-async function apiStream(path, body, { onText, onCount } = {}) {
+async function apiStream(path, body, { onText, onCount, onSaved } = {}) {
   const id = path === "ai/explain" ? JSON.stringify(body) : "";
   const r = await fetch("/api/" + path, { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ ...body, stream: true, fresh: id && askedAI.has(id) ? true : undefined }) });
   if (!r.ok || !r.body || !/ndjson/.test(r.headers.get("content-type") || "")) {
@@ -73,6 +73,7 @@ async function apiStream(path, body, { onText, onCount } = {}) {
     if (!ln.trim()) return;
     const o = JSON.parse(ln);
     if (o.error) throw new Error(o.error);
+    if (o.saved && onSaved) onSaved(o);
     if (o.done) out = o;
     if (o.reset) text = "";
     if (o.t) text += o.t;
@@ -360,7 +361,7 @@ async function teacherHome() {
   const pendT = state.me.pendingTeachers || 0, pendS = state.me.pendingStudents || 0;
   const pendNote = pendT + pendS ? `<div class="card fb warn">Có ${[pendT ? `${pendT} giáo viên` : "", pendS ? `${pendS} học sinh` : ""].filter(Boolean).join(" và ")} đăng ký đang chờ duyệt. <a href="${state.me.admin ? "#/admin" : "#/students"}">Xem và duyệt</a></div>` : "";
   let subCount = 0, expected = 0, pending = 0;
-  assigns.forEach((a) => a.studentIds.forEach((sid) => { expected++; const s = a.status[sid]; if (s) { subCount++; if (s.pending || !s.reviewed) pending++; } }));
+  assigns.forEach((a) => a.studentIds.forEach((sid) => { expected++; const s = a.status[sid]; if (s) { subCount++; if (!s.running && (s.pending || !s.reviewed)) pending++; } }));
   const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
   const activeToday = students.filter((s) => s.stats?.lastDay === today).length;
   const recent = assigns.slice(0, 6);
@@ -376,6 +377,7 @@ async function teacherHome() {
       if (!a.studentIds.includes(s.id)) return "<td class='miss'>–</td>";
       const st = a.status[s.id];
       if (!st) { const late = a.dueAt && Date.now() > new Date(a.dueAt); return `<td class="${late ? "late" : "miss"}">${late ? "Quá hạn" : "Chưa làm"}</td>`; }
+      if (st.running && st.score == null) return `<td><a href="#/review/${a.id}/${s.id}" class="small">AI đang chấm</a></td>`;
       if (st.score == null) return `<td><a href="#/review/${a.id}/${s.id}">Chấm bài</a></td>`;
       return `<td><a href="#/review/${a.id}/${s.id}" class="mark" title="Xem bài làm">${st.score}</a>${st.reviewed ? "" : ' <span class="tag gray">chưa xem</span>'}${st.leaves ? ` <span class="tag bad" title="Số lần rời trang khi làm bài">rời trang ${st.leaves} lần</span>` : ""}</td>`;
     }).join("")}</tr>`).join("")}</table></div>`}</div>
@@ -383,6 +385,12 @@ async function teacherHome() {
     <div class="card"><h2>Xếp hạng theo XP</h2>${leaderTable(students.map((s) => ({ name: s.name, xp: s.stats?.xp || 0, streak: s.stats?.streak || 0, badges: s.stats?.badges?.length || 0 })).sort((a, b) => b.xp - a.xp).slice(0, 10))}</div>
     <div class="card"><h2>Bắt đầu nhanh</h2><ol class="md"><li>Vào <a href="#/students">Học sinh</a> thêm học sinh, mỗi em có một <b>mã đăng nhập</b>.</li><li>Vào <a href="#/assign">Giao bài mới</a>, chọn câu từ kho đề cương hoặc để AI tạo.</li><li>Học sinh làm bài online (gõ hoặc chụp ảnh bài viết tay). Gemini chấm ngay, thầy cô xem lại và sửa điểm.</li><li>Học sinh tự luyện, xem mô phỏng, hỏi gia sư AI để tích XP và huy hiệu.</li></ol></div>
   </div>`;
+  sweepAssigns(assigns, teacherHome);
+}
+// Bài có lượt chấm AI bị ngắt giữa chừng (em đóng trang lúc AI đang chấm): nhờ máy chủ chấm tiếp rồi vẽ lại trang
+function sweepAssigns(list, redraw) {
+  const xs = list.flatMap((a) => a.studentIds.filter((sid) => a.status[sid]?.due).map((sid) => ({ path: "assignments/" + a.id, sid, name: (state.students || []).find((s) => s.id === sid)?.name || "học sinh" })));
+  if (xs.length) Cham.sweep(xs, redraw);
 }
 
 function leaderTable(rows) {
@@ -903,9 +911,10 @@ async function assignmentsPage(id) {
     return `<div class="card"><div class="row asg-h"><div><h2 style="margin:0">${esc(a.title)}</h2><div class="small muted">${GRADING_TAG[gradingOf(a)]} ${SUBJ[subjOf(a)].name}, ${a.questionCount} câu, giao ${fmtDate(a.createdAt)}${a.dueAt ? ", hạn " + fmtDate(a.dueAt) : ""}</div></div><div class="auto"><span class="tag ${done === a.studentIds.length ? "ok" : "warn"}">${done}/${a.studentIds.length} đã nộp</span> <button class="btn sm red" data-del="${a.id}">Xoá bài</button></div></div>
     ${a.description ? `<p class="small">${esc(a.description)}</p>` : ""}
     <div class="progress" style="margin:10px 0"><div style="width:${(done / a.studentIds.length) * 100}%"></div></div>
-    <table class="tcards sub-t">${a.studentIds.map((sid) => { const s = a.status[sid]; return `<tr><td>${esc(name(sid))}</td><td>${s ? `${s.aiScore != null ? `<span class="tag ${s.reviewed ? "gray" : s.aiScore >= 8 ? "ok" : s.aiScore >= 5 ? "warn" : "bad"}" title="Điểm AI chấm">AI ${s.aiScore}</span> ` : ""}${s.teacherScore != null ? `<span class="tag ${s.teacherScore >= 8 ? "ok" : s.teacherScore >= 5 ? "warn" : "bad"}" title="Điểm giáo viên chấm (chính thức)">GV ${s.teacherScore}</span> ` : ""}<span class="small muted">nộp ${fmtDate(s.submittedAt)}</span> ${s.pages ? `<span class="tag gray">${s.pages} trang</span> ` : ""}${s.pending ? '<span class="tag warn">cần GV chấm</span>' : ""}${s.reviewed && gradingOf(a) === "ai" ? '<span class="tag ok">GV đã xem</span>' : ""}` : '<span class="tag gray">Chưa làm</span>'}</td><td>${s ? `<a class="btn sm ${s.pending ? "" : "ghost"}" href="#/review/${a.id}/${sid}">${s.pending ? "Chấm bài" : "Xem bài làm"}</a>` : ""}</td></tr>`; }).join("")}</table></div>`;
+    <table class="tcards sub-t">${a.studentIds.map((sid) => { const s = a.status[sid]; return `<tr><td>${esc(name(sid))}</td><td>${s ? `${s.aiScore != null ? `<span class="tag ${s.reviewed ? "gray" : s.aiScore >= 8 ? "ok" : s.aiScore >= 5 ? "warn" : "bad"}" title="Điểm AI chấm">AI ${s.aiScore}</span> ` : ""}${s.teacherScore != null ? `<span class="tag ${s.teacherScore >= 8 ? "ok" : s.teacherScore >= 5 ? "warn" : "bad"}" title="Điểm giáo viên chấm (chính thức)">GV ${s.teacherScore}</span> ` : ""}<span class="small muted">nộp ${fmtDate(s.submittedAt)}</span> ${s.pages ? `<span class="tag gray">${s.pages} trang</span> ` : ""}${s.running ? '<span class="tag">AI đang chấm</span>' : ""}${s.pending ? '<span class="tag warn">cần GV chấm</span>' : ""}${s.reviewed && gradingOf(a) === "ai" ? '<span class="tag ok">GV đã xem</span>' : ""}` : '<span class="tag gray">Chưa làm</span>'}</td><td>${s ? `<a class="btn sm ${s.pending ? "" : "ghost"}" href="#/review/${a.id}/${sid}">${s.pending ? "Chấm bài" : "Xem bài làm"}</a>` : ""}</td></tr>`; }).join("")}</table></div>`;
   }).join("")}`;
   $$("[data-del]").forEach((b) => (b.onclick = async () => { if (!confirm("Xoá bài này và toàn bộ bài làm của học sinh?")) return; await api("assignments/" + b.dataset.del, { method: "DELETE" }); assignmentsPage(); }));
+  sweepAssigns(items, () => assignmentsPage(id));
 }
 
 async function reviewPage(aid, sid) {
@@ -921,7 +930,8 @@ async function reviewPage(aid, sid) {
     ? "<b>Chế độ giáo viên chấm:</b> trắc nghiệm đã tự chấm, các câu tự luận chờ thầy cô cho điểm (0–1 mỗi câu). Có thể bấm “AI chấm gợi ý” rồi sửa lại."
     : gmode === "both" ? "<b>AI chấm + giáo viên chấm:</b> học sinh đã thấy điểm AI. Ô điểm bên dưới đang điền sẵn điểm AI, thầy cô sửa lại rồi bấm Lưu; điểm thầy cô là điểm chính thức, điểm AI vẫn được giữ để so sánh."
     : "AI đã chấm sơ bộ; thầy cô có thể sửa điểm từng câu (0–1) và nhận xét. Khi lưu, điểm thầy cô là điểm chính thức, điểm AI vẫn được giữ."}</p>
-  ${sub.pageCount ? `<div class="fb info small">Học sinh nộp cả bài bằng ${sub.pageCount} trang ảnh. ${sub.splitError ? "AI chưa tách được bài theo câu (" + esc(sub.splitError) + "), thầy cô xem ảnh bên dưới để chấm." : "AI đã tách bài làm theo từng câu (chép lại bên dưới mỗi câu, kèm số trang) để thầy cô đối chiếu với ảnh gốc."}</div><p></p>` : ""}
+  ${sub.running ? `<div class="fb warn small">AI đang ${tmode ? "tách bài theo từng câu" : "chấm bài này"}, thầy cô tải lại trang sau ít phút để xem. Nếu thầy cô chấm và lưu ngay bây giờ thì điểm thầy cô được giữ, AI dừng chấm.</div><p></p>` : ""}
+  ${sub.pageCount ? `<div class="fb info small">Học sinh nộp cả bài bằng ${sub.pageCount} trang ảnh. ${sub.running ? "Thầy cô xem ảnh bên dưới." : sub.splitError ? "AI chưa tách được bài theo câu (" + esc(sub.splitError) + "), thầy cô xem ảnh bên dưới để chấm." : "AI đã tách bài làm theo từng câu (chép lại bên dưới mỗi câu, kèm số trang) để thầy cô đối chiếu với ảnh gốc."}</div><p></p>` : ""}
   ${pagesHTML(pages, "Ảnh bài làm của học sinh")}
   ${a.questions.map((q, i) => {
     const ans = sub.answers[i] || {}, g = sub.grading[i] || {};
@@ -932,7 +942,7 @@ async function reviewPage(aid, sid) {
       <div class="row" style="margin-top:8px"><div class="auto"><label>Điểm (0–1) ${g.pending ? '<span class="tag warn">chờ chấm</span>' : ""}</label><div class="qsrow"><input type="number" step="0.25" min="0" max="1" class="gs" value="${g.score ?? 0}" style="width:80px">${[0, 0.5, 1].map((v) => `<button class="btn sm white qs" data-v="${v}">${v}</button>`).join("")}</div></div><div><label>Nhận xét ${g.suggested ? '<span class="tag">AI gợi ý</span>' : g.ai ? '<span class="tag">AI</span>' : ""}</label><textarea class="gf" style="min-height:60px">${esc(g.feedback || "")}</textarea></div></div>` });
   }).join("")}
   <div class="card"><label>Nhận xét chung</label><textarea id="cm">${esc(sub.comment || "")}</textarea>
-  <div class="row"><button class="btn ok auto" id="save">Lưu chấm điểm</button><button class="btn white auto" id="redo">Cho làm lại</button><button class="btn ghost auto" id="aig">AI chấm gợi ý</button><button class="btn ghost auto" id="ai">AI viết nhận xét chung</button></div></div>`;
+  <div class="row"><button class="btn ok auto" id="save">Lưu chấm điểm</button><button class="btn white auto" id="redo">Cho làm lại</button><button class="btn ghost auto" id="aig"${sub.running ? " disabled" : ""}>AI chấm gợi ý</button><button class="btn ghost auto" id="ai">AI viết nhận xét chung</button></div></div>`;
   bindPages(pages);
   $$(".qs").forEach((b) => (b.onclick = () => { b.parentElement.querySelector(".gs").value = b.dataset.v; }));
   $("#aig").onclick = async () => {
@@ -969,6 +979,10 @@ async function studentHome() {
   const [me, list] = await Promise.all([api("me"), api("assignments")]);
   const st = me.stats || { xp: 0, streak: 0, badges: [] };
   const L = LEVEL(st.xp);
+  for (const a of list) if (a.submitted?.running) { // vừa chấm xong mà máy chủ còn trả bản cũ thì lấy điểm trong máy
+    const x = Cham.fresh("assignments/" + a.id);
+    if (x) a.submitted = { ...a.submitted, running: false, score: x.score, aiScore: x.ai?.score ?? null, waiting: x.waitingTeacher };
+  }
   const todo = list.filter((a) => !a.submitted), done = list.filter((a) => a.submitted);
   const weak = Object.entries(st.topics || {}).filter(([, v]) => v.n >= 3).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).slice(0, 3);
   // Chủ đề thuộc môn nào: tên chương hai môn trong cùng khối không trùng nhau (trừ "Khác")
@@ -986,7 +1000,7 @@ async function studentHome() {
   <div class="grid g2">
     <div class="card"><h2>Bài thầy cô giao</h2>${!list.length ? '<div class="empty">Chưa có bài nào. Vào Luyện tập để tích XP nhé!</div>' : ""}
       ${todo.map((a) => { const late = a.dueAt && Date.now() > new Date(a.dueAt); return `<div class="q"><div class="qh"><b>${esc(a.title)}</b><span class="tag ${late ? "bad" : "warn"}">${late ? "Quá hạn" : "Chưa làm"}</span></div><div class="small muted">${SUBJ[subjOf(a)].name}, ${a.questionCount} câu${a.dueAt ? ", hạn " + fmtDate(a.dueAt) : ""}</div><a class="btn sm" style="margin-top:8px" href="#/do/${a.id}">Làm bài</a></div>`; }).join("")}
-      ${done.map((a) => `<div class="q"><div class="qh"><b>${esc(a.title)}</b>${a.submitted.score == null ? '<span class="tag warn">Chờ thầy cô chấm</span>' : `<span>${a.submitted.teacherScore != null ? `<span class="tag ok">${a.submitted.teacherScore} điểm</span>${a.submitted.aiScore != null ? ` <span class="tag gray">AI ${a.submitted.aiScore}</span>` : ""}` : `<span class="tag ok">${a.submitted.score} điểm</span>${a.submitted.waiting ? ' <span class="tag warn">chờ thầy cô chấm lại</span>' : ""}`}</span>`}</div><a class="btn sm ghost" href="#/do/${a.id}">Xem kết quả</a></div>`).join("")}
+      ${done.map((a) => `<div class="q"><div class="qh"><b>${esc(a.title)}</b>${a.submitted.running ? '<span class="tag"><span class="spin"></span> AI đang chấm</span>' : a.submitted.score == null ? '<span class="tag warn">Chờ thầy cô chấm</span>' : `<span>${a.submitted.teacherScore != null ? `<span class="tag ok">${a.submitted.teacherScore} điểm</span>${a.submitted.aiScore != null ? ` <span class="tag gray">AI ${a.submitted.aiScore}</span>` : ""}` : `<span class="tag ok">${a.submitted.score} điểm</span>${a.submitted.waiting ? ' <span class="tag warn">chờ thầy cô chấm lại</span>' : ""}`}</span>`}</div><a class="btn sm ghost" href="#/do/${a.id}">${a.submitted.running ? "Xem bài đã nộp" : "Xem kết quả"}</a></div>`).join("")}
     </div>
     <div>
       ${book.length && can("practice") ? `<div class="card"><h2>Sổ lỗi sai</h2><p style="margin-top:0">${due ? `Em có <b>${due} câu</b> làm sai cần làm lại${book.length > due ? `, ${book.length - due} câu khác đang hẹn ngày` : ""}.` : `Hôm nay chưa có câu nào đến hẹn. ${book.length} câu đang chờ làm lại lần nữa.`}</p><div class="row">${due ? '<a class="btn sm auto" href="#/loisai/lam">Làm lại ngay</a>' : ""}<a class="btn sm ghost auto" href="#/loisai">Xem sổ</a></div></div>` : ""}
@@ -995,7 +1009,10 @@ async function studentHome() {
       ${can("rank") ? `<div class="card"><h2>Top lớp</h2>${leaderTable(me.leaderboard.slice(0, 5))}</div>` : ""}
     </div>
   </div>`;
+  for (const a of done) if (a.submitted.running) Cham.watch(doneJob(a, a.submitted.submittedAt), studentHome);
 }
+// Bài giao đang chờ AI chấm, để chambai.js theo dõi
+const doneJob = (a, at) => ({ path: "assignments/" + a.id, title: a.title, link: "#/do/" + a.id, at });
 
 async function rankPage() {
   view().innerHTML = loading();
@@ -1007,7 +1024,7 @@ async function doPage(aid) {
   view().innerHTML = loading();
   const { assignment: a, submission: sub, draft, pages: oldPages } = await api("assignments/" + aid);
   workOn(subjOf(a));
-  if (sub) return showResult(a, sub, oldPages);
+  if (sub) return showResult(a, (sub.running && Cham.fresh("assignments/" + aid)) || sub, oldPages);
   focusMode(true);
   const pages = [];
   const answers = a.questions.map((_, i) => ({ text: draft?.answers?.[i]?.text || "", choice: draft?.answers?.[i]?.choice || "", image: "" }));
@@ -1015,11 +1032,11 @@ async function doPage(aid) {
   <p class="fb warn small proctor-note">Trong lúc làm bài, mỗi lần em rời khỏi trang (chuyển tab, mở ứng dụng khác) đều được ghi lại và gửi kèm bài nộp cho thầy cô. Bấm chọn ảnh hoặc chụp ảnh bài làm thì không tính.</p>
   ${a.description ? `<div class="fb info">${esc(a.description)}</div><p></p>` : ""}
   <div class="card whole">
-    <div class="row"><div><h3 style="margin:0">Nộp cả bài</h3><div class="small muted">Làm hết ra giấy rồi chụp tất cả các trang một lần (tối đa 12 trang, ảnh hoặc PDF). ${gradingOf(a) === "teacher" ? "Hệ thống tự tách bài theo từng câu để thầy cô chấm." : gradingOf(a) === "both" ? "AI tự tách bài theo từng câu và chấm luôn, sau đó thầy cô chấm lại." : "AI tự tách bài theo từng câu và chấm luôn."} Nhớ ghi rõ “Câu 1, Câu 2…” trên giấy nhé.</div></div>
+    <div class="row"><div><h3 style="margin:0">Nộp cả bài</h3><div class="small muted">Làm hết ra giấy rồi chụp tất cả các trang một lần (tối đa 12 trang, ảnh hoặc PDF). ${gradingOf(a) === "teacher" ? "Hệ thống tự tách bài theo từng câu để thầy cô chấm." : gradingOf(a) === "both" ? "AI tự tách bài theo từng câu và chấm, có điểm web báo cho em; sau đó thầy cô chấm lại." : "AI tự tách bài theo từng câu và chấm, có điểm web báo cho em."} Nhớ ghi rõ “Câu 1, Câu 2…” trên giấy nhé.</div></div>
     <label class="btn auto" style="margin:0">Thêm trang<input type="file" accept="image/*,application/pdf" multiple hidden id="wf"></label></div>
     <div class="pages" id="wp"></div>
   </div>
-  <p class="small muted">Hoặc làm từng câu ngay bên dưới: gõ lời giải (công thức kiểu $x^2$) hoặc chụp ảnh riêng từng câu. Câu trắc nghiệm${a.questions.some((q) => q.type === "dung_sai" || q.type === "tra_loi_ngan") ? ", đúng/sai, trả lời ngắn" : ""} thì chọn hoặc điền đáp án ngay trên web. Bài được tự lưu nháp. ${gradingOf(a) === "teacher" ? "<b>Bài này thầy cô chấm</b>, em sẽ thấy điểm khi thầy cô chấm xong." : gradingOf(a) === "both" ? "<b>Bài này AI chấm ngay, sau đó thầy cô chấm lại</b>; điểm thầy cô là điểm chính thức." : ""}</p>
+  <p class="small muted">Hoặc làm từng câu ngay bên dưới: gõ lời giải (công thức kiểu $x^2$) hoặc chụp ảnh riêng từng câu. Câu trắc nghiệm${a.questions.some((q) => q.type === "dung_sai" || q.type === "tra_loi_ngan") ? ", đúng/sai, trả lời ngắn" : ""} thì chọn hoặc điền đáp án ngay trên web. Bài được tự lưu nháp. ${gradingOf(a) === "teacher" ? "<b>Bài này thầy cô chấm</b>, em sẽ thấy điểm khi thầy cô chấm xong." : gradingOf(a) === "both" ? "<b>Bài này AI chấm trước, sau đó thầy cô chấm lại</b>; điểm thầy cô là điểm chính thức." : ""}</p>
   ${a.questions.map((q, i) => qHTML(q, i, { body: QT.isAuto(q) ? `${choicesHTML(q, answers[i].choice)}<div class="row ktr">${ktBtn(i)}</div>` : `<textarea class="ans" data-i="${i}" placeholder="Trình bày lời giải…">${esc(answers[i].text)}</textarea><div class="prev md small muted" data-i="${i}"></div><div class="row" style="margin-top:6px"><label class="btn sm white auto" style="margin:0">Chụp/tải ảnh bài làm<input type="file" accept="image/*" capture="environment" hidden class="img" data-i="${i}"></label><button class="btn sm ghost auto hint" data-i="${i}">Gợi ý</button>${ktBtn(i)}</div><div class="imgprev" data-i="${i}"></div><div class="hintbox" data-i="${i}"></div>` })).join("")}
   <div class="card row"><span class="muted">Kiểm tra lại trước khi nộp nhé!</span><button class="btn ok auto" id="submit">Nộp bài</button></div>`;
   $$(".q").forEach((el) => {
@@ -1064,25 +1081,41 @@ async function doPage(aid) {
     if (!confirm(pages.length ? `Nộp cả bài gồm ${pages.length} trang ảnh? Sau khi nộp sẽ không sửa được.` : empty ? `Còn ${empty} câu chưa làm. Vẫn nộp?` : "Nộp bài? Sau khi nộp sẽ không sửa được.")) return;
     clearTimeout(timer);
     const b = $("#submit"); b.disabled = true;
-    b.innerHTML = `<span class="spin"></span> ${pages.length ? (gradingOf(a) === "teacher" ? "Đang tách bài theo câu…" : "AI đang đọc và chấm bài…") : gradingOf(a) === "teacher" ? "Đang nộp…" : "AI đang chấm…"}`;
-    try { const r = await api("assignments/" + aid, { body: { answers, pages, proctor: proc ? proc.data() : undefined } }); if (proc) { proc.clear(); Proctor.stop(); } celebrate(r.newBadges, r.xp); if (r.submission.score >= 8) confetti(); showResult(r.assignment, r.submission, r.pages); } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Nộp bài"; }
+    b.innerHTML = '<span class="spin"></span> Đang gửi bài…';
+    try {
+      const r = await Cham.submit("assignments/" + aid, { answers, pages, proctor: proc ? proc.data() : undefined }, () => doneJob(a));
+      if (proc) { proc.clear(); Proctor.stop(); }
+      celebrate(r.newBadges, r.xp);
+      if (r.submission.score >= 8) confetti();
+      showResult(r.assignment, r.submission, pages);
+      scrollTo(0, 0);
+      if (r.submission.running) Cham.note(sentNote(a.title, r.submission.waiting));
+    } catch (e) {
+      if (/đã nộp bài này/.test(e.message)) { proc && Proctor.stop(); return doPage(aid); } // mạng rớt đúng lúc nộp: bài đã đến nơi
+      toast(e.message); b.disabled = false; b.textContent = "Nộp bài";
+    }
   };
 }
 
+// Lời báo ngay sau khi nộp bài
+const sentNote = (title, teacher) => ({ wait: !teacher, ms: teacher ? 8000 : 12000, head: teacher ? "Đã nộp bài" : "Đã nộp bài, AI đang chấm", title, text: teacher ? "Thầy cô chấm xong thì em thấy điểm ở đây." : "Em cứ làm việc khác, có điểm web sẽ báo." });
+const RUN_NOTE = "<b>Em đã nộp bài, AI đang chấm.</b> Thường mất dưới một phút, lúc đông người thì lâu hơn. Em không cần chờ ở đây: cứ sang trang khác, có điểm web sẽ báo. Nếu em tắt web thì lần sau mở lại sẽ thấy điểm.";
+
 function showResult(a, sub, pages = []) {
   focusMode(false);
+  const running = sub.running && !sub.waiting; // chỉ thầy cô chấm (waiting) thì không cần nhắc tới AI
   const off = sub.finalScore ?? sub.score, aiG = sub.ai?.grading || [];
   const big = (v, pre) => `<span class="mark" style="font-size:38px" title="Điểm">${pre}${v}<small>/ 10</small></span>`;
-  view().innerHTML = `<div class="top"><h1>${esc(a.title)}</h1><span>${sub.waiting ? '<span class="tag warn" style="font-size:16px;padding:6px 14px">Chờ thầy cô chấm</span>'
+  view().innerHTML = `<div class="top"><h1>${esc(a.title)}</h1><span>${running ? '<span class="tag" style="font-size:16px;padding:6px 14px"><span class="spin"></span> AI đang chấm</span>' : sub.waiting ? '<span class="tag warn" style="font-size:16px;padding:6px 14px">Chờ thầy cô chấm</span>'
     : sub.reviewed ? `${sub.ai ? `<span class="tag gray" title="Điểm AI chấm">AI: ${sub.ai.score}</span> ` : ""}${big(off, "")}`
     : `${big(off, "")}${sub.waitingTeacher ? ' <span class="tag warn">chờ thầy cô chấm</span>' : ""}`}</span></div>
   ${sub.reviewed && sub.ai && sub.ai.score !== off ? `<p class="small muted">Điểm thầy cô (${off}) là điểm chính thức. AI đã chấm ${sub.ai.score} điểm; xem nhận xét của cả hai ở từng câu.</p>` : ""}
   ${sub.comment ? `<div class="card"><h3>Nhận xét của thầy cô</h3><div class="md">${md(sub.comment)}</div></div>` : ""}
-  ${sub.waiting ? '<div class="fb info">Em đã nộp bài. Bài này do <b>thầy cô chấm</b>: phần chấm tự động đã có kết quả, phần tự luận em sẽ thấy điểm và nhận xét khi thầy cô chấm xong.</div><p></p>' : sub.waitingTeacher ? '<div class="fb info small">Đây là <b>điểm AI chấm</b> (tạm thời). Thầy cô sẽ chấm lại; khi đó điểm thầy cô là điểm chính thức, em vẫn xem được cả hai điểm.</div><p></p>' : !sub.reviewed ? '<p class="small muted">Điểm do AI chấm sơ bộ, thầy cô có thể xem lại và điều chỉnh.</p>' : ""}
+  ${running ? `<div class="fb info">${RUN_NOTE}</div><p></p>` : sub.waiting ? '<div class="fb info">Em đã nộp bài. Bài này do <b>thầy cô chấm</b>: phần chấm tự động đã có kết quả, phần tự luận em sẽ thấy điểm và nhận xét khi thầy cô chấm xong.</div><p></p>' : sub.waitingTeacher ? '<div class="fb info small">Đây là <b>điểm AI chấm</b> (tạm thời). Thầy cô sẽ chấm lại; khi đó điểm thầy cô là điểm chính thức, em vẫn xem được cả hai điểm.</div><p></p>' : !sub.reviewed ? '<p class="small muted">Điểm do AI chấm sơ bộ, thầy cô có thể xem lại và điều chỉnh.</p>' : ""}
   ${pagesHTML(pages, "Bài em đã nộp")}
   ${a.questions.map((q, i) => { const ans = sub.answers[i] || {}, g = sub.grading[i] || {}; return qHTML(q, i, { body: `${choicesHTML(q, ans.choice, { answer: q.answer })}
     ${!QT.isAuto(q) ? `<div class="fb info"><b>Bài làm của em${ans.fromWhole ? " (máy chép lại từ ảnh)" : ""}:</b>${pageTags(ans)}<div class="md">${md(ans.text || "")}</div>${ans.image ? `<img class="thumb" src="${ans.image}">` : ""}</div>` : ""}
-    ${g.pending ? '<div class="fb warn">Câu này chờ thầy cô chấm.</div>' : `<div class="fb ${g.score >= 1 ? "ok" : g.score > 0 ? "warn" : "bad"} md"><b>${g.score >= 1 ? "Đúng" : g.score > 0 ? "Đúng một phần" : "Chưa đúng"}</b>${!QT.isAuto(q) ? (sub.reviewed ? ' <span class="tag ok">Thầy cô chấm</span>' : g.ai ? ' <span class="tag">AI chấm</span>' : "") : ""} ${md(g.feedback || "")}</div>`}
+    ${g.pending ? (running ? '<div class="fb info small">AI đang chấm câu này.</div>' : '<div class="fb warn">Câu này chờ thầy cô chấm.</div>') : `<div class="fb ${g.score >= 1 ? "ok" : g.score > 0 ? "warn" : "bad"} md"><b>${g.score >= 1 ? "Đúng" : g.score > 0 ? "Đúng một phần" : "Chưa đúng"}</b>${!QT.isAuto(q) ? (sub.reviewed ? ' <span class="tag ok">Thầy cô chấm</span>' : g.ai ? ' <span class="tag">AI chấm</span>' : "") : ""} ${md(g.feedback || "")}</div>`}
     ${sub.reviewed && !QT.isAuto(q) && aiG[i] && !aiG[i].pending ? `<details class="small"><summary style="cursor:pointer;color:var(--brand)">AI chấm câu này: ${aiG[i].score >= 1 ? "đúng" : aiG[i].score > 0 ? "đúng một phần (" + aiG[i].score + ")" : "chưa đúng"}${aiG[i].score !== g.score ? " – khác thầy cô" : ""}</summary><div class="md">${md(aiG[i].feedback || "")}</div></details>` : ""}
     <details><summary class="small" style="cursor:pointer;color:var(--brand)">Xem lời giải</summary><div class="md"><b>Đáp án:</b> ${answerMd(q)}<br>${md(q.solution)}</div></details>
     <div class="row" style="margin-top:8px"><button class="btn sm ghost auto explain" data-i="${i}">Giải thích kỹ hơn</button>${ktBtn(i)}</div><div class="exp" data-i="${i}"></div>` }); }).join("")}`;
@@ -1093,9 +1126,24 @@ function showResult(a, sub, pages = []) {
     b.disabled = false; b.textContent = "Giải thích kỹ hơn";
   }));
   bindPages(pages);
+  if (sub.running) Cham.watch(doneJob(a, sub.submittedAt), (x) => showResult(a, x, pages));
 }
 
 // ---------- Luyện tập ----------
+const verdict = (r) => (r.pending ? "AI chưa chấm được" : r.correct ? "Chính xác!" : r.score > 0 ? "Gần đúng rồi" : "Chưa đúng");
+const practiceResult = (q, r) => `<div class="fb ${r.correct ? "ok" : r.score > 0 || r.pending ? "warn" : "bad"} md"><b>${verdict(r)}</b> ${r.xp ? `<span class="tag">+${r.xp} XP</span>` : ""} ${md(r.feedback)}</div>${BOOK_NOTE[r.book] ? `<p class="small muted">${BOOK_NOTE[r.book]}</p>` : ""}
+          <details ${r.correct ? "" : "open"}><summary style="cursor:pointer;color:var(--brand)">Lời giải</summary><div class="md"><b>Đáp án:</b> ${answerMd({ ...q, answer: r.answer })}<br>${md(r.solution)}</div></details>`;
+// AI chấm xong khi em đã sang câu khác, trang khác: báo kết quả, bấm vào thì mở lời chấm
+function lateResult(q, r) {
+  Cham.note({ head: verdict(r), title: `Câu luyện tập em vừa làm${q.topic ? ` (${q.topic})` : ""}`, xp: r.xp, badges: r.newBadges, act: "Xem lời chấm", go: () => {
+    const d = document.createElement("div");
+    d.className = "badge-pop";
+    d.innerHTML = `<div class="card dlg wide" role="dialog" aria-modal="true" aria-label="Lời chấm"><div class="dlg-h"><h2>Câu em vừa làm</h2><button class="btn white sm">Đóng</button></div><div class="md">${md(withOpts(q))}</div>${practiceResult(q, r)}</div>`;
+    d.onclick = (e) => { if (e.target === d || e.target.closest(".dlg-h .btn")) d.remove(); };
+    document.body.appendChild(d);
+    $(".dlg-h .btn", d).focus();
+  } });
+}
 // book: các câu trong sổ lỗi sai cần làm lại (xem redoPage), làm lần lượt từng câu thay vì bốc từ kho
 async function practicePage(topicArg, baiArg, book) {
   view().innerHTML = loading("Đang tải kho bài…");
@@ -1120,10 +1168,11 @@ async function practicePage(topicArg, baiArg, book) {
     s.innerHTML = `<option value="">Cả chương</option>` + ls.map((l) => `<option value="${l.n}" ${l.n === bai ? "selected" : ""}>Bài ${l.n}. ${esc(l.t)}${have(l) ? "" : " (AI soạn)"}</option>`).join("");
     s.onchange = () => { bai = +s.value; next(); };
   };
+  const bookEnd = () => { $("#pq").innerHTML = `<div class="card empty" id="bend"><p>Em đã làm hết ${book.length} câu, đúng ${right} câu.${right < book.length ? " Những câu chưa đúng vẫn nằm trong sổ." : ""}</p><a class="btn auto" href="#/loisai">Về sổ lỗi sai</a></div>`; };
   const next = (q) => {
     const p = book || pool();
     cur = q || (book ? book[at++] : p[Math.floor(Math.random() * p.length)]); sel = ""; img = "";
-    if (!cur && book) { $("#pq").innerHTML = `<div class="card empty"><p>Em đã làm hết ${book.length} câu, đúng ${right} câu.${right < book.length ? " Những câu chưa đúng vẫn nằm trong sổ." : ""}</p><a class="btn auto" href="#/loisai">Về sổ lỗi sai</a></div>`; return; }
+    if (!cur && book) return bookEnd();
     if (!cur) return fill();
     const mcq = QT.isAuto(cur);
     $("#pq").innerHTML = qHTML(cur, 0, { label: book && !q ? `Câu ${at} trên ${book.length}` : "Câu hỏi", body: `${mcq ? choicesHTML(cur) : `<textarea id="ta" placeholder="Gõ đáp số hoặc lời giải…"></textarea><div class="row" style="margin-top:6px"><label class="btn sm white auto" style="margin:0">Ảnh bài làm<input type="file" accept="image/*" capture="environment" hidden id="im"></label></div><div id="ip"></div>`}
@@ -1138,19 +1187,22 @@ async function practicePage(topicArg, baiArg, book) {
       if (!sel && !text.trim() && !img) return toast("Em chưa trả lời câu này.");
       if (cur.type === "dung_sai" && !QT.filled(cur, sel)) return toast("Em chọn Đúng hoặc Sai cho cả 4 ý nhé.");
       const b = $("#chk"); b.disabled = true; b.innerHTML = '<span class="spin"></span> Đang chấm…';
+      const q = cur, moved = () => !document.contains(b); // AI chấm mất vài giây: em làm câu khác trước cũng được
+      if (!mcq) { $("#skip").textContent = "Làm câu khác"; $("#res").innerHTML = '<p class="small muted">AI đang chấm. Em chờ ở đây hoặc làm câu khác trước, có kết quả web sẽ báo.</p>'; }
       try {
         const r = await api("practice", { body: { qid: cur.id, q: cur.id.startsWith("g_") ? cur : undefined, choice: sel, text, image: img } });
+        if (r.correct && book?.includes(q)) right++;
+        if (moved()) { if ($("#bend")) bookEnd(); return lateResult(q, r); }
+        if (!mcq) $("#skip").textContent = "Bỏ qua";
         if (mcq) $("#pq .choices, #pq .ds, #pq .tln").outerHTML = QT.resultHTML({ ...cur, answer: r.answer }, sel, mdi);
-        $("#res").innerHTML = `<div class="fb ${r.correct ? "ok" : r.score > 0 ? "warn" : "bad"} md"><b>${r.correct ? "Chính xác!" : r.score > 0 ? "Gần đúng rồi" : "Chưa đúng"}</b> ${r.xp ? `<span class="tag">+${r.xp} XP</span>` : ""} ${md(r.feedback)}</div>${BOOK_NOTE[r.book] ? `<p class="small muted">${BOOK_NOTE[r.book]}</p>` : ""}
-          <details ${r.correct ? "" : "open"}><summary style="cursor:pointer;color:var(--brand)">Lời giải</summary><div class="md"><b>Đáp án:</b> ${answerMd({ ...cur, answer: r.answer })}<br>${md(r.solution)}</div></details>
+        $("#res").innerHTML = `${practiceResult(cur, r)}
           <div class="row" style="margin-top:8px"><button class="btn auto" id="nx">Câu tiếp theo</button><button class="btn ghost auto" id="sim">Bài tương tự</button><button class="btn white auto" id="why">Hỏi AI vì sao</button></div><div id="more"></div>`;
         if (r.correct || mcq) { b.remove(); $("#skip")?.remove(); if (r.correct) celebrate(r.newBadges, 0); } else { b.disabled = false; b.textContent = "Kiểm tra lại"; }
         if (r.newBadges?.length && !r.correct) celebrate(r.newBadges);
-        if (r.correct && book?.includes(cur)) right++;
         $("#nx").onclick = () => next();
         $("#sim").onclick = async () => { $("#sim").disabled = true; $("#sim").innerHTML = '<span class="spin"></span> AI đang soạn…'; try { const g = (await apiStream("ai/generate", { subj: subjOf(cur), grade: cur.grade || curGrade(), topic: cur.topic, level: cur.level, count: 1, type: cur.type, extra: "Cùng dạng với bài: " + cur.question.slice(0, 600) })).items; next(g[0]); } catch (e) { toast(e.message); const s = $("#sim"); if (s) { s.disabled = false; s.textContent = "Bài tương tự"; } } };
         $("#why").onclick = async () => { const w = $("#why"); w.disabled = true; await explainInto($("#more"), "fb info", { subj: subjOf(cur), grade: cur.grade, question: withOpts(cur), studentAnswer: text || sel, mode: r.correct ? "solution" : "mistake" }); w.disabled = false; };
-      } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Kiểm tra"; }
+      } catch (e) { toast(moved() ? "Câu vừa rồi AI chưa chấm được: " + e.message : e.message, 5000); if (moved()) return; b.disabled = false; b.textContent = "Kiểm tra"; if (!mcq) { $("#skip").textContent = "Bỏ qua"; $("#res").innerHTML = ""; } }
     };
   };
   if (book) return next();
@@ -1337,7 +1389,7 @@ function attachMathKeys(t) {
 new MutationObserver(() => document.querySelectorAll("textarea.ans, textarea.ex-ans, textarea#ta").forEach(attachMathKeys)).observe(document.body, { childList: true, subtree: true });
 
 // ---------- Router ----------
-const EXCTX = { examDay, canUse, focusMode, isTHPT, curGrade, curSubj, subjOf, workOn, monLop, docsHTML, bindDocs, api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages };
+const EXCTX = { examDay, canUse, focusMode, isTHPT, curGrade, curSubj, subjOf, workOn, monLop, docsHTML, bindDocs, api, view, loading, state, md, mdi, toast, celebrate, confetti, resizeImage, readAsDataURL, pagesHTML, bindPages, sentNote, RUN_NOTE };
 // Mở bài giao hoặc đề của môn kia: chuyển hẳn sang môn đó để nút đổi môn, menu, bàn phím ký hiệu khớp với bài
 function workOn(s) {
   if (s === curSubj()) return;
@@ -1376,6 +1428,7 @@ async function boot() {
   if (!st.role) { state.me = null; window.syncGuard && syncGuard(); return publicPage(); }
   state.me = st;
   route();
+  if (st.role === "student") Cham.resume();
 }
 addEventListener("hashchange", route);
 addEventListener("DOMContentLoaded", boot);

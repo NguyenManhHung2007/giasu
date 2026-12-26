@@ -56,8 +56,9 @@ function fromRubric(r, maxPts = 1) {
 }
 
 // questions: [{question,type,choices,answer,solution}], answers: [{text, choice, image}]
-// Trả về [{score (0..1), correct, feedback}]
-export async function gradeAnswers(env, questions, answers) {
+// pause: AI bận thì nghỉ bao lâu rồi gọi lại (chấm nền không ai phải chờ nên nghỉ lâu hơn)
+// Trả về [{score (0..1), correct, feedback}]; câu AI chưa chấm được có pending, thêm busy nếu chỉ là AI đang bận
+export async function gradeAnswers(env, questions, answers, { pause } = {}) {
   const results = questions.map(() => null);
   const free = [];
   questions.forEach((q, i) => {
@@ -92,7 +93,7 @@ export async function gradeAnswers(env, questions, answers) {
         contents: [{ role: "user", parts }],
         level: "high", // "medium" thỉnh thoảng bỏ qua phần suy nghĩ rồi chấm sai 1–2 câu (đo 24/12/2026)
         maxTokens: 32768, // gồm cả phần AI suy nghĩ; để thấp thì bài nhiều câu bị cắt giữa chừng rồi phải chấm lại từ đầu
-        hedge: Math.min(18e3, 8500 + 1500 * free.length), timeout: 90e3, // một câu thường xong trong 4–9 giây, 8 câu 8–15 giây
+        pause, hedge: Math.min(18e3, 8500 + 1500 * free.length), timeout: 90e3, // một câu thường xong trong 4–9 giây, 8 câu 8–15 giây
         schema: {
           type: "ARRAY",
           items: {
@@ -107,7 +108,7 @@ export async function gradeAnswers(env, questions, answers) {
         if (free.includes(r.index)) results[r.index] = { ...fromRubric(r, questions[r.index].points || 1), correct: !!r.correct, ai: true };
       }
     } catch (e) {
-      for (const i of free) if (!results[i]) results[i] = { score: 0, correct: false, feedback: "AI chưa chấm được (" + e.message + "). Giáo viên sẽ chấm sau.", pending: true };
+      for (const i of free) if (!results[i]) results[i] = { score: 0, correct: false, feedback: "AI chưa chấm được (" + e.message + "). Giáo viên sẽ chấm sau.", pending: true, busy: (e.busy && !e.day) || undefined };
     }
     for (const i of free) if (!results[i]) results[i] = { score: 0, correct: false, feedback: "AI chưa chấm được câu này. Giáo viên sẽ chấm sau.", pending: true };
   }
@@ -133,7 +134,7 @@ const toPart = (url) => {
    (1) Gemini đọc tất cả các trang, tách và chép lại bài làm của từng câu (chữ + LaTeX, ghi trang);
    (2) nếu score=true thì chấm trên bài đã chép. Gộp hai việc vào một lần gọi thì AI hay bỏ sót lỗi tính của học sinh.
    Trả về { answers, grading } cùng độ dài với questions. Các câu học sinh đã làm trên web (chọn đáp án / gõ chữ) được giữ nguyên. */
-export async function gradeWhole(env, questions, answers, pages, { score = true } = {}) {
+export async function gradeWhole(env, questions, answers, pages, { score = true, pause } = {}) {
   const subj = subjIn(questions), thpt = thptIn(questions);
   const KIND = { trac_nghiem: " (trắc nghiệm)", dung_sai: " (đúng/sai 4 ý)", tra_loi_ngan: " (trả lời ngắn)" };
   const list = questions.map((q, i) => {
@@ -157,7 +158,7 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
     system: tutorStyle(subj, thpt ? 12 : 9),
     contents: [{ role: "user", parts }],
     maxTokens: 32768,
-    hedge: 15e3, timeout: 90e3,
+    pause, hedge: 15e3, timeout: 90e3,
     schema: {
       type: "ARRAY",
       items: {
@@ -185,7 +186,7 @@ export async function gradeWhole(env, questions, answers, pages, { score = true 
     return a;
   });
   if (!score) return { answers: newAnswers, grading: gradeLocalOnly(questions, newAnswers) };
-  const grading = await gradeAnswers(env, questions, newAnswers);
+  const grading = await gradeAnswers(env, questions, newAnswers, { pause });
   newAnswers.forEach((a, i) => { if (!isAuto(questions[i]) && !a.text?.trim() && !a.image) grading[i].feedback = "Không tìm thấy bài làm câu này trong ảnh."; });
   return { answers: newAnswers, grading };
 }
