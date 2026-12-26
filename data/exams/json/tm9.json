@@ -1,0 +1,392 @@
+{
+ "title": "ĐỀ KIỂM TRA CUỐI HỌC KỲ I – TOÁN 8",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "I. TRẮC NGHIỆM KHÁCH QUAN (3,0 điểm)",
+   "questions": [
+    {
+     "num": 1,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Biểu thức nào sau đây là đơn thức?",
+     "choices": [
+      "$x + 2y$",
+      "$-5x^2y^3$",
+      "$\\dfrac{3x}{y}$",
+      "$x^2 - 1$"
+     ],
+     "answer": "B",
+     "solution": "Đơn thức là biểu thức chỉ gồm một số, một biến hoặc một tích giữa các số và các biến. $-5x^2y^3$ là tích của số và các biến nên là đơn thức. Chọn **B**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Kết quả của phép nhân $2x(3x^2 - 5)$ là",
+     "choices": [
+      "$6x^3 - 10x$",
+      "$6x^3 - 5$",
+      "$5x^3 - 10x$",
+      "$6x^2 - 10x$"
+     ],
+     "answer": "A",
+     "solution": "$2x(3x^2 - 5) = 2x \\cdot 3x^2 - 2x \\cdot 5 = 6x^3 - 10x$. Chọn **A**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Khai triển hằng đẳng thức $(x + 3)^2$ ta được",
+     "choices": [
+      "$x^2 + 3x + 9$",
+      "$x^2 + 9$",
+      "$x^2 + 6x + 9$",
+      "$x^2 - 6x + 9$"
+     ],
+     "answer": "C",
+     "solution": "$(x + 3)^2 = x^2 + 2 \\cdot x \\cdot 3 + 3^2 = x^2 + 6x + 9$. Chọn **C**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Viết biểu thức $4x^2 - 25$ dưới dạng tích là",
+     "choices": [
+      "$(4x - 5)(4x + 5)$",
+      "$(2x - 5)^2$",
+      "$(2x - 25)(2x + 25)$",
+      "$(2x - 5)(2x + 5)$"
+     ],
+     "answer": "D",
+     "solution": "$4x^2 - 25 = (2x)^2 - 5^2 = (2x - 5)(2x + 5)$ (hiệu hai bình phương). Chọn **D**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 5,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Tổng số đo bốn góc của một tứ giác bằng",
+     "choices": [
+      "$180^\\circ$",
+      "$360^\\circ$",
+      "$270^\\circ$",
+      "$90^\\circ$"
+     ],
+     "answer": "B",
+     "solution": "Tổng các góc của một tứ giác bằng $360^\\circ$. Chọn **B**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Khẳng định nào sau đây là **đúng**?",
+     "choices": [
+      "Hình bình hành có hai đường chéo vuông góc với nhau là hình chữ nhật.",
+      "Hình thang có hai cạnh bên bằng nhau là hình thang cân.",
+      "Tứ giác có bốn cạnh bằng nhau là hình thoi.",
+      "Hình chữ nhật có hai đường chéo bằng nhau là hình vuông."
+     ],
+     "answer": "C",
+     "solution": "Tứ giác có bốn cạnh bằng nhau là hình thoi (dấu hiệu nhận biết). A sai (đó là hình thoi), B sai (hình bình hành cũng có hai cạnh bên bằng nhau), D sai (hình chữ nhật nào cũng có hai đường chéo bằng nhau). Chọn **C**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 7,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho đoạn thẳng $AB = 6\\text{ cm}$ và $CD = 8\\text{ cm}$. Tỉ số của hai đoạn thẳng $AB$ và $CD$ là",
+     "choices": [
+      "$\\dfrac{3}{4}$",
+      "$\\dfrac{4}{3}$",
+      "$\\dfrac{3}{7}$",
+      "$\\dfrac{4}{7}$"
+     ],
+     "answer": "A",
+     "solution": "$\\dfrac{AB}{CD} = \\dfrac{6}{8} = \\dfrac{3}{4}$. Chọn **A**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 8,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $\\Delta ABC$ có $MN \\parallel BC$ ($M \\in AB$, $N \\in AC$). Theo định lí Thalès, tỉ lệ thức nào sau đây là **đúng**?",
+     "choices": [
+      "$\\dfrac{AM}{AB} = \\dfrac{NC}{AC}$",
+      "$\\dfrac{AM}{MB} = \\dfrac{AN}{NC}$",
+      "$\\dfrac{AM}{MB} = \\dfrac{AC}{AN}$",
+      "$\\dfrac{MB}{AB} = \\dfrac{AN}{AC}$"
+     ],
+     "answer": "B",
+     "solution": "Định lí Thalès: $MN \\parallel BC$ thì $\\dfrac{AM}{MB} = \\dfrac{AN}{NC}$. Chọn **B**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 9,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $\\Delta ABC$ có $D, E$ lần lượt là trung điểm của $AB$ và $AC$. Biết $BC = 14\\text{ cm}$, độ dài đoạn thẳng $DE$ là",
+     "choices": [
+      "$28\\text{ cm}$",
+      "$14\\text{ cm}$",
+      "$7\\text{ cm}$",
+      "$3{,}5\\text{ cm}$"
+     ],
+     "answer": "C",
+     "solution": "$DE$ là đường trung bình của $\\Delta ABC$ nên $DE = \\dfrac{BC}{2} = 7\\text{ cm}$. Chọn **C**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 10,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho $\\Delta ABC$ có $AD$ là đường phân giác của $\\widehat{BAC}$ ($D \\in BC$). Khẳng định nào sau đây là **đúng**?",
+     "choices": [
+      "$\\dfrac{DB}{DC} = \\dfrac{AC}{AB}$",
+      "$\\dfrac{DB}{DC} = \\dfrac{AB}{AC}$",
+      "$\\dfrac{DB}{AB} = \\dfrac{DC}{BC}$",
+      "$\\dfrac{AB}{BC} = \\dfrac{DB}{DC}$"
+     ],
+     "answer": "B",
+     "solution": "Tính chất đường phân giác: $\\dfrac{DB}{DC} = \\dfrac{AB}{AC}$. Chọn **B**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 11,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Dữ liệu nào sau đây là dữ liệu định lượng (số liệu)?",
+     "choices": [
+      "Các loại phương tiện học sinh dùng để đi học (xe đạp, đi bộ, xe buýt).",
+      "Xếp loại hạnh kiểm của học sinh lớp 8A (Tốt, Khá, Đạt).",
+      "Cân nặng (tính theo kg) của các bạn trong tổ 1.",
+      "Tên các môn thể thao yêu thích của học sinh khối 8."
+     ],
+     "answer": "C",
+     "solution": "Cân nặng là số đo nên là dữ liệu định lượng. Chọn **C**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 12,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Thống kê số lượng huy chương đạt được của đoàn thể thao trường THCS Mỹ Hòa tại Hội khỏe Phù Đổng cấp huyện: Huy chương Vàng: 6; Huy chương Bạc: 9; Huy chương Đồng: 15. Tổng số huy chương các loại mà đoàn thể thao nhà trường đạt được là",
+     "choices": [
+      "$15$",
+      "$21$",
+      "$24$",
+      "$30$"
+     ],
+     "answer": "D",
+     "solution": "$6 + 9 + 15 = 30$ (huy chương). Chọn **D**.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    }
+   ]
+  },
+  {
+   "title": "II. TỰ LUẬN (7,0 điểm)",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "figure": {
+      "has": false
+     },
+     "parts": [
+      {
+       "label": "a",
+       "text": "Thực hiện phép tính: $(2x - 3)(x + 4) - 2x^2$.",
+       "points": 0.5,
+       "answer": "$5x - 12$",
+       "solution": "$(2x - 3)(x + 4) - 2x^2 = 2x^2 + 8x - 3x - 12 - 2x^2$\n\n$= (2x^2 - 2x^2) + (8x - 3x) - 12 = 5x - 12$."
+      },
+      {
+       "label": "b",
+       "text": "Phân tích đa thức sau thành nhân tử: $3x^2 - 6xy$.",
+       "points": 0.5,
+       "answer": "$3x(x - 2y)$",
+       "solution": "Đặt nhân tử chung $3x$: $3x^2 - 6xy = 3x(x - 2y)$."
+      },
+      {
+       "label": "c",
+       "text": "Phân tích đa thức sau thành nhân tử: $x^2 - 4y^2 + 2x + 4y$.",
+       "points": 0.5,
+       "answer": "$(x + 2y)(x - 2y + 2)$",
+       "solution": "**Nhóm hạng tử:** $x^2 - 4y^2 + 2x + 4y = (x^2 - 4y^2) + (2x + 4y)$\n\n$= (x - 2y)(x + 2y) + 2(x + 2y)$ (hiệu hai bình phương, đặt nhân tử chung)\n\n$= (x + 2y)(x - 2y + 2)$."
+      }
+     ]
+    },
+    {
+     "num": 2,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Cho $\\Delta ABC$ có $AB = 9\\text{ cm}$, $AC = 12\\text{ cm}$. Trên cạnh $AB$ lấy điểm $M$ sao cho $AM = 3\\text{ cm}$, trên cạnh $AC$ lấy điểm $N$ sao cho $AN = 4\\text{ cm}$ (như hình vẽ).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "figure": {
+      "has": true
+     },
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính các tỉ số $\\dfrac{AM}{AB}$ và $\\dfrac{AN}{AC}$, từ đó chứng minh $MN \\parallel BC$.",
+       "points": 0.5,
+       "answer": "$\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{1}{3}$, $MN \\parallel BC$",
+       "solution": "$\\dfrac{AM}{AB} = \\dfrac{3}{9} = \\dfrac{1}{3}$ và $\\dfrac{AN}{AC} = \\dfrac{4}{12} = \\dfrac{1}{3}$.\n\nSuy ra $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$, nên $MN \\parallel BC$ *(→ Vì định lí Thalès đảo)*."
+      },
+      {
+       "label": "b",
+       "text": "Biết $BC = 15\\text{ cm}$. Tính độ dài đoạn thẳng $MN$.",
+       "points": 0.5,
+       "answer": "$MN = 5\\text{ cm}$",
+       "solution": "Vì $MN \\parallel BC$ nên theo hệ quả định lí Thalès: $\\dfrac{MN}{BC} = \\dfrac{AM}{AB} = \\dfrac{1}{3}$.\n\nSuy ra $MN = \\dfrac{15}{3} = 5\\text{ (cm)}$."
+      }
+     ]
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Để đo khoảng cách giữa hai địa điểm $B$ và $C$ bị ngăn cách bởi một hồ nước (như hình vẽ), người ta xác định một điểm $A$ trên bờ sao cho đo được các khoảng cách $AB = 120\\text{ m}$, $AC = 160\\text{ m}$. Kẻ tia phân giác $AD$ của góc $BAC$ ($D$ nằm trên đoạn thẳng $BC$) và đo được khoảng cách $BD = 60\\text{ m}$. Hãy tính khoảng cách $BC$ giữa hai địa điểm đó.",
+     "choices": [],
+     "answer": "$BC = 140\\text{ m}$",
+     "solution": "**Bước 1.** $AD$ là đường phân giác của $\\Delta ABC$ nên $\\dfrac{DB}{DC} = \\dfrac{AB}{AC}$ *(→ Vì tính chất đường phân giác của tam giác)*.\n\n**Bước 2.** Thay số: $\\dfrac{60}{DC} = \\dfrac{120}{160} = \\dfrac{3}{4}$, suy ra $DC = \\dfrac{60 \\cdot 4}{3} = 80\\text{ (m)}$.\n\n**Bước 3.** $D$ nằm trên đoạn $BC$ nên $BC = BD + DC = 60 + 80 = 140\\text{ (m)}$.",
+     "parts": [],
+     "figure": {
+      "has": true
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "*(Vẽ hình đúng được 0,5 điểm)* Cho $\\Delta ABC$ vuông tại $A$ ($AB < AC$), có $M$ là trung điểm của cạnh $BC$. Kẻ $MD \\perp AB$ tại $D$, $ME \\perp AC$ tại $E$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "figure": {
+      "has": false
+     },
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $D$ là trung điểm của $AB$ và $DE = \\dfrac{1}{2}BC$.",
+       "points": 0.5,
+       "answer": "",
+       "solution": "**Bước 1.** $MD \\perp AB$ và $AC \\perp AB$ nên $MD \\parallel AC$.\n\n**Bước 2.** Trong $\\Delta ABC$: $M$ là trung điểm $BC$ và $MD \\parallel AC$ nên $D$ là trung điểm $AB$ *(→ Vì đường thẳng đi qua trung điểm một cạnh và song song với cạnh thứ hai thì đi qua trung điểm cạnh thứ ba)*.\n\n**Bước 3.** Tương tự, $E$ là trung điểm $AC$. Vậy $DE$ là đường trung bình của $\\Delta ABC$, suy ra $DE = \\dfrac{1}{2}BC$."
+      },
+      {
+       "label": "b",
+       "text": "Chứng minh tứ giác $ADME$ là hình chữ nhật.",
+       "points": 0.5,
+       "answer": "",
+       "solution": "Tứ giác $ADME$ có $\\widehat{DAE} = 90^\\circ$ ($\\Delta ABC$ vuông tại $A$), $\\widehat{ADM} = 90^\\circ$ ($MD \\perp AB$), $\\widehat{AEM} = 90^\\circ$ ($ME \\perp AC$).\n\nTứ giác có ba góc vuông nên $ADME$ là hình chữ nhật."
+      },
+      {
+       "label": "c",
+       "text": "Trên tia đối của tia $EM$ lấy điểm $K$ sao cho $EK = EM$. Chứng minh tứ giác $AMCK$ là hình thoi.",
+       "points": 0.5,
+       "answer": "",
+       "solution": "**Bước 1.** Tứ giác $AMCK$ có hai đường chéo $AC$ và $MK$ cắt nhau tại $E$; $E$ là trung điểm $AC$ (câu a) và $EK = EM$ nên $E$ là trung điểm $MK$. Vậy $AMCK$ là hình bình hành.\n\n**Bước 2.** Lại có $MK \\perp AC$ tại $E$ (vì $ME \\perp AC$). Hình bình hành có hai đường chéo vuông góc là hình thoi. Vậy $AMCK$ là hình thoi."
+      }
+     ]
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Kết quả khảo sát phương tiện đến trường của $200$ học sinh khối 8 ở một trường THCS được cho trong bảng thống kê sau:\n\n| Phương tiện | Đi bộ | Xe đạp | Xe đạp điện | Phương tiện khác |\n|---|:-:|:-:|:-:|:-:|\n| Số học sinh | 40 | 90 | 50 | 20 |",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "figure": {
+      "has": false
+     },
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính tỉ lệ phần trăm số học sinh đi học bằng **Xe đạp** so với tổng số học sinh được khảo sát.",
+       "points": 0.5,
+       "answer": "$45\\%$",
+       "solution": "$\\dfrac{90}{200} \\cdot 100\\% = 45\\%$."
+      },
+      {
+       "label": "b",
+       "text": "Để giảm ùn tắc giao thông trước cổng trường vào giờ cao điểm, nhà trường dự kiến ưu tiên mở rộng khu vực nhà xe cho loại phương tiện chiếm tỉ lệ cao nhất và khuyến khích học sinh đi bộ hoặc dùng phương tiện công cộng. Dựa vào bảng thống kê trên, nhà trường nên ưu tiên mở rộng khu vực để xe cho loại phương tiện nào? Vì sao?",
+       "points": 0.5,
+       "answer": "Xe đạp",
+       "solution": "Tỉ lệ các phương tiện: Đi bộ $20\\%$; Xe đạp $45\\%$; Xe đạp điện $25\\%$; Phương tiện khác $10\\%$.\n\nNhà trường nên ưu tiên mở rộng khu vực để **xe đạp** vì số học sinh đi xe đạp nhiều nhất ($90$ em, chiếm $45\\%$)."
+      }
+     ]
+    },
+    {
+     "num": 6,
+     "points": 0.5,
+     "type": "tu_luan",
+     "stem": "Cho hai số $x, y$ thỏa mãn $x + y = 5$ và $xy = 6$. Tính giá trị của biểu thức $P = x^3 + y^3$.",
+     "choices": [],
+     "answer": "$P = 35$",
+     "solution": "**Hướng suy nghĩ:** viết $x^3 + y^3$ theo $x + y$ và $xy$.\n\n$P = x^3 + y^3 = (x + y)^3 - 3xy(x + y)$.\n\nThay $x + y = 5$, $xy = 6$: $P = 5^3 - 3 \\cdot 6 \\cdot 5 = 125 - 90 = 35$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    }
+   ]
+  }
+ ],
+ "reviewed": true,
+ "meta": {
+  "grade": 8,
+  "title": "Cuối kì 1 (tham khảo) · THCS Mỹ Hòa (Đà Nẵng)",
+  "group": "Đề các trường năm học 2026–2027 · TP.HCM, Hà Nội, Đà Nẵng",
+  "source": "Đề THCS Mỹ Hòa – Đà Nẵng, năm học 2026–2027",
+  "url": "/tl/8/de-tham-khao-cuoi-ky-1-toan-8-nam-2026-2027-truong-thcs-my-hoa-da-nang.pdf"
+ }
+}

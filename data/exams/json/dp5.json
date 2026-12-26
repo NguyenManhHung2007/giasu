@@ -1,0 +1,131 @@
+{
+ "title": "Đề 05",
+ "level": "Khó – Vận dụng cao",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức: $E=\\sqrt{15-6\\sqrt6}+\\dfrac{6\\sqrt3-6\\sqrt2}{\\sqrt3-\\sqrt2}-\\dfrac{4}{\\sqrt6-2}+\\sqrt{24}$.",
+     "choices": [],
+     "answer": "$E=5-\\sqrt6$",
+     "solution": "**Bước 1.** $15-6\\sqrt6=9-2\\cdot3\\cdot\\sqrt6+6=(3-\\sqrt6)^2$, mà $3>\\sqrt6$ nên $\\sqrt{15-6\\sqrt6}=3-\\sqrt6$.\n\n**Bước 2.** $\\dfrac{6\\sqrt3-6\\sqrt2}{\\sqrt3-\\sqrt2}=\\dfrac{6(\\sqrt3-\\sqrt2)}{\\sqrt3-\\sqrt2}=6$.\n\n**Bước 3.** $\\dfrac{4}{\\sqrt6-2}=\\dfrac{4(\\sqrt6+2)}{6-4}=2\\sqrt6+4$.\n\n**Bước 4.** $\\sqrt{24}=2\\sqrt6$.\n\n**Bước 5.** $E=(3-\\sqrt6)+6-(2\\sqrt6+4)+2\\sqrt6=5-\\sqrt6$.",
+     "parts": []
+    },
+    {
+     "num": 2,
+     "points": 3,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$x^3-3x^2-4x+12=0$",
+       "points": 1,
+       "answer": "$x\\in\\{3;2;-2\\}$",
+       "solution": "**Bước 1.** Nhóm hạng tử: $x^2(x-3)-4(x-3)=0\\Leftrightarrow(x-3)(x^2-4)=0$.\n\n**Bước 2.** $(x-3)(x-2)(x+2)=0$.\n\n**Bước 3.** $x=3$, $x=2$ hoặc $x=-2$. **Kết luận:** $S=\\{3;2;-2\\}$."
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x+2}{x-2}-\\dfrac{1}{x}=\\dfrac{2}{x(x-2)}$",
+       "points": 1,
+       "answer": "$x=-1$",
+       "solution": "**Bước 1. ĐKXĐ:** $x\\ne0$, $x\\ne2$.\n\n**Bước 2.** Khử mẫu $x(x-2)$: $x(x+2)-(x-2)=2$.\n\n**Bước 3.** $x^2+2x-x+2=2\\Leftrightarrow x^2+x=0\\Leftrightarrow x(x+1)=0$, nên $x=0$ hoặc $x=-1$.\n\n**Bước 4.** Đối chiếu ĐKXĐ: loại $x=0$, nhận $x=-1$. **Kết luận:** $S=\\{-1\\}$."
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{(2x-1)^2}{6}-\\dfrac{x(4x-3)}{6}\\le\\dfrac{5-2x}{4}$",
+       "points": 1,
+       "answer": "$x\\le\\dfrac{13}{4}$",
+       "solution": "**Bước 1.** Nhân hai vế với $12$: $2(2x-1)^2-2x(4x-3)\\le3(5-2x)$.\n\n**Bước 2.** $8x^2-8x+2-8x^2+6x\\le15-6x\\Leftrightarrow-2x+2\\le15-6x$.\n\n**Bước 3.** $4x\\le13\\Leftrightarrow x\\le\\dfrac{13}{4}$.\n\n**Kết luận:** nghiệm là $x\\le\\dfrac{13}{4}$."
+      }
+     ]
+    },
+    {
+     "num": 3,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Một cây cầu dây văng có trụ tháp chính $CD$ vuông góc với mặt cầu. Hai dây cáp $CA$ và $CB$ được neo từ đỉnh tháp $C$ xuống hai điểm $A$, $B$ nằm cùng phía trên mặt cầu (cách nhau $AB=25$ m), tạo với mặt cầu các góc lần lượt là $35^\\circ$ và $55^\\circ$. Tính chiều cao $CD$ của trụ tháp chính (kết quả làm tròn đến hàng phần mười của mét).",
+     "choices": [],
+     "answer": "$CD\\approx34{,}3$ m",
+     "solution": "**Bước 1.** Đặt $CD=h$. $\\triangle CDA$ vuông tại $D$, $\\widehat{CAD}=35^\\circ$: $AD=\\dfrac{h}{\\tan35^\\circ}$.\n\n**Bước 2.** $\\triangle CDB$ vuông tại $D$, $\\widehat{CBD}=55^\\circ$: $BD=\\dfrac{h}{\\tan55^\\circ}$.\n\n**Bước 3.** $B$ nằm giữa $A$ và $D$ nên $AD-BD=AB$: $h\\left(\\dfrac{1}{\\tan35^\\circ}-\\dfrac{1}{\\tan55^\\circ}\\right)=25$.\n\n**Bước 4.** $\\dfrac{1}{\\tan35^\\circ}\\approx1{,}4281$, $\\dfrac{1}{\\tan55^\\circ}\\approx0{,}7002$, nên $h\\approx\\dfrac{25}{0{,}7279}\\approx34{,}3$ (m).",
+     "parts": []
+    },
+    {
+     "num": 4,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Một công viên mini có dạng hình vuông cạnh $2x+4$ (m) ($x>0$). Ở chính giữa công viên có một đài phun nước hình tròn bán kính $x$ (m), bao quanh đài phun nước là lối đi hình vành khuyên rộng $2$ m lát đá hoa cương; phần đất còn lại của công viên dùng để trồng cỏ (lấy $\\pi\\approx3{,}14$).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức đại số thu gọn $S$ biểu thị diện tích phần trồng cỏ theo $x$.",
+       "points": 0.75,
+       "answer": "$S=0{,}86x^2+3{,}44x+3{,}44$ (m²)",
+       "solution": "**Bước 1.** Diện tích công viên: $(2x+4)^2=4(x+2)^2$.\n\n**Bước 2.** Đài phun nước và lối đi tạo thành hình tròn bán kính $x+2$, diện tích $\\pi(x+2)^2=3{,}14(x+2)^2$.\n\n**Bước 3.** $S=4(x+2)^2-3{,}14(x+2)^2=0{,}86(x+2)^2=0{,}86x^2+3{,}44x+3{,}44$ (m²)."
+      },
+      {
+       "label": "b",
+       "text": "Biết diện tích phần trồng cỏ là $42{,}14\\text{ m}^2$, tìm $x$.",
+       "points": 0.75,
+       "answer": "$x=5$",
+       "solution": "**Bước 1.** $0{,}86(x+2)^2=42{,}14\\Leftrightarrow(x+2)^2=49$.\n\n**Bước 2.** Vì $x>0$ nên $x+2>0$, suy ra $x+2=7\\Leftrightarrow x=5$.\n\n**Kết luận:** $x=5$ m."
+      }
+     ]
+    },
+    {
+     "num": 5,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Trong phiên livestream bán nông sản, một nhà hàng đặt mua 4 combo Trái cây miền Tây và 5 combo Đặc sản Tây Nguyên với tổng giá niêm yết là $3\\,000\\,000$ đồng. Trong khung giờ vàng, gian hàng giảm $10\\%$ cho mỗi combo Trái cây miền Tây và giảm $10\\%$ cho mỗi combo Đặc sản Tây Nguyên; riêng combo Đặc sản Tây Nguyên từ combo thứ 4 trở đi được giảm tổng cộng $15\\%$ so với giá niêm yết. Do tổng đơn sau giảm vẫn trên $2\\,000\\,000$ đồng nên nhà hàng được áp thêm mã giảm $5\\%$ trên tổng hóa đơn và chỉ phải trả $2\\,527\\,000$ đồng. Hỏi giá niêm yết ban đầu của mỗi loại combo là bao nhiêu?",
+     "choices": [],
+     "answer": "Trái cây miền Tây: 250 000 đồng; Đặc sản Tây Nguyên: 400 000 đồng",
+     "solution": "**Bước 1. Đặt ẩn:** gọi $x$, $y$ (đồng) là giá niêm yết một combo Trái cây miền Tây và một combo Đặc sản Tây Nguyên ($x,y>0$).\n\n**Bước 2.** Tổng giá niêm yết: $4x+5y=3\\,000\\,000$. (1)\n\n**Bước 3. Tiền sau giảm giờ vàng:**\n- 4 combo Trái cây: $4\\cdot0{,}9x=3{,}6x$.\n- 3 combo Đặc sản đầu: $3\\cdot0{,}9y=2{,}7y$; combo thứ 4, 5: $2\\cdot0{,}85y=1{,}7y$.\n- Tổng: $3{,}6x+4{,}4y$.\n\n**Bước 4.** Giảm thêm $5\\%$: $0{,}95(3{,}6x+4{,}4y)=2\\,527\\,000\\Rightarrow3{,}6x+4{,}4y=2\\,660\\,000$. (2)\n\n**Bước 5. Giải hệ (1), (2):** nhân (1) với $0{,}9$: $3{,}6x+4{,}5y=2\\,700\\,000$. Trừ cho (2): $0{,}1y=40\\,000\\Rightarrow y=400\\,000$. Thay vào (1): $4x=1\\,000\\,000\\Rightarrow x=250\\,000$.\n\n**Bước 6. Kiểm tra:** tổng sau giảm giờ vàng $3{,}6\\cdot250\\,000+4{,}4\\cdot400\\,000=2\\,660\\,000>2\\,000\\,000$ ✓ (đúng điều kiện áp mã), $0{,}95\\cdot2\\,660\\,000=2\\,527\\,000$ ✓.\n\n**Kết luận:** combo Trái cây miền Tây giá $250\\,000$ đồng, combo Đặc sản Tây Nguyên giá $400\\,000$ đồng.",
+     "parts": []
+    },
+    {
+     "num": 6,
+     "points": 2.5,
+     "type": "tu_luan",
+     "stem": "Cho điểm $E$ nằm ngoài đường tròn $(O;R)$. Từ $E$ vẽ hai tiếp tuyến $EA$, $EB$ đến đường tròn $(O)$ ($A$, $B$ là các tiếp điểm). Đường thẳng $OE$ cắt $AB$ tại $H$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $OE\\perp AB$ và bốn điểm $E, A, O, B$ cùng thuộc một đường tròn.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** Muốn có vuông góc: $OE$ là **trung trực** của $AB$ vì $O$, $E$ cùng cách đều $A$, $B$. Để chứng minh bốn điểm cùng thuộc một đường tròn, tìm **hai góc vuông cùng nhìn một đoạn**: $A$ và $B$ cùng nhìn $OE$ dưới góc $90^\\circ$.\n\n**Bước 1.** $EA=EB$ và $OA=OB=R$.\n*→ Vì* tính chất hai tiếp tuyến cắt nhau tại một điểm; $OA$, $OB$ là bán kính.\n\n**Bước 2.** $OE$ là đường trung trực của $AB$, nên $OE\\perp AB$ tại $H$ (và $H$ là trung điểm $AB$).\n*→ Vì* $O$ và $E$ cùng cách đều $A$, $B$.\n\n**Bước 3.** $\\widehat{EAO}=\\widehat{EBO}=90^\\circ$.\n*→ Vì* tiếp tuyến vuông góc với bán kính tại tiếp điểm.\n\n**Bước 4.** $A$, $B$ cùng nhìn đoạn $OE$ dưới góc vuông, nên $A$, $B$ thuộc đường tròn đường kính $OE$. Vậy $E, A, O, B$ cùng thuộc đường tròn đường kính $OE$.\n*→ Vì* điểm nhìn một đoạn thẳng dưới góc vuông thì nằm trên đường tròn có đường kính là đoạn đó.\n\n📌 **Ghi nhớ:** Bốn điểm cùng thuộc một đường tròn ⇒ tìm hai góc vuông cùng nhìn một đoạn thẳng."
+      },
+      {
+       "label": "b",
+       "text": "Vẽ đường kính $AK$ của $(O)$. Đường thẳng $EK$ cắt $(O)$ tại điểm thứ hai là $C$. Kẻ $OD\\perp KC$ tại $D$. Tiếp tuyến tại $K$ của $(O)$ cắt đường thẳng $OD$ tại $F$. Chứng minh $OK^2=OD\\cdot OF$ và ba điểm $A, B, F$ thẳng hàng.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** $OK^2=OD\\cdot OF$: tam giác $OKF$ **vuông tại $K$** (tiếp tuyến) và có đường cao $KD$. Để có $A, B, F$ thẳng hàng: ta biết $AB\\perp OE$ tại $H$; nếu chứng minh được **$FH\\perp OE$** thì $F$ phải nằm trên đường thẳng $AB$. Góc vuông $\\widehat{OHF}$ có được từ hai tam giác đồng dạng $OHF$ và $ODE$, mà tỉ số cạnh lấy từ $OH\\cdot OE=R^2=OD\\cdot OF$.\n\n**Bước 1.** $\\triangle OKF$ vuông tại $K$, có $KD\\perp OF$. Do đó $OK^2=OD\\cdot OF$.\n*→ Vì* $FK$ là tiếp tuyến tại $K$; $OD\\perp KC$ và $D$ nằm trên $OF$; hệ thức lượng trong tam giác vuông: (cạnh góc vuông)$^2$ = (hình chiếu của nó trên cạnh huyền) × (cạnh huyền).\n\n**Bước 2.** $\\triangle OAE$ vuông tại $A$, đường cao $AH$: $OA^2=OH\\cdot OE$.\n*→ Vì* tiếp tuyến vuông góc với bán kính tại tiếp điểm; $AH\\perp OE$ (câu a).\n\n**Bước 3.** $OA=OK=R$ nên $OH\\cdot OE=OD\\cdot OF$, suy ra $\\dfrac{OH}{OD}=\\dfrac{OF}{OE}$.\n\n**Bước 4.** Xét $\\triangle OHF$ và $\\triangle ODE$: $\\widehat{HOF}=\\widehat{DOE}$ (góc chung) và $\\dfrac{OH}{OD}=\\dfrac{OF}{OE}$, nên $\\triangle OHF\\backsim\\triangle ODE$ (c.g.c), với $H\\leftrightarrow D$, $F\\leftrightarrow E$.\n*→ Vì* $H$ nằm trên $OE$, $F$ nằm trên $OD$ nên hai góc tại $O$ là một.\n\n**Bước 5.** Suy ra $\\widehat{OHF}=\\widehat{ODE}=90^\\circ$, tức $FH\\perp OE$ tại $H$.\n*→ Vì* $D$ nằm trên đường thẳng $EK$ và $OD\\perp EK$.\n\n**Bước 6.** Cả $AB$ và $FH$ đều vuông góc với $OE$ tại $H$. Qua $H$ chỉ có một đường thẳng vuông góc với $OE$, nên $F$ nằm trên đường thẳng $AB$: $A, B, F$ thẳng hàng.\n*→ Vì* tính duy nhất của đường vuông góc qua một điểm.\n\n📌 **Ghi nhớ:** Chứng minh ba điểm thẳng hàng ⇒ chứng minh hai đường thẳng qua cùng một điểm và cùng vuông góc (hoặc cùng song song) với một đường."
+      },
+      {
+       "label": "c",
+       "text": "Cho $AB=R\\sqrt3$. Tính diện tích tứ giác $AEFK$ theo $R$ và chứng minh $FC$ là tiếp tuyến của đường tròn $(O)$.",
+       "points": 0.5,
+       "answer": "$S_{AEFK}=\\dfrac{5\\sqrt3R^2}{3}$",
+       "solution": "💡 **Hướng suy nghĩ.** **Tiếp tuyến $FC$:** chứng minh $\\widehat{OCF}=90^\\circ$ bằng hai tam giác bằng nhau $OKF$ và $OCF$. **Diện tích:** đường chéo $AF$ nằm trên đường thẳng $AB$, chia tứ giác $AEFK$ thành $\\triangle AEF$ và $\\triangle AKF$; chiều cao của chúng là $EH$ và $KB$ (đều vuông góc với $AB$).\n\n**Bước 1.** $\\triangle OKC$ cân tại $O$ ($OK=OC=R$) có đường cao $OD$ nên $OD$ cũng là đường trung trực của $KC$. $F$ nằm trên $OD$ nên $FK=FC$.\n*→ Vì* trong tam giác cân, đường cao từ đỉnh cũng là trung trực của đáy.\n\n**Bước 2.** $\\triangle OKF=\\triangle OCF$ (c.c.c: $OK=OC$, $FK=FC$, $OF$ chung), nên $\\widehat{OCF}=\\widehat{OKF}=90^\\circ$. Vậy $FC\\perp OC$ tại $C$, $FC$ là tiếp tuyến của $(O)$.\n*→ Vì* đường thẳng vuông góc với bán kính tại đầu mút nằm trên đường tròn là tiếp tuyến.\n\n**Bước 3.** $AH=\\dfrac{AB}{2}=\\dfrac{R\\sqrt3}{2}$; $OH=\\sqrt{R^2-\\dfrac{3R^2}{4}}=\\dfrac R2$; $OE=\\dfrac{R^2}{OH}=2R$; vậy $EH=OE-OH=\\dfrac{3R}{2}$.\n*→ Vì* $H$ là trung điểm $AB$; Pythagore trong $\\triangle OHA$; $OH\\cdot OE=R^2$ (câu b).\n\n**Bước 4.** $KB\\perp AB$ và $KB=\\sqrt{AK^2-AB^2}=\\sqrt{4R^2-3R^2}=R$.\n*→ Vì* góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$ ($\\widehat{ABK}=90^\\circ$); Pythagore.\n\n**Bước 5.** $\\sin\\widehat{KAB}=\\dfrac{KB}{AK}=\\dfrac R{2R}=\\dfrac12$ nên $\\widehat{KAF}=30^\\circ$. $\\triangle AKF$ vuông tại $K$ nên $AF=\\dfrac{AK}{\\cos30^\\circ}=\\dfrac{2R}{\\frac{\\sqrt3}{2}}=\\dfrac{4R\\sqrt3}{3}$.\n*→ Vì* $FK$ là tiếp tuyến tại $K$ nên $FK\\perp AK$; $F$ nằm trên đường thẳng $AB$ (câu b).\n\n**Bước 6.** $S_{AEFK}=S_{AEF}+S_{AKF}=\\dfrac12AF\\cdot EH+\\dfrac12AF\\cdot KB=\\dfrac12\\cdot\\dfrac{4R\\sqrt3}{3}\\cdot\\left(\\dfrac{3R}{2}+R\\right)=\\dfrac{5\\sqrt3R^2}{3}$.\n*→ Vì* $E$ và $K$ nằm ở hai phía của đường thẳng $AF$; $EH$, $KB$ là hai chiều cao hạ xuống $AF$.\n\n📌 **Ghi nhớ:** Tứ giác có một đường chéo đã biết ⇒ diện tích = $\\dfrac12$ × đường chéo × (tổng hai khoảng cách từ hai đỉnh còn lại tới đường chéo)."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

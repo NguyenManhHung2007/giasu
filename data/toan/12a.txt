@@ -1,0 +1,169 @@
+@@ Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+@ 1 | Tính đơn điệu và cực trị của hàm số
+- $f'(x) > 0$ trên khoảng $K$ thì $f$ **đồng biến** trên $K$; $f'(x) < 0$ trên $K$ thì $f$ **nghịch biến** trên $K$. Dấu "=" xảy ra tại hữu hạn điểm thì kết luận vẫn đúng.
+- **Cực trị**: $f'(x)$ đổi dấu từ dương sang âm khi qua $x_0$ thì $x_0$ là điểm **cực đại**; từ âm sang dương thì $x_0$ là điểm **cực tiểu**. Không đổi dấu thì không phải cực trị.
+- Phân biệt: **điểm cực trị của hàm số** là $x_0$; **giá trị cực trị** là $f(x_0)$; **điểm cực trị của đồ thị** là $(x_0; f(x_0))$.
+[ do_thi_bac_3 | Hàm bậc ba y = x³ − 3x + 1 có hai điểm cực trị
+& Tìm khoảng đơn điệu, cực trị
+> Tìm tập xác định, tính $y'$, tìm các điểm $y' = 0$ hoặc $y'$ không xác định, lập **bảng biến thiên**, kết luận.
+: Xét tính đơn điệu và tìm cực trị của $y = x^3 - 3x^2 - 9x + 5$.
+= $D = \mathbb{R}$. $y' = 3x^2 - 6x - 9 = 0$ khi $x = -1$ hoặc $x = 3$.
+$y' > 0$ trên $(-\infty; -1)$ và $(3; +\infty)$; $y' < 0$ trên $(-1; 3)$.
+Hàm số đồng biến trên $(-\infty; -1)$ và $(3; +\infty)$, nghịch biến trên $(-1; 3)$. Cực đại tại $x = -1$, $y_{\text{CĐ}} = 10$; cực tiểu tại $x = 3$, $y_{\text{CT}} = -22$.
+=? nghiem(3*x**2-6*x-9,[-1,3]) and (-1-3+9+5,27-27-27+5) == (10,-22)
+& Đọc từ bảng biến thiên, từ đồ thị $f'(x)$
+> Đồ thị cho là $f$ hay $f'$? Với đồ thị $f'(x)$: phần nằm **trên** $Ox$ thì $f$ đồng biến; điểm **cắt** $Ox$ (đổi dấu) là điểm cực trị; điểm **tiếp xúc** $Ox$ thì không phải.
+: Cho $f'(x) = x(x - 1)^2(x + 2)^3$. Hàm số $f$ có bao nhiêu điểm cực trị?
+= Nghiệm: $x = 0$ (bội 1), $x = 1$ (bội 2), $x = -2$ (bội 3). $f'$ chỉ đổi dấu qua nghiệm **bội lẻ**: $x = 0$ và $x = -2$. Có 2 điểm cực trị.
+& Tìm tham số để hàm số đơn điệu
+: Tìm $m$ để $y = x^3 - 3x^2 + mx + 1$ đồng biến trên $\mathbb{R}$.
+= $y' = 3x^2 - 6x + m \ge 0$ với mọi $x$ khi $\Delta' = 9 - 3m \le 0$, tức là $m \ge 3$.
+=? eq(discriminant(3*x**2-6*x+m,x)/4,9-3*m)
+^ deriv12
+! Kết luận "đồng biến trên $(-\infty; -1) \cup (3; +\infty)$" là sai; phải viết "trên **mỗi khoảng**" hoặc dùng chữ "và".
+! Hàm phân thức $\dfrac{ax + b}{cx + d}$: xét $y' > 0$ (không có dấu bằng) vì $y'$ không bao giờ bằng 0.
+@ 2 | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+- $M = \max\limits_D f(x)$ nếu $f(x) \le M$ với mọi $x \in D$ **và** có $x_0 \in D$ để $f(x_0) = M$. Tương tự với giá trị nhỏ nhất.
+- Hàm số liên tục trên **đoạn** luôn có giá trị lớn nhất, nhỏ nhất.
+& Tìm giá trị lớn nhất, nhỏ nhất trên đoạn $[a; b]$
+> Tìm các điểm trong $(a; b)$ mà $f' = 0$ hoặc $f'$ không tồn tại.
+> Tính $f$ tại các điểm đó và tại $a$, $b$. So sánh.
+: Tìm giá trị lớn nhất, nhỏ nhất của $y = x^3 - 3x + 2$ trên $[0; 3]$.
+= $y' = 3x^2 - 3 = 0$ khi $x = 1$ ($x = -1$ không thuộc đoạn). $y(0) = 2$, $y(1) = 0$, $y(3) = 20$.
+Giá trị lớn nhất bằng 20 tại $x = 3$, nhỏ nhất bằng 0 tại $x = 1$.
+=? (2,1-3+2,27-9+2) == (2,0,20)
+& Trên khoảng, nửa khoảng
+> Lập bảng biến thiên (kể cả giới hạn ở hai đầu) rồi kết luận.
+: Tìm giá trị nhỏ nhất của $y = x + \dfrac{4}{x}$ trên $(0; +\infty)$.
+= $y' = 1 - \dfrac{4}{x^2} = 0$ khi $x = 2$. $y'$ âm trên $(0; 2)$, dương trên $(2; +\infty)$. Giá trị nhỏ nhất bằng $y(2) = 4$; không có giá trị lớn nhất.
+=? 2+4/2 == 4
+^ box12
+! Nghiệm của $f' = 0$ nằm **ngoài** đoạn thì phải bỏ.
+% Trắc nghiệm: dùng TABLE (Menu 8), cho $x$ chạy trên đoạn với bước nhỏ để dò. Bài tự luận vẫn phải trình bày bằng đạo hàm.
+@ 3 | Đường tiệm cận của đồ thị hàm số
+- **Tiệm cận ngang** $y = y_0$: $\lim\limits_{x \to +\infty} f(x) = y_0$ hoặc $\lim\limits_{x \to -\infty} f(x) = y_0$.
+- **Tiệm cận đứng** $x = x_0$: có ít nhất một giới hạn một bên tại $x_0$ bằng $+\infty$ hoặc $-\infty$.
+- **Tiệm cận xiên** $y = ax + b$ ($a \ne 0$): $\lim\limits_{x \to \pm\infty}[f(x) - (ax + b)] = 0$ (ở $+\infty$ hoặc $-\infty$).
+* Hàm $y = \dfrac{ax + b}{cx + d}$ :: Tiệm cận đứng $x = -\dfrac{d}{c}$, tiệm cận ngang $y = \dfrac{a}{c}$
+* Tìm tiệm cận xiên :: $a = \lim\limits_{x \to \pm\infty}\dfrac{f(x)}{x}$; $\ b = \lim\limits_{x \to \pm\infty}[f(x) - ax]$
+[ tiem_can | Đồ thị y = (2x − 1)/(x − 1): tiệm cận đứng x = 1, tiệm cận ngang y = 2
+& Tìm tiệm cận của hàm phân thức
+> Hàm bậc hai trên bậc nhất: **chia đa thức** để tách phần $ax + b$, đó là tiệm cận xiên.
+: Tìm các tiệm cận của $y = \dfrac{x^2 - 3x + 4}{x - 1}$.
+= $y = x - 2 + \dfrac{2}{x - 1}$. $\lim\limits_{x \to 1^+} y = +\infty$ nên $x = 1$ là tiệm cận đứng.
+$\lim\limits_{x \to \pm\infty}[y - (x - 2)] = \lim\limits_{x \to \pm\infty}\dfrac{2}{x - 1} = 0$ nên $y = x - 2$ là tiệm cận xiên.
+=? eq(x-2+2/(x-1),(x**2-3*x+4)/(x-1))
+& Đếm số tiệm cận
+: Đồ thị $y = \dfrac{x - 2}{x^2 - 4}$ có bao nhiêu đường tiệm cận đứng, ngang?
+= $y = \dfrac{1}{x + 2}$ với $x \ne \pm 2$. Tiệm cận đứng $x = -2$ (tại $x = 2$ giới hạn bằng $\dfrac{1}{4}$ nên không phải tiệm cận). Tiệm cận ngang $y = 0$. Có 2 đường.
+=? limit((x-2)/(x**2-4),x,2) == R(1,4)
+! Mẫu bằng 0 tại $x_0$ **chưa chắc** có tiệm cận đứng: nếu tử cũng bằng 0 thì phải tính giới hạn.
+@ 4 | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+- **Sơ đồ khảo sát**: tập xác định; sự biến thiên (đạo hàm, khoảng đơn điệu, cực trị, giới hạn, tiệm cận, bảng biến thiên); đồ thị (giao với hai trục, điểm đặc biệt, tâm đối xứng).
+- **Hàm bậc ba** $y = ax^3 + bx^2 + cx + d$: tâm đối xứng là điểm có hoành độ là nghiệm của $y'' = 0$.
+- **Hàm $\dfrac{ax + b}{cx + d}$** và **hàm bậc hai trên bậc nhất**: tâm đối xứng là **giao điểm hai tiệm cận**.
+[ dang_bac_3 | Bốn dạng đồ thị hàm bậc ba theo dấu của a và số cực trị
+& Nhận dạng đồ thị
+> Bậc ba: nhánh phải đi lên thì $a > 0$, đi xuống thì $a < 0$; giao với $Oy$ có tung độ $d$; vị trí hai điểm cực trị cho dấu của $b$, $c$. Phân thức: nhìn tiệm cận và giao với hai trục.
+: Đồ thị hàm bậc ba có nhánh phải đi lên, hai điểm cực trị nằm khác phía với $Oy$, cắt $Oy$ tại điểm có tung độ dương. Xác định dấu của $a$, $c$, $d$.
+= Nhánh phải đi lên nên $a > 0$. $y' = 3ax^2 + 2bx + c$ có hai nghiệm trái dấu nên $3a \cdot c < 0$, $c < 0$. Giao với $Oy$ là $(0; d)$ nên $d > 0$.
+& Tương giao, biện luận số nghiệm theo đồ thị
+> Đưa phương trình về dạng $f(x) = m$. Số nghiệm bằng số giao điểm của đồ thị $f$ với đường thẳng ngang $y = m$.
+: Tìm $m$ để phương trình $x^3 - 3x + 1 = m$ có ba nghiệm phân biệt.
+= $f(x) = x^3 - 3x + 1$ có $f_{\text{CĐ}} = f(-1) = 3$, $f_{\text{CT}} = f(1) = -1$. Đường thẳng $y = m$ cắt đồ thị tại ba điểm khi $-1 < m < 3$.
+=? (-1+3+1,1-3+1) == (3,-1)
+^ deriv12
+! Đồ thị bậc ba có tâm đối xứng, vẽ lệch là mất điểm; nên xác định điểm uốn (nghiệm của $y'' = 0$) trước.
+! Đồ thị phân thức **không cắt** tiệm cận đứng, hai nhánh nằm hai bên.
+@ 5 | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+- Tốc độ thay đổi tức thời của $f(x)$ tại $x_0$ là $f'(x_0)$. Trong kinh tế: chi phí biên $C'(x)$, doanh thu biên $R'(x)$, lợi nhuận $P(x) = R(x) - C(x)$.
+& Bài toán tối ưu
+> Đặt ẩn $x$, viết **điều kiện** của $x$.
+> Biểu diễn đại lượng cần tối ưu thành hàm **một biến** $f(x)$.
+> Lập bảng biến thiên hoặc so sánh giá trị ở các điểm tới hạn, trả lời theo đơn vị đề hỏi.
+: Từ tấm bìa vuông cạnh 60 cm, cắt ở bốn góc bốn hình vuông cạnh $x$ rồi gập lên thành hộp không nắp. Tìm $x$ để thể tích lớn nhất.
+= $0 < x < 30$. $V(x) = x(60 - 2x)^2$. $V'(x) = (60 - 2x)^2 - 4x(60 - 2x) = (60 - 2x)(60 - 6x) = 0$ khi $x = 10$ ($x = 30$ loại).
+$V' > 0$ trên $(0; 10)$, $V' < 0$ trên $(10; 30)$. $V$ lớn nhất khi $x = 10$ cm, $V = 16\,000$ cm³.
+=? eq(diff(x*(60-2*x)**2,x),(60-2*x)*(60-6*x)) and 10*40**2 == 16000
+& Bài toán chi phí, lợi nhuận
+: Bán $x$ sản phẩm thì giá mỗi sản phẩm là $p = 100 - 0{,}5x$ (nghìn đồng), chi phí $C(x) = 20x + 500$ (nghìn đồng). Tìm $x$ để lợi nhuận lớn nhất.
+= $P(x) = x(100 - 0{,}5x) - 20x - 500 = -0{,}5x^2 + 80x - 500$, $0 \le x \le 200$. $P'(x) = -x + 80 = 0$ khi $x = 80$. $P(80) = 2\,700$ (nghìn đồng), lớn nhất.
+=? -0.5*6400+6400-500 == 2700
+^ box12
+! Quên điều kiện của $x$ làm nhận cả nghiệm vô nghĩa ($x = 30$ thì hộp không có đáy).
+% Đáp số là số sản phẩm, số người thì $x$ phải nguyên: nếu nghiệm không nguyên, so sánh hai số nguyên gần nhất.
+@@ Vectơ và hệ trục tọa độ trong không gian
+@ 6 | Vectơ trong không gian
+- Khái niệm, phép cộng, trừ, nhân với một số, tích vô hướng của vectơ trong không gian giống như trong mặt phẳng.
+* Quy tắc hình hộp $ABCD.A'B'C'D'$ :: $\overrightarrow{AB} + \overrightarrow{AD} + \overrightarrow{AA'} = \overrightarrow{AC'}$
+* Trọng tâm $G$ của tứ diện $ABCD$ :: $\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} + \overrightarrow{GD} = \overrightarrow{0}$
+* Tích vô hướng :: $\overrightarrow{a} \cdot \overrightarrow{b} = |\overrightarrow{a}| \cdot |\overrightarrow{b}| \cdot \cos(\overrightarrow{a}, \overrightarrow{b})$
+[ quy_tac_hinh_hop | Quy tắc hình hộp
+& Biểu diễn vectơ theo ba vectơ cho trước
+: Tứ diện $ABCD$, $M$ là trung điểm của $CD$. Biểu diễn $\overrightarrow{BM}$ theo $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$.
+= $\overrightarrow{BM} = \overrightarrow{AM} - \overrightarrow{AB} = \dfrac{1}{2}\overrightarrow{AC} + \dfrac{1}{2}\overrightarrow{AD} - \overrightarrow{AB}$.
+& Tính góc, độ dài bằng tích vô hướng
+: Tứ diện đều $ABCD$ cạnh $a$. Tính $\overrightarrow{AB} \cdot \overrightarrow{CD}$.
+= $\overrightarrow{AB} \cdot \overrightarrow{CD} = \overrightarrow{AB} \cdot (\overrightarrow{AD} - \overrightarrow{AC}) = a^2\cos 60^\circ - a^2\cos 60^\circ = 0$. Vậy $AB \perp CD$.
+! Độ dài của tổng ba lực: đưa về tính bình phương vô hướng, không cộng trực tiếp độ lớn.
+@ 7 | Hệ trục toạ độ trong không gian
+- Hệ $Oxyz$ có ba trục đôi một vuông góc, vectơ đơn vị $\overrightarrow{i}$, $\overrightarrow{j}$, $\overrightarrow{k}$. $\overrightarrow{OM} = x\overrightarrow{i} + y\overrightarrow{j} + z\overrightarrow{k} \Leftrightarrow M(x; y; z)$.
+- Điểm thuộc $Ox$: $(x; 0; 0)$; thuộc mặt phẳng $(Oxy)$: $z = 0$; $(Oyz)$: $x = 0$; $(Oxz)$: $y = 0$.
+* Toạ độ vectơ :: $\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$
+[ oxyz | Hệ trục toạ độ Oxyz
+& Tìm hình chiếu, điểm đối xứng
+> Chiếu lên trục hoặc mặt phẳng toạ độ: **giữ** các toạ độ có tên trong đó, các toạ độ còn lại cho bằng 0. Đối xứng: giữ các toạ độ có tên, **đổi dấu** các toạ độ còn lại.
+: Cho $M(2; -3; 5)$. Tìm hình chiếu của $M$ trên $(Oxy)$, trên $Oz$; điểm đối xứng của $M$ qua $(Oxy)$, qua $Ox$.
+= Hình chiếu trên $(Oxy)$: $(2; -3; 0)$; trên $Oz$: $(0; 0; 5)$. Đối xứng qua $(Oxy)$: $(2; -3; -5)$; qua $Ox$: $(2; 3; -5)$.
+& Gắn hệ trục vào hình hộp
+: Hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = 3$, $AD = 4$, $AA' = 5$. Đặt $A$ là gốc, $B \in Ox$, $D \in Oy$, $A' \in Oz$. Tìm toạ độ $C'$.
+= $\overrightarrow{AC'} = \overrightarrow{AB} + \overrightarrow{AD} + \overrightarrow{AA'}$ nên $C'(3; 4; 5)$.
+^ oxyz12
+! Chiếu lên $(Oxy)$ thì **mất** toạ độ $z$, đừng nhầm thành giữ $z$.
+@ 8 | Biểu thức toạ độ của các phép toán vectơ
+* Tổng, hiệu, tích với một số :: $\overrightarrow{a} \pm \overrightarrow{b} = (x \pm x'; y \pm y'; z \pm z')$; $\ k\overrightarrow{a} = (kx; ky; kz)$
+* Tích vô hướng, độ dài :: $\overrightarrow{a} \cdot \overrightarrow{b} = xx' + yy' + zz'$; $\ |\overrightarrow{a}| = \sqrt{x^2 + y^2 + z^2}$
+* Khoảng cách :: $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$
+* Côsin góc giữa hai vectơ :: $\cos(\overrightarrow{a}, \overrightarrow{b}) = \dfrac{xx' + yy' + zz'}{\sqrt{x^2 + y^2 + z^2} \cdot \sqrt{x'^2 + y'^2 + z'^2}}$
+* Trung điểm, trọng tâm tam giác :: Trung bình cộng toạ độ của 2 điểm; của 3 điểm
+- $\overrightarrow{a} \perp \overrightarrow{b} \Leftrightarrow xx' + yy' + zz' = 0$. $\overrightarrow{a}$, $\overrightarrow{b}$ cùng phương $\Leftrightarrow$ toạ độ tỉ lệ ($\overrightarrow{a} = k\overrightarrow{b}$).
+& Tính toán với toạ độ
+: Cho $A(1; 0; 2)$, $B(3; 2; 1)$, $C(2; -1; 4)$. Tính $AB$, góc $\widehat{BAC}$ (làm tròn đến độ), tìm $D$ để $ABCD$ là hình bình hành.
+= $\overrightarrow{AB} = (2; 2; -1)$, $AB = 3$. $\overrightarrow{AC} = (1; -1; 2)$, $AC = \sqrt{6}$.
+$\cos\widehat{BAC} = \dfrac{2 - 2 - 2}{3\sqrt{6}} = -\dfrac{2}{3\sqrt{6}}$, góc khoảng $106^\circ$.
+$\overrightarrow{AB} = \overrightarrow{DC}$: $D(2 - 2; -1 - 2; 4 + 1) = (0; -3; 5)$.
+=? near(arcdo(acos(-2/(3*sqrt(6)))),106,0.5) and (2-0,-1+3,4-5) == (2,2,-1)
+& Bài toán thực tế trong không gian
+> Chọn gốc, ba trục, đơn vị; ghi toạ độ các điểm; dịch câu hỏi thành khoảng cách, góc hoặc toạ độ.
+: Hai drone xuất phát từ cùng một điểm. Drone I cách điểm xuất phát 2 km về phía đông, 1 km về phía nam, cao 0,5 km. Drone II ở 1 km về phía tây, 1,5 km về phía bắc, cao 1 km. Tính khoảng cách giữa hai drone (làm tròn đến hàng phần trăm).
+= Chọn $Ox$ hướng nam, $Oy$ hướng đông, $Oz$ thẳng đứng: $A(1; 2; 0{,}5)$, $B(-1{,}5; -1; 1)$. $AB = \sqrt{2{,}5^2 + 3^2 + 0{,}5^2} = \sqrt{15{,}5} \approx 3{,}94$ (km).
+=? near(sqrt(2.5**2+9+0.25),3.94,0.005)
+^ oxyz12
+! Độ cao cũng là một toạ độ; nhiều bạn chỉ tính khoảng cách trên mặt đất.
+@@ Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm
+@ 9 | Khoảng biến thiên và khoảng tứ phân vị
+- Khoảng biến thiên và khoảng tứ phân vị của mẫu ghép nhóm **xấp xỉ** của mẫu gốc. Khoảng tứ phân vị ít bị ảnh hưởng bởi giá trị bất thường.
+* Khoảng biến thiên :: $R = a_{k+1} - a_1$ (đầu mút phải nhóm cuối trừ đầu mút trái nhóm đầu, các nhóm có tần số khác 0)
+* Khoảng tứ phân vị :: $\Delta_Q = Q_3 - Q_1$
+* Giá trị bất thường :: $x > Q_3 + 1{,}5\Delta_Q$ hoặc $x < Q_1 - 1{,}5\Delta_Q$
+& Tính $R$ và $\Delta_Q$
+: Chiều cao (cm) của 40 cây: $[10; 20)$: 6 cây; $[20; 30)$: 12 cây; $[30; 40)$: 16 cây; $[40; 50)$: 6 cây. Tính $R$ và $\Delta_Q$.
+= $R = 50 - 10 = 40$ (cm). Tần số tích luỹ: 6; 18; 34; 40.
+$\dfrac{n}{4} = 10$, nhóm $[20; 30)$: $Q_1 = 20 + \dfrac{10 - 6}{12} \cdot 10 = \dfrac{70}{3}$.
+$\dfrac{3n}{4} = 30$, nhóm $[30; 40)$: $Q_3 = 30 + \dfrac{30 - 18}{16} \cdot 10 = 37{,}5$.
+$\Delta_Q = 37{,}5 - \dfrac{70}{3} \approx 14{,}17$ (cm).
+=? near(37.5-70/3,14.17,0.005)
+! Nhóm có tần số 0 ở đầu hoặc cuối thì **bỏ** khi tính $R$.
+@ 10 | Phương sai và độ lệch chuẩn
+- Phương sai, độ lệch chuẩn càng nhỏ thì số liệu càng tập trung quanh số trung bình. Độ lệch chuẩn cùng đơn vị với số liệu.
+* Phương sai ($x_i$ là giá trị đại diện) :: $s^2 = \dfrac{1}{n}\left[m_1(x_1 - \overline{x})^2 + \dots + m_k(x_k - \overline{x})^2\right] = \dfrac{1}{n}(m_1x_1^2 + \dots + m_kx_k^2) - \overline{x}^2$
+* Độ lệch chuẩn :: $s = \sqrt{s^2}$
+& Tính phương sai, độ lệch chuẩn
+: Thời gian chờ xe buýt (phút): $[0; 4)$: 5 người; $[4; 8)$: 10 người; $[8; 12)$: 5 người. Tính phương sai, độ lệch chuẩn (làm tròn đến hàng phần trăm).
+= Giá trị đại diện 2; 6; 10. $\overline{x} = \dfrac{5 \cdot 2 + 10 \cdot 6 + 5 \cdot 10}{20} = 6$.
+$s^2 = \dfrac{5 \cdot 16 + 10 \cdot 0 + 5 \cdot 16}{20} = 8$; $s = \sqrt{8} \approx 2{,}83$ (phút).
+=? (10+60+50)/20 == 6 and 160/20 == 8 and near(sqrt(8),2.83,0.005)
+& So sánh độ rủi ro, độ ổn định
+> Hai mẫu có số trung bình xấp xỉ nhau: mẫu nào có độ lệch chuẩn nhỏ hơn thì ổn định hơn, ít rủi ro hơn.
+! Đừng quên bình phương $\overline{x}$ khi dùng công thức thứ hai.
+% Máy fx-580VN X: Menu 6, chọn 1, bật cột tần số (SHIFT, SETUP, kéo xuống Statistics, On), nhập giá trị đại diện và tần số, bấm OPTN 3, lấy $\sigma^2x$ và $\sigma x$.

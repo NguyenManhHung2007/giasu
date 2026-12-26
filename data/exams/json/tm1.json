@@ -1,0 +1,310 @@
+{
+ "title": "ĐỀ KIỂM TRA GIỮA HỌC KÌ I MÔN TOÁN 6 - NĂM HỌC 2026 - 2027 - TRƯỜNG THCS ĐA PHƯỚC",
+ "duration": 60,
+ "sections": [
+  {
+   "title": "PHẦN I: TRẮC NGHIỆM",
+   "questions": [
+    {
+     "num": 1,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Biết $N$ là tập hợp số tự nhiên. Cách viết đúng là:",
+     "choices": [
+      "$N = \\{1; 2; 3; 4; \\dots\\}$",
+      "$N = \\{0; 1; 2; 3; 4; \\dots\\}$",
+      "$N = \\{0; 1; 2; 3; 4\\}$",
+      "$N = \\{1; 2; 3; 4\\}$"
+     ],
+     "answer": "B",
+     "solution": "Tập hợp các số tự nhiên được kí hiệu là $N$ và được viết là $N = \\{0; 1; 2; 3; 4; \\dots\\}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Số La Mã XXIV biểu diễn số tự nhiên nào?",
+     "choices": [
+      "$14$",
+      "$24$",
+      "$26$",
+      "$34$"
+     ],
+     "answer": "B",
+     "solution": "Số La Mã XXIV gồm XX = 20 và IV = 4, biểu diễn số tự nhiên 24.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Thứ tự thực hiện phép tính nào sau đây là đúng đối với biểu thức có dấu ngoặc?",
+     "choices": [
+      "$[ \\ ] \\to \\{ \\} \\to ( \\ )$",
+      "$[ \\ ] \\to ( \\ ) \\to \\{ \\}$",
+      "$( \\ ) \\to [ \\ ] \\to \\{ \\}$",
+      "$\\{ \\} \\to [ \\ ] \\to ( \\ )$"
+     ],
+     "answer": "C",
+     "solution": "Đối với biểu thức có các dấu ngoặc, thứ tự thực hiện là: ngoặc tròn $( \\ ) \\to$ ngoặc vuông $[ \\ ] \\to$ ngoặc nhọn $\\{ \\}$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Trong các số sau, số nào chia hết cho cả 2 và 9?",
+     "choices": [
+      "$125$",
+      "$234$",
+      "$315$",
+      "$427$"
+     ],
+     "answer": "B",
+     "solution": "Số 234 có tận chữ số 4 (chẵn) nên chia hết cho 2, tổng các chữ số là $2 + 3 + 4 = 9$ chia hết cho 9 nên số 234 chia hết cho cả 2 và 9.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 5,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Biển báo nào sau đây là hình tam giác đều?",
+     "choices": [
+      "Hình 1",
+      "Hình 2",
+      "Hình 3",
+      "Hình 4"
+     ],
+     "answer": "B",
+     "solution": "Hình 2 là biển báo có dạng hình tam giác đều.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Bốn hình biển báo: Hình 1 là biển tròn có gạch chéo, Hình 2 là biển tam giác đều viền đỏ nền vàng có mũi tên vòng, Hình 3 là biển chữ nhật có hình người, Hình 4 là biển chữ nhật có hai mũi tên ngược chiều.",
+      "page": 4
+     }
+    },
+    {
+     "num": 6,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Cho hình vẽ. Độ dài cạnh $AD$ bằng độ dài cạnh nào sau đây?",
+     "choices": [
+      "AE",
+      "AC",
+      "BD",
+      "CG"
+     ],
+     "answer": "D",
+     "solution": "Trong lục giác đều $ABCDEG$, ba đường chéo chính $AD$, $BE$, $CG$ đi qua tâm $O$ và bằng nhau (mỗi đường dài gấp đôi cạnh của lục giác). Vậy $AD = CG$, chọn **D**.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình lục giác đều ABCDEG tâm O với các đường chéo chính AD, BE, CG nối các đỉnh đối diện.",
+      "page": 4
+     }
+    },
+    {
+     "num": 7,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Logo của hãng xe ô tô Nhật Bản Mitsubishi với biểu tượng \"Ba viên kim cương\" đã gắn liền với lịch sử hình thành và phát triển của công ty được sử dụng từ năm 1964. Hỏi trong thiết kế logo Mitsubishi được tạo nên bởi 3 hình gì? (Hình vẽ minh họa)",
+     "choices": [
+      "Hình thoi",
+      "Hình chữ nhật",
+      "Hình tam giác",
+      "Hình vuông"
+     ],
+     "answer": "A",
+     "solution": "Biểu tượng ba viên kim cương trong logo Mitsubishi được tạo nên từ các hình thoi.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Logo Mitsubishi gồm 3 hình thoi màu đỏ xếp chụm lại tạo thành hình tam giác lớn.",
+      "page": 5
+     }
+    },
+    {
+     "num": 8,
+     "points": 0.25,
+     "type": "trac_nghiem",
+     "stem": "Hai đường chéo của hình chữ nhật $ABCD$ là:",
+     "choices": [
+      "AD, BD",
+      "BC, AD",
+      "AB, DC",
+      "AC, BD"
+     ],
+     "answer": "D",
+     "solution": "Hình chữ nhật $ABCD$ có các đỉnh là $A, B, C, D$. Hai đường chéo nối các đỉnh đối diện là $AC$ và $BD$.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Hình chữ nhật ABCD có các đỉnh theo thứ tự A (trên trái), B (trên phải), C (dưới phải), D (dưới trái), với hai đường chéo AC và BD cắt nhau.",
+      "page": 5
+     }
+    }
+   ]
+  },
+  {
+   "title": "PHẦN II: TỰ LUẬN",
+   "questions": [
+    {
+     "num": 1,
+     "points": 2.5,
+     "type": "tu_luan",
+     "stem": "Thực hiện phép tính:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$375 + 125 - 200$",
+       "answer": "$300$",
+       "solution": "$= 500 - 200 = 300$",
+       "points": 0.5
+      },
+      {
+       "label": "b",
+       "text": "$48 : 6 + 15 \\cdot 4 - 20$",
+       "answer": "$48$",
+       "solution": "$= 8 + 60 - 20 = 68 - 20 = 48$",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$2^3 \\cdot 5 + \\{[36 : (12 - 6)] - 2\\}$",
+       "answer": "$44$",
+       "solution": "$= 8 \\cdot 5 + \\{[36 : 6] - 2\\} = 40 + \\{6 - 2\\} = 40 + 4 = 44$",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Tìm $x$, biết:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$x + 125 = 300$",
+       "answer": "$175$",
+       "solution": "$x = 300 - 125 \\implies x = 175$",
+       "points": 0.5
+      },
+      {
+       "label": "b",
+       "text": "$3x - 12 = 42$",
+       "answer": "$18$",
+       "solution": "$3x = 42 + 12 \\implies 3x = 54 \\implies x = 54 : 3 \\implies x = 18$",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Cô giáo chủ nhiệm lớp 6A muốn chia 240 cuốn vở, 72 bút, 168 tập giấy kiểm tra thành một số phần thưởng như nhau để thưởng cho học sinh có thành tích cao nhân dịp sơ kết đợt thi đua chào mừng 20/11/2026. Hỏi có thể chia được nhiều nhất là bao nhiêu phần thưởng?",
+     "choices": [],
+     "answer": "24 phần thưởng",
+     "solution": "Số phần thưởng cần tìm là $\\text{ƯCLN}(240, 72, 168)$. Ta có: $240 = 2^4 \\cdot 3 \\cdot 5$; $72 = 2^3 \\cdot 3^2$; $168 = 2^3 \\cdot 3 \\cdot 7$. Do đó $\\text{ƯCLN}(240, 72, 168) = 2^3 \\cdot 3 = 24$. Vậy cô giáo có thể chia được nhiều nhất 24 phần thưởng.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 4,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Giải các bài toán thực tế sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Bạn Thiên vào nhà sách mua 4 quyển tập mỗi quyển tập giá 12000 đồng, 5 cây bút mỗi cây bút giá 3000 đồng. Tính tổng số tiền mà bạn Thiên phải trả khi mua tập và bút trên?",
+       "answer": "63000 đồng",
+       "solution": "Tổng số tiền bạn Thiên phải trả là: $12000 \\cdot 4 + 3000 \\cdot 5 = 48000 + 15000 = 63000$ (đồng).",
+       "points": 0.5
+      },
+      {
+       "label": "b",
+       "text": "Một đoàn khách du lịch gồm 378 người. Mỗi xe buýt chở được 45 người. Hỏi cần bao nhiêu xe buýt để chở hết khách du lịch đó?",
+       "answer": "9 xe",
+       "solution": "Ta có $378 : 45 = 8$ (dư $18$). $8$ xe chở được $360$ người, còn $18$ người nên cần thêm $1$ xe. Vậy cần ít nhất $8 + 1 = 9$ xe buýt.",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 5,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một khu đất canh tác có dạng hình chữ nhật, chiều dài 100m, chiều rộng 50m.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Tính diện tích của khu đất.",
+       "answer": "$5000\\text{ m}^2$",
+       "solution": "Diện tích khu đất là: $100 \\cdot 50 = 5000$ ($\\text{m}^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Người ta chia một phần khu đất để trồng rau có dạng hình vuông cạnh dài 30m (phần tô màu như hình vẽ), phần diện tích còn lại để trồng cây lâu năm. Tính diện tích phần trồng cây lâu năm?",
+       "answer": "$4100\\text{ m}^2$",
+       "solution": "Diện tích phần đất trồng rau hình vuông là: $30^2 = 900$ ($\\text{m}^2$). Diện tích phần đất trồng cây lâu năm là: $5000 - 900 = 4100$ ($\\text{m}^2$).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình chữ nhật lớn biểu diễn khu đất có chiều dài 100m và chiều rộng 50m. Ở góc dưới bên phải có một hình vuông được tô màu cam biểu diễn phần trồng rau có cạnh 30m.",
+      "page": 5
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "grade": 6,
+  "title": "Giữa kì 1 · THCS Đa Phước (TP.HCM)",
+  "group": "Đề các trường năm học 2026–2027 · TP.HCM, Hà Nội, Đà Nẵng",
+  "source": "Đề THCS Đa Phước – TP.HCM, năm học 2026–2027",
+  "url": "/tl/6/de-giua-ki-1-toan-6-nam-2026-2027-truong-thcs-da-phuoc-tp-hcm.pdf"
+ },
+ "reviewed": true
+}

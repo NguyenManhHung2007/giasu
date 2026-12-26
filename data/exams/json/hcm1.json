@@ -1,0 +1,147 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - ĐỀ SỐ 1 - NĂM HỌC 2026 – 2027 - Môn: Toán 9",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị của biểu thức $A = \\dfrac{2\\sqrt{3} - \\sqrt{21}}{2 - \\sqrt{7}} + \\dfrac{6}{3 + \\sqrt{3}}$.",
+     "choices": [],
+     "answer": "3",
+     "solution": "Ta có: $A = \\dfrac{\\sqrt{3}(2 - \\sqrt{7})}{2 - \\sqrt{7}} + \\dfrac{6(3 - \\sqrt{3})}{3^2 - (\\sqrt{3})^2} = \\sqrt{3} + \\dfrac{6(3 - \\sqrt{3})}{9 - 3} = \\sqrt{3} + 3 - \\sqrt{3} = 3$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(x - 5)(8x + 4) = 0.$",
+       "answer": "$x \\in \\{5; -\\dfrac{1}{2}\\}$",
+       "solution": "$(x - 5)(8x + 4) = 0 \\Leftrightarrow x - 5 = 0$ hoặc $8x + 4 = 0 \\Leftrightarrow x = 5$ hoặc $x = -\\dfrac{4}{8} = -\\dfrac{1}{2}$. Vậy phương trình có hai nghiệm $x = 5; x = -\\dfrac{1}{2}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{2x}{x + 2} + \\dfrac{x + 2}{2 - x} + \\dfrac{3x + 10}{x^2 - 4} = 0.$",
+       "answer": "$x = 3$",
+       "solution": "Điều kiện xác định: $x \\neq 2$ và $x \\neq -2$. Phương trình viết lại: $\\dfrac{2x}{x + 2} - \\dfrac{x + 2}{x - 2} + \\dfrac{3x + 10}{(x - 2)(x + 2)} = 0$. Quy đồng mẫu và khử mẫu: $2x(x - 2) - (x + 2)^2 + 3x + 10 = 0 \\Leftrightarrow 2x^2 - 4x - (x^2 + 4x + 4) + 3x + 10 = 0 \\Leftrightarrow x^2 - 5x + 6 = 0 \\Leftrightarrow (x - 2)(x - 3) = 0 \\Leftrightarrow x = 2$ (loại) hoặc $x = 3$ (thỏa mãn). Vậy phương trình có nghiệm $x = 3$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$3(x - 1) - 2 \\geq x + 3.$",
+       "answer": "$x \\geq 4$",
+       "solution": "Ta có $3x - 3 - 2 \\geq x + 3 \\Leftrightarrow 3x - x \\geq 3 + 5 \\Leftrightarrow 2x \\geq 8 \\Leftrightarrow x \\geq 4$. Vậy nghiệm của bất phương trình là $x \\geq 4$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tại điểm cao nhất của tòa nhà cao 30 m, người ta quan sát được đỉnh và chân của một cột thu phát sóng dưới hai góc quan sát $70^\\circ$ và $30^\\circ$ so với phương nằm ngang (tham khảo hình vẽ). Tính chiều cao của cột thu phát sóng (làm tròn kết quả đến hàng đơn vị của mét).",
+     "choices": [],
+     "answer": "173 m",
+     "solution": "Gọi $A$ là điểm quan sát (đỉnh tòa nhà), $H$ là hình chiếu của $A$ trên cột, $T$ và $C$ lần lượt là đỉnh và chân cột. Khi đó $HC = 30$ m, $\\widehat{HAC} = 30^\\circ$, $\\widehat{HAT} = 70^\\circ$. Trong tam giác $AHC$ vuông tại $H$: $AH = \\dfrac{HC}{\\tan 30^\\circ} = \\dfrac{30}{\\dfrac{1}{\\sqrt{3}}} = 30\\sqrt{3} \\approx 51,96$ (m). Trong tam giác $AHT$ vuông tại $H$: $HT = AH \\cdot \\tan 70^\\circ \\approx 51,96 \\cdot 2,747 \\approx 142,76$ (m). Chiều cao cột: $TC = HT + HC \\approx 142,76 + 30 = 172,76 \\approx 173$ (m).",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Một tòa nhà cao 30m. Từ đỉnh tòa nhà (điểm A), kẻ đường nằm ngang AH. Góc nhìn xuống đỉnh cột (điểm T) là HAT = 70 độ, góc nhìn xuống chân cột (điểm C) là HAC = 30 độ. Cột TC thẳng đứng, chân cột C và chân tòa nhà nằm trên cùng mặt phẳng ngang.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một khu vườn hình chữ nhật có chiều rộng là $x$ (m), chiều dài là $y$ (m) ($x > 0, y > 0$). Bác Cường dự định xây một cái hồ hình tròn tiếp xúc với hai cạnh chiều dài của khu vườn như hình vẽ.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức tính diện tích phần còn lại của khu vườn sau khi xây hồ theo $x$ và $y$.",
+       "answer": "$xy - \\dfrac{\\pi x^2}{4}$",
+       "solution": "Diện tích khu vườn là $xy$ (m$^2$). Vì hồ tiếp xúc với hai cạnh chiều dài nên đường kính hồ bằng chiều rộng $x$, bán kính hồ là $\\dfrac{x}{2}$ (m). Diện tích hồ là $\\pi \\left(\\dfrac{x}{2}\\right)^2 = \\dfrac{\\pi x^2}{4}$ (m$^2$). Diện tích phần còn lại là $S = xy - \\dfrac{\\pi x^2}{4}$ (m$^2$).",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Biết chiều dài khu vườn gấp ba lần chiều rộng và diện tích phần còn lại là $141,76$ m$^2$. Tìm các kích thước của khu vườn (lấy $\\pi = 3,14$).",
+       "answer": "Chiều rộng 8 m, chiều dài 24 m",
+       "solution": "Ta có $y = 3x$. Thay vào biểu thức diện tích: $S = 3x^2 - \\dfrac{3,14x^2}{4} = 3x^2 - 0,785x^2 = 2,215x^2$. Theo đề bài: $2,215x^2 = 141,76 \\Leftrightarrow x^2 = 64 \\Rightarrow x = 8$ (vì $x > 0$). Với $x = 8$ thì $y = 3 \\cdot 8 = 24$. Vậy khu vườn có chiều rộng 8 m, chiều dài 24 m.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình chữ nhật có chiều rộng x và chiều dài y. Bên trong có một hình tròn (hồ) tiếp xúc với hai cạnh dài của hình chữ nhật. Đường kính của hình tròn bằng chiều rộng x.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được 800 tấn thóc. Năm nay, đơn vị thứ nhất làm vượt mức 15%, đơn vị thứ hai làm vượt mức 20% so với năm ngoái. Do đó cả hai đơn vị thu hoạch được 945 tấn thóc. Hỏi năm ngoái, mỗi đơn vị thu hoạch được bao nhiêu tấn thóc?",
+     "choices": [],
+     "answer": "Đơn vị 1: 300 tấn, đơn vị 2: 500 tấn",
+     "solution": "Gọi số tấn thóc năm ngoái đơn vị thứ nhất và đơn vị thứ hai thu hoạch được lần lượt là $x, y$ (tấn), $0 < x, y < 800$. Năm ngoái thu hoạch 800 tấn nên $x + y = 800$ (1). Năm nay đơn vị thứ nhất thu $1,15x$ tấn, đơn vị thứ hai thu $1,2y$ tấn, nên $1,15x + 1,2y = 945$ (2). Từ (1) suy ra $y = 800 - x$, thế vào (2): $1,15x + 1,2(800 - x) = 945 \\Leftrightarrow 1,15x + 960 - 1,2x = 945 \\Leftrightarrow -0,05x = -15 \\Leftrightarrow x = 300$. Khi đó $y = 500$ (thỏa mãn). Vậy năm ngoái đơn vị thứ nhất thu hoạch 300 tấn, đơn vị thứ hai thu hoạch 500 tấn thóc.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho đường tròn $(O)$ và dây $AB$ không đi qua tâm. Qua $O$ kẻ đường thẳng vuông góc với $AB$, cắt tiếp tuyến tại $A$ của đường tròn ở điểm $C$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $CB$ là tiếp tuyến của $(O)$.",
+       "answer": "Chứng minh xong",
+       "solution": "Gọi $H$ là giao điểm của $OC$ và $AB$. Đường kính vuông góc với dây $AB$ nên $H$ là trung điểm của $AB$; do đó $OC$ là đường trung trực của $AB$, suy ra $CA = CB$. Xét $\\triangle OAC$ và $\\triangle OBC$ có $OA = OB$, $CA = CB$, $OC$ chung nên $\\triangle OAC = \\triangle OBC$ (c.c.c), suy ra $\\widehat{OBC} = \\widehat{OAC} = 90^\\circ$. Vậy $CB \\perp OB$ tại $B$, tức $CB$ là tiếp tuyến của $(O)$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Cho bán kính của đường tròn bằng $15$ cm và $AB = 24$ cm. Tính độ dài $OC$.",
+       "answer": "25 cm",
+       "solution": "Ta có $AH = \\dfrac{AB}{2} = 12$ cm. Tam giác $OAH$ vuông tại $H$: $OH = \\sqrt{OA^2 - AH^2} = \\sqrt{15^2 - 12^2} = 9$ (cm). Tam giác $OAC$ vuông tại $A$ có đường cao $AH$ nên $\\triangle OHA \\sim \\triangle OAC$ (g.g), suy ra $\\dfrac{OH}{OA} = \\dfrac{OA}{OC} \\Rightarrow OA^2 = OH \\cdot OC \\Rightarrow OC = \\dfrac{OA^2}{OH} = \\dfrac{15^2}{9} = 25$ (cm).",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     },
+     "solutionFigure": "Đường tròn tâm O, dây AB. Điểm C nằm ngoài đường tròn sao cho CA là tiếp tuyến tại A. OC vuông góc với AB tại H. Nối CB."
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3-flash-preview"
+}

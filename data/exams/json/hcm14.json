@@ -1,0 +1,147 @@
+{
+ "title": "ĐỀ SỐ 14",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị của biểu thức $A = \\sqrt{31 + 6\\sqrt{12}} \\cdot (\\sqrt{27} - 2)$.",
+     "choices": [],
+     "answer": "23",
+     "solution": "Ta có $A = \\sqrt{27 + 2 \\cdot 2 \\cdot 3\\sqrt{3} + 4} \\cdot (3\\sqrt{3} - 2) = \\sqrt{(3\\sqrt{3} + 2)^2} \\cdot (3\\sqrt{3} - 2) = (3\\sqrt{3} + 2)(3\\sqrt{3} - 2) = 27 - 4 = 23$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(-x + 5)(x - 7) = 0$",
+       "answer": "x = 5 hoặc x = 7",
+       "solution": "Ta có $(-x + 5)(x - 7) = 0$ nên $-x + 5 = 0$ hoặc $x - 7 = 0$. Nếu $-x + 5 = 0$ thì $x = 5$. Nếu $x - 7 = 0$ thì $x = 7$. Vậy phương trình có hai nghiệm $x = 5$ và $x = 7$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{3 + x}{x} + \\dfrac{5}{x - 2} = \\dfrac{6x + 1}{x^2 - 2x}$",
+       "answer": "x = \\sqrt{7} hoặc x = -\\sqrt{7}",
+       "solution": "Điều kiện xác định: $x \\neq 0$; $x \\neq 2$. Vì $x^2 - 2x = x(x - 2)$ nên nhân hai vế với $x(x - 2) \\neq 0$, ta được: $(3 + x)(x - 2) + 5x = 6x + 1 \\iff x^2 + x - 6 + 5x = 6x + 1 \\iff x^2 = 7 \\iff x = \\sqrt{7}$ hoặc $x = -\\sqrt{7}$ (đều thỏa mãn điều kiện xác định). Vậy phương trình có nghiệm $x = \\sqrt{7}; x = -\\sqrt{7}$.",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{x - 1}{3} + \\dfrac{3 - x}{5} \\ge 2$",
+       "answer": "x \\ge 13",
+       "solution": "Nhân hai vế với 15 ta được $5(x - 1) + 3(3 - x) \\ge 30$, tức $5x - 5 + 9 - 3x \\ge 30$, hay $2x + 4 \\ge 30$. Suy ra $2x \\ge 26$, nên $x \\ge 13$. Vậy nghiệm của bất phương trình là $x \\ge 13$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Từ vị trí $B$ của một tòa nhà cao $70\\text{ m}$, một tia nắng chiếu xuống một ô tô đang đỗ tại vị trí $C$. Góc tạo bởi tia sáng và phương nằm ngang là $35^\\circ$ (hình vẽ). Tính khoảng cách $BC$ và khoảng cách $CA$ từ chỗ ô tô đỗ đến tòa nhà bao nhiêu mét? (Kết quả làm tròn đến hàng phần trăm.)",
+     "choices": [],
+     "answer": "BC \\approx 122,04\\text{ m}; CA \\approx 99,97\\text{ m}",
+     "solution": "Tam giác $ABC$ vuông tại $A$ có $AB = 70\\text{ m}, \\widehat{ACB} = 35^\\circ$. Ta có $\\sin \\widehat{ACB} = \\dfrac{AB}{BC}$ nên $BC = \\dfrac{70}{\\sin 35^\\circ} \\approx 122,04\\text{ (m)}$. Ta có $\\tan \\widehat{ACB} = \\dfrac{AB}{CA}$ nên $CA = \\dfrac{70}{\\tan 35^\\circ} \\approx 99,97\\text{ (m)}$. Vậy $BC \\approx 122,04\\text{ m}$ và $CA \\approx 99,97\\text{ m}$.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Tam giác vuông ABC vuông tại A với AB là cạnh góc vuông đứng cao 70 m, góc C ở đáy bên trái bằng 35 độ, cạnh huyền BC là tia sáng mặt trời chiếu từ đỉnh B xuống điểm C trên mặt đất.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Một gia đình xây một bồn cây hình tròn có bán kính $OA = 15\\text{ m}$ (như hình vẽ). Phần quạt tròn $AOB$ (phần tô màu) với $\\widehat{AOB} = 120^\\circ$ được dùng để trồng hoa. Phần còn lại của hình tròn (phần không tô màu) dùng để lát gạch. Lấy $\\pi \\approx 3,14$, các kết quả làm tròn đến hàng phần mười.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chủ nhà làm hàng rào xung quanh phần trồng hoa (bao gồm cung tròn $AB$ và hai bán kính $OA, OB$). Tính chiều dài hàng rào.",
+       "answer": "61,4\\text{ m}",
+       "solution": "Độ dài cung $AB$: $l = \\dfrac{\\pi R n}{180} = \\dfrac{3,14 \\cdot 15 \\cdot 120}{180} = 31,4\\text{ (m)}$. Chiều dài hàng rào: $31,4 + 2 \\cdot 15 = 61,4\\text{ (m)}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Tính diện tích phần lát gạch.",
+       "answer": "471,0\\text{ m}^2",
+       "solution": "Phần lát gạch là hình quạt tròn bán kính $15\\text{ m}$, số đo cung $360^\\circ - 120^\\circ = 240^\\circ$. Diện tích: $S = \\dfrac{\\pi R^2 \\cdot 240}{360} = \\dfrac{3,14 \\cdot 225 \\cdot 2}{3} = 471,0\\text{ (m}^2\\text{)}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình vẽ bồn cây hình tròn tâm O, bán kính OA = 15m. Phần hình quạt AOB tô màu có góc ở tâm 120 độ dùng để trồng hoa. Phía dưới có ghi chú 1,2 m và các điểm A, B, C, D tạo thành hình chữ nhật bên trong bồn cây.",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một cửa hàng mở chương trình khuyến mãi như sau: Nếu mua sản phẩm thứ nhất nguyên giá thì sản phẩm thứ 2 được giảm 10 nghìn đồng, sản phẩm thứ 3 được giảm 10\\% so với giá niêm yết. Từ sản phẩm thứ 4 trở đi khách hàng chỉ trả 80\\% giá niêm yết. Chị Loan đến mua 13 sản phẩm và đã trả số tiền tổng cộng là 1 298 000 đồng. Hỏi một sản phẩm của cửa hàng trên được bán nguyên giá là bao nhiêu tiền?",
+     "choices": [],
+     "answer": "120 000\\text{ đồng}",
+     "solution": "Gọi giá niêm yết (nguyên giá) của một sản phẩm là $x$ (đồng; $x > 10 000$). Sản phẩm thứ nhất chị Loan trả $x$ đồng; sản phẩm thứ hai trả $x - 10 000$ đồng; sản phẩm thứ ba trả $90\\%x = 0,9x$ đồng. Từ sản phẩm thứ tư đến sản phẩm thứ mười ba có $13 - 3 = 10$ sản phẩm, mỗi sản phẩm trả $0,8x$ đồng, tổng cộng $10 \\cdot 0,8x = 8x$ đồng. Theo đề bài ta có phương trình: $x + (x - 10 000) + 0,9x + 8x = 1 298 000$, tức $10,9x = 1 308 000$, nên $x = 120 000$ (thỏa mãn điều kiện). Vậy giá bán nguyên giá của một sản phẩm là $120 000$ đồng.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho hai đường tròn $(O; R)$ và $(O'; R')$ tiếp xúc ngoài với nhau tại $A$, hai điểm $B \\in (O)$ và $C \\in (O')$ sao cho $B$ và $C$ nằm cùng phía đối với đường thẳng $OO'$ và $OB \\parallel O'C$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh góc BAC là góc vuông.",
+       "answer": "\\widehat{BAC} = 90^\\circ",
+       "solution": "Hai đường tròn tiếp xúc tại $A$ nên $O, A, O'$ thẳng hàng, $A$ nằm giữa $O$ và $O'$. Tam giác $OAB$ cân tại $O$ nên $2\\widehat{OAB} = 180^\\circ - \\widehat{AOB}$. Tương tự tam giác $O'AC$ cân tại $O'$ nên $2\\widehat{O'AC} = 180^\\circ - \\widehat{AO'C}$. Suy ra $2(\\widehat{OAB} + \\widehat{O'AC}) = 360^\\circ - (\\widehat{AOB} + \\widehat{AO'C})$. Vì $OB \\parallel O'C$ và $B, C$ cùng phía đối vớii $OO'$ nên $\\widehat{BOO'} + \\widehat{CO'O} = 180^\\circ$ (hai góc trong cùng phía), tức là $\\widehat{AOB} + \\widehat{AO'C} = 180^\\circ$. Do đó $2(\\widehat{OAB} + \\widehat{O'AC}) = 180^\\circ$, hay $\\widehat{OAB} + \\widehat{O'AC} = 90^\\circ$. Vậy $\\widehat{BAC} = 180^\\circ - (\\widehat{OAB} + \\widehat{O'AC}) = 90^\\circ$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Cho biết $R = 3\\text{ cm}, R' = 1\\text{ cm}$ và $BC$ cắt $OO'$ tại $D$. Tính độ dài đoạn $OD$.",
+       "answer": "OD = 6\\text{ cm}",
+       "solution": "Ta có $OB = R = 3\\text{ cm}, O'C = R' = 1\\text{ cm}, OO' = OA + AO' = 4\\text{ cm}$. Tam giác $DOB$ có $O'C \\parallel OB$ ($O' \\in DO, C \\in DB$) nên theo hệ quả của định lí Thalès: $\\dfrac{DO'}{DO} = \\dfrac{O'C}{OB} = \\dfrac{1}{3}$. Vì $O'C < OB$ nên $D$ nằm trên tia đối của tia $O'O$, do đó $DO' = DO - OO' = DO - 4$. Suy ra $\\dfrac{DO - 4}{DO} = \\dfrac{1}{3}$, hay $3(DO - 4) = DO$, nên $OD = 6\\text{ cm}$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false,
+      "description": "Hình vẽ hai đường tròn (O; R) và (O'; R') tiếp xúc ngoài tại A. Điểm B thuộc (O), C thuộc (O') sao cho B, C cùng phía với OO' và OB song song O'C. BC cắt OO' tại D."
+     }
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3.5-flash-lite"
+}

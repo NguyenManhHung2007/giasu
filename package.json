@@ -1,0 +1,13 @@
+{
+  "name": "daytot-giasu",
+  "private": true,
+  "description": "Web gia sư Toán 9 – Cloudflare Pages + Gemini",
+  "scripts": {
+    "dev": "wrangler pages dev public --kv DB --port 8788",
+    "bank": "python3 scripts/build_bank.py"
+  },
+  "devDependencies": {
+    "three": "^0.188.0",
+    "wrangler": "^4"
+  }
+}

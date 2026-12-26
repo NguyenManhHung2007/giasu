@@ -1,0 +1,623 @@
+@@ Mở đầu
+@ 1 | Phương pháp và kĩ năng học tập môn Khoa học tự nhiên
+- **Phương pháp tìm hiểu tự nhiên** gồm năm bước: (1) đề xuất vấn đề cần tìm hiểu; (2) đưa ra dự đoán khoa học; (3) lập kế hoạch kiểm tra dự đoán; (4) thực hiện kế hoạch; (5) viết báo cáo, thảo luận và trình bày báo cáo khi được yêu cầu.
+- Các kĩ năng cần rèn: **quan sát, phân loại**; **liên kết** tri thức; **đo**; **dự báo**; viết báo cáo, thuyết trình.
+- **Dao động kí** hiển thị đồ thị của tín hiệu điện theo thời gian, dùng để "nhìn" tín hiệu âm. **Đồng hồ đo thời gian hiện số dùng cổng quang điện** đo khoảng thời gian rất ngắn, chính xác đến 0,001 s.
+~ Thấy cây để trong góc tối bị vàng lá, em đặt câu hỏi "Có phải thiếu ánh sáng làm lá vàng?" (đề xuất vấn đề), dự đoán "đúng", rồi trồng hai chậu giống nhau, một chậu ở chỗ sáng, một chậu ở chỗ tối để kiểm tra.
+! Khi kiểm tra một yếu tố, chỉ thay đổi yếu tố đó, các điều kiện khác phải giữ như nhau.
+?1 Bước nào được thực hiện ngay sau khi đề xuất vấn đề cần tìm hiểu?
++ Đưa ra dự đoán khoa học để giải quyết vấn đề
+- Viết báo cáo
+- Thực hiện kế hoạch kiểm tra
+- Trình bày kết quả trước lớp
+= Năm bước lần lượt là: đề xuất vấn đề, dự đoán, lập kế hoạch, thực hiện kế hoạch, viết và trình bày báo cáo.
+?1 Đồng hồ đo thời gian hiện số dùng cổng quang điện thích hợp để đo
++ thời gian một viên bi chuyển động giữa hai điểm gần nhau
+- thời gian Trái Đất quay một vòng quanh Mặt Trời
+- khối lượng của viên bi
+- nhiệt độ của phòng học
+= Thiết bị này đo được khoảng thời gian rất ngắn với độ chính xác cao nhờ hai cổng quang điện.
+?2 Bạn Lan muốn kiểm tra xem lượng nước tưới có ảnh hưởng đến chiều cao cây đậu không. Lan nên
++ trồng các cây giống nhau, cùng đất, cùng ánh sáng, chỉ thay đổi lượng nước tưới
+- trồng các cây khác loài, tưới lượng nước như nhau
+- thay đổi cả lượng nước và loại đất ở mỗi chậu
+- chỉ trồng một cây rồi tưới thật nhiều nước
+= Chỉ thay đổi yếu tố cần tìm hiểu (lượng nước), giữ nguyên các điều kiện khác thì mới kết luận được.
+#3 Có ý kiến cho rằng nước nóng đông đá nhanh hơn nước lạnh. Em hãy lập kế hoạch kiểm tra ý kiến này theo các bước của phương pháp tìm hiểu tự nhiên.
+= Đề xuất câu hỏi, dự đoán, chuẩn bị hai cốc nước cùng thể tích khác nhiệt độ ban đầu, đặt cùng ngăn đá, đo thời gian đông, làm lại nhiều lần, viết báo cáo.
+== 1. **Đề xuất vấn đề**: nước nóng có đông đá nhanh hơn nước lạnh không?
+2. **Dự đoán**: nêu một dự đoán, ví dụ "nước lạnh đông trước vì có nhiệt độ gần 0 °C hơn".
+3. **Lập kế hoạch**: lấy hai cốc giống nhau, cùng 100 mL nước, một cốc khoảng 70 °C, một cốc khoảng 25 °C; đặt cùng lúc vào cùng một ngăn đá; cứ 10 phút quan sát và ghi lại một lần.
+4. **Thực hiện**: làm ít nhất ba lần, ghi thời gian đông vào bảng.
+5. **Viết báo cáo**: so sánh kết quả với dự đoán, rút ra kết luận.
+@@ Nguyên tử. Sơ lược về bảng tuần hoàn các nguyên tố hoá học
+@ 2 | Nguyên tử
+- **Nguyên tử** là hạt vô cùng nhỏ, trung hoà về điện, tạo nên các chất.
+- Mô hình Rutherford – Bohr: nguyên tử gồm **hạt nhân** mang điện tích dương ở tâm và **vỏ** gồm các **electron** mang điện tích âm chuyển động quanh hạt nhân theo từng lớp.
+- Hạt nhân gồm **proton** (p, điện tích +1) và **neutron** (n, không mang điện). Electron (e) có điện tích −1.
+- Lớp electron thứ nhất (gần hạt nhân nhất) có tối đa **2 electron**, lớp thứ hai tối đa **8 electron**. Electron được xếp từ lớp trong ra lớp ngoài.
+- Khối lượng electron rất nhỏ nên khối lượng nguyên tử coi như bằng khối lượng hạt nhân, đơn vị là **amu**.
+* Nguyên tử trung hoà về điện :: số p = số e
+* Khối lượng nguyên tử (gần đúng, theo amu) :: $m \approx$ số p + số n
+* Tổng số hạt :: $S = p + n + e = 2p + n$
+~ Nguyên tử carbon có 6 p, 6 n, 6 e: khối lượng gần bằng 12 amu; các electron xếp thành 2 lớp: 2 và 4.
+! Điện tích hạt nhân bằng tổng điện tích các proton, không tính neutron.
+?1 Hạt nhân nguyên tử (trừ hydrogen loại thường) được tạo bởi
++ proton và neutron
+- proton và electron
+- neutron và electron
+- chỉ neutron
+= Hạt nhân gồm proton và neutron; electron ở lớp vỏ.
+?1 Nguyên tử trung hoà về điện vì
++ số proton bằng số electron
+- số proton bằng số neutron
+- số neutron bằng số electron
+- nguyên tử không chứa hạt mang điện
+= Tổng điện tích dương của proton bằng tổng điện tích âm của electron về độ lớn.
+?2 Nguyên tử sodium có 11 proton. Số electron ở lớp ngoài cùng của nguyên tử này là
++ 1
+- 2
+- 8
+- 3
+= Có 11 electron, xếp thành các lớp 2, 8, 1 nên lớp ngoài cùng có 1 electron.
+?1 Một nguyên tử có 8 proton và 8 neutron. Khối lượng gần đúng của nguyên tử đó là
++ 16 amu
+- 8 amu
+- 24 amu
+- 64 amu
+= Khối lượng nguyên tử gần bằng tổng số proton và neutron: $8 + 8 = 16$ (amu).
+#3 Tổng số hạt proton, neutron, electron trong một nguyên tử là 40, trong đó số hạt mang điện nhiều hơn số hạt không mang điện là 12. Tìm số hạt mỗi loại.
+= 13 proton, 13 electron, 14 neutron
+== Gọi số proton là $p$, số neutron là $n$. Vì nguyên tử trung hoà nên số electron cũng là $p$.
+Tổng số hạt: $2p + n = 40$ (1)
+Hạt mang điện (p và e) nhiều hơn hạt không mang điện (n) là 12: $2p - n = 12$ (2)
+Cộng (1) và (2): $4p = 52$, suy ra $p = 13$.
+Thay vào (1): $n = 40 - 26 = 14$.
+Vậy có 13 proton, 13 electron và 14 neutron.
+@ 3 | Nguyên tố hoá học
+- **Nguyên tố hoá học** là tập hợp những nguyên tử có **cùng số proton** trong hạt nhân. Số proton là **số hiệu nguyên tử** ($Z$), đặc trưng cho nguyên tố.
+- Mỗi nguyên tố có tên gọi và **kí hiệu hoá học** riêng, gồm một hoặc hai chữ cái, chữ đầu viết hoa: H (hydrogen), C (carbon), N (nitrogen), O (oxygen), Na (sodium), Mg (magnesium), Al (aluminium), S (sulfur), Cl (chlorine), K (potassium), Ca (calcium), Fe (iron), Cu (copper), Zn (zinc), Ag (silver).
+- Đến nay đã tìm ra 118 nguyên tố, trong đó hơn 90 nguyên tố có trong tự nhiên. Oxygen chiếm nhiều nhất về khối lượng trong vỏ Trái Đất, sau đó là silicon.
+~ Hai nguyên tử cùng có 1 proton nhưng số neutron khác nhau (0 và 1) vẫn cùng là nguyên tố hydrogen.
+! Kí hiệu không phải lúc nào cũng là chữ đầu của tên tiếng Anh: sodium là Na, potassium là K, iron là Fe, copper là Cu, silver là Ag.
+?1 Các nguyên tử của cùng một nguyên tố hoá học có cùng
++ số proton
+- số neutron
+- khối lượng
+- tổng số hạt trong hạt nhân
+= Số proton là số đặc trưng của một nguyên tố hoá học.
+?1 Kí hiệu hoá học của nguyên tố potassium là
++ K
+- P
+- Po
+- Pt
+= Potassium có kí hiệu là K (từ tên Latin kalium). P là phosphorus.
+?1 Kí hiệu nào sau đây viết đúng?
++ Ca
+- CA
+- cA
+- ca
+= Chữ cái đầu viết hoa, chữ cái thứ hai viết thường.
+?2 Cho các nguyên tử: X (6p, 6n), Y (7p, 7n), Z (6p, 8n), T (8p, 8n). Hai nguyên tử thuộc cùng một nguyên tố là
++ X và Z
+- X và Y
+- Z và T
+- Y và T
+= X và Z cùng có 6 proton nên cùng là nguyên tố carbon.
+@ 4 | Sơ lược về bảng tuần hoàn các nguyên tố hoá học
+- Các nguyên tố được sắp xếp theo chiều **tăng dần điện tích hạt nhân** của nguyên tử.
+- Các nguyên tố có **cùng số lớp electron** xếp thành một hàng (**chu kì**). Các nguyên tố có tính chất hoá học tương tự nhau xếp thành một cột (**nhóm**).
+- **Ô nguyên tố** cho biết: số hiệu nguyên tử (bằng số p, số e, số thứ tự ô), kí hiệu, tên, khối lượng nguyên tử.
+- Bảng gồm 7 chu kì (chu kì 1, 2, 3 là chu kì nhỏ), 8 nhóm A và các nhóm B. Phần lớn là **kim loại** (góc trái, phía dưới), **phi kim** ở phía trên bên phải, **khí hiếm** ở nhóm VIIIA.
+* Số thứ tự chu kì :: = số lớp electron
+* Số thứ tự nhóm A :: = số electron lớp ngoài cùng (với nguyên tố nhóm A, trừ helium)
+~ Chlorine có 17 electron xếp 2, 8, 7: ở ô 17, chu kì 3, nhóm VIIA, là phi kim.
+! Helium chỉ có 2 electron lớp ngoài cùng nhưng xếp vào nhóm VIIIA vì có tính chất của khí hiếm.
+?1 Các nguyên tố trong bảng tuần hoàn được sắp xếp theo chiều tăng dần của
++ điện tích hạt nhân
+- khối lượng nguyên tử
+- số neutron
+- số lớp electron
+= Nguyên tắc sắp xếp là tăng dần điện tích hạt nhân (tức là số proton).
+?2 Nguyên tử của nguyên tố X có các lớp electron 2, 8, 2. Vị trí của X trong bảng tuần hoàn là
++ chu kì 3, nhóm IIA
+- chu kì 2, nhóm IIIA
+- chu kì 3, nhóm VIIIA
+- chu kì 2, nhóm IIA
+= Ba lớp electron nên ở chu kì 3; 2 electron lớp ngoài cùng nên ở nhóm IIA. X là magnesium.
+?1 Dãy nào gồm toàn khí hiếm?
++ Helium, neon, argon
+- Oxygen, nitrogen, chlorine
+- Hydrogen, helium, oxygen
+- Neon, fluorine, chlorine
+= Khí hiếm thuộc nhóm VIIIA: He, Ne, Ar, Kr, Xe, Rn.
+?2 Nguyên tố nào có tính chất hoá học giống sodium (Na, nhóm IA) nhất?
++ Potassium (K, nhóm IA)
+- Magnesium (Mg, nhóm IIA)
+- Chlorine (Cl, nhóm VIIA)
+- Neon (Ne, nhóm VIIIA)
+= Các nguyên tố cùng nhóm có tính chất hoá học tương tự nhau.
+#2 Nguyên tố A có số hiệu nguyên tử là 16. Hãy cho biết: số proton, số electron, số lớp electron, số electron lớp ngoài cùng, vị trí trong bảng tuần hoàn và A là kim loại hay phi kim.
+= 16 p, 16 e, 3 lớp electron, 6 electron lớp ngoài cùng; ô 16, chu kì 3, nhóm VIA; là phi kim (sulfur, S).
+== Số hiệu nguyên tử là 16 nên có 16 proton và 16 electron.
+Các electron xếp thành lớp: 2, 8, 6. Vậy có 3 lớp electron, lớp ngoài cùng có 6 electron.
+Vị trí: ô số 16, chu kì 3, nhóm VIA.
+A là **sulfur (S)**, một phi kim.
+@@ Phân tử. Liên kết hoá học
+@ 5 | Phân tử – Đơn chất – Hợp chất
+- **Đơn chất** là chất tạo nên từ **một nguyên tố** hoá học ($\ce{O2}$, $\ce{Fe}$, $\ce{H2}$). **Hợp chất** là chất tạo nên từ **hai hay nhiều nguyên tố** ($\ce{H2O}$, $\ce{NaCl}$, $\ce{CO2}$).
+- **Phân tử** là hạt đại diện cho chất, gồm một số nguyên tử kết hợp với nhau và thể hiện đầy đủ tính chất hoá học của chất.
+- **Khối lượng phân tử** bằng tổng khối lượng các nguyên tử trong phân tử, đơn vị amu.
+* Khối lượng phân tử của chất $\ce{A_xB_y}$ :: $M = x \cdot M_A + y \cdot M_B$
+~ Khối lượng phân tử nước: $\ce{H2O}$ $= 2 \cdot 1 + 16 = 18$ (amu). Calcium carbonate $\ce{CaCO3}$: $40 + 12 + 3 \cdot 16 = 100$ (amu).
+! Không khí, nước muối là **hỗn hợp**, không phải hợp chất vì các chất chỉ trộn lẫn với nhau.
+?1 Chất nào sau đây là đơn chất?
++ Khí nitrogen ($\ce{N2}$)
+- Nước ($\ce{H2O}$)
+- Muối ăn ($\ce{NaCl}$)
+- Khí carbon dioxide ($\ce{CO2}$)
+= Nitrogen chỉ được tạo nên từ một nguyên tố N nên là đơn chất.
+?2 Khối lượng phân tử của $\ce{CO2}$ là (C = 12, O = 16)
++ 44 amu
+- 28 amu
+- 32 amu
+- 56 amu
+= $12 + 2 \cdot 16 = 44$ (amu).
+?2 Khối lượng phân tử của sulfuric acid $\ce{H2SO4}$ là (H = 1, S = 32, O = 16)
++ 98 amu
+- 49 amu
+- 96 amu
+- 194 amu
+= $2 \cdot 1 + 32 + 4 \cdot 16 = 98$ (amu).
+?2 Dãy nào gồm toàn hợp chất?
++ $\ce{H2O}$, $\ce{CO2}$, $\ce{NaCl}$
+- $\ce{O2}$, $\ce{H2O}$, $\ce{CO2}$
+- $\ce{Fe}$, $\ce{Cu}$, $\ce{NaCl}$
+- $\ce{N2}$, $\ce{O2}$, $\ce{H2}$
+= Ba chất trong dãy đúng đều gồm từ hai nguyên tố trở lên.
+#2 Một hợp chất có phân tử gồm 2 nguyên tử X liên kết với 3 nguyên tử oxygen và có khối lượng phân tử là 160 amu. Xác định nguyên tố X.
+= X là iron (Fe), khối lượng nguyên tử 56 amu
+== Khối lượng phân tử: $2X + 3 \cdot 16 = 160$.
+Suy ra $2X = 160 - 48 = 112$, nên $X = 56$ (amu).
+Vậy X là **iron (Fe)**, công thức hợp chất là $\ce{Fe2O3}$.
+@ 6 | Giới thiệu về liên kết hoá học
+- Lớp electron ngoài cùng của **khí hiếm** bền vững (8 electron, riêng helium là 2). Nguyên tử các nguyên tố khác có xu hướng liên kết để đạt lớp vỏ bền như khí hiếm.
+- **Liên kết ion**: nguyên tử kim loại **nhường** electron thành ion dương, nguyên tử phi kim **nhận** electron thành ion âm, hai ion trái dấu hút nhau. Ví dụ $\ce{Na+}$ và $\ce{Cl-}$ trong $\ce{NaCl}$.
+- **Liên kết cộng hoá trị**: hai nguyên tử **dùng chung** một hay nhiều cặp electron. Ví dụ $\ce{H2}$, $\ce{O2}$, $\ce{H2O}$, $\ce{CO2}$.
+- Chất ion thường là chất rắn ở điều kiện thường, khó bay hơi, khó nóng chảy, tan trong nước tạo dung dịch dẫn điện. Chất cộng hoá trị có thể ở thể rắn, lỏng, khí, thường dễ bay hơi, dễ nóng chảy hơn.
+~ Sodium (2, 8, 1) nhường 1 electron, chlorine (2, 8, 7) nhận 1 electron, cả hai ion đều có 8 electron lớp ngoài cùng.
+?1 Liên kết trong phân tử muối ăn $\ce{NaCl}$ là
++ liên kết ion
+- liên kết cộng hoá trị
+- liên kết giữa hai phi kim
+- lực hấp dẫn
+= Na là kim loại nhường electron, Cl là phi kim nhận electron nên tạo liên kết ion.
+?1 Liên kết cộng hoá trị được hình thành do
++ các nguyên tử dùng chung electron
+- nguyên tử này nhường hẳn electron cho nguyên tử kia
+- lực hút giữa hai hạt nhân
+- các nguyên tử cùng mất hết electron
+= Dùng chung một hay nhiều cặp electron tạo liên kết cộng hoá trị.
+?2 Nguyên tử magnesium có các lớp electron 2, 8, 2. Khi tạo liên kết ion, magnesium
++ nhường 2 electron tạo ion $\ce{Mg^{2+}}$
+- nhận 2 electron tạo ion $\ce{Mg^{2-}}$
+- nhận 6 electron tạo ion $\ce{Mg^{6-}}$
+- nhường 1 electron tạo ion $\ce{Mg+}$
+= Magnesium nhường 2 electron lớp ngoài cùng để còn lớp ngoài cùng 8 electron.
+?2 Phân tử nào có liên kết cộng hoá trị?
++ $\ce{H2O}$
+- $\ce{NaCl}$
+- $\ce{MgO}$
+- $\ce{K2O}$
+= Nước tạo từ hai phi kim H và O, dùng chung electron. Ba chất còn lại gồm kim loại và phi kim, là chất ion.
+#2 Mô tả sự hình thành liên kết trong phân tử nước $\ce{H2O}$.
+= Nguyên tử O góp chung với mỗi nguyên tử H một cặp electron, tạo hai liên kết cộng hoá trị.
+== - Nguyên tử oxygen có 6 electron lớp ngoài cùng, cần thêm 2 electron để đạt 8 electron. Nguyên tử hydrogen có 1 electron, cần thêm 1 để đạt 2 electron như helium.
+- Khi hình thành phân tử, oxygen liên kết với **hai** nguyên tử hydrogen; với mỗi nguyên tử hydrogen, hai bên mỗi bên góp 1 electron tạo **một cặp electron dùng chung**.
+- Nhờ đó O có 8 electron, mỗi H có 2 electron ở lớp ngoài cùng.
+@ 7 | Hoá trị và công thức hoá học
+- **Hoá trị** của nguyên tố là số biểu thị khả năng liên kết của nguyên tử nguyên tố đó với nguyên tử khác. Quy ước H hoá trị I, O hoá trị II.
+- Hoá trị thường gặp: Na, K, Ag, H, Cl: I; Mg, Ca, Ba, Zn, O: II; Al: III; Fe: II, III; Cu: II (I); C: II, IV; S: II, IV, VI; N: III và các hoá trị khác. Nhóm nguyên tử: OH, $\ce{NO3}$: I; $\ce{SO4}$, $\ce{CO3}$: II; $\ce{PO4}$: III.
+- **Quy tắc hoá trị**: trong công thức hợp chất hai nguyên tố, tích chỉ số và hoá trị của nguyên tố này bằng tích chỉ số và hoá trị của nguyên tố kia.
+- **Công thức hoá học** cho biết: nguyên tố tạo ra chất, số nguyên tử mỗi nguyên tố trong phân tử, khối lượng phân tử.
+* Quy tắc hoá trị với $\overset{a}{\ce{A}}_x\overset{b}{\ce{B}}_y$ :: $x \cdot a = y \cdot b$
+* Phần trăm khối lượng nguyên tố A trong $\ce{A_xB_y}$ :: $\%A = \dfrac{x \cdot M_A}{M_{\ce{A_xB_y}}} \cdot 100\%$
+~ Lập công thức của Al (III) và O (II): $x \cdot 3 = y \cdot 2$ nên $\dfrac{x}{y} = \dfrac{2}{3}$, công thức là $\ce{Al2O3}$.
+! Khi lập công thức, tỉ lệ $x : y$ phải tối giản: S (VI) và O (II) cho $\ce{SO3}$ chứ không phải $\ce{S2O6}$.
+?2 Hoá trị của nitrogen trong hợp chất $\ce{NH3}$ là
++ III
+- I
+- II
+- IV
+= H hoá trị I nên $1 \cdot a = 3 \cdot 1$, suy ra N hoá trị III.
+?2 Công thức hoá học của hợp chất tạo bởi Fe (III) và O (II) là
++ $\ce{Fe2O3}$
+- $\ce{FeO}$
+- $\ce{Fe3O2}$
+- $\ce{Fe3O4}$
+= $x \cdot 3 = y \cdot 2$ nên $x : y = 2 : 3$, công thức $\ce{Fe2O3}$.
+?2 Công thức nào sau đây SAI?
++ $\ce{NaO}$
+- $\ce{CaCl2}$
+- $\ce{Al2O3}$
+- $\ce{MgO}$
+= Na hoá trị I, O hoá trị II nên công thức đúng là $\ce{Na2O}$.
+?2 Phần trăm khối lượng của oxygen trong nước $\ce{H2O}$ là
++ khoảng 88,9%
+- khoảng 11,1%
+- khoảng 33,3%
+- khoảng 66,7%
+= $\%\text{O} = \dfrac{16}{18} \cdot 100\% \approx 88{,}9\%$.
+#2 Tính phần trăm khối lượng mỗi nguyên tố trong calcium carbonate $\ce{CaCO3}$ (Ca = 40, C = 12, O = 16).
+= Ca 40%, C 12%, O 48%
+== Khối lượng phân tử $\ce{CaCO3}$: $40 + 12 + 3 \cdot 16 = 100$ (amu).
+$\%\text{Ca} = \dfrac{40}{100} \cdot 100\% = 40\%$
+$\%\text{C} = \dfrac{12}{100} \cdot 100\% = 12\%$
+$\%\text{O} = 100\% - 40\% - 12\% = 48\%$
+#3 Hợp chất X gồm hai nguyên tố S và O, trong đó S chiếm 40% về khối lượng. Khối lượng phân tử của X là 80 amu. Lập công thức hoá học của X.
+= $\ce{SO3}$
+== Gọi công thức là $\ce{S_xO_y}$.
+Khối lượng S trong phân tử: $80 \cdot 40\% = 32$ (amu), nên $x = 32 : 32 = 1$.
+Khối lượng O: $80 - 32 = 48$ (amu), nên $y = 48 : 16 = 3$.
+Vậy công thức của X là $\ce{SO3}$.
+@@ Tốc độ
+@ 8 | Tốc độ chuyển động
+- **Tốc độ** cho biết sự nhanh, chậm của chuyển động, bằng quãng đường đi được trong một đơn vị thời gian.
+- Đơn vị thường dùng: **m/s** và **km/h**.
+* Công thức tính tốc độ :: $v = \dfrac{s}{t}$
+* Tính quãng đường, thời gian :: $s = v \cdot t$; $\ t = \dfrac{s}{v}$
+* Đổi đơn vị :: $1\ \text{m/s} = 3{,}6\ \text{km/h}$; $\ 1\ \text{km/h} = \dfrac{1}{3{,}6}\ \text{m/s}$
+~ Bạn An đi xe đạp 3 km trong 15 phút = 0,25 h: $v = \dfrac{3}{0{,}25} = 12$ km/h.
+! Phải đổi quãng đường và thời gian về đơn vị phù hợp trước khi chia. So sánh hai tốc độ thì đưa về cùng một đơn vị.
+?1 Công thức tính tốc độ của chuyển động là
++ $v = \dfrac{s}{t}$
+- $v = s \cdot t$
+- $v = \dfrac{t}{s}$
+- $v = s + t$
+= Tốc độ bằng quãng đường đi được chia cho thời gian đi quãng đường đó.
+?1 Tốc độ 54 km/h bằng
++ 15 m/s
+- 54 m/s
+- 194,4 m/s
+- 1,5 m/s
+= $54 : 3{,}6 = 15$ (m/s).
+?2 Một ô tô đi 90 km trong 1 giờ 30 phút. Tốc độ của ô tô là
++ 60 km/h
+- 135 km/h
+- 69 km/h
+- 45 km/h
+= $1$ giờ $30$ phút $= 1{,}5$ h; $v = 90 : 1{,}5 = 60$ (km/h).
+?2 Bạn A chạy 100 m hết 16 s, bạn B chạy 60 m hết 10 s, bạn C đạp xe 18 km/h. Người có tốc độ lớn nhất là
++ bạn A
+- bạn B
+- bạn C
+- cả ba bằng nhau
+= A: $6{,}25$ m/s; B: $6$ m/s; C: $18 : 3{,}6 = 5$ m/s.
+#2 Lúc 7 giờ, một người đi xe máy từ A đến B dài 60 km với tốc độ 40 km/h. Người đó đến B lúc mấy giờ?
+= 8 giờ 30 phút
+== Thời gian đi: $t = \dfrac{s}{v} = \dfrac{60}{40} = 1{,}5$ (h) $= 1$ giờ $30$ phút.
+Thời điểm đến B: 7 giờ + 1 giờ 30 phút = **8 giờ 30 phút**.
+@ 9 | Đo tốc độ
+- Đo tốc độ bằng cách đo **quãng đường** $s$ (thước) và **thời gian** $t$ rồi tính $v = \dfrac{s}{t}$.
+- Dùng **đồng hồ bấm giây**: dễ làm nhưng có sai số do phản xạ khi bấm. Dùng **đồng hồ hiện số và cổng quang điện**: chính xác hơn, hợp với chuyển động nhanh, quãng đường ngắn.
+- **Thiết bị bắn tốc độ** đo tốc độ của xe đang chạy trên đường, dùng để giám sát giao thông.
+- Nên đo nhiều lần rồi lấy giá trị trung bình.
+~ Viên bi lăn qua hai cổng quang điện cách nhau 0,5 m, đồng hồ hiện 0,25 s: $v = 0{,}5 : 0{,}25 = 2$ (m/s).
+?1 Để xác định tốc độ của một vật chuyển động, cần đo
++ quãng đường và thời gian đi quãng đường đó
+- khối lượng và thời gian
+- quãng đường và khối lượng
+- nhiệt độ và quãng đường
+= Từ quãng đường và thời gian ta tính được $v = s/t$.
+?2 Đo thời gian đi 10 m của một chiếc xe đồ chơi ba lần được 4,8 s; 5,1 s; 5,1 s. Tốc độ trung bình của xe là
++ 2 m/s
+- 0,5 m/s
+- 5 m/s
+- 50 m/s
+= Thời gian trung bình $(4{,}8 + 5{,}1 + 5{,}1) : 3 = 5$ (s); $v = 10 : 5 = 2$ (m/s).
+?1 Cảnh sát giao thông dùng thiết bị nào để kiểm tra tốc độ xe từ xa?
++ Thiết bị bắn tốc độ
+- Đồng hồ bấm giây
+- Lực kế
+- Dao động kí
+= Thiết bị bắn tốc độ đo tốc độ tức thời của xe đang chạy.
+@ 10 | Đồ thị quãng đường – thời gian
+- **Đồ thị quãng đường – thời gian** mô tả quãng đường đi được theo thời gian: trục đứng là quãng đường $s$, trục ngang là thời gian $t$.
+- Vật chuyển động với **tốc độ không đổi**: đồ thị là **đường thẳng nghiêng**. Đường càng dốc thì tốc độ càng lớn.
+- Đoạn **nằm ngang**: quãng đường không tăng, vật **đứng yên**.
+- Từ đồ thị tìm được quãng đường, thời gian, tốc độ và thời điểm hai vật gặp nhau.
+* Tốc độ tính từ đồ thị :: $v = \dfrac{s_2 - s_1}{t_2 - t_1}$
+~ Đồ thị đi qua (0; 0) và (2 h; 80 km) cho biết tốc độ $\dfrac{80}{2} = 40$ km/h.
+! Đồ thị nằm ngang không có nghĩa là vật chạy trên đường nằm ngang, mà là vật đang dừng lại.
+?1 Đồ thị quãng đường – thời gian của vật chuyển động với tốc độ không đổi có dạng
++ đường thẳng nghiêng
+- đường thẳng nằm ngang
+- đường tròn
+- đường gấp khúc
+= Quãng đường tăng đều theo thời gian nên đồ thị là đường thẳng nghiêng.
+?1 Trên đồ thị quãng đường – thời gian, đoạn nằm ngang cho biết vật
++ đứng yên
+- chuyển động nhanh dần
+- chuyển động với tốc độ lớn nhất
+- chuyển động ngược lại
+= Thời gian trôi qua mà quãng đường không tăng thì vật đứng yên.
+?1 Một vật có bảng số liệu: $t$ = 0, 1, 2, 3 (h), $s$ = 0, 15, 30, 45 (km). Tốc độ của vật là
++ 15 km/h
+- 45 km/h
+- 30 km/h
+- 5 km/h
+= Mỗi giờ đi được 15 km nên $v = 15$ km/h.
+#2 Một người đi xe đạp: trong 1 giờ đầu đi được 15 km, sau đó nghỉ 0,5 giờ, rồi đi tiếp 10 km trong 1 giờ. Mô tả đồ thị quãng đường – thời gian và tính tốc độ ở mỗi giai đoạn đi.
+= Đoạn thẳng nghiêng từ (0; 0) đến (1; 15), nằm ngang đến (1,5; 15), nghiêng ít hơn đến (2,5; 25). Tốc độ 15 km/h và 10 km/h.
+== Đồ thị gồm ba đoạn thẳng nối các điểm (0; 0), (1; 15), (1,5; 15), (2,5; 25):
+- Đoạn 1 nghiêng: tốc độ $\dfrac{15}{1} = 15$ (km/h).
+- Đoạn 2 nằm ngang: người đó nghỉ.
+- Đoạn 3 nghiêng ít hơn đoạn 1: tốc độ $\dfrac{25 - 15}{2{,}5 - 1{,}5} = 10$ (km/h).
+@ 11 | Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông
+- Tốc độ càng lớn thì **quãng đường dừng xe** càng dài và hậu quả khi va chạm càng nặng.
+- Quãng đường dừng = quãng đường xe đi trong thời gian người lái phản ứng + quãng đường phanh.
+- Phải chạy đúng tốc độ quy định, giữ **khoảng cách an toàn**, giảm tốc độ khi trời mưa, đường trơn, khu đông dân cư, trường học.
+* Quãng đường xe đi trong thời gian phản ứng :: $s = v \cdot t_{\text{phản ứng}}$
+~ Xe chạy 72 km/h = 20 m/s, người lái phản ứng mất 1 s thì trước khi kịp đạp phanh xe đã đi thêm 20 m.
+?1 Khi trời mưa, đường trơn, người lái xe cần
++ giảm tốc độ và tăng khoảng cách với xe phía trước
+- tăng tốc độ để nhanh về đến nhà
+- giữ nguyên tốc độ như khi đường khô
+- đi sát xe phía trước để tránh mưa
+= Đường trơn làm quãng đường phanh dài ra nên phải đi chậm và giữ khoảng cách xa hơn.
+?2 Ô tô chạy 54 km/h, thời gian phản ứng của người lái là 0,8 s. Trong thời gian đó xe đi được
++ 12 m
+- 43,2 m
+- 15 m
+- 18,75 m
+= $54$ km/h $= 15$ m/s; $s = 15 \cdot 0{,}8 = 12$ (m).
+#2 Vì sao luật giao thông quy định tốc độ tối đa trong khu dân cư thấp hơn ngoài khu dân cư?
+= Vì khu dân cư đông người, nhiều tình huống bất ngờ; tốc độ thấp thì quãng đường dừng ngắn và va chạm bớt nguy hiểm.
+== - Trong khu dân cư có nhiều người đi bộ, trẻ em, xe cộ từ các ngõ ra, dễ xảy ra tình huống bất ngờ.
+- Xe chạy chậm thì quãng đường đi trong thời gian phản ứng và quãng đường phanh ngắn, kịp dừng lại.
+- Nếu có va chạm, tốc độ nhỏ thì hậu quả nhẹ hơn.
+@@ Âm thanh
+@ 12 | Sóng âm
+- **Dao động** là chuyển động qua lại quanh một vị trí cân bằng. Vật phát ra âm (**nguồn âm**) đều dao động.
+- **Sóng âm** là sự lan truyền dao động của nguồn âm trong môi trường. Sóng âm trong không khí truyền đi nhờ sự nén, dãn luân phiên của các lớp không khí.
+- Âm truyền được trong **chất rắn, chất lỏng, chất khí**, **không truyền được trong chân không**. Tốc độ truyền âm: rắn > lỏng > khí.
+* Tốc độ truyền âm gần đúng :: không khí khoảng $340$ m/s; nước khoảng $1\,500$ m/s; thép khoảng $5\,000$ m/s
+* Khoảng cách tới nguồn âm :: $s = v \cdot t$
+~ Thấy chớp rồi 3 giây sau mới nghe tiếng sấm: nơi sét đánh cách khoảng $340 \cdot 3 = 1\,020$ (m).
+?1 Âm KHÔNG truyền được trong môi trường nào?
++ Chân không
+- Nước biển
+- Thép
+- Không khí
+= Cần có các hạt vật chất để lan truyền dao động, chân không thì không có.
+?1 Khi gõ trống, bộ phận dao động phát ra âm là
++ mặt trống
+- dùi trống
+- giá đỡ trống
+- tay người đánh
+= Mặt trống dao động làm không khí xung quanh dao động theo, tạo ra sóng âm.
+?2 Áp tai xuống đường ray có thể nghe tiếng tàu hoả ở xa sớm hơn nghe qua không khí vì
++ âm truyền trong thép nhanh hơn trong không khí
+- âm truyền trong không khí nhanh hơn trong thép
+- không khí không truyền được âm
+- đường ray phát ra âm to hơn tàu
+= Tốc độ truyền âm trong chất rắn lớn hơn trong chất khí.
+#2 Một người đứng cách nơi bắn pháo hoa 1,7 km. Từ lúc thấy pháo nổ đến lúc nghe tiếng nổ mất bao lâu? Biết tốc độ âm trong không khí là 340 m/s, coi như ánh sáng truyền đến tức thời.
+= 5 s
+== Đổi $1{,}7$ km $= 1\,700$ m.
+Thời gian âm truyền đến: $t = \dfrac{s}{v} = \dfrac{1\,700}{340} = 5$ (s).
+@ 13 | Độ to và độ cao của âm
+- **Biên độ dao động** là khoảng cách từ vị trí cân bằng đến vị trí xa nhất. Biên độ càng lớn, âm càng **to**. Độ to đo bằng đơn vị **đêxiben (dB)**.
+- **Tần số** là số dao động trong một giây, đơn vị **héc (Hz)**. Tần số càng lớn, âm càng **cao (bổng)**; tần số càng nhỏ, âm càng **thấp (trầm)**.
+- Tai người nghe được âm có tần số từ khoảng **20 Hz đến 20 000 Hz**. Dưới 20 Hz là hạ âm, trên 20 000 Hz là siêu âm.
+* Tần số :: $f = \dfrac{n}{t}$ ($n$: số dao động, $t$: thời gian tính bằng giây)
+~ Dây đàn gảy mạnh: biên độ lớn, tiếng to. Lên dây căng hơn: tần số lớn hơn, tiếng cao hơn.
+! Độ to và độ cao là hai đặc trưng khác nhau: tiếng muỗi kêu cao nhưng nhỏ, tiếng trống to nhưng trầm.
+?1 Âm phát ra càng to khi
++ biên độ dao động của nguồn âm càng lớn
+- tần số dao động càng lớn
+- tần số dao động càng nhỏ
+- thời gian dao động càng dài
+= Độ to phụ thuộc biên độ, độ cao phụ thuộc tần số.
+?1 Một vật thực hiện 900 dao động trong 3 giây. Tần số dao động là
++ 300 Hz
+- 2 700 Hz
+- 900 Hz
+- 30 Hz
+= $f = 900 : 3 = 300$ (Hz).
+?2 Vật A dao động 500 lần trong 2 s, vật B dao động 1 200 lần trong 5 s. So sánh âm do hai vật phát ra:
++ A phát ra âm cao hơn B
+- B phát ra âm cao hơn A
+- A phát ra âm to hơn B
+- hai âm có độ cao bằng nhau
+= $f_A = 250$ Hz, $f_B = 240$ Hz. Tần số A lớn hơn nên âm cao hơn. Chưa biết biên độ nên không so được độ to.
+?1 Dơi phát ra siêu âm. Tai người không nghe được âm này vì tần số của nó
++ lớn hơn 20 000 Hz
+- nhỏ hơn 20 Hz
+- trong khoảng 20 Hz đến 20 000 Hz
+- bằng 0
+= Siêu âm có tần số trên 20 000 Hz, vượt ngoài ngưỡng nghe của tai người.
+@ 14 | Phản xạ âm, chống ô nhiễm tiếng ồn
+- Âm gặp vật cản thì **phản xạ** lại. Vật **cứng, nhẵn** phản xạ âm tốt; vật **mềm, xốp, gồ ghề** hấp thụ âm tốt, phản xạ âm kém.
+- **Tiếng vang** là âm phản xạ nghe được tách biệt với âm phát ra trực tiếp (đến sau ít nhất khoảng $\dfrac{1}{15}$ giây).
+- **Ô nhiễm tiếng ồn** là tiếng ồn to, kéo dài, có hại cho sức khoẻ và sinh hoạt.
+- Ba nhóm biện pháp chống ồn: **giảm độ to ở nguồn âm**; **ngăn chặn đường truyền âm** (tường, kính hai lớp, trồng cây); **hấp thụ âm** (rèm, xốp, thảm).
+* Khoảng cách tới vật phản xạ (âm đi và về trong thời gian $t$) :: $d = \dfrac{v \cdot t}{2}$
+~ Tàu dùng sóng siêu âm đo độ sâu: âm đi xuống đáy rồi dội lên hết 2 s, độ sâu $\dfrac{1\,500 \cdot 2}{2} = 1\,500$ (m).
+! Quên chia 2 là lỗi hay gặp nhất khi tính khoảng cách bằng tiếng vang.
+?1 Vật nào phản xạ âm tốt?
++ Tấm kính phẳng
+- Miếng xốp
+- Rèm nhung
+- Áo len
+= Kính cứng và nhẵn nên phản xạ âm tốt; các vật còn lại mềm, xốp nên hấp thụ âm.
+?2 Một người hét to trước vách núi và nghe tiếng vang sau 1,2 s. Tốc độ âm là 340 m/s. Khoảng cách tới vách núi là
++ 204 m
+- 408 m
+- 283 m
+- 102 m
+= $d = \dfrac{340 \cdot 1{,}2}{2} = 204$ (m).
+?1 Biện pháp nào giúp giảm tiếng ồn từ đường phố vào phòng học?
++ Lắp cửa kính hai lớp, trồng cây trước phòng
+- Mở hết cửa sổ
+- Tháo bỏ rèm cửa
+- Bật loa thật to
+= Kính hai lớp và cây xanh ngăn cản, hấp thụ bớt âm truyền vào phòng.
+#2 Vì sao trong phòng thu âm người ta ốp xốp gồ ghề lên tường và trải thảm?
+= Để hấp thụ âm, không có âm phản xạ (tiếng vang) lẫn vào âm cần thu.
+== - Vật liệu mềm, xốp, bề mặt gồ ghề hấp thụ âm tốt và phản xạ âm kém.
+- Nhờ vậy âm phản xạ từ tường, sàn rất ít, không tạo tiếng vang lẫn vào âm cần thu, tiếng thu được rõ hơn.
+- Lớp xốp cũng ngăn bớt tiếng ồn từ bên ngoài.
+@@ Ánh sáng
+@ 15 | Năng lượng ánh sáng. Tia sáng, vùng tối
+- Ánh sáng là một dạng của **năng lượng**: có thể chuyển hoá thành điện năng (pin mặt trời), nhiệt năng (phơi quần áo, bình nước nóng mặt trời), hoá năng (quang hợp).
+- **Tia sáng** là đường thẳng có mũi tên chỉ hướng truyền của ánh sáng. **Chùm sáng** gồm nhiều tia sáng: song song, hội tụ, phân kì.
+- **Vùng tối** là vùng phía sau vật cản không nhận được ánh sáng từ nguồn sáng truyền tới. **Vùng nửa tối** nhận được một phần ánh sáng.
+- Nguồn sáng hẹp: sau vật cản chỉ có vùng tối rõ nét. Nguồn sáng rộng: có cả vùng tối và vùng nửa tối.
+~ Phòng học lắp nhiều đèn ở các vị trí khác nhau để tay và người không tạo vùng tối trên trang vở.
+?1 Tia sáng được biểu diễn bằng
++ đường thẳng có mũi tên chỉ hướng truyền
+- đường cong có mũi tên
+- đường gấp khúc
+- một dấu chấm
+= Quy ước vẽ tia sáng là đường thẳng có hướng.
+?1 Vùng tối là vùng
++ không nhận được ánh sáng truyền tới từ nguồn sáng
+- nhận được một phần ánh sáng
+- nhận được toàn bộ ánh sáng
+- nằm giữa nguồn sáng và vật cản
+= Vùng tối ở phía sau vật cản, hoàn toàn không có ánh sáng từ nguồn truyền tới.
+?1 Thiết bị nào chuyển hoá năng lượng ánh sáng thành điện năng?
++ Pin mặt trời
+- Bóng đèn LED
+- Bếp gas
+- Quạt điện
+= Pin mặt trời (pin quang điện) biến quang năng thành điện năng; đèn LED làm điều ngược lại.
+@ 16 | Sự phản xạ ánh sáng
+- Ánh sáng gặp bề mặt nhẵn, bóng thì bị hắt trở lại theo một hướng xác định: đó là **phản xạ ánh sáng** (phản xạ gương).
+- **Định luật phản xạ ánh sáng**: tia phản xạ nằm trong mặt phẳng tới; **góc phản xạ bằng góc tới**.
+- Góc tới $i$ là góc giữa tia tới và **pháp tuyến** tại điểm tới; góc phản xạ $i'$ là góc giữa tia phản xạ và pháp tuyến.
+- **Phản xạ khuếch tán**: bề mặt nhám làm tia phản xạ đi theo nhiều hướng, nhờ đó ta nhìn thấy vật từ mọi phía.
+* Định luật phản xạ :: $i' = i$
+* Góc giữa tia tới và tia phản xạ :: $i + i' = 2i$
+~ Tia tới hợp với mặt gương góc $30^\circ$ thì góc tới là $90^\circ - 30^\circ = 60^\circ$, góc phản xạ cũng là $60^\circ$.
+! Góc tới tính với **pháp tuyến**, không phải với mặt gương.
+?1 Chiếu tia sáng tới gương phẳng với góc tới $40^\circ$. Góc phản xạ bằng
++ $40^\circ$
+- $50^\circ$
+- $80^\circ$
+- $90^\circ$
+= Theo định luật phản xạ, góc phản xạ bằng góc tới.
+?2 Tia tới hợp với mặt gương phẳng góc $35^\circ$. Góc phản xạ bằng
++ $55^\circ$
+- $35^\circ$
+- $70^\circ$
+- $145^\circ$
+= Góc tới $i = 90^\circ - 35^\circ = 55^\circ$ nên $i' = 55^\circ$.
+?2 Góc hợp bởi tia tới và tia phản xạ là $100^\circ$. Góc tới bằng
++ $50^\circ$
+- $100^\circ$
+- $80^\circ$
+- $40^\circ$
+= $2i = 100^\circ$ nên $i = 50^\circ$.
+#2 Chiếu một tia sáng tới gương phẳng đặt nằm ngang. Biết tia tới hợp với mặt gương góc $25^\circ$. Tính góc tới, góc phản xạ và góc giữa tia tới với tia phản xạ.
+= $i = i' = 65^\circ$; góc giữa hai tia là $130^\circ$
+== Pháp tuyến vuông góc với mặt gương nên góc tới $i = 90^\circ - 25^\circ = 65^\circ$.
+Theo định luật phản xạ: $i' = i = 65^\circ$.
+Góc giữa tia tới và tia phản xạ: $i + i' = 130^\circ$.
+@ 17 | Ảnh của vật qua gương phẳng
+- Ảnh của vật qua gương phẳng là **ảnh ảo**: nhìn thấy trong gương nhưng không hứng được trên màn chắn.
+- Ảnh **lớn bằng vật** và **đối xứng** với vật qua gương: khoảng cách từ ảnh đến gương bằng khoảng cách từ vật đến gương.
+- Cách dựng ảnh: lấy điểm đối xứng $A'$ của $A$, $B'$ của $B$ qua mặt gương rồi nối $A'B'$ bằng nét đứt.
+* Khoảng cách từ ảnh đến gương :: $d' = d$
+* Khoảng cách giữa vật và ảnh :: $2d$
+~ Đứng cách gương 1,5 m thì ảnh cách gương 1,5 m về phía sau, ảnh cách người 3 m.
+! Chữ và hình trong gương bị đảo trái phải, vì vậy chữ AMBULANCE trên xe cứu thương được viết ngược để tài xế phía trước đọc đúng qua gương chiếu hậu.
+?1 Ảnh của vật tạo bởi gương phẳng có tính chất
++ là ảnh ảo, lớn bằng vật
+- là ảnh thật, lớn bằng vật
+- là ảnh ảo, nhỏ hơn vật
+- là ảnh thật, lớn hơn vật
+= Ảnh qua gương phẳng là ảnh ảo, có độ lớn bằng vật, đối xứng với vật qua gương.
+?2 Một người đứng cách gương phẳng 2 m rồi tiến lại gần gương thêm 0,5 m. Khoảng cách giữa người và ảnh lúc này là
++ 3 m
+- 1,5 m
+- 4 m
+- 2,5 m
+= Người cách gương $2 - 0{,}5 = 1{,}5$ (m), khoảng cách tới ảnh là $2 \cdot 1{,}5 = 3$ (m).
+#2 Một cây cao 4 m mọc thẳng đứng ở bờ hồ, gốc cây cao hơn mặt nước 0,5 m. Coi mặt nước là gương phẳng. Ngọn cây cách ảnh của nó bao nhiêu mét?
+= 9 m
+== Khoảng cách từ ngọn cây đến mặt nước: $4 + 0{,}5 = 4{,}5$ (m).
+Ảnh của ngọn cây đối xứng qua mặt nước nên cũng cách mặt nước 4,5 m.
+Khoảng cách giữa ngọn cây và ảnh: $2 \cdot 4{,}5 = 9$ (m).
+@@ Từ
+@ 18 | Nam châm
+- **Nam châm** hút được các vật bằng **sắt, thép, cobalt, nickel** (vật liệu từ).
+- Nam châm nào cũng có hai cực: **cực Bắc (N)** và **cực Nam (S)**, lực hút mạnh nhất ở hai cực. Để tự do, kim nam châm nằm theo hướng Bắc – Nam.
+- **Cùng cực thì đẩy nhau, khác cực thì hút nhau**.
+- Cưa đôi một thanh nam châm ta được hai nam châm mới, mỗi nam châm vẫn có đủ hai cực.
+~ Tách đinh sắt lẫn trong mùn cưa bằng nam châm; ngăn đá tủ lạnh dán được hình có nam châm vì vỏ bằng thép.
+! Nam châm không hút đồng, nhôm, nhựa, gỗ, thuỷ tinh.
+?1 Nam châm hút được vật làm bằng chất nào?
++ Sắt
+- Đồng
+- Nhôm
+- Gỗ
+= Sắt là vật liệu từ; đồng, nhôm, gỗ không bị nam châm hút.
+?1 Đưa cực Bắc của nam châm này lại gần cực Bắc của nam châm kia thì chúng
++ đẩy nhau
+- hút nhau
+- không tác dụng lên nhau
+- lúc hút lúc đẩy
+= Hai cực cùng tên đẩy nhau.
+?3 Có hai thanh thép giống hệt nhau, một thanh là nam châm. Đưa đầu thanh A vào **giữa** thanh B thấy hút mạnh. Kết luận nào đúng?
++ Thanh A là nam châm
+- Thanh B là nam châm
+- Cả hai đều là nam châm
+- Không thanh nào là nam châm
+= Lực từ mạnh ở hai cực, rất yếu ở giữa. Đầu A hút mạnh giữa B chứng tỏ A là nam châm.
+@ 19 | Từ trường
+- Không gian xung quanh nam châm và xung quanh dòng điện có **từ trường**, tác dụng lực từ lên vật liệu từ hoặc kim nam châm đặt trong nó.
+- **Từ phổ**: hình ảnh các mạt sắt sắp xếp quanh nam châm. **Đường sức từ**: bên ngoài nam châm có chiều **đi ra từ cực Bắc, đi vào cực Nam**; chỗ đường sức dày thì từ trường mạnh.
+- **Trái Đất là một nam châm khổng lồ**. Cực từ của Trái Đất không trùng với cực địa lí.
+- **La bàn** dùng kim nam châm để xác định phương hướng: đặt la bàn nằm ngang, xa nam châm và vật liệu từ, xoay cho đầu Bắc của kim trùng vạch N rồi đọc hướng.
+?1 Nhận biết từ trường bằng cách nào?
++ Đặt kim nam châm vào, kim bị lệch khỏi hướng Bắc – Nam
+- Dùng nhiệt kế đo nhiệt độ
+- Nhìn bằng mắt thường
+- Dùng lực kế treo vật bằng gỗ
+= Từ trường tác dụng lực lên kim nam châm làm kim lệch hướng.
+?1 Bên ngoài thanh nam châm, đường sức từ có chiều
++ đi ra từ cực Bắc, đi vào cực Nam
+- đi ra từ cực Nam, đi vào cực Bắc
+- đi từ giữa thanh ra hai cực
+- không có chiều xác định
+= Đây là quy ước về chiều của đường sức từ bên ngoài nam châm.
+?2 Vì sao khi dùng la bàn phải để xa điện thoại, dao sắt, nam châm?
++ Vì các vật đó làm kim la bàn lệch, chỉ sai hướng
+- Vì la bàn sẽ bị nóng chảy
+- Vì các vật đó làm kim la bàn quay nhanh hơn
+- Vì la bàn sẽ hút hết từ trường Trái Đất
+= Nam châm và vật bằng sắt gây lực từ lên kim nam châm, làm kim không còn chỉ hướng Bắc – Nam.
+@ 20 | Chế tạo nam châm điện đơn giản
+- **Nam châm điện** gồm **ống dây dẫn** quấn quanh **lõi sắt non**, chỉ có từ tính khi có dòng điện chạy qua; ngắt điện thì lõi sắt mất từ tính.
+- Tăng lực từ bằng cách **tăng số vòng dây** hoặc **tăng cường độ dòng điện** (thêm pin). Đổi chiều dòng điện thì đổi cực của nam châm điện.
+- Ứng dụng: cần cẩu điện, chuông điện, khoá điện từ, loa, rơ le.
+! Lõi phải là **sắt non**. Nếu dùng lõi thép, sau khi ngắt điện lõi vẫn còn từ tính.
+?1 Bộ phận chính của nam châm điện là
++ ống dây dẫn quấn quanh lõi sắt non
+- thanh nam châm vĩnh cửu
+- thanh nhựa quấn dây chỉ
+- viên pin và bóng đèn
+= Dòng điện chạy qua ống dây làm lõi sắt non bị nhiễm từ.
+?2 Muốn nam châm điện hút được nhiều đinh ghim hơn, ta có thể
++ tăng số vòng dây quấn quanh lõi sắt
+- giảm số pin
+- thay lõi sắt bằng lõi gỗ
+- đổi chiều dòng điện
+= Tăng số vòng dây hoặc tăng cường độ dòng điện làm lực từ mạnh lên. Đổi chiều dòng điện chỉ đổi cực.
+#2 Cần cẩu điện dùng nam châm điện để bốc sắt vụn. Vì sao không dùng nam châm vĩnh cửu thật mạnh?
+= Vì nam châm điện ngắt điện là mất từ tính, thả được sắt xuống; nam châm vĩnh cửu luôn hút nên không nhả ra được. Nam châm điện còn chỉnh được lực hút.
+== - Khi đóng điện, nam châm điện hút sắt vụn lên; khi ngắt điện, lõi sắt non mất từ tính nên sắt rơi xuống đúng chỗ cần đặt.
+- Nam châm vĩnh cửu luôn có từ tính nên hút rồi rất khó gỡ ra.
+- Nam châm điện có thể tăng lực hút bằng cách tăng dòng điện hoặc số vòng dây.

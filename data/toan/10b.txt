@@ -1,0 +1,240 @@
+@@ Hàm số, đồ thị và ứng dụng
+@ 15 | Hàm số
+- $y$ là **hàm số** của $x$ nếu với mỗi giá trị $x$ thuộc tập $D$ có **một và chỉ một** giá trị tương ứng của $y$. $D$ là **tập xác định**, tập các giá trị $y$ nhận được là **tập giá trị**.
+- **Đồng biến** trên $(a; b)$: $x_1 < x_2 \Rightarrow f(x_1) < f(x_2)$, đồ thị **đi lên** từ trái sang phải. **Nghịch biến**: $x_1 < x_2 \Rightarrow f(x_1) > f(x_2)$, đồ thị **đi xuống**.
+* Điều kiện xác định hay gặp :: $\dfrac{A}{B}$: $B \ne 0$; $\ \sqrt{A}$: $A \ge 0$; $\ \dfrac{A}{\sqrt{B}}$: $B > 0$
+& Tìm tập xác định
+> Viết điều kiện cho từng mẫu và từng căn, giải rồi lấy **giao**.
+: Tìm tập xác định của $y = \dfrac{\sqrt{x + 2}}{x - 1}$.
+= Điều kiện: $x + 2 \ge 0$ và $x - 1 \ne 0$, tức là $x \ge -2$ và $x \ne 1$.
+$D = [-2; +\infty) \setminus \{1\}$.
+& Tính giá trị của hàm số cho bởi nhiều công thức
+> Xem $x$ thuộc khoảng nào rồi thay vào đúng công thức của khoảng đó.
+: Giá cước taxi: 10 km đầu giá 15 nghìn đồng một km, từ km thứ 11 giá 12 nghìn đồng một km. Viết hàm số tính tiền $T(x)$ theo quãng đường $x$ (km) và tính $T(25)$.
+= $T(x) = \begin{cases} 15x & \text{nếu } 0 \le x \le 10 \\ 150 + 12(x - 10) & \text{nếu } x > 10 \end{cases}$
+$T(25) = 150 + 12 \cdot 15 = 330$ (nghìn đồng).
+=? 150+12*15 == 330
+! Phần vượt chỉ tính trên $x - 10$ km, không tính trên cả $x$ km.
+@ 16 | Hàm số bậc hai
+- Hàm số bậc hai $y = ax^2 + bx + c$ ($a \ne 0$), tập xác định $\mathbb{R}$. Đồ thị là **parabol** có đỉnh $I$, trục đối xứng $x = -\dfrac{b}{2a}$.
+- $a > 0$: bề lõm quay lên, nghịch biến trên $\left(-\infty; -\dfrac{b}{2a}\right)$, đồng biến trên $\left(-\dfrac{b}{2a}; +\infty\right)$, giá trị **nhỏ nhất** là $-\dfrac{\Delta}{4a}$. $a < 0$: ngược lại, có giá trị **lớn nhất** $-\dfrac{\Delta}{4a}$.
+* Đỉnh parabol :: $I\left(-\dfrac{b}{2a}; -\dfrac{\Delta}{4a}\right)$ với $\Delta = b^2 - 4ac$
+* Dạng theo đỉnh $I(h; k)$ :: $y = a(x - h)^2 + k$
+[ parabol_dinh | Đồ thị y = x² − 4x + 3: đỉnh I(2; −1), trục x = 2
+& Vẽ đồ thị, đọc tính chất
+> Tìm đỉnh, trục đối xứng, giao với $Oy$ là $(0; c)$ và điểm đối xứng của nó, giao với $Ox$ (nếu có).
+: Cho $y = -x^2 + 2x + 3$. Tìm đỉnh, giá trị lớn nhất, giao với hai trục.
+= $-\dfrac{b}{2a} = 1$, $y(1) = 4$. Đỉnh $I(1; 4)$, giá trị lớn nhất bằng 4.
+Giao với $Oy$: $(0; 3)$. $-x^2 + 2x + 3 = 0$ khi $x = -1$ hoặc $x = 3$, giao với $Ox$: $(-1; 0)$, $(3; 0)$.
+=? nghiem(-x**2+2*x+3,[-1,3]) and -1+2+3 == 4
+& Xác định parabol khi biết điều kiện
+> Biết đỉnh: dùng $y = a(x - h)^2 + k$. Biết ba điểm: lập hệ ba phương trình.
+: Tìm parabol có đỉnh $I(2; -3)$ và đi qua $A(0; 5)$.
+= $y = a(x - 2)^2 - 3$. Thay $A$: $5 = 4a - 3$, $a = 2$. Vậy $y = 2(x - 2)^2 - 3 = 2x^2 - 8x + 5$.
+=? eq(2*(x-2)**2-3,2*x**2-8*x+5)
+& Bài toán thực tế tìm giá trị lớn nhất
+: Một quả bóng được ném lên, độ cao sau $t$ giây là $h(t) = -5t^2 + 20t + 1$ (m). Bóng lên cao nhất bao nhiêu mét, vào lúc nào?
+= $t = -\dfrac{20}{2 \cdot (-5)} = 2$, $h(2) = -20 + 40 + 1 = 21$. Bóng cao nhất 21 m tại $t = 2$ giây.
+=? -5*4+20*2+1 == 21
+^ parabola
+! Hoành độ đỉnh là $-\dfrac{b}{2a}$, đừng quên dấu "$-$".
+% Tung độ đỉnh: thay hoành độ đỉnh vào hàm số nhanh hơn dùng công thức $-\dfrac{\Delta}{4a}$.
+@ 17 | Dấu của tam thức bậc hai
+- $f(x) = ax^2 + bx + c$ ($a \ne 0$). $\Delta < 0$: $f(x)$ **cùng dấu với $a$** với mọi $x$. $\Delta = 0$: cùng dấu với $a$ với mọi $x \ne -\dfrac{b}{2a}$. $\Delta > 0$: **"trong trái, ngoài cùng"** (trong khoảng hai nghiệm thì trái dấu với $a$, ngoài khoảng hai nghiệm thì cùng dấu với $a$).
+* Luôn dương :: $ax^2 + bx + c > 0, \forall x \in \mathbb{R} \Leftrightarrow \begin{cases} a > 0 \\ \Delta < 0 \end{cases}$
+* Luôn không âm :: $ax^2 + bx + c \ge 0, \forall x \in \mathbb{R} \Leftrightarrow \begin{cases} a > 0 \\ \Delta \le 0 \end{cases}$
+[ dau_tam_thuc | Δ > 0, a > 0: âm trong khoảng hai nghiệm, dương ở ngoài
+& Giải bất phương trình bậc hai
+> Chuyển về dạng $f(x) > 0$, tìm nghiệm, xét dấu rồi viết tập nghiệm.
+: Giải: a) $x^2 - 5x + 6 \le 0$; b) $-2x^2 + 3x + 5 < 0$; c) $x^2 + x + 1 > 0$.
+= a) Nghiệm $2$ và $3$, $a = 1 > 0$, lấy "trong": $2 \le x \le 3$.
+b) Nghiệm $-1$ và $\dfrac{5}{2}$, $a = -2 < 0$; $f(x) < 0$ cùng dấu với $a$ nên lấy "ngoài": $x < -1$ hoặc $x > \dfrac{5}{2}$.
+c) $\Delta = -3 < 0$, $a = 1 > 0$ nên bất phương trình đúng với mọi $x$.
+=? nghiem(x**2-5*x+6<=0,Interval(2,3)) and nghiem(-2*x**2+3*x+5<0,Union(Interval.open(-oo,-1),Interval.open(R(5,2),oo)))
+& Tìm $m$ để bất phương trình đúng với mọi $x$
+> Nếu hệ số của $x^2$ chứa $m$, xét riêng trường hợp hệ số bằng 0.
+: Tìm $m$ để $x^2 - 2mx + 3m + 4 > 0$ với mọi $x$.
+= $a = 1 > 0$. $\Delta' = m^2 - 3m - 4 < 0$, tức là $-1 < m < 4$.
+=? nghiem(m**2-3*m-4<0,Interval.open(-1,4),m)
+! Khi $a < 0$, đừng làm theo quán tính "nhỏ hơn 0 thì lấy trong". Hãy nhân hai vế với $-1$ (đổi chiều) nếu dễ nhầm.
+% Kiểm tra nhanh: thay $x = 0$ (hoặc một số dễ tính) vào bất phương trình xem có khớp tập nghiệm không.
+@ 18 | Phương trình quy về phương trình bậc hai
+- Hai dạng trong SGK: $\sqrt{ax^2 + bx + c} = \sqrt{dx^2 + ex + f}$ và $\sqrt{ax^2 + bx + c} = dx + e$.
+- Cách làm: bình phương hai vế, giải phương trình bậc hai, rồi **thử lại** từng nghiệm vào phương trình ban đầu.
+* Biến đổi tương đương :: $\sqrt{A} = B \Leftrightarrow \begin{cases} B \ge 0 \\ A = B^2 \end{cases}$
+& Giải phương trình chứa căn
+: Giải phương trình $\sqrt{2x^2 - 3x + 1} = x - 1$.
+= Bình phương: $2x^2 - 3x + 1 = x^2 - 2x + 1$, $x^2 - x = 0$, $x = 0$ hoặc $x = 1$.
+Thử lại: $x = 0$: vế trái bằng 1, vế phải bằng $-1$ (loại). $x = 1$: $0 = 0$ (đúng).
+Vậy phương trình có nghiệm $x = 1$.
+=? sqrt(2*1-3+1) == 0 and sqrt(0-0+1) == 1
+: Giải phương trình $\sqrt{x^2 + 2x + 4} = \sqrt{2 - x}$.
+= Bình phương: $x^2 + 2x + 4 = 2 - x$, $x^2 + 3x + 2 = 0$, $x = -1$ hoặc $x = -2$.
+Thử lại: $x = -1$: $\sqrt{3} = \sqrt{3}$; $x = -2$: $\sqrt{4} = \sqrt{4}$. Cả hai đều là nghiệm.
+=? nghiem(x**2+3*x+2,[-1,-2])
+& Bài toán thực tế về quãng đường, thời gian ngắn
+: Một người ở $A$ trên bờ biển thẳng, đảo $C$ cách bờ 3 km ($CB \perp AB$, $AB = 7$ km). Người đó đi bộ dọc bờ từ $A$ đến $M$ với vận tốc 6 km/h rồi chèo thuyền từ $M$ đến $C$ với vận tốc 5 km/h. Tính $BM$, biết thời gian đi bộ bằng thời gian chèo thuyền.
+= Đặt $BM = x$ (km), $0 \le x \le 7$. $\dfrac{7 - x}{6} = \dfrac{\sqrt{x^2 + 9}}{5}$, hay $6\sqrt{x^2 + 9} = 5(7 - x)$.
+Bình phương: $36x^2 + 324 = 25(49 - 14x + x^2)$, $11x^2 + 350x - 901 = 0$.
+$\Delta' = 175^2 + 11 \cdot 901 = 40\,536$, $x = \dfrac{-175 + \sqrt{40\,536}}{11} \approx 2{,}39$ (nghiệm kia âm, loại).
+Vậy $BM \approx 2{,}39$ km.
+=? near((-175+sqrt(40536))/11,2.39,0.005) and near(6*sqrt(2.3943**2+9),5*(7-2.3943),0.01)
+! Bình phương hai vế có thể sinh **nghiệm ngoại lai**, bắt buộc thử lại.
+@@ Phương pháp tọa độ trong mặt phẳng
+@ 19 | Phương trình đường thẳng
+- **Vectơ pháp tuyến** $\overrightarrow{n} \ne \overrightarrow{0}$ có giá vuông góc với đường thẳng; **vectơ chỉ phương** $\overrightarrow{u} \ne \overrightarrow{0}$ có giá song song hoặc trùng với đường thẳng.
+- Đường thẳng có vectơ pháp tuyến $(a; b)$ thì có vectơ chỉ phương $(-b; a)$ hoặc $(b; -a)$, và ngược lại.
+* Phương trình tổng quát qua $M(x_0; y_0)$, $\overrightarrow{n} = (a; b)$ :: $a(x - x_0) + b(y - y_0) = 0 \Leftrightarrow ax + by + c = 0$
+* Phương trình tham số qua $M(x_0; y_0)$, $\overrightarrow{u} = (a; b)$ :: $\begin{cases} x = x_0 + at \\ y = y_0 + bt \end{cases}$
+* Đường thẳng cắt hai trục tại $(a; 0)$, $(0; b)$ ($ab \ne 0$) :: $\dfrac{x}{a} + \dfrac{y}{b} = 1$
+& Viết phương trình đường thẳng
+> Cần **một điểm** và **một vectơ** (pháp tuyến hoặc chỉ phương). Song song: dùng lại vectơ pháp tuyến. Vuông góc: vectơ pháp tuyến của đường này là vectơ chỉ phương của đường kia.
+: Cho $A(1; 2)$, $B(3; -1)$, $C(4; 5)$. Viết phương trình: a) đường thẳng $AB$; b) đường cao $AH$; c) đường trung trực của $BC$.
+= a) $\overrightarrow{AB} = (2; -3)$ nên $\overrightarrow{n} = (3; 2)$: $3(x - 1) + 2(y - 2) = 0$, tức là $3x + 2y - 7 = 0$.
+b) $AH \perp BC$, $\overrightarrow{n} = \overrightarrow{BC} = (1; 6)$: $(x - 1) + 6(y - 2) = 0$, tức là $x + 6y - 13 = 0$.
+c) Trung điểm của $BC$ là $\left(\dfrac{7}{2}; 2\right)$, $\overrightarrow{n} = (1; 6)$: $x - \dfrac{7}{2} + 6(y - 2) = 0$, tức là $2x + 12y - 31 = 0$.
+=? 3*3+2*(-1)-7 == 0 and 1+12-13 == 0 and 7+24-31 == 0
+! $\overrightarrow{AB}$ là vectơ **chỉ phương** của đường thẳng $AB$ nhưng là vectơ **pháp tuyến** của đường trung trực đoạn $AB$.
+% Song song với $ax + by + c = 0$ thì đặt luôn $ax + by + d = 0$ ($d \ne c$); vuông góc thì đặt $bx - ay + d = 0$, rồi thay điểm tìm $d$.
+@ 20 | Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách
+- Giải hệ hai phương trình: một nghiệm thì **cắt nhau**, vô nghiệm thì **song song**, vô số nghiệm thì **trùng nhau**.
+- Góc giữa hai đường thẳng từ $0^\circ$ đến $90^\circ$ nên côsin luôn có **giá trị tuyệt đối**.
+* Góc giữa hai đường thẳng :: $\cos\varphi = \dfrac{|a_1a_2 + b_1b_2|}{\sqrt{a_1^2 + b_1^2} \cdot \sqrt{a_2^2 + b_2^2}}$
+* Vuông góc :: $a_1a_2 + b_1b_2 = 0$
+* Khoảng cách từ $M(x_0; y_0)$ đến $\Delta\colon ax + by + c = 0$ :: $d(M, \Delta) = \dfrac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}$
+& Xét vị trí tương đối, tính góc, khoảng cách
+: Cho $d_1\colon x - 2y + 3 = 0$, $d_2\colon 3x - y - 1 = 0$, $M(2; 5)$. Tìm giao điểm, góc giữa $d_1$, $d_2$ và khoảng cách từ $M$ đến $d_1$.
+= Giải hệ: $x = 1$, $y = 2$. Giao điểm $(1; 2)$.
+$\cos\varphi = \dfrac{|1 \cdot 3 + (-2) \cdot (-1)|}{\sqrt{5} \cdot \sqrt{10}} = \dfrac{5}{5\sqrt{2}} = \dfrac{\sqrt{2}}{2}$ nên góc bằng $45^\circ$.
+$d(M, d_1) = \dfrac{|2 - 10 + 3|}{\sqrt{5}} = \dfrac{5}{\sqrt{5}} = \sqrt{5}$.
+=? he([x-2*y+3,3*x-y-1],[1,2]) and eq(5/(sqrt(5)*sqrt(10)),sqrt(2)/2)
+& Khoảng cách giữa hai đường thẳng song song
+> Lấy một điểm trên đường này, tính khoảng cách đến đường kia.
+: Tính khoảng cách giữa $3x - 4y + 1 = 0$ và $3x - 4y - 9 = 0$.
+= Lấy $A(1; 1)$ thuộc đường thứ nhất. $d = \dfrac{|3 - 4 - 9|}{5} = 2$.
+=? 3-4+1 == 0 and abs(3-4-9)/5 == 2
+! Phải đưa về dạng tổng quát (vế phải bằng 0) trước khi dùng công thức khoảng cách.
+@ 21 | Đường tròn trong mặt phẳng tọa độ
+- Phương trình $x^2 + y^2 - 2ax - 2by + c = 0$ là phương trình đường tròn khi $a^2 + b^2 - c > 0$.
+- Tiếp tuyến tại $M$ của đường tròn tâm $I$ nhận $\overrightarrow{IM}$ làm vectơ pháp tuyến.
+* Đường tròn tâm $I(a; b)$, bán kính $R$ :: $(x - a)^2 + (y - b)^2 = R^2$
+* Từ dạng khai triển :: $I(a; b)$, $R = \sqrt{a^2 + b^2 - c}$
+* Tiếp tuyến tại $M(x_0; y_0)$ :: $(x_0 - a)(x - x_0) + (y_0 - b)(y - y_0) = 0$
+[ duong_tron_oxy | Tiếp tuyến tại M vuông góc với IM
+& Tìm tâm, bán kính
+: Tìm tâm và bán kính của $x^2 + y^2 - 4x + 6y - 12 = 0$.
+= $a = 2$, $b = -3$, $c = -12$. $I(2; -3)$, $R = \sqrt{4 + 9 + 12} = 5$.
+=? eq((x-2)**2+(y+3)**2-25,x**2+y**2-4*x+6*y-12)
+& Viết phương trình đường tròn
+> Biết đường kính $AB$: tâm là trung điểm, $R = \dfrac{AB}{2}$. Tiếp xúc với đường thẳng: $R = d(I, \Delta)$. Qua ba điểm: thay vào dạng khai triển được hệ ba ẩn $a$, $b$, $c$.
+: Viết phương trình đường tròn tâm $I(1; 2)$ tiếp xúc với $\Delta\colon 3x - 4y - 5 = 0$.
+= $R = d(I, \Delta) = \dfrac{|3 - 8 - 5|}{5} = 2$. Phương trình: $(x - 1)^2 + (y - 2)^2 = 4$.
+=? abs(3-8-5)/5 == 2
+& Viết phương trình tiếp tuyến
+: Viết phương trình tiếp tuyến của $(x - 1)^2 + (y + 2)^2 = 25$ tại $M(4; 2)$.
+= $I(1; -2)$, $\overrightarrow{IM} = (3; 4)$. Tiếp tuyến: $3(x - 4) + 4(y - 2) = 0$, tức là $3x + 4y - 20 = 0$.
+=? (4-1)**2+(2+2)**2 == 25 and eq(3*(x-4)+4*(y-2),3*x+4*y-20)
+! $x^2 + y^2 - 4x + 6y$: hoành độ tâm là $-4 : (-2) = 2$, tung độ tâm là $6 : (-2) = -3$. Hay nhầm dấu.
+! Vế phải là $R^2$, không phải $R$.
+@ 22 | Ba đường conic
+- **Elip**: tập hợp điểm $M$ có $MF_1 + MF_2 = 2a$ ($a > c$). **Hypebol**: $|MF_1 - MF_2| = 2a$ ($a < c$). **Parabol**: điểm cách đều tiêu điểm $F$ và đường chuẩn $\Delta$.
+- Hai tiêu điểm của elip, hypebol: $F_1(-c; 0)$, $F_2(c; 0)$, **tiêu cự** $2c$.
+* Elip ($a > b > 0$) :: $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$, $\ c^2 = a^2 - b^2$
+* Hypebol ($a, b > 0$) :: $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$, $\ c^2 = a^2 + b^2$
+* Parabol ($p > 0$) :: $y^2 = 2px$, tiêu điểm $F\left(\dfrac{p}{2}; 0\right)$, đường chuẩn $x = -\dfrac{p}{2}$
+[ elip | Elip có hai tiêu điểm F₁, F₂
+[ hypebol | Hypebol có hai nhánh
+& Tìm tiêu điểm, tiêu cự
+: Tìm tiêu điểm và tiêu cự của: a) $\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1$; b) $\dfrac{x^2}{16} - \dfrac{y^2}{9} = 1$; c) $y^2 = 8x$ (tiêu điểm, đường chuẩn).
+= a) $c = \sqrt{25 - 9} = 4$: $F_1(-4; 0)$, $F_2(4; 0)$, tiêu cự 8.
+b) $c = \sqrt{16 + 9} = 5$: $F_1(-5; 0)$, $F_2(5; 0)$, tiêu cự 10.
+c) $2p = 8$, $p = 4$: $F(2; 0)$, đường chuẩn $x = -2$.
+=? sqrt(16) == 4 and sqrt(25) == 5
+& Bài toán thực tế
+> Đặt hệ trục có gốc ở tâm (elip) hoặc đỉnh (parabol), viết phương trình rồi thay số.
+: Một đường hầm có mặt cắt nửa elip rộng 20 m, cao 6 m. Tại vị trí cách tâm 8 m, hầm cao bao nhiêu?
+= $a = 10$, $b = 6$: $\dfrac{x^2}{100} + \dfrac{y^2}{36} = 1$. Thay $x = 8$: $\dfrac{y^2}{36} = 0{,}36$, $y = 3{,}6$ (m).
+=? near(sqrt(36*0.36),3.6,1e-9)
+^ conic10, conecut10
+! Elip: $c^2 = a^2 - b^2$; hypebol: $c^2 = a^2 + b^2$. Nhầm dấu là sai cả câu.
+! Mẫu trong phương trình là $a^2$, $b^2$: mẫu 25 thì $a = 5$.
+@@ Đại số tổ hợp
+@ 23 | Quy tắc đếm
+- **Quy tắc cộng**: công việc thực hiện theo **một trong** nhiều phương án (không trùng nhau) thì **cộng**. **Quy tắc nhân**: công việc gồm **nhiều công đoạn liên tiếp** thì **nhân**.
+* Quy tắc cộng, quy tắc nhân :: $m + n$ (hoặc); $\ m \cdot n$ (và, rồi)
+& Đếm số có các chữ số thoả mãn điều kiện
+> Chọn chữ số có điều kiện ngặt nhất trước (chữ số cuối của số chẵn, chữ số đầu khác 0).
+> Nếu có số 0 thì thường phải chia trường hợp.
+: Từ các chữ số 0; 1; 2; 3; 4; 5 lập được bao nhiêu số tự nhiên **chẵn** có ba chữ số đôi một khác nhau?
+= Trường hợp 1: chữ số cuối là 0. Chữ số đầu có 5 cách, chữ số giữa có 4 cách: $5 \cdot 4 = 20$ số.
+Trường hợp 2: chữ số cuối là 2 hoặc 4 (2 cách). Chữ số đầu khác 0 và khác chữ số cuối: 4 cách; chữ số giữa: 4 cách. Có $2 \cdot 4 \cdot 4 = 32$ số.
+Tổng cộng $20 + 32 = 52$ số.
+=? sum(1 for i in range(100,1000,2) if len(set(str(i))) == 3 and set(str(i)) <= set("012345")) == 52
+& Đếm bằng phần bù
+: Mật khẩu gồm 4 chữ số. Có bao nhiêu mật khẩu có **ít nhất** hai chữ số giống nhau?
+= Tất cả: $10^4 = 10\,000$. Không có chữ số nào giống nhau: $10 \cdot 9 \cdot 8 \cdot 7 = 5\,040$. Kết quả: $10\,000 - 5\,040 = 4\,960$.
+=? 10**4-10*9*8*7 == 4960
+! "Các chữ số khác nhau" và "các chữ số tuỳ ý" cho kết quả khác nhau, đọc kĩ đề.
+@ 24 | Hoán vị, chỉnh hợp và tổ hợp
+- **Hoán vị**: sắp xếp thứ tự **tất cả** $n$ phần tử. **Chỉnh hợp** chập $k$: chọn $k$ phần tử **và sắp thứ tự**. **Tổ hợp** chập $k$: chọn $k$ phần tử, **không kể thứ tự**.
+* Hoán vị, chỉnh hợp, tổ hợp :: $P_n = n!$; $\ A_n^k = \dfrac{n!}{(n - k)!}$; $\ C_n^k = \dfrac{n!}{k!(n - k)!} = \dfrac{A_n^k}{k!}$
+* Quy ước, tính chất :: $0! = 1$; $\ C_n^k = C_n^{n - k}$; $\ C_{n - 1}^{k - 1} + C_{n - 1}^k = C_n^k$
+& Phân biệt chỉnh hợp và tổ hợp
+> Tự hỏi: đổi chỗ hai người (hai vật) đã chọn thì có ra kết quả **khác** không? Có thì dùng $A$, không thì dùng $C$.
+: Tổ có 10 học sinh. a) Có bao nhiêu cách chọn 3 bạn đi trực nhật? b) Có bao nhiêu cách chọn 3 bạn làm tổ trưởng, tổ phó, thủ quỹ?
+= a) Không kể thứ tự: $C_{10}^3 = 120$ cách. b) Ba chức vụ khác nhau: $A_{10}^3 = 720$ cách.
+=? C(10,3) == 120 and A(10,3) == 720
+& Chọn có điều kiện
+> Chia trường hợp rồi cộng, hoặc dùng phần bù khi có "ít nhất một".
+: Lớp có 20 nam và 15 nữ. Chọn 4 bạn sao cho có ít nhất một nữ. Có bao nhiêu cách?
+= Tất cả: $C_{35}^4 = 52\,360$. Không có nữ: $C_{20}^4 = 4\,845$. Kết quả: $52\,360 - 4\,845 = 47\,515$ cách.
+=? C(35,4)-C(20,4) == 47515
+& Sắp xếp có điều kiện đứng cạnh nhau
+> Đứng cạnh nhau: gộp thành một khối. Không đứng cạnh nhau: xếp các bạn còn lại trước rồi chèn vào khoảng trống (hoặc dùng phần bù).
+: Xếp 6 bạn thành hàng ngang, trong đó An và Bình đứng cạnh nhau. Có bao nhiêu cách?
+= Gộp An và Bình thành một khối: xếp 5 khối có $5!$ cách, đổi chỗ An và Bình có $2!$ cách: $120 \cdot 2 = 240$ cách.
+=? 120*2 == 240
+! Chọn 2 nam **và** 2 nữ thì nhân: $C_{20}^2 \cdot C_{15}^2$. Chọn "2 nam 2 nữ **hoặc** 3 nam 1 nữ" thì cộng hai trường hợp.
+! Sai lầm phổ biến: "chọn trước 1 nữ rồi chọn 3 bạn bất kì" ($15 \cdot C_{34}^3$) đếm trùng nhiều lần.
+% Máy tính: $n!$ bấm SHIFT $x^{-1}$; $A_n^k$ bấm SHIFT $\times$ (nPr); $C_n^k$ bấm SHIFT $\div$ (nCr).
+@ 25 | Nhị thức Newton
+- Khai triển $(a + b)^n$ có $n + 1$ số hạng; số mũ của $a$ giảm dần, số mũ của $b$ tăng dần, tổng hai số mũ luôn bằng $n$.
+* $(a + b)^4$ :: $a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$
+* $(a + b)^5$ :: $a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$
+* Tổng quát :: $(a + b)^n = C_n^0a^n + C_n^1a^{n - 1}b + \dots + C_n^nb^n$, số hạng chứa $b^k$ là $C_n^ka^{n - k}b^k$
+& Khai triển
+: Khai triển $(2x - 3)^4$.
+= $(2x)^4 + 4(2x)^3(-3) + 6(2x)^2(-3)^2 + 4(2x)(-3)^3 + (-3)^4 = 16x^4 - 96x^3 + 216x^2 - 216x + 81$.
+=? eq((2*x-3)**4,16*x**4-96*x**3+216*x**2-216*x+81)
+& Tìm hệ số của một số hạng
+> Viết số hạng tổng quát $C_n^ka^{n - k}b^k$, cho số mũ của $x$ bằng số mũ cần tìm để ra $k$.
+: Tìm hệ số của $x^3$ trong khai triển $(1 - 2x)^5$.
+= Số hạng chứa $x^k$: $C_5^k(-2x)^k$. Với $k = 3$: $C_5^3 \cdot (-2)^3 = 10 \cdot (-8) = -80$.
+=? eq(expand((1-2*x)**5).coeff(x,3),-80)
+! $(2x)^3 = 8x^3$, không phải $2x^3$; $(-3)^3 = -27$ giữ dấu "$-$".
+! **Số hạng** gồm cả $x$ ($-80x^3$), **hệ số** chỉ là $-80$.
+% Tổng tất cả các hệ số của đa thức: thay $x = 1$. Ví dụ $(1 - 2x)^5$ có tổng hệ số $(-1)^5 = -1$.
+@@ Tính xác suất theo định nghĩa cổ điển
+@ 26 | Biến cố và định nghĩa cổ điển của xác suất
+- **Biến cố** là một tập con của không gian mẫu $\Omega$. **Biến cố đối** $\overline{E}$ của $E$ là "$E$ không xảy ra", $\overline{E} = \Omega \setminus E$.
+- Biến cố chắc chắn có xác suất 1, biến cố không thể có xác suất 0; $0 \le P(E) \le 1$.
+- Biến cố có xác suất rất bé thì trong một phép thử, coi như biến cố đó không xảy ra (nguyên lí xác suất bé).
+* Định nghĩa cổ điển (các kết quả đồng khả năng) :: $P(E) = \dfrac{n(E)}{n(\Omega)}$
+& Tính xác suất bằng liệt kê
+: Gieo một đồng xu cân đối ba lần liên tiếp. Tính xác suất có đúng hai lần sấp.
+= $n(\Omega) = 2^3 = 8$. Các kết quả thuận lợi: SSN, SNS, NSS, có 3 kết quả. $P = \dfrac{3}{8}$.
+=? C(3,2) == 3
+! Phải kiểm tra các kết quả có **đồng khả năng** không trước khi dùng công thức.
+@ 27 | Thực hành tính xác suất theo định nghĩa cổ điển
+- Dùng quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp để đếm $n(\Omega)$, $n(E)$; dùng **sơ đồ cây** khi phép thử nhiều bước.
+* Xác suất của biến cố đối :: $P(\overline{E}) = 1 - P(E)$
+& Tính xác suất bằng tổ hợp
+> Đếm $n(\Omega)$ và $n(E)$ **cùng một kiểu** (cùng kể thứ tự hoặc cùng không kể thứ tự).
+: Hộp có 5 bi đỏ, 4 bi xanh, 3 bi vàng. Lấy ngẫu nhiên đồng thời 3 bi. Tính xác suất: a) ba bi cùng màu; b) có đủ ba màu; c) có ít nhất một bi đỏ.
+= $n(\Omega) = C_{12}^3 = 220$.
+a) $C_5^3 + C_4^3 + C_3^3 = 10 + 4 + 1 = 15$, $P = \dfrac{15}{220} = \dfrac{3}{44}$.
+b) $5 \cdot 4 \cdot 3 = 60$, $P = \dfrac{60}{220} = \dfrac{3}{11}$.
+c) Biến cố đối "không có bi đỏ": $C_7^3 = 35$. $P = 1 - \dfrac{35}{220} = \dfrac{37}{44}$.
+=? C(12,3) == 220 and C(5,3)+C(4,3)+C(3,3) == 15 and eq(1-R(35,220),R(37,44))
+! Thấy "ít nhất một" thì tính qua biến cố đối, trừ từ 1.
+! Bi cùng màu vẫn coi là khác nhau khi đếm.

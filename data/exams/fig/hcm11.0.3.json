@@ -1,0 +1,1 @@
+{"w": 300, "h": 230, "items": [["circle", 150, 115, 95, {"fill": "#c7d2fe", "color": "#1d4ed8"}], ["circle", 150, 115, 68, {"fill": "#fff"}], ["pt", 150, 115, "", ""], ["seg", 150, 115, 218, 115, {"width": 1.4}], ["label", 184, 106, "2 m", {"anchor": "middle"}], ["dim", 218, 115, 245, 115, "", 0], ["label", 232, 135, "x", {"italic": true, "anchor": "middle"}]]}

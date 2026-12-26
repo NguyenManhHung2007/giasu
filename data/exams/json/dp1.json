@@ -1,0 +1,131 @@
+{
+ "title": "Đề 01",
+ "level": "Trung bình – Khá",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức: $A=\\sqrt{7-4\\sqrt3}+\\dfrac{6}{\\sqrt3+1}-\\dfrac{\\sqrt{12}-2}{\\sqrt3-1}$.",
+     "choices": [],
+     "answer": "$A=2\\sqrt3-3$",
+     "solution": "**Bước 1.** Đưa biểu thức dưới căn về bình phương: $7-4\\sqrt3=4-2\\cdot2\\cdot\\sqrt3+3=(2-\\sqrt3)^2$.\nVì $2>\\sqrt3$ nên $\\sqrt{7-4\\sqrt3}=|2-\\sqrt3|=2-\\sqrt3$.\n\n**Bước 2.** Trục căn ở mẫu: $\\dfrac{6}{\\sqrt3+1}=\\dfrac{6(\\sqrt3-1)}{(\\sqrt3+1)(\\sqrt3-1)}=\\dfrac{6(\\sqrt3-1)}{2}=3\\sqrt3-3$.\n\n**Bước 3.** Đặt nhân tử chung: $\\sqrt{12}-2=2\\sqrt3-2=2(\\sqrt3-1)$ nên $\\dfrac{\\sqrt{12}-2}{\\sqrt3-1}=2$.\n\n**Bước 4.** Cộng lại: $A=(2-\\sqrt3)+(3\\sqrt3-3)-2=2\\sqrt3-3$.",
+     "parts": []
+    },
+    {
+     "num": 2,
+     "points": 3,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(2x-5)(x+3)-(2x-5)=0$",
+       "points": 1,
+       "answer": "$x=\\dfrac52$ hoặc $x=-2$",
+       "solution": "**Bước 1.** Đặt nhân tử chung $(2x-5)$: $(2x-5)\\big[(x+3)-1\\big]=0 \\Leftrightarrow (2x-5)(x+2)=0$.\n\n**Bước 2.** $2x-5=0 \\Leftrightarrow x=\\dfrac52$ hoặc $x+2=0\\Leftrightarrow x=-2$.\n\n**Kết luận:** $S=\\left\\{\\dfrac52;\\,-2\\right\\}$."
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{3}{x-2}+\\dfrac{1}{x}=\\dfrac{5x-6}{x(x-2)}$",
+       "points": 1,
+       "answer": "$x=4$",
+       "solution": "**Bước 1. Điều kiện xác định:** $x\\ne0$ và $x\\ne2$.\n\n**Bước 2.** Quy đồng mẫu $x(x-2)$ rồi khử mẫu: $3x+(x-2)=5x-6$.\n\n**Bước 3.** $4x-2=5x-6 \\Leftrightarrow x=4$.\n\n**Bước 4.** $x=4$ thỏa mãn điều kiện. **Kết luận:** $S=\\{4\\}$."
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{3x-2}{4}-\\dfrac{x+1}{3}\\le\\dfrac{5x-1}{6}$",
+       "points": 1,
+       "answer": "$x\\ge-\\dfrac85$",
+       "solution": "**Bước 1.** Nhân hai vế với $12>0$ (giữ chiều): $3(3x-2)-4(x+1)\\le2(5x-1)$.\n\n**Bước 2.** Khai triển: $9x-6-4x-4\\le10x-2 \\Leftrightarrow 5x-10\\le10x-2$.\n\n**Bước 3.** Chuyển vế: $-5x\\le8 \\Leftrightarrow x\\ge-\\dfrac85$ (chia cho $-5<0$ nên đổi chiều).\n\n**Kết luận:** nghiệm là $x\\ge-\\dfrac85$."
+      }
+     ]
+    },
+    {
+     "num": 3,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Một máy bay không người lái (flycam) đang bay ở vị trí $C$ có độ cao $CH=45$ m so với mặt đất để quay phim một sự kiện. Camera của flycam hướng xuống một sân khấu phía dưới, nhìn thấy mép gần $A$ dưới góc hạ $52^\\circ$ và mép xa $B$ dưới góc hạ $34^\\circ$ (biết $H, A, B$ thẳng hàng trên mặt đất). Tính chiều dài $AB$ của sân khấu (kết quả làm tròn đến hàng phần mười của mét).",
+     "choices": [],
+     "answer": "$AB\\approx31{,}6$ m",
+     "solution": "**Bước 1.** Góc hạ từ $C$ bằng góc nâng từ mặt đất (so le trong), nên $\\widehat{CAH}=52^\\circ$, $\\widehat{CBH}=34^\\circ$; tam giác $CHA$, $CHB$ vuông tại $H$.\n\n**Bước 2.** Trong $\\triangle CHA$: $AH=\\dfrac{CH}{\\tan52^\\circ}=\\dfrac{45}{\\tan52^\\circ}\\approx35{,}16$ (m).\n\n**Bước 3.** Trong $\\triangle CHB$: $BH=\\dfrac{CH}{\\tan34^\\circ}=\\dfrac{45}{\\tan34^\\circ}\\approx66{,}72$ (m).\n\n**Bước 4.** $A$ nằm giữa $H$ và $B$ nên $AB=BH-AH\\approx66{,}72-35{,}16\\approx31{,}6$ (m).\n\n*(Tính gộp: $AB=45\\left(\\dfrac{1}{\\tan34^\\circ}-\\dfrac{1}{\\tan52^\\circ}\\right)\\approx31{,}56$ m.)*",
+     "parts": []
+    },
+    {
+     "num": 4,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Một chiếc đồng hồ treo tường nghệ thuật gồm một tấm gỗ hình chữ nhật có chiều rộng $x$ (cm) và chiều dài $2x$ (cm) ($x>0$). Ở chính giữa tấm gỗ, người ta gắn một mặt đồng hồ hình tròn có đường kính bằng chiều rộng $x$ (cm); phần gỗ xung quanh mặt đồng hồ được vẽ hoa văn trang trí (lấy $\\pi\\approx3{,}14$).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức đại số thu gọn $S$ biểu thị diện tích phần gỗ vẽ hoa văn theo $x$.",
+       "points": 0.75,
+       "answer": "$S=1{,}215x^2$ (cm²)",
+       "solution": "**Bước 1.** Diện tích tấm gỗ: $2x\\cdot x=2x^2$ (cm²).\n\n**Bước 2.** Mặt đồng hồ có bán kính $\\dfrac x2$, diện tích $\\pi\\left(\\dfrac x2\\right)^2=\\dfrac{3{,}14x^2}{4}=0{,}785x^2$ (cm²).\n\n**Bước 3.** $S=2x^2-0{,}785x^2=1{,}215x^2$ (cm²)."
+      },
+      {
+       "label": "b",
+       "text": "Biết diện tích phần gỗ vẽ hoa văn là $486\\text{ cm}^2$, tìm chiều rộng $x$ của tấm gỗ.",
+       "points": 0.75,
+       "answer": "$x=20$ cm",
+       "solution": "**Bước 1.** $1{,}215x^2=486 \\Leftrightarrow x^2=\\dfrac{486}{1{,}215}=400$.\n\n**Bước 2.** Vì $x>0$ nên $x=\\sqrt{400}=20$.\n\n**Kết luận:** chiều rộng tấm gỗ là $20$ cm."
+      }
+     ]
+    },
+    {
+     "num": 5,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Một nhóm học sinh lớp 9A ghé quán trà sữa mua tổng cộng 18 ly gồm hai loại: Trà sữa truyền thống giá $30\\,000$ đồng/ly và Trà trái cây giá $35\\,000$ đồng/ly. Hưởng ứng chương trình “Sống xanh”, quán giảm $5\\,000$ đồng cho mỗi ly khách mang bình cá nhân đựng. Cả nhóm có 6 bạn mang bình cá nhân (và đều gọi trà trái cây) nên tổng số tiền phải trả là $555\\,000$ đồng. Hỏi nhóm đã mua bao nhiêu ly mỗi loại?",
+     "choices": [],
+     "answer": "9 ly trà sữa truyền thống và 9 ly trà trái cây",
+     "solution": "**Bước 1. Đặt ẩn:** gọi $x$, $y$ lần lượt là số ly trà sữa truyền thống và trà trái cây ($x,y\\in\\mathbb N$, $y\\ge6$).\n\n**Bước 2. Lập hệ:**\n- Tổng số ly: $x+y=18$.\n- Tiền trước giảm là $30\\,000x+35\\,000y$; 6 ly được giảm $6\\cdot5\\,000=30\\,000$ đồng nên $30\\,000x+35\\,000y-30\\,000=555\\,000$, tức $30x+35y=585$ hay $6x+7y=117$.\n\n**Bước 3. Giải hệ** $\\begin{cases}x+y=18\\\\6x+7y=117\\end{cases}$: thế $x=18-y$ vào phương trình sau: $108-6y+7y=117\\Rightarrow y=9$, suy ra $x=9$.\n\n**Bước 4.** $x=9$, $y=9$ thỏa mãn điều kiện ($y\\ge6$). **Vậy** nhóm mua 9 ly trà sữa truyền thống và 9 ly trà trái cây.\n\n*Thử lại:* $9\\cdot30\\,000+9\\cdot35\\,000-30\\,000=555\\,000$ ✓.",
+     "parts": []
+    },
+    {
+     "num": 6,
+     "points": 2.5,
+     "type": "tu_luan",
+     "stem": "Cho điểm $M$ nằm ngoài đường tròn $(O;R)$. Từ $M$ vẽ hai tiếp tuyến $MA$, $MB$ đến đường tròn $(O)$ ($A$, $B$ là các tiếp điểm). Gọi $H$ là giao điểm của $OM$ và $AB$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $OM\\perp AB$ tại $H$ và $OH\\cdot OM=R^2$.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** Muốn có $OM\\perp AB$, ta chứng minh $OM$ là **đường trung trực** của $AB$: chỉ cần hai điểm $O$ và $M$ cùng cách đều $A$ và $B$. Đẳng thức $OH\\cdot OM=R^2=OA^2$ có dạng \"cạnh góc vuông$^2$ = hình chiếu × cạnh huyền\", nên ta tìm tam giác vuông có cạnh huyền $OM$: đó là $\\triangle OAM$ vuông tại $A$, đường cao $AH$.\n\n**Bước 1.** $MA=MB$.\n*→ Vì* tính chất hai tiếp tuyến cắt nhau tại một điểm.\n\n**Bước 2.** $OA=OB=R$.\n*→ Vì* cùng là bán kính.\n\n**Bước 3.** $M$ và $O$ cùng cách đều $A$, $B$ nên $OM$ là đường trung trực của $AB$. Do đó $OM\\perp AB$ tại $H$, và $H$ là trung điểm của $AB$.\n*→ Vì* đường trung trực là tập hợp các điểm cách đều hai đầu đoạn thẳng.\n\n**Bước 4.** $\\triangle OAM$ vuông tại $A$.\n*→ Vì* tiếp tuyến vuông góc với bán kính tại tiếp điểm ($MA\\perp OA$).\n\n**Bước 5.** Trong $\\triangle OAM$ vuông tại $A$ có đường cao $AH$ (bước 3): $OA^2=OH\\cdot OM$. Mà $OA=R$ nên $OH\\cdot OM=R^2$.\n*→ Vì* hệ thức lượng trong tam giác vuông: (cạnh góc vuông)$^2$ = (hình chiếu của nó trên cạnh huyền) × (cạnh huyền).\n\n📌 **Ghi nhớ:** Hai tiếp tuyến cắt nhau ⇒ đoạn nối tâm với giao điểm là trung trực của dây nối hai tiếp điểm."
+      },
+      {
+       "label": "b",
+       "text": "Vẽ đường kính $AC$ của đường tròn $(O)$. Chứng minh $BC\\parallel OM$ và $BC=2OH$.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** Hai đường thẳng **cùng vuông góc** với một đường thì song song. Ta đã có $OM\\perp AB$ (câu a), chỉ cần $BC\\perp AB$, và điều này có ngay vì $AC$ là đường kính. Còn $BC=2OH$ gợi ý **đường trung bình**: $O$ là trung điểm $AC$, $H$ là trung điểm $AB$.\n\n**Bước 1.** $\\widehat{ABC}=90^\\circ$, tức $BC\\perp AB$.\n*→ Vì* góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$ ($AC$ là đường kính).\n\n**Bước 2.** $OM\\perp AB$ (câu a) và $BC\\perp AB$ nên $BC\\parallel OM$.\n*→ Vì* hai đường thẳng cùng vuông góc với đường thẳng thứ ba thì song song.\n\n**Bước 3.** Trong $\\triangle ABC$: $O$ là trung điểm $AC$, $H$ là trung điểm $AB$ (câu a), nên $OH$ là đường trung bình. Suy ra $OH=\\dfrac12BC$, tức $BC=2OH$.\n*→ Vì* đường trung bình của tam giác bằng nửa cạnh đáy tương ứng.\n\n📌 **Ghi nhớ:** Thấy đường kính ⇒ nghĩ ngay đến góc $90^\\circ$ (góc nội tiếp chắn nửa đường tròn)."
+      },
+      {
+       "label": "c",
+       "text": "Biết $OM=2R$. Tính diện tích tam giác $MBC$ theo $R$.",
+       "points": 0.5,
+       "answer": "$S_{MBC}=\\dfrac{R^2\\sqrt3}{4}$",
+       "solution": "💡 **Hướng suy nghĩ.** Vì $BC\\parallel OM$, đỉnh $M$ có thể \"trượt\" trên đường thẳng $OM$ về $O$ mà diện tích không đổi: $S_{MBC}=S_{OBC}$. Còn $S_{OBC}$ bằng nửa $S_{ABC}$ (vì $BO$ là trung tuyến). Vậy chỉ cần tính hai cạnh góc vuông $AB$, $BC$ của $\\triangle ABC$.\n\n**Bước 1.** $OH=\\dfrac{R^2}{OM}=\\dfrac{R^2}{2R}=\\dfrac R2$, suy ra $BC=2OH=R$.\n*→ Vì* $OH\\cdot OM=R^2$ (câu a) và $BC=2OH$ (câu b).\n\n**Bước 2.** $AH=\\sqrt{OA^2-OH^2}=\\sqrt{R^2-\\dfrac{R^2}{4}}=\\dfrac{R\\sqrt3}{2}$, nên $AB=2AH=R\\sqrt3$.\n*→ Vì* định lí Pythagore trong $\\triangle OHA$ vuông tại $H$; $H$ là trung điểm $AB$.\n\n**Bước 3.** $S_{ABC}=\\dfrac12AB\\cdot BC=\\dfrac12\\cdot R\\sqrt3\\cdot R=\\dfrac{R^2\\sqrt3}{2}$.\n*→ Vì* $\\triangle ABC$ vuông tại $B$ (câu b).\n\n**Bước 4.** $S_{OBC}=\\dfrac12S_{ABC}=\\dfrac{R^2\\sqrt3}{4}$.\n*→ Vì* $BO$ là trung tuyến ($O$ là trung điểm $AC$); hai tam giác $OAB$, $OBC$ có chung chiều cao từ $B$ và hai đáy $OA=OC$.\n\n**Bước 5.** $S_{MBC}=S_{OBC}=\\dfrac{R^2\\sqrt3}{4}$.\n*→ Vì* $OM\\parallel BC$ nên $M$ và $O$ cách đường thẳng $BC$ một khoảng bằng nhau: hai tam giác chung đáy $BC$, cùng chiều cao.\n\n📌 **Ghi nhớ:** Hai tam giác chung đáy, có đỉnh nằm trên một đường thẳng song song với đáy thì có diện tích bằng nhau."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

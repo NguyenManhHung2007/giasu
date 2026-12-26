@@ -1,0 +1,792 @@
+@@ Tế bào
+@ 18 | Tế bào – Đơn vị cơ bản của sự sống
+- Mọi cơ thể sống đều được cấu tạo từ **tế bào**. Tế bào thực hiện được các hoạt động sống: trao đổi chất, lớn lên, sinh sản, cảm ứng.
+- Vì vậy tế bào là **đơn vị cấu trúc và đơn vị chức năng** của cơ thể sống.
+- Phần lớn tế bào có kích thước rất nhỏ, phải quan sát bằng kính hiển vi (vi khuẩn khoảng 1 µm); một số tế bào mắt thường thấy được như trứng cá, tép bưởi.
+- Tế bào có nhiều hình dạng phù hợp với chức năng: tế bào hồng cầu người hình đĩa lõm hai mặt, tế bào thần kinh hình sao có sợi dài, tế bào cơ hình sợi.
+~ Tế bào thần kinh có sợi trục dài để truyền tín hiệu đi xa; tế bào hồng cầu nhỏ, dẹt để dễ đi trong mạch máu và vận chuyển oxygen.
+?1 Đơn vị cấu trúc và chức năng cơ bản của mọi cơ thể sống là
++ tế bào
+- mô
+- cơ quan
+- hệ cơ quan
+= Mọi cơ thể sống đều cấu tạo từ tế bào, và các hoạt động sống cơ bản đều diễn ra ở tế bào.
+?1 Tế bào nào sau đây có thể quan sát bằng mắt thường?
++ Tế bào trứng cá
+- Tế bào vi khuẩn
+- Tế bào hồng cầu
+- Tế bào biểu bì lá
+= Trứng cá có kích thước khoảng 1 mm trở lên nên mắt thường nhìn thấy được.
+?2 Hình dạng, kích thước các loại tế bào khác nhau có ý nghĩa gì?
++ Phù hợp với chức năng mà tế bào đảm nhận
+- Giúp tế bào không cần trao đổi chất
+- Cho biết tuổi của cơ thể
+- Làm cho cơ thể nặng hơn
+= Cấu tạo phù hợp với chức năng: tế bào thần kinh dài để dẫn truyền, tế bào hồng cầu dẹt để vận chuyển khí.
+@ 19 | Cấu tạo và chức năng các thành phần của tế bào
+- Ba thành phần chính: **màng tế bào** (bao bọc, kiểm soát chất ra vào), **tế bào chất** (nơi diễn ra phần lớn hoạt động sống), **nhân hoặc vùng nhân** (chứa vật chất di truyền, điều khiển hoạt động sống).
+- **Tế bào nhân sơ** (vi khuẩn): chưa có màng nhân, chỉ có vùng nhân, kích thước nhỏ. **Tế bào nhân thực** (thực vật, động vật, nấm): có nhân hoàn chỉnh, có nhiều bào quan có màng.
+- **Tế bào thực vật** có thêm **thành tế bào** (nâng đỡ, giữ hình dạng), **lục lạp** (quang hợp) và **không bào trung tâm lớn**. **Tế bào động vật** không có thành tế bào, không có lục lạp.
+~ Nhờ có thành tế bào cứng cáp mà cây không cần bộ xương vẫn đứng vững.
+! Không phải mọi tế bào thực vật đều có lục lạp: tế bào rễ, tế bào vảy hành không có lục lạp.
+?1 Thành phần nào của tế bào điều khiển mọi hoạt động sống của tế bào?
++ Nhân (hoặc vùng nhân)
+- Màng tế bào
+- Tế bào chất
+- Thành tế bào
+= Nhân chứa vật chất di truyền, là trung tâm điều khiển các hoạt động sống.
+?1 Bào quan có ở tế bào thực vật mà không có ở tế bào động vật là
++ lục lạp
+- màng tế bào
+- nhân
+- tế bào chất
+= Lục lạp thực hiện quang hợp, chỉ có ở tế bào thực vật (và tảo).
+?1 Điểm khác nhau cơ bản giữa tế bào nhân sơ và tế bào nhân thực là
++ tế bào nhân sơ chưa có màng nhân, tế bào nhân thực có nhân hoàn chỉnh
+- tế bào nhân sơ không có màng tế bào, tế bào nhân thực thì có
+- tế bào nhân sơ lớn hơn tế bào nhân thực
+- tế bào nhân sơ không có vật chất di truyền
+= Tế bào nhân sơ có vật chất di truyền nằm ở vùng nhân, chưa có màng nhân bao bọc.
+#2 So sánh tế bào thực vật và tế bào động vật.
+= Giống: đều là tế bào nhân thực, có màng tế bào, tế bào chất, nhân. Khác: tế bào thực vật có thành tế bào, lục lạp, không bào trung tâm lớn; tế bào động vật không có.
+== **Giống nhau:** đều là tế bào nhân thực, có màng tế bào, tế bào chất chứa các bào quan và nhân.
+**Khác nhau:**
+- Tế bào thực vật: có thành tế bào, có lục lạp (ở phần xanh của cây), không bào trung tâm lớn; hình dạng thường cố định.
+- Tế bào động vật: không có thành tế bào, không có lục lạp, không bào nhỏ hoặc không có.
+Nhờ có lục lạp, thực vật tự tổng hợp được chất hữu cơ qua quang hợp, động vật thì không.
+@ 20 | Sự lớn lên và sinh sản của tế bào
+- Tế bào lấy chất dinh dưỡng, lớn lên đến một kích thước nhất định thì **phân chia** (sinh sản): một tế bào mẹ thành **hai tế bào con**.
+- Khi phân chia ở tế bào thực vật: nhân tách thành hai nhân, tế bào chất phân chia, hình thành vách ngăn tạo hai tế bào con.
+- Ý nghĩa: là cơ sở cho sự lớn lên của cơ thể; thay thế các tế bào già, tế bào chết, tế bào bị tổn thương.
+* Số tế bào con từ 1 tế bào sau $n$ lần phân chia :: $N = 2^n$
+~ Một tế bào sau 3 lần phân chia liên tiếp tạo ra $2^3 = 8$ tế bào.
+?1 Khi một tế bào phân chia một lần, tạo ra bao nhiêu tế bào con?
++ 2
+- 1
+- 4
+- 8
+= Mỗi lần phân chia, một tế bào mẹ tạo thành hai tế bào con.
+?2 Từ một tế bào ban đầu, sau 5 lần phân chia liên tiếp số tế bào con tạo thành là
++ 32
+- 10
+- 25
+- 16
+= $2^5 = 32$ tế bào.
+?2 Vết thương nhỏ ở da lành lại được chủ yếu nhờ
++ tế bào phân chia tạo ra tế bào mới thay thế tế bào bị tổn thương
+- các tế bào còn lại phồng to ra để lấp chỗ trống
+- máu đông biến thành da
+- da hấp thụ nước từ không khí
+= Sự sinh sản của tế bào tạo tế bào mới thay thế các tế bào bị tổn thương.
+#3 Một tế bào vi khuẩn cứ 20 phút phân chia một lần. Sau 2 giờ, từ 1 tế bào ban đầu có bao nhiêu tế bào (điều kiện thuận lợi, không có tế bào nào chết)?
+= 64 tế bào
+== Đổi 2 giờ = 120 phút. Số lần phân chia: $120 : 20 = 6$ (lần).
+Số tế bào tạo thành: $2^6 = 64$ (tế bào).
+@ 21 | Thực hành: Quan sát và phân biệt một số loại tế bào
+- Chuẩn bị: kính hiển vi, lam kính, lamen, kim mũi mác, xanh methylene, củ hành, trứng cá.
+- **Tế bào biểu bì vảy hành**: bóc một lớp vỏ lụa mỏng, đặt lên lam kính có giọt nước, đậy lamen rồi quan sát. Thấy các tế bào hình nhiều cạnh xếp sát nhau, có thành tế bào và nhân.
+- **Tế bào trứng cá**: tách nhẹ trong đĩa petri, có thể quan sát bằng kính lúp hoặc mắt thường.
+- Khi đậy lamen cần đậy nghiêng từ một phía để tránh bọt khí.
+?1 Khi làm tiêu bản tế bào biểu bì vảy hành, đậy lamen từ từ, nghiêng từ một phía nhằm
++ tránh tạo bọt khí
+- làm tế bào to hơn
+- giữ cho nước không bay hơi
+- nhuộm màu cho nhân
+= Bọt khí che khuất tế bào khi quan sát, nên cần đậy lamen nghiêng để đẩy khí ra ngoài.
+?2 Vì sao cần bóc lớp biểu bì vảy hành thật mỏng khi quan sát dưới kính hiển vi?
++ Để ánh sáng truyền qua được, thấy rõ một lớp tế bào
+- Để tế bào phân chia nhanh hơn
+- Để hành không có mùi hăng
+- Để tế bào có thêm lục lạp
+= Mẫu dày có nhiều lớp tế bào chồng lên nhau, ánh sáng khó truyền qua nên không nhìn rõ.
+@@ Từ tế bào đến cơ thể
+@ 22 | Cơ thể sinh vật
+- **Cơ thể sinh vật** là một cá thể sống, thực hiện các quá trình sống: cảm ứng và vận động, dinh dưỡng, hô hấp, bài tiết, sinh trưởng, sinh sản.
+- **Cơ thể đơn bào** chỉ gồm **một tế bào**, tế bào đó thực hiện mọi hoạt động sống (trùng roi, trùng giày, vi khuẩn, nấm men).
+- **Cơ thể đa bào** gồm **nhiều tế bào**, các loại tế bào khác nhau thực hiện chức năng khác nhau (cây xanh, con người, con mèo).
+~ Trùng giày chỉ có một tế bào nhưng vẫn tự bơi, bắt mồi, tiêu hoá và phân đôi để sinh sản.
+?1 Sinh vật nào sau đây có cơ thể đơn bào?
++ Trùng roi
+- Con giun đất
+- Cây rêu
+- Nấm hương
+= Trùng roi chỉ gồm một tế bào. Giun đất, rêu, nấm hương có cơ thể đa bào.
+?1 Đặc điểm của cơ thể đa bào là
++ gồm nhiều tế bào phối hợp thực hiện các chức năng khác nhau
+- chỉ gồm một tế bào thực hiện mọi chức năng
+- không có khả năng sinh sản
+- luôn có kích thước rất nhỏ, không nhìn thấy bằng mắt thường
+= Cơ thể đa bào có nhiều loại tế bào chuyên hoá, phối hợp với nhau.
+?1 Quá trình cơ thể lấy oxygen vào và thải carbon dioxide ra gọi là
++ hô hấp
+- bài tiết
+- cảm ứng
+- sinh trưởng
+= Hô hấp là quá trình lấy oxygen, thải carbon dioxide, giải phóng năng lượng cho cơ thể.
+@ 23 | Tổ chức cơ thể đa bào
+- Các cấp độ tổ chức: **tế bào → mô → cơ quan → hệ cơ quan → cơ thể**.
+- **Mô**: tập hợp các tế bào giống nhau cùng thực hiện một chức năng (mô cơ, mô biểu bì). **Cơ quan**: nhiều mô phối hợp (tim, dạ dày, lá, rễ). **Hệ cơ quan**: nhiều cơ quan phối hợp (hệ tuần hoàn, hệ tiêu hoá).
+- Thực vật có hoa có hai hệ cơ quan: **hệ rễ** và **hệ chồi** (thân, lá, hoa, quả).
+~ Hệ tiêu hoá của người gồm miệng, thực quản, dạ dày, ruột, gan, tuỵ phối hợp để biến đổi và hấp thụ thức ăn.
+?1 Trình tự các cấp độ tổ chức từ nhỏ đến lớn của cơ thể đa bào là
++ tế bào, mô, cơ quan, hệ cơ quan, cơ thể
+- mô, tế bào, cơ quan, hệ cơ quan, cơ thể
+- tế bào, cơ quan, mô, hệ cơ quan, cơ thể
+- cơ thể, hệ cơ quan, mô, cơ quan, tế bào
+= Tế bào tạo nên mô, mô tạo nên cơ quan, cơ quan tạo nên hệ cơ quan, các hệ cơ quan tạo nên cơ thể.
+?1 Tim, phổi, dạ dày thuộc cấp độ tổ chức nào?
++ Cơ quan
+- Mô
+- Tế bào
+- Hệ cơ quan
+= Mỗi bộ phận này được tạo nên từ nhiều mô khác nhau cùng thực hiện một chức năng, nên là cơ quan.
+?1 Bộ phận nào của cây thuộc hệ chồi?
++ Thân, lá, hoa
+- Rễ chính
+- Rễ con
+- Lông hút
+= Hệ chồi gồm thân, lá, hoa, quả; hệ rễ gồm rễ chính, rễ con, lông hút.
+#1 Kể tên các cơ quan của hệ hô hấp ở người và cho biết chức năng của hệ này.
+= Mũi, họng, thanh quản, khí quản, phế quản, phổi; chức năng trao đổi khí với môi trường.
+== Hệ hô hấp gồm đường dẫn khí (mũi, họng, thanh quản, khí quản, phế quản) và hai lá phổi.
+Chức năng: đưa không khí vào phổi để lấy oxygen cho cơ thể và thải khí carbon dioxide ra ngoài.
+@ 24 | Thực hành: Quan sát và mô tả cơ thể đơn bào, cơ thể đa bào
+- Quan sát cơ thể đơn bào trong giọt **nước ao hồ** bằng kính hiển vi: trùng roi, trùng giày, tảo.
+- Đặt vài sợi bông trên lam kính để cản bớt tốc độ di chuyển của sinh vật, dễ quan sát.
+- Quan sát các cơ quan của cây (rễ, thân, lá, hoa, quả) và mô hình cơ thể người.
+?1 Khi quan sát sinh vật trong nước ao dưới kính hiển vi, đặt vài sợi bông vào giọt nước để làm gì?
++ Cản bớt tốc độ di chuyển của sinh vật
+- Cung cấp thức ăn cho sinh vật
+- Làm giọt nước ấm hơn
+- Nhuộm màu cho sinh vật
+= Trùng roi, trùng giày bơi rất nhanh, sợi bông cản lại giúp quan sát dễ hơn.
+@@ Đa dạng thế giới sống
+@ 25 | Hệ thống phân loại sinh vật
+- **Phân loại thế giới sống** là sắp xếp sinh vật vào các nhóm theo trật tự nhất định, giúp nhận biết, gọi tên và thấy quan hệ họ hàng giữa chúng.
+- Bậc phân loại từ nhỏ đến lớn: **loài → chi (giống) → họ → bộ → lớp → ngành → giới**. Loài là bậc cơ bản.
+- Năm giới sinh vật: **Khởi sinh** (vi khuẩn), **Nguyên sinh** (trùng roi, tảo), **Nấm**, **Thực vật**, **Động vật**.
+- Tên khoa học gồm hai từ: tên chi viết hoa chữ đầu, tên loài viết thường, cả hai in nghiêng. Ví dụ người là *Homo sapiens*.
+~ Bậc càng nhỏ, các sinh vật càng giống nhau: hai loài cùng chi giống nhau nhiều hơn hai loài chỉ cùng lớp.
+?1 Bậc phân loại nhỏ nhất, cơ bản nhất là
++ loài
+- chi
+- họ
+- giới
+= Loài là bậc phân loại cơ bản; giới là bậc lớn nhất.
+?1 Vi khuẩn thuộc giới nào?
++ Khởi sinh
+- Nguyên sinh
+- Nấm
+- Thực vật
+= Vi khuẩn có cấu tạo tế bào nhân sơ, thuộc giới Khởi sinh.
+?1 Tên khoa học của loài hổ là *Panthera tigris*. Từ *Panthera* chỉ
++ tên chi (giống)
+- tên loài
+- tên họ
+- tên giới
+= Trong tên khoa học, từ thứ nhất là tên chi, từ thứ hai là tên loài.
+@ 26 | Khoá lưỡng phân
+- **Khoá lưỡng phân** dùng để phân loại sinh vật dựa trên một **đôi đặc điểm đối lập**, mỗi bước tách nhóm sinh vật thành hai nhóm nhỏ hơn.
+- Cách xây dựng: chọn đặc điểm dễ quan sát, đối lập nhau (có cánh/không có cánh) → chia thành hai nhóm → tiếp tục chia đến khi mỗi nhóm chỉ còn một sinh vật.
+~ Phân loại thỏ, chim bồ câu, cá chép: bước 1 "sống dưới nước" → cá chép; bước 2 trong nhóm trên cạn "có lông vũ" → bồ câu, còn lại là thỏ.
+?1 Khoá lưỡng phân phân chia sinh vật dựa trên
++ các cặp đặc điểm đối lập
+- khối lượng của sinh vật
+- thời gian sống của sinh vật
+- nơi mua bán sinh vật
+= Mỗi bước của khoá lưỡng phân dùng một cặp đặc điểm đối lập để chia thành hai nhóm.
+?2 Cặp đặc điểm nào phù hợp để tách chim bồ câu khỏi con mèo?
++ Có lông vũ / không có lông vũ
+- Có mắt / có tai
+- Màu trắng / biết chạy
+- Sống trên cạn / biết kêu
+= Hai đặc điểm phải đối lập nhau và phân biệt được hai con vật. Bồ câu có lông vũ, mèo thì không.
+#3 Xây dựng khoá lưỡng phân để phân loại: cá rô phi, ếch, chim sẻ, chó.
+= Ví dụ: (1) hô hấp bằng mang suốt đời → cá rô phi; (2) có lông vũ → chim sẻ; (3) có lông mao → chó, không có lông → ếch.
+== Một cách làm:
+- Bước 1: Sống hoàn toàn dưới nước, thở bằng mang → **cá rô phi**; không như vậy → bước 2.
+- Bước 2: Có lông vũ, có cánh → **chim sẻ**; không có lông vũ → bước 3.
+- Bước 3: Có lông mao → **chó**; da trần, ẩm → **ếch**.
+Có thể dùng cặp đặc điểm khác miễn là đối lập và rõ ràng.
+@ 27 | Vi khuẩn
+- Vi khuẩn là sinh vật **nhân sơ, đơn bào**, rất nhỏ (thường 0,5 đến 10 µm), có ở khắp nơi. Hình dạng: hình cầu, hình que, hình xoắn, hình dấu phẩy.
+- Cấu tạo: thành tế bào, màng tế bào, tế bào chất, vùng nhân; một số có lông, roi để di chuyển.
+- **Có lợi**: phân giải xác sinh vật, cố định đạm, làm sữa chua, muối dưa, sản xuất kháng sinh. **Có hại**: gây bệnh (lao, tả, uốn ván, viêm phổi), làm hỏng thực phẩm.
+- Phòng bệnh: vệ sinh cá nhân, ăn chín uống sôi, giữ môi trường sạch, tiêm vaccine. Chữa bệnh do vi khuẩn bằng **kháng sinh** theo chỉ định của bác sĩ.
+! Kháng sinh chỉ có tác dụng với vi khuẩn, không diệt được virus. Dùng sai cách gây hiện tượng **kháng thuốc**.
+?1 Vi khuẩn có cấu tạo cơ thể như thế nào?
++ Đơn bào, nhân sơ
+- Đa bào, nhân sơ
+- Đơn bào, nhân thực
+- Chưa có cấu tạo tế bào
+= Vi khuẩn chỉ có một tế bào, chưa có nhân hoàn chỉnh.
+?1 Bệnh nào sau đây do vi khuẩn gây ra?
++ Bệnh lao phổi
+- Bệnh cúm
+- Bệnh COVID-19
+- Bệnh sốt xuất huyết
+= Lao phổi do vi khuẩn lao gây ra. Cúm, COVID-19, sốt xuất huyết do virus.
+?2 Vì sao không nên tự ý dùng kháng sinh khi bị cảm cúm?
++ Vì cúm do virus gây ra, kháng sinh không có tác dụng và còn dễ gây kháng thuốc
+- Vì kháng sinh làm virus sinh sản nhanh hơn
+- Vì kháng sinh chỉ dùng cho động vật
+- Vì kháng sinh là một loại vaccine
+= Kháng sinh chỉ diệt vi khuẩn. Lạm dụng kháng sinh làm vi khuẩn trong cơ thể nhờn thuốc.
+@ 28 | Thực hành: Làm sữa chua và quan sát vi khuẩn
+- Nguyên lí: **vi khuẩn lactic** lên men đường trong sữa tạo acid lactic, làm sữa đông tụ, có vị chua.
+- Các bước: pha sữa với nước ấm khoảng 40 đến 50 °C → trộn đều với sữa chua mồi → rót vào cốc sạch → ủ ấm 6 đến 8 giờ → để tủ lạnh.
+- Giữ ấm để vi khuẩn lactic hoạt động tốt; cất tủ lạnh để vi khuẩn hoạt động chậm lại, sữa không bị quá chua.
+?1 Vai trò của hộp sữa chua "cái" khi làm sữa chua là
++ cung cấp vi khuẩn lactic
+- làm sữa ngọt hơn
+- cung cấp nước cho sữa
+- làm sữa có màu trắng
+= Sữa chua mồi chứa vi khuẩn lactic, chúng lên men sữa mới.
+?2 Vì sao không trộn sữa chua mồi vào sữa vừa đun sôi?
++ Vì nhiệt độ quá cao làm chết vi khuẩn lactic
+- Vì sữa sẽ bay hơi hết
+- Vì sữa bị mất màu
+- Vì vi khuẩn chỉ sống ở dưới $0\,^\circ\text{C}$
+= Vi khuẩn lactic hoạt động tốt ở khoảng $40\,^\circ\text{C}$, bị chết ở nhiệt độ gần sôi.
+@ 29 | Virus
+- Virus rất nhỏ (khoảng 0,02 đến 0,3 µm), **chưa có cấu tạo tế bào**, chỉ gồm **vỏ protein** và **lõi vật chất di truyền** (một số có thêm vỏ ngoài).
+- Virus không tự sống độc lập mà phải **kí sinh nội bào bắt buộc** trong tế bào vật chủ.
+- Hình dạng: dạng xoắn (virus khảm thuốc lá), dạng hình khối (virus bại liệt), dạng hỗn hợp (thực khuẩn thể).
+- Tác hại: gây bệnh cúm, sởi, sốt xuất huyết, dại, HIV/AIDS, COVID-19, khảm thuốc lá. Lợi ích: sản xuất vaccine, thuốc trừ sâu sinh học, nghiên cứu khoa học.
+- Phòng bệnh hiệu quả nhất: **tiêm vaccine**, kết hợp giữ vệ sinh, tránh tiếp xúc nguồn bệnh, diệt muỗi.
+?1 Virus khác với vi khuẩn ở điểm cơ bản nào?
++ Virus chưa có cấu tạo tế bào
+- Virus có kích thước lớn hơn vi khuẩn
+- Virus có nhân hoàn chỉnh
+- Virus không gây bệnh
+= Virus chỉ gồm vỏ protein và lõi vật chất di truyền, không có cấu tạo tế bào.
+?1 Biện pháp phòng bệnh do virus hiệu quả nhất là
++ tiêm vaccine
+- uống kháng sinh hằng ngày
+- uống nhiều nước ngọt
+- phơi nắng cả ngày
+= Vaccine giúp cơ thể tạo miễn dịch chủ động chống lại virus.
+?1 Bệnh nào sau đây do virus gây ra và lây truyền qua muỗi vằn?
++ Sốt xuất huyết
+- Sốt rét
+- Bệnh tả
+- Bệnh dại
+= Sốt xuất huyết do virus Dengue, muỗi vằn truyền. Sốt rét do trùng sốt rét, muỗi anophen truyền.
+#2 Vì sao nói virus không phải là một cơ thể sống hoàn chỉnh?
+= Vì virus chưa có cấu tạo tế bào, không tự trao đổi chất và không tự sinh sản được khi ở ngoài tế bào vật chủ.
+== - Virus chỉ gồm vỏ protein và lõi vật chất di truyền, chưa có cấu tạo tế bào (đơn vị cơ bản của sự sống).
+- Ở ngoài tế bào vật chủ, virus không có trao đổi chất, không lớn lên, không sinh sản.
+- Chỉ khi xâm nhập vào tế bào vật chủ, nó mới dùng vật chất của tế bào đó để nhân lên.
+@ 30 | Nguyên sinh vật
+- Phần lớn là **đơn bào, nhân thực**, sống trong nước hoặc trong cơ thể sinh vật khác: trùng roi, trùng giày, trùng biến hình, tảo lục, tảo silic. Một số tảo là đa bào (rong mơ).
+- Hình dạng đa dạng: hình thoi (trùng roi), hình đế giày (trùng giày), không ổn định (trùng biến hình).
+- Lợi ích: làm thức ăn cho động vật dưới nước, tạo oxygen (tảo), làm sạch môi trường nước, chế biến thực phẩm (rong biển).
+- Tác hại: gây bệnh **sốt rét** (trùng sốt rét, muỗi anophen truyền), **kiết lị** (trùng kiết lị, lây qua ăn uống).
+?1 Nguyên sinh vật nào có khả năng quang hợp?
++ Trùng roi xanh
+- Trùng giày
+- Trùng biến hình
+- Trùng sốt rét
+= Trùng roi xanh có lục lạp nên quang hợp được khi có ánh sáng.
+?1 Bệnh sốt rét do sinh vật nào gây ra?
++ Trùng sốt rét kí sinh trong máu người
+- Virus Dengue
+- Vi khuẩn lao
+- Nấm men
+= Trùng sốt rét là nguyên sinh vật, được muỗi anophen truyền từ người bệnh sang người lành.
+?2 Để phòng bệnh kiết lị, việc nào quan trọng nhất?
++ Ăn chín, uống sôi, rửa tay trước khi ăn
+- Ngủ trong màn
+- Đeo khẩu trang
+- Mặc áo dài tay
+= Trùng kiết lị lây qua đường tiêu hoá do thức ăn, nước uống bẩn.
+@ 31 | Thực hành: Quan sát nguyên sinh vật
+- Mẫu vật: nước ao hồ, nước ngâm rơm hoặc cỏ khô sau vài ngày.
+- Trùng roi: hình thoi, màu xanh lục, di chuyển bằng roi. Trùng giày: hình đế giày, di chuyển bằng lông bơi quanh cơ thể.
+?1 Trùng giày di chuyển nhờ
++ lông bơi
+- roi
+- chân giả
+- vây
+= Quanh cơ thể trùng giày có nhiều lông bơi. Trùng roi dùng roi, trùng biến hình dùng chân giả.
+@ 32 | Nấm
+- Nấm là sinh vật **nhân thực**, đơn bào (nấm men) hoặc đa bào (nấm hương, nấm mốc), sống **dị dưỡng** (hoại sinh, kí sinh, cộng sinh); thành tế bào bằng chitin; sinh sản chủ yếu bằng bào tử.
+- **Nấm đảm** (nấm rơm, nấm hương, nấm sò), **nấm túi** (nấm men, nấm cục), nấm tiếp hợp (nấm mốc bánh mì).
+- Vai trò: phân giải xác sinh vật, làm thức ăn, lên men bánh, rượu, bia, sản xuất kháng sinh penicillin.
+- Tác hại: gây bệnh ngoài da (hắc lào, lang ben, nấm da đầu), làm hỏng thực phẩm, đồ dùng; **nấm độc** có thể gây chết người.
+! Nấm độc thường có màu sặc sỡ, có vòng cuống, bao gốc, nhưng có loài nấm độc màu trắng rất giống nấm ăn. Tuyệt đối không ăn nấm lạ mọc hoang.
+?1 Nấm KHÔNG thuộc giới Thực vật vì
++ nấm không có lục lạp, sống dị dưỡng
+- nấm không có cấu tạo tế bào
+- nấm có tế bào nhân sơ
+- nấm biết di chuyển
+= Nấm không có diệp lục nên không tự tổng hợp chất hữu cơ, thành tế bào cũng khác thực vật.
+?1 Nấm nào được dùng để làm nở bột bánh mì?
++ Nấm men
+- Nấm hương
+- Nấm rơm
+- Nấm mốc đen
+= Nấm men lên men đường tạo khí carbon dioxide làm bột nở.
+?2 Đồ dùng, quần áo để nơi ẩm thấp dễ bị mốc vì
++ độ ẩm cao là điều kiện thuận lợi cho nấm mốc phát triển
+- nấm mốc sinh ra từ nước
+- ánh sáng yếu làm vải biến thành nấm
+- nơi ẩm thấp không có oxygen
+= Bào tử nấm có sẵn trong không khí, gặp ẩm và chất hữu cơ thì phát triển.
+@ 33 | Thực hành: Quan sát các loại nấm
+- Quan sát nấm mốc trên bánh mì, cơm nguội bằng kính lúp, kính hiển vi: thấy sợi nấm và túi bào tử.
+- Quan sát nấm quả thể: mũ nấm, phiến nấm, cuống nấm, vòng cuống (nếu có), bao gốc, sợi nấm.
+- An toàn: đeo khẩu trang, găng tay khi tiếp xúc với nấm mốc vì bào tử có thể gây dị ứng.
+?1 Khi thực hành quan sát nấm mốc, cần đeo khẩu trang và găng tay vì
++ bào tử nấm mốc dễ phát tán, có thể gây bệnh cho người
+- nấm mốc có tính ăn mòn mạnh như acid
+- nấm mốc phát ra tiếng ồn
+- nấm mốc rất nóng
+= Bào tử nấm rất nhẹ, bay trong không khí, có thể gây dị ứng hoặc bệnh hô hấp.
+@ 34 | Thực vật
+- **Rêu**: chưa có mạch dẫn, rễ giả, sinh sản bằng bào tử, sống nơi ẩm ướt.
+- **Dương xỉ**: có mạch dẫn, có rễ, thân, lá thật, lá non cuộn lại, sinh sản bằng bào tử (nằm ở mặt dưới lá).
+- **Hạt trần** (thông, vạn tuế): có mạch dẫn, có hạt nằm lộ trên lá noãn, cơ quan sinh sản là **nón**, không có hoa.
+- **Hạt kín** (lúa, xoài, hoa hồng): có mạch dẫn, có **hoa**, hạt nằm trong **quả**; đa dạng nhất.
+- Vai trò: cân bằng lượng oxygen và carbon dioxide, điều hoà khí hậu, chống xói mòn, giữ nước; cung cấp lương thực, thuốc, gỗ, nơi ở cho động vật.
+?1 Nhóm thực vật nào chưa có mạch dẫn?
++ Rêu
+- Dương xỉ
+- Hạt trần
+- Hạt kín
+= Rêu là thực vật trên cạn đầu tiên, chưa có mạch dẫn nên cơ thể nhỏ, sống nơi ẩm.
+?1 Đặc điểm chỉ có ở thực vật hạt kín là
++ có hoa, hạt nằm trong quả
+- có mạch dẫn
+- có rễ, thân, lá
+- sinh sản bằng bào tử
+= Hạt trần có hạt nhưng hạt lộ ra ngoài, không có hoa và quả thật.
+?2 Trồng rừng ở vùng đồi núi giúp hạn chế lũ quét, sạt lở vì
++ rễ cây giữ đất, tán lá cản bớt sức chảy của nước mưa
+- cây làm cho mưa không rơi xuống đất
+- cây hút hết toàn bộ nước mưa
+- cây làm đồi núi thấp xuống
+= Tán lá giảm lực rơi của nước mưa, lớp thảm mục và rễ giữ đất, giữ nước.
+#2 Cây thông và cây xoài thuộc nhóm thực vật nào? Nêu hai điểm khác nhau giữa hai nhóm đó.
+= Thông: hạt trần. Xoài: hạt kín. Khác nhau: hạt trần có nón, hạt lộ trên lá noãn; hạt kín có hoa, hạt nằm trong quả.
+== - Cây thông thuộc nhóm **hạt trần**, cây xoài thuộc nhóm **hạt kín**.
+- Cơ quan sinh sản: thông là nón đực và nón cái, không có hoa; xoài có hoa.
+- Vị trí hạt: hạt thông nằm lộ trên lá noãn; hạt xoài được bảo vệ bên trong quả.
+@ 35 | Thực hành: Quan sát và phân biệt một số nhóm thực vật
+- Chuẩn bị mẫu: rêu tường, dương xỉ, cành thông có nón, cây bưởi hoặc cây hoa hồng có hoa.
+- Lần lượt kiểm tra: có mạch dẫn không → có hạt không → có hoa, quả không để xếp vào nhóm rêu, dương xỉ, hạt trần, hạt kín.
+?2 Một cây có rễ, thân, lá, lá non cuộn tròn, mặt dưới lá già có các đốm chứa bào tử. Cây đó thuộc nhóm
++ dương xỉ
+- rêu
+- hạt trần
+- hạt kín
+= Lá non cuộn tròn và túi bào tử ở mặt dưới lá là đặc điểm của dương xỉ.
+@ 36 | Động vật
+- Động vật đa bào, nhân thực, dị dưỡng, không có thành tế bào, phần lớn di chuyển được.
+- **Động vật không xương sống**: Ruột khoang (sứa, thuỷ tức), Giun (sán lá gan, giun đũa, giun đất), Thân mềm (trai, ốc, mực), Chân khớp (tôm, nhện, châu chấu).
+- **Động vật có xương sống**: Cá (thở bằng mang), Lưỡng cư (ếch; da trần, ẩm), Bò sát (thằn lằn, rắn; da khô có vảy sừng), Chim (lông vũ, có cánh), Thú (lông mao, nuôi con bằng sữa).
+- Vai trò: cung cấp thực phẩm, nguyên liệu, sức kéo, thụ phấn cho cây. Tác hại: gây bệnh, truyền bệnh (muỗi, chuột), phá hoại mùa màng.
+! Cá voi, cá heo là **thú** (thở bằng phổi, nuôi con bằng sữa), dơi cũng là thú chứ không phải chim.
+?1 Nhóm nào gồm toàn động vật không xương sống?
++ Tôm, ốc, giun đất
+- Cá chép, ếch, tôm
+- Rắn, mực, nhện
+- Chim sẻ, châu chấu, sứa
+= Tôm là chân khớp, ốc là thân mềm, giun đất là giun, đều không có xương sống.
+?2 Cá voi được xếp vào lớp Thú vì
++ thở bằng phổi, nuôi con bằng sữa
+- sống dưới nước, có vây
+- có kích thước rất lớn
+- đẻ trứng trong nước
+= Đặc điểm của lớp Thú là nuôi con bằng sữa, thở bằng phổi; môi trường sống không quyết định nhóm phân loại.
+?1 Ếch đồng thuộc lớp nào?
++ Lưỡng cư
+- Bò sát
+- Cá
+- Thú
+= Ếch có da trần, ẩm ướt, sống vừa ở nước vừa ở cạn, thuộc lớp Lưỡng cư.
+#2 Vì sao dơi biết bay nhưng không xếp vào lớp Chim?
+= Vì dơi có lông mao, đẻ con và nuôi con bằng sữa, có răng; cánh dơi là màng da, không có lông vũ.
+== - Chim có lông vũ, có mỏ, đẻ trứng.
+- Dơi có thân phủ lông mao, miệng có răng, đẻ con và nuôi con bằng sữa. Cánh dơi là màng da nối các ngón tay, không phải cánh lông vũ.
+Đây là các đặc điểm của lớp Thú nên dơi thuộc lớp Thú.
+@ 37 | Thực hành: Quan sát và nhận biết một số nhóm động vật ngoài thiên nhiên
+- Dụng cụ: ống nhòm, máy ảnh, vợt, kính lúp, sổ ghi chép.
+- Ghi lại: tên, nơi sống, đặc điểm hình thái, nhóm động vật. Không phá tổ, không bắt giết động vật, thả lại nơi cũ sau khi quan sát.
+?1 Khi quan sát chim ngoài thiên nhiên từ xa, dụng cụ phù hợp là
++ ống nhòm
+- kính hiển vi
+- kính lúp
+- nhiệt kế
+= Ống nhòm giúp quan sát vật ở xa mà không làm động vật sợ.
+@ 38 | Đa dạng sinh học
+- **Đa dạng sinh học** là sự phong phú về số lượng loài, số cá thể trong loài và môi trường sống. Rừng mưa nhiệt đới đa dạng cao; hoang mạc, vùng cực đa dạng thấp.
+- Vai trò: điều hoà khí hậu, bảo vệ đất, nước; cung cấp lương thực, thực phẩm, dược liệu; du lịch, nghiên cứu.
+- Nguyên nhân suy giảm: phá rừng, săn bắt quá mức, ô nhiễm môi trường, biến đổi khí hậu, sinh vật ngoại lai xâm hại.
+- Bảo vệ: xây dựng khu bảo tồn, vườn quốc gia; trồng rừng; cấm săn bắt, buôn bán động vật hoang dã; tuyên truyền.
+?1 Nơi nào có đa dạng sinh học cao nhất?
++ Rừng mưa nhiệt đới
+- Hoang mạc
+- Vùng băng cực
+- Bãi cát ven biển
+= Rừng mưa nhiệt đới có nhiệt độ, độ ẩm, ánh sáng thuận lợi cho rất nhiều loài sinh sống.
+?1 Hoạt động nào góp phần bảo vệ đa dạng sinh học?
++ Thành lập vườn quốc gia
+- Đốt rừng làm nương rẫy
+- Dùng lưới mắt nhỏ, kích điện đánh cá
+- Nuôi thả ốc bươu vàng ra ruộng
+= Vườn quốc gia giữ môi trường sống cho nhiều loài. Ba việc còn lại đều làm suy giảm đa dạng sinh học.
+#2 Em hãy nêu ba việc học sinh có thể làm để bảo vệ đa dạng sinh học ở địa phương.
+= Trồng và chăm sóc cây; không săn bắt, mua bán động vật hoang dã; giữ sạch môi trường, tuyên truyền cho mọi người.
+== Gợi ý ba việc:
+- Tham gia trồng cây, chăm sóc cây xanh ở trường, ở địa phương.
+- Không săn bắt, không ăn thịt, không mua bán động vật hoang dã; báo người lớn khi thấy hành vi vi phạm.
+- Không xả rác xuống ao hồ, hạn chế túi nylon; tuyên truyền cho gia đình, bạn bè.
+@ 39 | Tìm hiểu sinh vật ngoài thiên nhiên
+- Chọn địa điểm có nhiều sinh vật (vườn trường, công viên, ao hồ), chuẩn bị dụng cụ, trang phục gọn gàng.
+- Quan sát, ghi chép, chụp ảnh, làm bộ sưu tập ảnh theo nhóm phân loại; viết báo cáo.
+- Đi theo nhóm, tránh nơi nguy hiểm (nước sâu, tổ ong), không hái hoa bẻ cành.
+?1 Việc nào nên làm khi tìm hiểu sinh vật ngoài thiên nhiên?
++ Chụp ảnh, ghi chép rồi để sinh vật ở nguyên chỗ cũ
+- Bẻ cành, hái nhiều hoa về trưng bày
+- Ăn thử các loại quả lạ
+- Đi một mình vào nơi vắng
+= Quan sát nhưng không làm hại sinh vật và bảo đảm an toàn cho bản thân.
+@@ Lực trong đời sống
+@ 40 | Lực là gì?
+- **Lực** là tác dụng đẩy hoặc kéo của vật này lên vật khác.
+- Lực có thể làm **thay đổi chuyển động** (nhanh lên, chậm lại, đổi hướng, bắt đầu chuyển động, dừng lại) hoặc làm vật **biến dạng**, hoặc cả hai.
+- **Lực tiếp xúc** xuất hiện khi vật gây ra lực tiếp xúc với vật chịu lực (tay đẩy bàn). **Lực không tiếp xúc** thì không cần tiếp xúc (nam châm hút sắt, Trái Đất hút quả táo).
+~ Đá vào quả bóng cao su: bóng vừa bị méo (biến dạng) vừa bay đi (thay đổi chuyển động).
+?1 Lực nào sau đây là lực không tiếp xúc?
++ Lực nam châm hút đinh sắt đặt cách nó một đoạn
+- Lực tay đẩy cánh cửa
+- Lực chân đá quả bóng
+- Lực lò xo đẩy viên bi
+= Nam châm hút đinh sắt khi chưa chạm vào nhau nên là lực không tiếp xúc.
+?1 Lực tác dụng vào vật có thể gây ra kết quả nào?
++ Làm vật thay đổi chuyển động hoặc biến dạng
+- Chỉ làm vật chuyển động nhanh lên
+- Chỉ làm vật bị biến dạng
+- Làm thay đổi khối lượng của vật
+= Lực có thể làm vật biến dạng, thay đổi chuyển động hoặc cả hai; khối lượng của vật không đổi.
+?2 Trường hợp nào vật vừa bị biến dạng vừa bị thay đổi chuyển động?
++ Quả bóng tennis bị vợt đánh trúng
+- Quả táo rơi từ trên cây xuống
+- Tờ giấy bị vò nát trong tay
+- Ô tô phanh gấp rồi dừng lại
+= Khi vợt đánh, quả bóng bị lõm vào và đổi hướng, đổi tốc độ.
+@ 41 | Biểu diễn lực
+- Độ lớn của lực đo bằng **lực kế**, đơn vị là **niutơn (N)**.
+- Các đặc trưng của lực: **điểm đặt, phương, chiều, độ lớn**.
+- Biểu diễn lực bằng **mũi tên**: gốc mũi tên là điểm đặt (vật chịu lực), phương và chiều mũi tên là phương và chiều của lực, độ dài biểu diễn độ lớn theo tỉ xích cho trước.
+- Khi đo lực: chọn lực kế phù hợp, chỉnh về số 0, cầm lực kế sao cho lò xo nằm dọc theo phương của lực.
+~ Tỉ xích 1 cm ứng với 10 N thì lực 30 N được vẽ bằng mũi tên dài 3 cm.
+?1 Dụng cụ dùng để đo độ lớn của lực là
++ lực kế
+- nhiệt kế
+- cân
+- thước
+= Lực kế đo lực theo đơn vị niutơn (N).
+?2 Với tỉ xích 1 cm ứng với 5 N, lực 20 N được biểu diễn bằng mũi tên dài
++ 4 cm
+- 5 cm
+- 20 cm
+- 100 cm
+= $20 : 5 = 4$ (cm).
+#2 Nêu các đặc trưng của lực kéo vật theo phương nằm ngang, chiều từ trái sang phải, độ lớn 15 N. Nếu chọn tỉ xích 1 cm ứng với 5 N thì mũi tên dài bao nhiêu?
+= Điểm đặt tại vật; phương nằm ngang; chiều từ trái sang phải; độ lớn 15 N; mũi tên dài 3 cm.
+== - Điểm đặt: tại chỗ vật chịu lực kéo.
+- Phương: nằm ngang; chiều: từ trái sang phải.
+- Độ lớn: 15 N.
+Độ dài mũi tên: $15 : 5 = 3$ (cm).
+@ 42 | Biến dạng của lò xo
+- Lò xo khi bị nén hoặc kéo dãn thì biến dạng, thôi tác dụng lực thì trở về hình dạng ban đầu: đó là **biến dạng đàn hồi**.
+- Độ dãn của lò xo treo thẳng đứng **tỉ lệ thuận với khối lượng vật treo** (trong giới hạn đàn hồi).
+- Ứng dụng: lực kế, cân lò xo, giảm xóc xe máy, đệm, bút bi bấm.
+* Độ dãn của lò xo :: $\Delta l = l - l_0$ ($l_0$: chiều dài tự nhiên, $l$: chiều dài khi treo vật)
+~ Lò xo dài 10 cm, treo quả nặng 50 g thì dài 12 cm: dãn 2 cm. Treo 100 g thì dãn 4 cm, lò xo dài 14 cm.
+! Độ dãn tỉ lệ với khối lượng vật treo, còn chiều dài của lò xo thì không tỉ lệ.
+?1 Vật nào sau đây có thể biến dạng giống lò xo (biến dạng đàn hồi)?
++ Dây cao su
+- Viên phấn
+- Cục đất sét
+- Cành cây khô
+= Dây cao su bị kéo dãn rồi trở lại chiều dài ban đầu khi thả ra.
+?2 Một lò xo dài 12 cm. Khi treo vật 100 g, lò xo dài 15 cm. Khi treo vật 200 g, lò xo dài
++ 18 cm
+- 30 cm
+- 21 cm
+- 6 cm
+= Treo 100 g dãn 3 cm, treo 200 g dãn 6 cm, chiều dài lò xo là $12 + 6 = 18$ cm.
+#3 Một lò xo có chiều dài tự nhiên 20 cm. Treo vật 150 g thì lò xo dài 23 cm. Hỏi phải treo vật bao nhiêu gam để lò xo dài 28 cm?
+= 400 g
+== Khi treo 150 g, lò xo dãn: $23 - 20 = 3$ (cm).
+Khi lò xo dài 28 cm, độ dãn là: $28 - 20 = 8$ (cm).
+Độ dãn tỉ lệ thuận với khối lượng vật treo nên khối lượng cần treo: $150 \times \dfrac{8}{3} = 400$ (g).
+@ 43 | Trọng lượng, lực hấp dẫn
+- **Lực hấp dẫn** là lực hút giữa các vật có khối lượng.
+- **Trọng lực** là lực hút của Trái Đất tác dụng lên vật, có phương thẳng đứng, chiều từ trên xuống. Độ lớn của trọng lực gọi là **trọng lượng**, kí hiệu $P$, đơn vị niutơn (N).
+- **Khối lượng** là số đo lượng chất, không thay đổi khi đưa vật lên Mặt Trăng; **trọng lượng** thì thay đổi theo nơi đặt vật (trên Mặt Trăng chỉ bằng khoảng $\dfrac{1}{6}$ trên Trái Đất).
+* Trọng lượng của vật ở gần mặt đất :: $P = 10\,m$ ($P$: N, $m$: kg)
+~ Vật có khối lượng 100 g = 0,1 kg có trọng lượng $10 \times 0{,}1 = 1$ N.
+?1 Một vật có khối lượng 2,5 kg thì có trọng lượng gần bằng
++ 25 N
+- 2,5 N
+- 0,25 N
+- 250 N
+= $P = 10m = 10 \times 2{,}5 = 25$ (N).
+?1 Trọng lực có phương và chiều như thế nào?
++ Phương thẳng đứng, chiều từ trên xuống
+- Phương thẳng đứng, chiều từ dưới lên
+- Phương nằm ngang, chiều từ trái sang phải
+- Phương nằm ngang, chiều từ phải sang trái
+= Trọng lực là lực hút của Trái Đất nên luôn hướng về phía Trái Đất.
+?2 Khi đưa một vật từ Trái Đất lên Mặt Trăng thì
++ khối lượng không đổi, trọng lượng giảm
+- khối lượng giảm, trọng lượng không đổi
+- cả khối lượng và trọng lượng đều giảm
+- cả khối lượng và trọng lượng đều không đổi
+= Lượng chất không đổi nên khối lượng không đổi; Mặt Trăng hút vật yếu hơn nên trọng lượng giảm.
+#2 Một ô tô có khối lượng 2,8 tấn. Tính trọng lượng của ô tô.
+= 28 000 N
+== Đổi $2{,}8\ \text{tấn} = 2\,800\ \text{kg}$.
+Trọng lượng của ô tô: $P = 10m = 10 \times 2\,800 = 28\,000$ (N).
+@ 44 | Lực ma sát
+- **Lực ma sát** xuất hiện ở bề mặt tiếp xúc giữa hai vật, cản trở chuyển động hoặc xu hướng chuyển động, do sự tương tác giữa hai bề mặt.
+- **Ma sát trượt**: khi vật trượt trên bề mặt vật khác. **Ma sát nghỉ**: giữ cho vật đứng yên dù có lực kéo hoặc đẩy.
+- Ma sát có thể **có hại** (làm mòn máy, tốn năng lượng) → giảm bằng cách bôi dầu mỡ, dùng ổ bi, làm nhẵn. Ma sát có thể **có ích** (giúp đi lại, phanh xe, viết bảng) → tăng bằng cách làm nhám bề mặt, tạo rãnh ở lốp xe, đế giày.
+~ Người đi được trên đường nhờ lực ma sát nghỉ giữa bàn chân và mặt đường; trên sàn trơn ma sát nhỏ nên dễ ngã.
+?1 Trường hợp nào xuất hiện lực ma sát trượt?
++ Kéo lê thùng hàng trên sàn nhà
+- Quyển sách nằm yên trên bàn nghiêng
+- Quả bóng đang bay trên cao
+- Đinh sắt bị nam châm hút từ xa
+= Thùng hàng trượt trên mặt sàn nên có ma sát trượt.
+?1 Biện pháp nào làm giảm ma sát?
++ Tra dầu mỡ vào ổ trục
+- Khía rãnh trên lốp xe
+- Rắc cát lên đường trơn
+- Dùng giày có đế sần sùi
+= Dầu mỡ làm bề mặt trơn hơn nên giảm ma sát; ba cách còn lại đều làm tăng ma sát.
+?2 Vì sao mặt lốp xe có nhiều rãnh?
++ Để tăng ma sát với mặt đường, xe không bị trượt
+- Để giảm khối lượng của xe
+- Để giảm ma sát, xe chạy nhanh hơn
+- Để lốp xe đẹp hơn
+= Rãnh giúp lốp bám đường, thoát nước khi trời mưa, tăng ma sát.
+@ 45 | Lực cản của nước
+- Khi vật chuyển động trong nước (hoặc không khí), nước (không khí) tác dụng lực cản lại chuyển động của vật.
+- Lực cản càng lớn khi **diện tích mặt cản** càng lớn và khi vật chuyển động càng nhanh.
+- Tàu thuỷ, cá, ca nô có mũi nhọn, thân thon để giảm lực cản.
+~ Chèo thuyền: đưa mái chèo đẩy nước bằng mặt rộng để lực cản lớn; khi đưa mái chèo về thì xoay nghiêng để lực cản nhỏ.
+?1 Độ lớn lực cản của nước phụ thuộc vào
++ diện tích mặt cản của vật
+- màu sắc của vật
+- mùi của vật
+- tên gọi của vật
+= Diện tích mặt cản càng lớn thì lực cản càng lớn.
+?2 Vì sao tàu ngầm, tàu thuỷ thường có mũi thon nhọn?
++ Để giảm lực cản của nước
+- Để tăng lực cản của nước
+- Để tàu nặng hơn
+- Để tăng trọng lượng của nước
+= Hình dạng thon làm giảm diện tích mặt cản, tàu đi nhanh và tiết kiệm nhiên liệu.
+@@ Năng lượng
+@ 46 | Năng lượng và sự truyền năng lượng
+- Mọi hoạt động và biến đổi trong tự nhiên đều cần **năng lượng**. Năng lượng càng nhiều thì khả năng tác dụng lực càng mạnh, thời gian tác dụng càng dài.
+- Năng lượng **truyền** từ vật này sang vật khác qua tác dụng lực, qua truyền nhiệt, qua ánh sáng, âm thanh...
+- Đơn vị đo năng lượng là **jun (J)**, ngoài ra còn dùng kilôjun (kJ), calo (cal).
+* Đổi đơn vị :: $1\ \text{kJ} = 1\,000\ \text{J}$; $1\ \text{cal} \approx 4{,}2\ \text{J}$
+~ Gió nhẹ chỉ làm lá cây lay động, gió bão có thể làm gãy cây, tốc mái nhà vì có năng lượng lớn hơn nhiều.
+?1 Đơn vị đo năng lượng là
++ jun (J)
+- niutơn (N)
+- kilôgam (kg)
+- mét (m)
+= Jun (J) là đơn vị năng lượng, niutơn là đơn vị lực.
+?2 Khi dùng tay đẩy chiếc xe đồ chơi làm xe chuyển động, năng lượng đã truyền từ
++ tay sang xe qua tác dụng lực
+- xe sang tay qua truyền nhiệt
+- mặt đất sang tay
+- không khí sang xe
+= Tay tác dụng lực đẩy, truyền năng lượng cho xe làm xe chuyển động.
+@ 47 | Một số dạng năng lượng
+- **Động năng**: năng lượng của vật do chuyển động. **Thế năng hấp dẫn**: năng lượng của vật khi ở trên cao so với mặt đất. **Thế năng đàn hồi**: năng lượng của vật khi biến dạng đàn hồi.
+- **Năng lượng hoá học** (hoá năng): lưu trữ trong thức ăn, nhiên liệu, pin. **Năng lượng điện**, **năng lượng nhiệt**, **năng lượng ánh sáng**, **năng lượng âm**, năng lượng hạt nhân.
+~ Quả bưởi treo trên cành có thế năng hấp dẫn; dây cung đang giương có thế năng đàn hồi; pin có năng lượng hoá học.
+?1 Một chiếc xe đang chạy trên đường nằm ngang có dạng năng lượng nào?
++ Động năng
+- Thế năng đàn hồi
+- Năng lượng hạt nhân
+- Năng lượng âm
+= Vật chuyển động có động năng.
+?1 Năng lượng lưu trữ trong thức ăn là
++ năng lượng hoá học
+- năng lượng ánh sáng
+- thế năng đàn hồi
+- động năng
+= Thức ăn, nhiên liệu, pin lưu trữ năng lượng hoá học.
+?1 Vật nào có thế năng đàn hồi?
++ Lò xo đang bị nén
+- Quả bóng đang nằm yên trên mặt đất
+- Viên đá lăn trên sàn
+- Ngọn nến đang cháy
+= Lò xo bị nén là vật biến dạng đàn hồi nên có thế năng đàn hồi.
+@ 48 | Sự chuyển hoá năng lượng
+- Năng lượng có thể **chuyển từ dạng này sang dạng khác** và **truyền từ vật này sang vật khác**.
+- **Định luật bảo toàn năng lượng**: năng lượng không tự nhiên sinh ra cũng không tự nhiên mất đi, chỉ chuyển từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác.
+~ Quạt điện: điện năng → động năng (cánh quạt quay) + nhiệt năng + năng lượng âm. Pin mặt trời: quang năng → điện năng. Đèn pin: hoá năng → điện năng → quang năng và nhiệt năng.
+?1 Khi quạt điện hoạt động, điện năng chủ yếu chuyển hoá thành
++ động năng
+- quang năng
+- hoá năng
+- thế năng hấp dẫn
+= Quạt dùng điện làm cánh quay, tạo gió. Một phần nhỏ biến thành nhiệt và âm.
+?2 Thả một quả bóng từ trên cao. Trong khi rơi, năng lượng chuyển hoá chủ yếu
++ từ thế năng hấp dẫn sang động năng
+- từ động năng sang thế năng hấp dẫn
+- từ hoá năng sang động năng
+- từ điện năng sang động năng
+= Độ cao giảm nên thế năng giảm, bóng rơi nhanh dần nên động năng tăng.
+#2 Chỉ ra sự chuyển hoá năng lượng khi dùng bếp gas đun nước và khi dùng máy sấy tóc.
+= Bếp gas: hoá năng → nhiệt năng và quang năng. Máy sấy tóc: điện năng → nhiệt năng, động năng và năng lượng âm.
+== - Bếp gas: khí gas cháy, **năng lượng hoá học** của gas chuyển hoá thành **nhiệt năng** (làm nóng nước) và **quang năng** (ngọn lửa sáng).
+- Máy sấy tóc: **điện năng** chuyển hoá thành **nhiệt năng** (dây nung nóng), **động năng** (cánh quạt, luồng gió) và **năng lượng âm** (tiếng ồn).
+@ 49 | Năng lượng hao phí
+- Khi sử dụng, một phần năng lượng ban đầu biến thành **năng lượng có ích**, phần còn lại là **năng lượng hao phí** (thường ở dạng nhiệt, âm, đôi khi ánh sáng).
+- Năng lượng hao phí luôn xuất hiện khi năng lượng chuyển từ dạng này sang dạng khác, từ vật này sang vật khác.
+* Quan hệ :: Năng lượng ban đầu = năng lượng có ích + năng lượng hao phí
+~ Bóng đèn sợi đốt: ánh sáng là có ích, nhiệt làm nóng bóng đèn là hao phí. Đèn LED hao phí ít hơn nhiều.
+?1 Khi dùng bóng đèn để chiếu sáng, năng lượng hao phí là
++ nhiệt năng làm nóng bóng đèn
+- quang năng phát ra
+- điện năng cung cấp cho đèn
+- động năng của bóng đèn
+= Mục đích là chiếu sáng nên quang năng là có ích, nhiệt năng là hao phí.
+#2 Một ấm điện dùng 500 kJ điện năng để đun nước, trong đó nước nhận được 400 kJ. Tính năng lượng hao phí và cho biết nó đi đâu.
+= 100 kJ, làm nóng vỏ ấm và toả ra không khí xung quanh
+== Năng lượng hao phí: $500 - 400 = 100$ (kJ).
+Phần này biến thành nhiệt làm nóng vỏ ấm và toả ra môi trường xung quanh.
+@ 50 | Năng lượng tái tạo
+- **Năng lượng tái tạo** có nguồn gốc từ các nguồn trong thiên nhiên được bổ sung liên tục: mặt trời, gió, nước, thuỷ triều, địa nhiệt, sinh khối.
+- **Năng lượng không tái tạo**: than, dầu mỏ, khí tự nhiên, năng lượng hạt nhân, sẽ cạn kiệt dần.
+- Năng lượng tái tạo ít gây ô nhiễm, giúp giảm phát thải khí nhà kính, nhưng phụ thuộc thời tiết và cần chi phí đầu tư ban đầu lớn.
+?1 Nguồn năng lượng nào là năng lượng tái tạo?
++ Gió
+- Than đá
+- Dầu mỏ
+- Khí tự nhiên
+= Gió luôn được thiên nhiên bổ sung; than, dầu, khí mất hàng triệu năm mới hình thành.
+?1 Nhà máy điện nào dùng nguồn năng lượng không tái tạo?
++ Nhà máy nhiệt điện chạy than
+- Nhà máy thuỷ điện
+- Nhà máy điện gió
+- Nhà máy điện mặt trời
+= Than là nhiên liệu hoá thạch, không tái tạo.
+@ 51 | Tiết kiệm năng lượng
+- Tiết kiệm năng lượng giúp giảm chi phí, bảo tồn nguồn năng lượng không tái tạo và giảm ô nhiễm môi trường.
+- Trong gia đình: tắt thiết bị khi không dùng, dùng đèn LED, thiết bị dán nhãn tiết kiệm, tận dụng ánh sáng tự nhiên, để điều hoà từ 26 °C trở lên.
+- Khi đi lại: đi bộ, đi xe đạp, dùng phương tiện công cộng.
+?1 Hành động nào là tiết kiệm năng lượng?
++ Tắt đèn khi ra khỏi phòng
+- Mở tủ lạnh thật lâu để chọn đồ
+- Bật điều hoà và mở cửa sổ cùng lúc
+- Để máy tính chạy suốt đêm khi không dùng
+= Tắt thiết bị khi không dùng giúp giảm điện năng lãng phí.
+#3 Một bóng đèn 60 W được thay bằng đèn LED 10 W có độ sáng tương đương, mỗi ngày dùng 5 giờ. Trong 30 ngày tiết kiệm được bao nhiêu kW·h điện?
+= $7{,}5$ kW·h
+== Công suất giảm được: $60 - 10 = 50$ (W) $= 0{,}05$ (kW).
+Thời gian dùng: $5 \times 30 = 150$ (giờ).
+Điện năng tiết kiệm: $0{,}05 \times 150 = 7{,}5$ (kW·h).
+@@ Trái Đất và bầu trời
+@ 52 | Chuyển động nhìn thấy của Mặt Trời. Thiên thể
+- Trái Đất tự quay quanh trục từ **tây sang đông**, một vòng hết khoảng 24 giờ, nên ta thấy Mặt Trời mọc ở phía đông và lặn ở phía tây, có ngày và đêm luân phiên.
+- **Thiên thể** là tên gọi chung các vật thể tự nhiên tồn tại trong không gian vũ trụ. **Sao** tự phát sáng (Mặt Trời); **hành tinh** quay quanh sao, không tự phát sáng (Trái Đất, Kim tinh); **vệ tinh** quay quanh hành tinh (Mặt Trăng); **sao chổi**, tiểu hành tinh.
+~ "Sao Hôm", "sao Mai" thật ra là Kim tinh, một hành tinh chứ không phải sao.
+?1 Hiện tượng ngày và đêm luân phiên là do
++ Trái Đất tự quay quanh trục của nó
+- Mặt Trời quay quanh Trái Đất
+- Trái Đất quay quanh Mặt Trời
+- Mặt Trăng che khuất Mặt Trời
+= Khi Trái Đất tự quay, nửa hướng về Mặt Trời là ban ngày, nửa kia là ban đêm.
+?1 Thiên thể nào tự phát ra ánh sáng?
++ Mặt Trời
+- Mặt Trăng
+- Trái Đất
+- Hoả tinh
+= Mặt Trời là một ngôi sao, tự phát sáng. Các thiên thể còn lại chỉ phản xạ ánh sáng Mặt Trời.
+?1 Mặt Trời mọc ở phía đông vì Trái Đất tự quay theo chiều
++ từ tây sang đông
+- từ đông sang tây
+- từ bắc xuống nam
+- từ nam lên bắc
+= Người trên Trái Đất quay theo chiều tây sang đông nên thấy bầu trời "chuyển động" ngược lại, từ đông sang tây.
+@ 53 | Mặt Trăng
+- Mặt Trăng là **vệ tinh tự nhiên** của Trái Đất, không tự phát sáng mà **phản xạ ánh sáng Mặt Trời**.
+- Mặt Trăng quay quanh Trái Đất; ta thấy các hình dạng (**pha**) khác nhau vì phần được chiếu sáng quay về phía Trái Đất thay đổi.
+- Chu kì các pha khoảng **29,5 ngày**: không trăng → trăng lưỡi liềm → bán nguyệt → trăng khuyết → **trăng tròn** (giữa tháng âm lịch) → khuyết dần → không trăng.
+! Mặt Trăng luôn có một nửa được chiếu sáng; hình dạng trăng thay đổi không phải do bóng Trái Đất che (che là hiện tượng nguyệt thực).
+?1 Ta nhìn thấy Mặt Trăng vì
++ Mặt Trăng phản xạ ánh sáng Mặt Trời
+- Mặt Trăng tự phát sáng
+- Trái Đất chiếu sáng Mặt Trăng
+- các ngôi sao chiếu sáng Mặt Trăng
+= Mặt Trăng không tự phát sáng.
+?2 Ta nhìn thấy Trăng tròn khi
++ toàn bộ nửa được Mặt Trời chiếu sáng của Mặt Trăng hướng về Trái Đất
+- Mặt Trăng nằm giữa Mặt Trời và Trái Đất
+- Mặt Trăng ở gần Trái Đất nhất
+- toàn bộ Mặt Trăng được chiếu sáng
+= Lúc đó Trái Đất ở khoảng giữa Mặt Trời và Mặt Trăng, ta thấy trọn nửa sáng.
+?1 Khoảng thời gian giữa hai lần trăng tròn liên tiếp là khoảng
++ 29,5 ngày
+- 7 ngày
+- 24 giờ
+- 365 ngày
+= Chu kì các pha của Mặt Trăng là khoảng 29,5 ngày, cơ sở của tháng âm lịch.
+@ 54 | Hệ Mặt Trời
+- Hệ Mặt Trời gồm **Mặt Trời ở trung tâm** và các thiên thể quay quanh nó: 8 hành tinh, các vệ tinh, tiểu hành tinh, sao chổi.
+- Thứ tự 8 hành tinh từ gần đến xa Mặt Trời: **Thuỷ tinh, Kim tinh, Trái Đất, Hoả tinh, Mộc tinh, Thổ tinh, Thiên Vương tinh, Hải Vương tinh**.
+- Bốn hành tinh vòng trong nhỏ, bề mặt đất đá; bốn hành tinh vòng ngoài lớn, chủ yếu là khí và băng. Mộc tinh lớn nhất.
+- Hành tinh càng xa Mặt Trời thì quay một vòng quanh Mặt Trời càng lâu.
+~ Khoảng cách từ Trái Đất đến Mặt Trời là khoảng 150 triệu km, gọi là 1 đơn vị thiên văn (AU).
+?1 Hành tinh nào gần Mặt Trời nhất?
++ Thuỷ tinh
+- Kim tinh
+- Trái Đất
+- Hải Vương tinh
+= Thứ tự từ gần đến xa: Thuỷ, Kim, Trái Đất, Hoả, Mộc, Thổ, Thiên Vương, Hải Vương.
+?1 Hành tinh lớn nhất trong hệ Mặt Trời là
++ Mộc tinh
+- Thổ tinh
+- Trái Đất
+- Hoả tinh
+= Mộc tinh có kích thước và khối lượng lớn nhất trong 8 hành tinh.
+?2 So với Trái Đất, Hoả tinh quay một vòng quanh Mặt Trời hết thời gian
++ dài hơn, vì ở xa Mặt Trời hơn
+- ngắn hơn, vì nhỏ hơn
+- bằng nhau
+- dài hơn, vì có màu đỏ
+= Hành tinh càng xa Mặt Trời thì chu kì quay quanh Mặt Trời càng lớn. Hoả tinh cần khoảng 687 ngày.
+#2 Ánh sáng truyền trong chân không với tốc độ khoảng 300 000 km/s. Khoảng cách từ Mặt Trời đến Trái Đất khoảng 150 triệu km. Ánh sáng Mặt Trời đi đến Trái Đất hết khoảng bao nhiêu phút?
+= Khoảng 8,3 phút
+== Thời gian ánh sáng đi: $\dfrac{150\,000\,000}{300\,000} = 500$ (giây).
+Đổi ra phút: $500 : 60 \approx 8{,}3$ (phút).
+@ 55 | Ngân Hà
+- **Ngân Hà** là tập hợp hàng trăm tỉ thiên thể liên kết với nhau bằng lực hấp dẫn, có dạng xoắn ốc với các cánh tay xoắn, đường kính khoảng 100 000 năm ánh sáng.
+- Hệ Mặt Trời là một phần rất nhỏ của Ngân Hà, nằm ở rìa một cánh tay xoắn, cách tâm khoảng $\dfrac{2}{3}$ bán kính. Từ Trái Đất, ta thấy Ngân Hà như một dải sáng mờ trên bầu trời đêm.
+- Trong vũ trụ có rất nhiều **thiên hà** khác nữa.
+- **Năm ánh sáng** là quãng đường ánh sáng đi trong một năm, dùng đo khoảng cách rất lớn.
+?1 Ngân Hà là
++ một thiên hà, trong đó có hệ Mặt Trời
+- một hành tinh trong hệ Mặt Trời
+- một ngôi sao rất sáng
+- tên gọi khác của Mặt Trời
+= Ngân Hà là thiên hà chứa hệ Mặt Trời của chúng ta.
+?1 "Năm ánh sáng" là đơn vị đo
++ khoảng cách
+- thời gian
+- khối lượng
+- độ sáng
+= Năm ánh sáng là quãng đường ánh sáng truyền được trong một năm.

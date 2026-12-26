@@ -1,0 +1,121 @@
+{
+ "title": "Đề 02",
+ "level": "Trung bình – Khá",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Rút gọn biểu thức: $B=\\sqrt{11-6\\sqrt2}+\\dfrac{14}{3+\\sqrt2}-\\dfrac{\\sqrt6-\\sqrt2}{\\sqrt3-1}$.",
+     "choices": [],
+     "answer": "$B=9-4\\sqrt2$",
+     "solution": "**Bước 1.** $11-6\\sqrt2=9-2\\cdot3\\cdot\\sqrt2+2=(3-\\sqrt2)^2$, mà $3>\\sqrt2$ nên $\\sqrt{11-6\\sqrt2}=3-\\sqrt2$.\n\n**Bước 2.** $\\dfrac{14}{3+\\sqrt2}=\\dfrac{14(3-\\sqrt2)}{9-2}=2(3-\\sqrt2)=6-2\\sqrt2$.\n\n**Bước 3.** $\\sqrt6-\\sqrt2=\\sqrt2(\\sqrt3-1)$ nên $\\dfrac{\\sqrt6-\\sqrt2}{\\sqrt3-1}=\\sqrt2$.\n\n**Bước 4.** $B=(3-\\sqrt2)+(6-2\\sqrt2)-\\sqrt2=9-4\\sqrt2$.",
+     "parts": []
+    },
+    {
+     "num": 2,
+     "points": 3,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(x-2)^2-9=0$",
+       "points": 1,
+       "answer": "$x=5$ hoặc $x=-1$",
+       "solution": "**Bước 1.** Dùng hằng đẳng thức $a^2-b^2$: $(x-2-3)(x-2+3)=0\\Leftrightarrow(x-5)(x+1)=0$.\n\n**Bước 2.** $x=5$ hoặc $x=-1$. **Kết luận:** $S=\\{5;-1\\}$."
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{x+2}{x-2}-\\dfrac{x-2}{x+2}=\\dfrac{24}{x^2-4}$",
+       "points": 1,
+       "answer": "$x=3$",
+       "solution": "**Bước 1. ĐKXĐ:** $x\\ne2$, $x\\ne-2$. Mẫu chung $x^2-4=(x-2)(x+2)$.\n\n**Bước 2.** Khử mẫu: $(x+2)^2-(x-2)^2=24$.\n\n**Bước 3.** $(x^2+4x+4)-(x^2-4x+4)=24\\Leftrightarrow8x=24\\Leftrightarrow x=3$.\n\n**Bước 4.** $x=3$ thỏa mãn ĐKXĐ. **Kết luận:** $S=\\{3\\}$."
+      },
+      {
+       "label": "c",
+       "text": "$\\dfrac{2x+3}{5}-\\dfrac{x-1}{2}>\\dfrac{3+x}{10}$",
+       "points": 1,
+       "answer": "$x<4$",
+       "solution": "**Bước 1.** Nhân hai vế với $10$: $2(2x+3)-5(x-1)>3+x$.\n\n**Bước 2.** $4x+6-5x+5>3+x\\Leftrightarrow -x+11>3+x$.\n\n**Bước 3.** $-2x>-8\\Leftrightarrow x<4$ (chia cho $-2$, đổi chiều).\n\n**Kết luận:** nghiệm là $x<4$."
+      }
+     ]
+    },
+    {
+     "num": 3,
+     "points": 1,
+     "type": "tu_luan",
+     "stem": "Trong một buổi dã ngoại, bạn An thả diều trên bãi cỏ phẳng. Khi dây diều căng thẳng, đoạn dây $AC$ dài $60$ m và tạo với phương ngang $AH$ một góc nâng $42^\\circ$. Biết tay bạn An cầm cuộn dây tại điểm $A$ cách mặt đất $1{,}2$ m. Tính độ cao của con diều $C$ so với mặt đất (kết quả làm tròn đến hàng phần mười của mét).",
+     "choices": [],
+     "answer": "$\\approx41{,}3$ m",
+     "solution": "**Bước 1.** Tam giác $ACH$ vuông tại $H$, có $AC=60$ m, $\\widehat{CAH}=42^\\circ$.\n\n**Bước 2.** $CH=AC\\cdot\\sin42^\\circ=60\\sin42^\\circ\\approx40{,}15$ (m).\n\n**Bước 3.** Đường ngang $AH$ cách mặt đất $1{,}2$ m nên độ cao của diều là $CH+1{,}2\\approx40{,}15+1{,}2\\approx41{,}3$ (m).",
+     "parts": []
+    },
+    {
+     "num": 4,
+     "points": 1.5,
+     "type": "tu_luan",
+     "stem": "Một sân chạy điền kinh mini gồm phần ở giữa là hình chữ nhật có chiều rộng $x$ (m), chiều dài $2x$ (m) ($x>0$) và hai đầu là hai nửa hình tròn có đường kính bằng chiều rộng $x$ (m) của hình chữ nhật (như hình vẽ; lấy $\\pi\\approx3{,}14$).",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức đại số thu gọn $P$ biểu thị chu vi đường chạy bao quanh sân theo $x$.",
+       "points": 0.75,
+       "answer": "$P=7{,}14x$ (m)",
+       "solution": "**Bước 1.** Đường chạy gồm hai cạnh dài của hình chữ nhật: $2\\cdot2x=4x$ (m).\n\n**Bước 2.** Hai nửa đường tròn đường kính $x$ ghép lại thành một đường tròn, chu vi $\\pi x=3{,}14x$ (m).\n\n**Bước 3.** $P=4x+3{,}14x=7{,}14x$ (m)."
+      },
+      {
+       "label": "b",
+       "text": "Biết chu vi đường chạy bao quanh sân là $142{,}8$ m, tìm chiều rộng $x$ của phần hình chữ nhật.",
+       "points": 0.75,
+       "answer": "$x=20$ m",
+       "solution": "$7{,}14x=142{,}8\\Leftrightarrow x=\\dfrac{142{,}8}{7{,}14}=20$ (thỏa mãn $x>0$).\n\n**Kết luận:** chiều rộng phần hình chữ nhật là $20$ m."
+      }
+     ]
+    },
+    {
+     "num": 6,
+     "points": 3.5,
+     "type": "tu_luan",
+     "stem": "Cho đường tròn $(O;R)$ và điểm $A$ nằm ngoài đường tròn. Từ $A$ vẽ hai tiếp tuyến $AB$, $AC$ đến đường tròn $(O)$ ($B$, $C$ là các tiếp điểm). Gọi $H$ là giao điểm của $OA$ và $BC$.",
+     "choices": [],
+     "answer": "",
+     "solution": "",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Chứng minh $OA\\perp BC$ tại $H$ và bốn điểm $A, B, O, C$ cùng thuộc một đường tròn.",
+       "points": 1.5,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** Muốn có vuông góc: $OA$ là **trung trực** của $BC$ vì $O$, $A$ cùng cách đều $B$, $C$. Để chứng minh bốn điểm cùng thuộc một đường tròn, tìm **hai góc vuông cùng nhìn một đoạn**: $B$ và $C$ cùng nhìn $OA$ dưới góc $90^\\circ$.\n\n**Bước 1.** $AB=AC$ và $OB=OC=R$.\n*→ Vì* tính chất hai tiếp tuyến cắt nhau tại một điểm; $OB$, $OC$ là bán kính.\n\n**Bước 2.** $OA$ là đường trung trực của $BC$, nên $OA\\perp BC$ tại $H$ (và $H$ là trung điểm $BC$).\n*→ Vì* $O$ và $A$ cùng cách đều $B$, $C$.\n\n**Bước 3.** $\\widehat{ABO}=\\widehat{ACO}=90^\\circ$.\n*→ Vì* tiếp tuyến vuông góc với bán kính tại tiếp điểm.\n\n**Bước 4.** $B$, $C$ cùng nhìn đoạn $OA$ dưới góc vuông, nên $B$, $C$ thuộc đường tròn đường kính $OA$. Vậy $A, B, O, C$ cùng thuộc đường tròn đường kính $OA$.\n*→ Vì* điểm nhìn một đoạn thẳng dưới góc vuông thì nằm trên đường tròn có đường kính là đoạn đó.\n\n📌 **Ghi nhớ:** Bốn điểm cùng thuộc một đường tròn ⇒ tìm hai góc vuông cùng nhìn một đoạn thẳng."
+      },
+      {
+       "label": "b",
+       "text": "Kẻ đường kính $BD$ của đường tròn $(O)$. Đường thẳng $AD$ cắt $(O)$ tại điểm thứ hai là $E$ ($E\\ne D$). Chứng minh $AE\\cdot AD=AH\\cdot AO$.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** Hai tích $AE\\cdot AD$ và $AH\\cdot AO$ đều có dạng \"hình chiếu × cạnh huyền\" xuất phát từ $A$. Ta đoán **cả hai cùng bằng $AB^2$**. Cần hai tam giác vuông tại $B$ có cạnh góc vuông $AB$: $\\triangle ABO$ (đường cao $BH$, đã có) và $\\triangle ABD$ (cần đường cao $BE$, có được nhờ $BD$ là đường kính).\n\n**Bước 1.** $\\widehat{BED}=90^\\circ$, tức $BE\\perp AD$.\n*→ Vì* góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$ ($BD$ là đường kính).\n\n**Bước 2.** $\\triangle ABD$ vuông tại $B$.\n*→ Vì* $AB\\perp OB$ (tiếp tuyến vuông góc với bán kính tại tiếp điểm) và $D$ nằm trên đường thẳng $OB$.\n\n**Bước 3.** Trong $\\triangle ABD$ vuông tại $B$, đường cao $BE$: $AB^2=AE\\cdot AD$.\n*→ Vì* hệ thức lượng trong tam giác vuông: (cạnh góc vuông)$^2$ = (hình chiếu của nó trên cạnh huyền) × (cạnh huyền).\n\n**Bước 4.** Trong $\\triangle ABO$ vuông tại $B$, đường cao $BH$: $AB^2=AH\\cdot AO$.\n*→ Vì* $BH\\perp OA$ (câu a), cùng hệ thức lượng như bước 3.\n\n**Bước 5.** Từ bước 3 và bước 4: $AE\\cdot AD=AH\\cdot AO$ $(=AB^2)$.\n*→ Vì* cùng bằng $AB^2$.\n\n📌 **Ghi nhớ:** Muốn chứng minh hai tích bằng nhau, thử tìm một đại lượng trung gian (thường là bình phương một tiếp tuyến) bằng cả hai tích."
+      },
+      {
+       "label": "c",
+       "text": "Chứng minh $\\widehat{AHE}=\\widehat{ADO}$.",
+       "points": 1,
+       "answer": "",
+       "solution": "💡 **Hướng suy nghĩ.** Góc $\\widehat{AHE}$ nằm trong $\\triangle AHE$, góc $\\widehat{ADO}$ nằm trong $\\triangle ADO$ (hai tam giác tô màu trên hình). Hai tam giác này **chung góc $A$**, nên thử chứng minh chúng đồng dạng theo trường hợp **cạnh – góc – cạnh**; tỉ số cạnh lấy từ đẳng thức ở câu b.\n\n**Bước 1.** Từ $AE\\cdot AD=AH\\cdot AO$ (câu b), chia hai vế cho $AO\\cdot AD$: $\\dfrac{AE}{AO}=\\dfrac{AH}{AD}$.\n\n**Bước 2.** Xét $\\triangle AEH$ và $\\triangle AOD$: $\\widehat{EAH}=\\widehat{OAD}$ (góc chung) và $\\dfrac{AE}{AO}=\\dfrac{AH}{AD}$. Do đó $\\triangle AEH\\backsim\\triangle AOD$ (c.g.c).\n*→ Vì* $E$ nằm trên $AD$, $H$ nằm trên $AO$ nên hai góc tại $A$ là một.\n\n**Bước 3.** Các đỉnh tương ứng: $A\\leftrightarrow A$, $E\\leftrightarrow O$, $H\\leftrightarrow D$. Góc tại $H$ của tam giác thứ nhất bằng góc tại $D$ của tam giác thứ hai: $\\widehat{AHE}=\\widehat{ADO}$.\n*→ Vì* hai tam giác đồng dạng thì các góc tương ứng bằng nhau.\n\n📌 **Ghi nhớ:** Từ đẳng thức tích $a\\cdot b=c\\cdot d$ ⇒ lập tỉ số $\\dfrac ac=\\dfrac db$ ⇒ cộng thêm góc chung ⇒ hai tam giác đồng dạng c.g.c ⇒ góc bằng nhau."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

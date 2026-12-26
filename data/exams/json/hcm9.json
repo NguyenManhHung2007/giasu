@@ -1,0 +1,154 @@
+{
+ "title": "BỘ ĐỀ ÔN TẬP CUỐI HỌC KÌ I - MÔN TOÁN 9 - ĐỀ SỐ 9",
+ "duration": 90,
+ "sections": [
+  {
+   "title": "Tự luận",
+   "questions": [
+    {
+     "num": 1,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Tính giá trị của biểu thức $A = \\sqrt{(1 - \\sqrt{7})^2} - \\sqrt{16 + 6\\sqrt{7}}$.",
+     "choices": [],
+     "answer": "$A = -4$",
+     "solution": "Ta có $A = |1 - \\sqrt{7}| - \\sqrt{(3 + \\sqrt{7})^2} = (\\sqrt{7} - 1) - (3 + \\sqrt{7}) = -4$.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 2,
+     "points": 3.0,
+     "type": "tu_luan",
+     "stem": "Giải các phương trình và bất phương trình sau:",
+     "choices": [],
+     "answer": "a) $x = 2$ hoặc $x = \\dfrac{1}{2}$; b) $x = -5$; c) $x < -13$",
+     "solution": "a) $(x - 2)(1 - 2x) = 0 \\Leftrightarrow x - 2 = 0$ hoặc $1 - 2x = 0 \\Leftrightarrow x = 2$ hoặc $x = \\dfrac{1}{2}$.\nb) ĐKXĐ: $x \\neq 3$ và $x \\neq -3$. Quy đồng khử mẫu ta được $4(x + 3) + 2(x - 3) = 5x + 1 \\Leftrightarrow 6x + 6 = 5x + 1 \\Leftrightarrow x = -5$ (thỏa mãn).\nc) $2(x - 4) - 3x > 5 \\Leftrightarrow 2x - 8 - 3x > 5 \\Leftrightarrow -x > 13 \\Leftrightarrow x < -13$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "$(x - 2)(1 - 2x) = 0$",
+       "answer": "$x = 2$ hoặc $x = \\dfrac{1}{2}$",
+       "solution": "$x - 2 = 0$ hoặc $1 - 2x = 0 \\Leftrightarrow x = 2$ hoặc $x = \\dfrac{1}{2}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "$\\dfrac{4}{x - 3} + \\dfrac{2}{x + 3} = \\dfrac{5x + 1}{x^2 - 9}$",
+       "answer": "$x = -5$",
+       "solution": "ĐKXĐ: $x \\neq 3$ và $x \\neq -3$. Phương trình tương đương: $4(x + 3) + 2(x - 3) = 5x + 1 \\Leftrightarrow 6x + 6 = 5x + 1 \\Leftrightarrow x = -5$ (thỏa mãn).",
+       "points": 1.0
+      },
+      {
+       "label": "c",
+       "text": "$2(x - 4) - 3x > 5$",
+       "answer": "$x < -13$",
+       "solution": "$2x - 8 - 3x > 5 \\Leftrightarrow -x > 13 \\Leftrightarrow x < -13$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 3,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Một cây cao bị gãy, ngọn cây đổ xuống mặt đất. Ba điểm: gốc cây A, điểm gãy B, ngọn cây C tạo thành một tam giác vuông tại A; ngọn cây gãy tạo với mặt đất góc $28^\\circ$ và chắn ngang lối đi một đoạn $AC = 5\\text{ m}$ (hình vẽ). Hỏi trước khi bị gãy, cây cao khoảng bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?",
+     "choices": [],
+     "answer": "khoảng $8,3\\text{ m}$",
+     "solution": "Tam giác $ABC$ vuông tại $A$ có $AC = 5\\text{ m}$, $\\widehat{C} = 28^\\circ$. Ta có $AB = AC \\cdot \\tan 28^\\circ = 5 \\tan 28^\\circ$ (m); $BC = \\dfrac{AC}{\\cos 28^\\circ} = \\dfrac{5}{\\cos 28^\\circ}$ (m). Chiều cao cây trước khi gãy: $AB + BC = 5 \\tan 28^\\circ + \\dfrac{5}{\\cos 28^\\circ} \\approx 8,3\\text{ (m)}$.",
+     "parts": [],
+     "figure": {
+      "has": true,
+      "description": "Tam giác vuông ABC vuông tại A, đỉnh B ở trên, đỉnh A ở dưới phải, đỉnh C ở dưới trái. Cạnh góc vuông AC nằm ngang dài 5 m, góc C bằng 28 độ. Cạnh huyền BC là ngọn cây gãy.",
+      "page": 1
+     }
+    },
+    {
+     "num": 4,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Trong một khu vườn hình chữ nhật có chiều dài là $x\\text{ (m)}$ và chiều rộng là $y\\text{ (m)}$, chú Bình xây một cái hồ hình tròn tiếp xúc với hai cạnh dài của khu vườn và dành một phần đất hình vuông cạnh $2\\text{ m}$ để làm kho chứa đồ (hình vẽ).",
+     "choices": [],
+     "answer": "a) $S = xy - \\dfrac{\\pi y^2}{4} - 4$; b) Chiều dài $75\\text{ m}$, chiều rộng $25\\text{ m}$",
+     "solution": "a) Diện tích khu vườn là $xy\\text{ (m}^2\\text{)}$. Hồ tiếp xúc với hai cạnh dài nên đường kính hồ bằng $y$, bán kính hồ là $\\dfrac{y}{2}\\text{ (m)}$, diện tích hồ là $\\dfrac{\\pi y^2}{4}\\text{ (m}^2\\text{)}$. Diện tích kho là $2^2 = 4\\text{ (m}^2\\text{)}$. Diện tích phần còn lại là $S = xy - \\dfrac{\\pi y^2}{4} - 4\\text{ (m}^2\\text{)}$.\nb) Vì chiều dài gấp ba lần chiều rộng nên $x = 3y$. Thay vào phương trình diện tích ta có: $3y \\cdot y - \\dfrac{3,14y^2}{4} - 4 = 1380,375 \\Leftrightarrow 2,215y^2 = 1384,375 \\Leftrightarrow y^2 = 625 \\Rightarrow y = 25\\text{ (m)}$. Suy ra $x = 3 \\cdot 25 = 75\\text{ (m)}$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Viết biểu thức tính diện tích phần còn lại của khu vườn sau khi xây hồ và làm kho chứa đồ theo $x$ và $y$.",
+       "answer": "$S = xy - \\dfrac{\\pi y^2}{4} - 4$",
+       "solution": "Diện tích khu vườn là $xy$. Diện tích hồ là $\\dfrac{\\pi y^2}{4}$. Diện tích kho là $4$. Diện tích phần còn lại là $S = xy - \\dfrac{\\pi y^2}{4} - 4$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Biết khu vườn có chiều dài gấp ba lần chiều rộng và diện tích phần còn lại của khu vườn là $1380,375\\text{ m}^2$. Tìm chiều dài, chiều rộng của khu vườn. (Lấy $\\pi \\approx 3,14$.)",
+       "answer": "Chiều dài: $75\\text{ m}$; chiều rộng: $25\\text{ m}$",
+       "solution": "Ta có hệ thức $3y^2 - 0,785y^2 - 4 = 1380,375 \\Leftrightarrow 2,215y^2 = 1384,375 \\Leftrightarrow y = 25$, $x = 75$.",
+       "points": 1.0
+      }
+     ],
+     "figure": {
+      "has": true,
+      "description": "Hình chữ nhật kích thước x (dài) và y (rộng), bên trong có một hình tròn (hồ) tiếp xúc với hai cạnh dài, và một hình vuông nhỏ ở góc phải có cạnh 2 m (kho chứa đồ).",
+      "page": 1
+     }
+    },
+    {
+     "num": 5,
+     "points": 1.0,
+     "type": "tu_luan",
+     "stem": "Giải bài toán bằng cách lập hệ phương trình: Trong một xí nghiệp, hai tổ công nhân A và B lắp ráp cùng một loại linh kiện điện tử. Nếu tổ A làm trong 5 ngày và tổ B làm trong 4 ngày thì cả hai tổ làm được 1900 linh kiện điện tử. Biết mỗi ngày tổ A làm nhiều hơn tổ B là 20 linh kiện điện tử. Hỏi trong một ngày mỗi tổ làm được bao nhiêu linh kiện? (Năng suất của mỗi tổ trong các ngày là như nhau).",
+     "choices": [],
+     "answer": "Tổ A: 220 linh kiện, Tổ B: 200 linh kiện",
+     "solution": "Gọi số linh kiện tổ A và tổ B làm được trong một ngày lần lượt là $x$ và $y$ ($x, y \\in \\mathbb{N}^*$). Theo đề bài ta có hệ phương trình: $\\begin{cases} 5x + 4y = 1900 \\\\ x - y = 20 \\end{cases} \\Leftrightarrow \\begin{cases} 5(y + 20) + 4y = 1900 \\\\ x = y + 20 \\end{cases} \\Leftrightarrow \\begin{cases} 9y = 1800 \\\\ x = y + 20 \\end{cases} \\Leftrightarrow \\begin{cases} y = 200 \\\\ x = 220 \\end{cases}$ (thỏa mãn). Vậy tổ A làm 220 linh kiện/ngày, tổ B làm 200 linh kiện/ngày.",
+     "parts": [],
+     "figure": {
+      "has": false
+     }
+    },
+    {
+     "num": 6,
+     "points": 2.0,
+     "type": "tu_luan",
+     "stem": "Cho tam giác $ABC$ vuông tại $A$ biết $AB = 8\\text{ cm}$, $\\widehat{C} = 30^\\circ$.",
+     "choices": [],
+     "answer": "a) $\\widehat{B} = 60^\\circ, BC = 16\\text{ cm}, AC = 8\\sqrt{3}\\text{ cm}$; b) AB là tiếp tuyến; c) $l = \\dfrac{4\\sqrt{3}\\pi}{3}\\text{ cm}$",
+     "solution": "a) $\\widehat{B} = 90^\\circ - 30^\\circ = 60^\\circ$. $BC = \\dfrac{AB}{\\sin 30^\\circ} = \\dfrac{8}{\\frac{1}{2}} = 16\\text{ cm}$. $AC = \\dfrac{AB}{\\tan 30^\\circ} = 8\\sqrt{3}\\text{ cm}$.\nb) Đường tròn tâm $O$ đường kính $AC$ cắt $BC$ tại $H$. Điểm $A$ thuộc $(O)$ vì $AC$ là đường kính. Tam giác $ABC$ vuông tại $A$ nên $AB \\perp AC$ tại $A$. Suy ra $AB$ vuông góc với bán kính $OA$ tại $A$ nên $AB$ là tiếp tuyến của $(O)$.\nc) Bán kính $(O)$ là $R = \\dfrac{AC}{2} = 4\\sqrt{3}\\text{ cm}$. Tam giác $OHC$ cân tại $O$ ($\\widehat{OHC} = \\widehat{OCH} = 30^\\circ$), nên $\\widehat{HOC} = 120^\\circ$. Suy ra góc ở tâm chắn cung nhỏ $AH$ là $\\widehat{AOH} = 60^\\circ$. Độ dài cung nhỏ $AH$: $l = \\dfrac{\\pi R n}{180} = \\dfrac{\\pi \\cdot 4\\sqrt{3} \\cdot 60}{180} = \\dfrac{4\\sqrt{3}\\pi}{3}\\text{ (cm)}$.",
+     "parts": [
+      {
+       "label": "a",
+       "text": "Giải tam giác vuông ABC.",
+       "answer": "$\\widehat{B} = 60^\\circ, BC = 16\\text{ cm}, AC = 8\\sqrt{3}\\text{ cm}$",
+       "solution": "$\\widehat{B} = 60^\\circ$, $BC = 16\\text{ cm}$, $AC = 8\\sqrt{3}\\text{ cm}$.",
+       "points": 1.0
+      },
+      {
+       "label": "b",
+       "text": "Vẽ đường tròn tâm $O$ đường kính $AC$ cắt $BC$ tại $H$. Chứng tỏ $AB$ là tiếp tuyến của đường tròn tâm $O$.",
+       "answer": "Chứng minh $AB \\perp OA$ tại $A$",
+       "solution": "Vì $\\widehat{BAC} = 90^\\circ$ nên $AB \\perp AC$ tại $A$, mà $AC$ là đường kính của $(O)$ nên $AB$ vuông góc với bán kính tại tiếp điểm $A$. Do đó $AB$ là tiếp tuyến của $(O)$.",
+       "points": 0.5
+      },
+      {
+       "label": "c",
+       "text": "Tính độ dài cung tròn $AH$ (cung nhỏ).",
+       "answer": "$\\dfrac{4\\sqrt{3}\\pi}{3}\\text{ cm}$",
+       "solution": "Bán kính $R = 4\\sqrt{3}\\text{ cm}$, số đo cung nhỏ $AH$ là $60^\\circ$, độ dài $l = \\dfrac{4\\sqrt{3}\\pi}{3}\\text{ cm}$.",
+       "points": 0.5
+      }
+     ],
+     "figure": {
+      "has": false,
+      "description": "Tam giác vuông ABC vuông tại A, AC là đường kính của đường tròn tâm O. Đường tròn cắt BC tại H."
+     }
+    }
+   ]
+  }
+ ],
+ "model": "gemini-3.5-flash-lite"
+}

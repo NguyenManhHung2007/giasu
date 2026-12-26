@@ -1,0 +1,511 @@
+%% k8gk1 | 8 | Giữa kì 1: phản ứng hoá học, mol, dung dịch | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Dụng cụ dùng để kẹp ống nghiệm khi đun là
++ kẹp gỗ
+- ống đong
+- phễu
+- thìa thuỷ tinh
+= Kẹp gỗ cách nhiệt, giữ ống nghiệm cách miệng khoảng 1/3 chiều dài ống.
+? Hiện tượng nào là biến đổi hoá học?
++ Sữa chua để lâu bị hỏng, có mùi khó chịu
+- Nước sông bốc hơi
+- Dây tóc bóng đèn nóng sáng lên
+- Cắt nhỏ miếng kim loại
+= Có chất mới với mùi khác tạo thành.
+? Trong phản ứng hoá học, hạt được bảo toàn là
++ nguyên tử
+- phân tử
+- cả nguyên tử và phân tử
+- liên kết
+= Phân tử thay đổi, còn nguyên tử không bị chia nhỏ hoặc mất đi.
+? Phản ứng đốt cháy khí gas là phản ứng
++ toả nhiệt
+- thu nhiệt
+- không trao đổi nhiệt
+- phân huỷ
+= Khi cháy toả nhiều nhiệt dùng để đun nấu.
+? Số Avogadro có giá trị khoảng
++ $6{,}022 \cdot 10^{23}$
+- $6{,}022 \cdot 10^{-23}$
+- $3 \cdot 10^8$
+- $24{,}79$
+= Đó là số hạt trong 1 mol chất.
+? Khối lượng mol của $\ce{NaOH}$ (Na = 23, O = 16, H = 1) là
++ 40 g/mol
+- 40 g
+- 39 g/mol
+- 24 g/mol
+= $23 + 16 + 1 = 40$ (g/mol).
+? Số mol của 16 g $\ce{CuSO4}$ (M = 160 g/mol) là
++ 0,1 mol
+- 10 mol
+- 1 mol
+- 0,01 mol
+= $16 : 160 = 0{,}1$.
+? Thể tích ở đkc của 0,5 mol khí $\ce{N2}$ là
++ 12,395 L
+- 24,79 L
+- 11,2 L
+- 14 L
+= $0{,}5 \cdot 24{,}79 = 12{,}395$ (L).
+? Khí nào nặng hơn không khí khoảng 1,52 lần?
++ $\ce{CO2}$
+- $\ce{N2}$
+- $\ce{CH4}$
+- $\ce{NH3}$
+= $44 : 29 \approx 1{,}52$.
+? Độ tan của một chất trong nước ở nhiệt độ xác định là số gam chất đó tan trong
++ 100 g nước để tạo thành dung dịch bão hoà
+- 100 g dung dịch
+- 1 lít nước
+- 1 000 g nước
+= Theo định nghĩa độ tan.
+? Hoà tan 15 g $\ce{NaCl}$ vào 135 g nước. Nồng độ phần trăm là
++ 10%
+- 11,1%
+- 15%
+- 9%
+= $\dfrac{15}{150} \cdot 100\% = 10\%$.
+? Số mol $\ce{HCl}$ trong 200 mL dung dịch 0,5 M là
++ 0,1 mol
+- 0,4 mol
+- 100 mol
+- 2,5 mol
+= $0{,}2 \cdot 0{,}5 = 0{,}1$.
+? Đốt cháy 12 g C cần vừa đủ 32 g $\ce{O2}$. Khối lượng $\ce{CO2}$ thu được là
++ 44 g
+- 20 g
+- 32 g
+- 22 g
+= $12 + 32 = 44$ (g).
+? Phương trình cân bằng đúng là
++ $\ce{2KClO3 ->[t^o] 2KCl + 3O2}$
+- $\ce{KClO3 ->[t^o] KCl + O2}$
+- $\ce{2KClO3 ->[t^o] KCl + 3O2}$
+- $\ce{KClO3 ->[t^o] KCl + 3O2}$
+= Mỗi vế đều có 2 K, 2 Cl, 6 O.
+? Chất xúc tác có tác dụng
++ làm tăng tốc độ phản ứng, sau phản ứng không bị tiêu hao
+- làm tăng lượng sản phẩm luôn gấp đôi
+- làm giảm tốc độ phản ứng
+- tham gia và biến mất sau phản ứng
+= Khối lượng, tính chất hoá học của chất xúc tác không đổi sau phản ứng.
+? Yếu tố ảnh hưởng đến tốc độ cháy của củi khi chẻ nhỏ là
++ diện tích bề mặt tiếp xúc
+- nồng độ
+- chất xúc tác
+- áp suất
+= Củi chẻ nhỏ tiếp xúc với oxygen nhiều hơn.
+% II. Tự luận (6,0 điểm)
+#1.5 Lập phương trình hoá học của các phản ứng sau:
+a) $\ce{Mg + O2 -> MgO}$ | 0.5
+= $\ce{2Mg + O2 -> 2MgO}$
+== Vế trái có 2 O nên thêm 2 trước MgO, rồi 2 trước Mg: $\ce{2Mg + O2 -> 2MgO}$.
+b) $\ce{Fe2O3 + H2 -> Fe + H2O}$ | 0.5
+= $\ce{Fe2O3 + 3H2 -> 2Fe + 3H2O}$
+== Vế trái có 3 O nên cần 3 $\ce{H2O}$, suy ra 3 $\ce{H2}$; 2 Fe: $\ce{Fe2O3 + 3H2 -> 2Fe + 3H2O}$.
+c) $\ce{Al + CuSO4 -> Al2(SO4)3 + Cu}$ | 0.5
+= $\ce{2Al + 3CuSO4 -> Al2(SO4)3 + 3Cu}$
+== Vế phải có 2 Al và 3 nhóm $\ce{SO4}$: $\ce{2Al + 3CuSO4 -> Al2(SO4)3 + 3Cu}$.
+#1.5 Đốt cháy hoàn toàn 6,2 g phosphorus trong khí oxygen dư thu được $\ce{P2O5}$ (P = 31, O = 16).
+a) Viết PTHH. | 0.5
+= $\ce{4P + 5O2 ->[t^o] 2P2O5}$
+== $\ce{4P + 5O2 ->[t^o] 2P2O5}$
+b) Tính khối lượng $\ce{P2O5}$ và thể tích oxygen (đkc) đã phản ứng. | 1
+= 14,2 g; 6,1975 L
+== $n_{\ce{P}} = \dfrac{6{,}2}{31} = 0{,}2$ (mol).
+$n_{\ce{P2O5}} = \dfrac{0{,}2 \cdot 2}{4} = 0{,}1$ (mol); $m = 0{,}1 \cdot 142 = 14{,}2$ (g).
+$n_{\ce{O2}} = \dfrac{0{,}2 \cdot 5}{4} = 0{,}25$ (mol); $V = 0{,}25 \cdot 24{,}79 = 6{,}1975$ (L).
+#1.5 Từ muối ăn khan và nước cất, tính toán và nêu cách pha:
+a) 200 g dung dịch $\ce{NaCl}$ 5%. | 0.75
+= 10 g NaCl, 190 g nước
+== $m_{\ce{NaCl}} = \dfrac{200 \cdot 5}{100} = 10$ (g); $m_{\text{nước}} = 190$ (g).
+Cân 10 g muối cho vào cốc, thêm 190 g (190 mL) nước, khuấy tan.
+b) 100 mL dung dịch $\ce{NaCl}$ 1 M (M = 58,5 g/mol). | 0.75
+= 5,85 g NaCl, thêm nước đến 100 mL
+== $n = 0{,}1 \cdot 1 = 0{,}1$ (mol); $m = 5{,}85$ (g).
+Cho 5,85 g muối vào ống đong (hoặc bình định mức), thêm nước đến khoảng 80 mL, khuấy tan, rồi thêm nước đến vạch 100 mL.
+#0.75 Vì sao bảo quản thực phẩm trong tủ lạnh giúp thực phẩm lâu hỏng?
+= Nhiệt độ thấp làm giảm tốc độ các phản ứng phân huỷ và hoạt động của vi sinh vật.
+== Nhiệt độ thấp làm giảm tốc độ các phản ứng hoá học phân huỷ thực phẩm và kìm hãm hoạt động của vi khuẩn, nấm mốc nên thực phẩm giữ được lâu hơn.
+#0.75 Nung hoàn toàn 25 g $\ce{CaCO3}$ thu được 11,2 g $\ce{CaO}$. Tính hiệu suất phản ứng (Ca = 40, C = 12, O = 16).
+= 80%
+== $\ce{CaCO3 ->[t^o] CaO + CO2}$
+$n_{\ce{CaCO3}} = 0{,}25$ mol, theo lí thuyết $m_{\ce{CaO}} = 0{,}25 \cdot 56 = 14$ (g).
+$H = \dfrac{11{,}2}{14} \cdot 100\% = 80\%$.
+%% k8ck1 | 8 | Cuối kì 1: acid, base, oxide, muối, áp suất | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Dãy nào gồm toàn acid?
++ $\ce{HCl}$, $\ce{H2SO4}$, $\ce{HNO3}$
+- $\ce{NaOH}$, $\ce{HCl}$, $\ce{KOH}$
+- $\ce{NaCl}$, $\ce{H2SO4}$, $\ce{CaO}$
+- $\ce{H2O}$, $\ce{HCl}$, $\ce{NaOH}$
+= Ba chất trong dãy đều có H liên kết với gốc acid.
+? Khi pha loãng sulfuric acid đặc phải
++ rót từ từ acid vào nước và khuấy đều
+- rót nước vào acid
+- đổ nhanh acid vào nước
+- trộn đồng thời cả hai
+= Rót nước vào acid làm nước sôi mạnh, bắn acid gây bỏng.
+? Dung dịch $\ce{NaOH}$ làm quỳ tím chuyển màu
++ xanh
+- đỏ
+- vàng
+- không đổi
+= $\ce{NaOH}$ là base tan.
+? Dung dịch nào có tính base mạnh nhất?
++ pH = 13
+- pH = 8
+- pH = 7
+- pH = 2
+= pH càng lớn hơn 7 tính base càng mạnh.
+? Oxide acid là
++ $\ce{SO3}$
+- $\ce{Na2O}$
+- $\ce{CuO}$
+- $\ce{Fe2O3}$
+= $\ce{SO3}$ là oxide của phi kim, tác dụng với base tạo muối và nước.
+? $\ce{CaO}$ tác dụng được với
++ dung dịch $\ce{HCl}$
+- dung dịch $\ce{NaOH}$
+- dung dịch $\ce{NaCl}$
+- khí $\ce{O2}$
+= $\ce{CaO + 2HCl -> CaCl2 + H2O}$.
+? Cặp chất phản ứng tạo kết tủa trắng $\ce{AgCl}$ là
++ $\ce{AgNO3}$ và $\ce{NaCl}$
+- $\ce{AgNO3}$ và $\ce{HNO3}$
+- $\ce{NaCl}$ và $\ce{KNO3}$
+- $\ce{BaCl2}$ và $\ce{Na2SO4}$
+= $\ce{AgNO3 + NaCl -> AgCl v + NaNO3}$.
+? Muối nào tan trong nước?
++ $\ce{Na2CO3}$
+- $\ce{CaCO3}$
+- $\ce{BaSO4}$
+- $\ce{AgCl}$
+= Muối của sodium đều tan.
+? Phân lân cung cấp cho cây nguyên tố
++ phosphorus
+- nitrogen
+- potassium
+- calcium
+= Phân lân cung cấp P, giúp phát triển rễ, ra hoa.
+? Khối lượng riêng của một vật có m = 156 g, V = 20 cm³ là
++ 7,8 g/cm³
+- 3 120 g/cm³
+- 0,128 g/cm³
+- 136 g/cm³
+= $156 : 20 = 7{,}8$.
+? Áp lực là
++ lực ép có phương vuông góc với mặt bị ép
+- lực kéo vật
+- lực ma sát
+- trọng lượng của mọi vật
+= Định nghĩa áp lực.
+? Đơn vị Pa bằng
++ 1 N/m²
+- 1 N·m²
+- 1 N/cm²
+- 1 kg/m³
+= 1 Pa = 1 N/m².
+? Lực đẩy Archimedes có phương và chiều
++ thẳng đứng, từ dưới lên
+- thẳng đứng, từ trên xuống
+- nằm ngang
+- xiên góc
+= Lực đẩy hướng thẳng đứng lên trên.
+? Vật chìm trong chất lỏng khi
++ khối lượng riêng của vật lớn hơn khối lượng riêng của chất lỏng
+- khối lượng riêng của vật nhỏ hơn khối lượng riêng của chất lỏng
+- hai khối lượng riêng bằng nhau
+- vật có thể tích lớn
+= Vật chìm khi $D_v > D_{cl}$.
+? Áp suất khí quyển ở mực nước biển khoảng
++ 101 300 Pa
+- 1 013 Pa
+- 1 000 000 Pa
+- 100 Pa
+= Khoảng 760 mmHg.
+? Vì sao khi hút nước bằng ống hút, nước dâng lên trong ống?
++ Áp suất trong ống giảm, áp suất khí quyển đẩy nước lên
+- Miệng hút nước lên
+- Nước nhẹ hơn không khí
+- Lực đẩy Archimedes tăng
+= Áp suất khí quyển tác dụng lên mặt nước ngoài ống đẩy nước dâng lên.
+% II. Tự luận (6,0 điểm)
+#1.5 Viết PTHH xảy ra (nếu có) khi cho dung dịch $\ce{HCl}$ lần lượt tác dụng với: Fe, $\ce{CuO}$, $\ce{Ca(OH)2}$, $\ce{Na2CO3}$, Cu.
+= 4 phản ứng; Cu không phản ứng
+== $\ce{Fe + 2HCl -> FeCl2 + H2 ^}$
+$\ce{CuO + 2HCl -> CuCl2 + H2O}$
+$\ce{Ca(OH)2 + 2HCl -> CaCl2 + 2H2O}$
+$\ce{Na2CO3 + 2HCl -> 2NaCl + CO2 ^ + H2O}$
+Cu không tác dụng với dung dịch $\ce{HCl}$.
+#1.5 Cho 100 mL dung dịch $\ce{CuSO4}$ 0,5 M tác dụng với dung dịch $\ce{NaOH}$ 1 M vừa đủ (Cu = 64).
+a) Viết PTHH, nêu hiện tượng. | 0.5
+= $\ce{CuSO4 + 2NaOH -> Cu(OH)2 v + Na2SO4}$; kết tủa xanh lam
+== $\ce{CuSO4 + 2NaOH -> Cu(OH)2 v + Na2SO4}$. Xuất hiện kết tủa màu xanh lam, màu xanh của dung dịch nhạt dần.
+b) Tính thể tích dung dịch $\ce{NaOH}$ và khối lượng kết tủa. | 1
+= 100 mL; 4,9 g
+== $n_{\ce{CuSO4}} = 0{,}1 \cdot 0{,}5 = 0{,}05$ (mol).
+$n_{\ce{NaOH}} = 0{,}1$ mol, $V = 0{,}1 : 1 = 0{,}1$ (L) = 100 mL.
+$n_{\ce{Cu(OH)2}} = 0{,}05$ mol, $m = 0{,}05 \cdot 98 = 4{,}9$ (g).
+#1.5 Một thùng hình hộp có khối lượng 24 kg, đáy dài 60 cm, rộng 40 cm, đặt trên sàn nằm ngang.
+a) Tính áp suất thùng tác dụng lên sàn. | 0.75
+= 1 000 Pa
+== $F = P = 240$ (N); $S = 0{,}6 \cdot 0{,}4 = 0{,}24$ (m²).
+$p = 240 : 0{,}24 = 1\,000$ (Pa).
+b) Nếu đặt thùng trên 4 chân, mỗi chân diện tích 6 cm², áp suất là bao nhiêu? Vì sao ít người làm vậy trên nền đất mềm? | 0.75
+= 100 000 Pa; dễ lún
+== $S = 4 \cdot 6 = 24$ (cm²) $= 0{,}0024$ (m²); $p = 240 : 0{,}0024 = 100\,000$ (Pa).
+Áp suất lớn gấp 100 lần nên chân thùng dễ lún sâu vào đất mềm.
+#1.5 Một vật bằng nhôm có thể tích 200 cm³ nhúng chìm hoàn toàn trong nước ($d_{\text{nước}} = 10\,000$ N/m³, $D_{\text{nhôm}} = 2\,700$ kg/m³).
+a) Tính lực đẩy Archimedes tác dụng lên vật. | 0.75
+= 2 N
+== $V = 200\ \text{cm}^3 = 0{,}0002$ m³; $F_A = 10\,000 \cdot 0{,}0002 = 2$ (N).
+b) Treo vật vào lực kế, khi nhúng chìm trong nước lực kế chỉ bao nhiêu? | 0.75
+= 3,4 N
+== $P = 10 \cdot 2\,700 \cdot 0{,}0002 = 5{,}4$ (N); số chỉ lực kế: $5{,}4 - 2 = 3{,}4$ (N).
+%% k8gk2 | 8 | Giữa kì 2: đòn bẩy, điện, nhiệt, cơ thể người | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Dụng cụ nào hoạt động theo nguyên tắc đòn bẩy?
++ Kéo cắt giấy
+- Búa cao su
+- Dây kéo cờ
+- Ròng rọc cố định
+= Kéo quay quanh trục (điểm tựa), tay tác dụng lực ở hai cán.
+? Muốn mở nắp hộp sơn dễ hơn, nên dùng thìa có cán
++ dài
+- ngắn
+- bất kì
+- bằng nhựa mềm
+= Cán dài làm cánh tay đòn của lực tay lớn, lực cần nhỏ.
+? Vật nhiễm điện âm là do
++ nhận thêm electron
+- mất bớt electron
+- nhận thêm proton
+- mất bớt neutron
+= Thừa electron nên mang điện âm.
+? Vật dẫn điện là
++ dây nhôm
+- vỏ nhựa dây điện
+- sứ
+- cao su
+= Nhôm là kim loại, dẫn điện tốt.
+? Dụng cụ đo cường độ dòng điện phải mắc
++ nối tiếp với thiết bị cần đo
+- song song với thiết bị cần đo
+- trực tiếp vào hai cực nguồn
+- ở đâu cũng được
+= Ampe kế mắc nối tiếp.
+? 1,5 A bằng
++ 1 500 mA
+- 150 mA
+- 15 mA
+- 0,0015 mA
+= $1{,}5 \cdot 1\,000 = 1\,500$ mA.
+? Tác dụng nào của dòng điện được dùng trong mạ điện?
++ Tác dụng hoá học
+- Tác dụng nhiệt
+- Tác dụng sinh lí
+- Tác dụng phát sáng
+= Dòng điện qua dung dịch muối làm kim loại bám vào vật cần mạ.
+? Khi nhiệt độ của vật tăng thì đại lượng nào tăng?
++ Nội năng của vật
+- Khối lượng của vật
+- Số phân tử của vật
+- Trọng lượng của vật
+= Phân tử chuyển động nhanh hơn, nội năng tăng.
+? Hình thức truyền nhiệt chủ yếu trong chất lỏng khi đun từ phía dưới là
++ đối lưu
+- dẫn nhiệt
+- bức xạ nhiệt
+- không truyền nhiệt
+= Nước nóng nở, nhẹ đi lên, nước lạnh đi xuống thành dòng đối lưu.
+? Chất nào dẫn nhiệt tốt nhất?
++ Đồng
+- Thuỷ tinh
+- Nước
+- Không khí
+= Kim loại dẫn nhiệt tốt.
+? Mặc áo màu sáng vào mùa hè mát hơn áo màu tối vì
++ áo màu sáng hấp thụ bức xạ nhiệt kém hơn
+- áo màu sáng dẫn nhiệt tốt hơn
+- áo màu tối phản xạ nhiệt nhiều hơn
+- áo màu sáng mỏng hơn
+= Màu sáng phản xạ nhiều, hấp thụ ít bức xạ nhiệt.
+? Rót nước sôi vào cốc thuỷ tinh dày dễ vỡ hơn cốc mỏng vì
++ mặt trong nở ra trước khi mặt ngoài kịp nóng lên
+- cốc dày nặng hơn
+- nước sôi ăn mòn thuỷ tinh
+- cốc dày dẫn nhiệt tốt hơn
+= Thuỷ tinh dẫn nhiệt kém, hai mặt nở không đều gây nứt vỡ.
+? Bộ phận nào thuộc hệ vận động?
++ Xương và cơ
+- Tim và mạch máu
+- Thận và bóng đái
+- Phổi và khí quản
+= Hệ vận động gồm bộ xương và hệ cơ.
+? Để phòng cong vẹo cột sống cần
++ ngồi học đúng tư thế, đeo cặp hai vai
+- đeo cặp lệch một vai
+- cúi sát bàn khi viết
+- ngồi vẹo người
+= Tư thế đúng giúp cột sống phát triển bình thường.
+? Dịch mật do cơ quan nào tiết ra?
++ Gan
+- Tuỵ
+- Dạ dày
+- Ruột non
+= Gan tiết dịch mật, dự trữ ở túi mật.
+? Chế độ dinh dưỡng hợp lí là
++ đủ năng lượng, cân đối các chất, phù hợp cơ thể
+- ăn càng nhiều thịt càng tốt
+- chỉ ăn rau
+- nhịn ăn sáng
+= Cần cân đối các nhóm chất và phù hợp lứa tuổi, hoạt động.
+% II. Tự luận (6,0 điểm)
+#1.5 Dùng xà beng AB dài 1,5 m bẩy một tảng đá nặng 1 200 N đặt ở đầu A. Điểm tựa O cách A 0,25 m.
+a) Tính lực tối thiểu của tay đặt ở đầu B. | 1
+= 240 N
+== $OB = 1{,}5 - 0{,}25 = 1{,}25$ (m).
+$F_B \cdot OB = F_A \cdot OA$, suy ra $F_B = \dfrac{1\,200 \cdot 0{,}25}{1{,}25} = 240$ (N).
+b) Muốn lực của tay nhỏ hơn nữa, cần dịch điểm tựa về phía nào? | 0.5
+= Về phía tảng đá (đầu A)
+== Dịch điểm tựa lại gần A thì $OA$ giảm, $OB$ tăng nên lực $F_B$ giảm.
+#1.5 Vẽ sơ đồ mạch điện gồm nguồn hai pin, công tắc, một bóng đèn, ampe kế đo dòng điện qua đèn, vôn kế đo hiệu điện thế giữa hai đầu đèn. Chỉ rõ chiều dòng điện khi công tắc đóng.
+= Pin, công tắc, ampe kế, đèn mắc nối tiếp thành vòng kín; vôn kế mắc song song với đèn; dòng điện đi từ cực dương qua các thiết bị về cực âm.
+== - Mắc nối tiếp thành vòng kín: cực (+) của bộ pin, công tắc, ampe kế, bóng đèn, về cực (−).
+- Vôn kế nối vào hai đầu bóng đèn (song song với đèn).
+- Chốt (+) của ampe kế, vôn kế nối về phía cực dương của nguồn.
+- Chiều dòng điện (quy ước): từ cực dương, qua công tắc, ampe kế, đèn, về cực âm.
+#1.5 Giải thích vì sao phích nước giữ được nóng lâu.
+= Lớp chân không ngăn dẫn nhiệt, đối lưu; lớp tráng bạc ngăn bức xạ nhiệt; nút kín hạn chế đối lưu, bay hơi.
+== - Phích có hai lớp thuỷ tinh, ở giữa là khoảng chân không nên hạn chế **dẫn nhiệt** và **đối lưu**.
+- Mặt trong tráng bạc nhẵn bóng phản xạ các tia nhiệt trở lại nên hạn chế **bức xạ nhiệt**.
+- Nút phích đậy kín bằng vật cách nhiệt hạn chế đối lưu và nước bay hơi ra ngoài.
+#1.5 Kể đường đi của thức ăn trong ống tiêu hoá và nêu vai trò chủ yếu của ruột non. Vì sao cần nhai kĩ khi ăn?
+= Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn; ruột non tiêu hoá và hấp thụ chất dinh dưỡng; nhai kĩ làm nhỏ, trộn enzyme giúp tiêu hoá tốt.
+== - Đường đi: miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn.
+- Ruột non: tiêu hoá hoàn toàn thức ăn nhờ dịch mật, dịch tuỵ, dịch ruột và hấp thụ chất dinh dưỡng vào máu.
+- Nhai kĩ làm nhỏ thức ăn, tăng diện tích tiếp xúc với enzyme trong nước bọt, giảm gánh nặng cho dạ dày, ruột, hấp thụ tốt hơn.
+%% k8ck2 | 8 | Cuối kì 2: cơ thể người, sinh vật và môi trường | 90
+% I. Trắc nghiệm (4,0 điểm) | 0.25
+? Tế bào máu tham gia bảo vệ cơ thể là
++ bạch cầu
+- hồng cầu
+- tiểu cầu
+- huyết tương
+= Bạch cầu tiêu diệt mầm bệnh.
+? Người nhóm máu O nhận được máu từ nhóm
++ O
+- A
+- B
+- AB
+= Huyết tương nhóm O có cả kháng thể chống A và chống B.
+? Vận động nào của cơ giúp hít vào?
++ Cơ hoành co, hạ xuống
+- Cơ hoành dãn, nâng lên
+- Cơ bụng ép mạnh
+- Cơ tay co
+= Lồng ngực nở rộng, không khí đi vào phổi.
+? Đơn vị chức năng của thận gồm
++ cầu thận, nang cầu thận, ống thận
+- bóng đái, ống đái
+- ống dẫn nước tiểu, bể thận
+- vỏ thận, tuỷ thận
+= Mỗi đơn vị chức năng lọc máu và tái hấp thụ để tạo nước tiểu.
+? Hormone điều hoà đường huyết do tuyến nào tiết ra?
++ Tuỵ
+- Tuyến giáp
+- Tuyến yên
+- Tuyến mồ hôi
+= Tuỵ tiết insulin và glucagon.
+? Tật cận thị có ảnh của vật ở xa nằm
++ phía trước màng lưới
+- phía sau màng lưới
+- đúng màng lưới
+- trên giác mạc
+= Đeo kính phân kì để khắc phục.
+? Khi trời nóng, cơ thể toả nhiệt nhờ
++ dãn mạch dưới da, toát mồ hôi
+- co mạch dưới da
+- run cơ
+- sởn gai ốc
+= Mồ hôi bay hơi lấy bớt nhiệt của da.
+? Nơi thai phát triển là
++ tử cung
+- buồng trứng
+- ống dẫn trứng
+- âm đạo
+= Phôi làm tổ và phát triển trong tử cung.
+? Nhân tố sinh thái vô sinh là
++ ánh sáng
+- cây cỏ
+- vi khuẩn
+- con người
+= Ánh sáng, nhiệt độ, nước là nhân tố vô sinh.
+? Đặc trưng cơ bản của quần thể là
++ mật độ
+- loài ưu thế
+- độ đa dạng
+- lưới thức ăn
+= Mật độ, tỉ lệ giới tính, nhóm tuổi là đặc trưng của quần thể.
+? Loài chỉ có ở một quần xã hoặc có nhiều hơn hẳn các loài khác là
++ loài đặc trưng
+- loài ưu thế
+- loài ngẫu nhiên
+- loài ngoại lai
+= Định nghĩa loài đặc trưng.
+? Trong hệ sinh thái, sinh vật sản xuất là
++ cây xanh, tảo
+- động vật ăn cỏ
+- nấm, vi khuẩn phân giải
+- động vật ăn thịt
+= Chúng tự tổng hợp chất hữu cơ nhờ quang hợp.
+? Năng lượng trong hệ sinh thái được truyền
++ một chiều và giảm dần qua các bậc dinh dưỡng
+- theo vòng tuần hoàn
+- tăng dần qua các bậc dinh dưỡng
+- không đổi qua các bậc
+= Phần lớn năng lượng mất đi qua hô hấp.
+? Rừng mưa nhiệt đới thuộc
++ khu sinh học trên cạn
+- khu sinh học nước ngọt
+- khu sinh học nước mặn
+- sa mạc
+= Đây là khu sinh học trên cạn có đa dạng cao.
+? Khí gây hiệu ứng nhà kính nhiều nhất do hoạt động của con người là
++ $\ce{CO2}$
+- $\ce{O2}$
+- $\ce{N2}$
+- $\ce{Ar}$
+= Đốt nhiên liệu hoá thạch và phá rừng thải nhiều $\ce{CO2}$.
+? Biện pháp nào KHÔNG bảo vệ đa dạng sinh học?
++ Nhập nuôi rộng rãi loài ngoại lai không kiểm soát
+- Trồng rừng
+- Lập khu bảo tồn
+- Cấm buôn bán động vật hoang dã
+= Loài ngoại lai xâm hại lấn át loài bản địa, làm giảm đa dạng sinh học.
+% II. Tự luận (6,0 điểm)
+#1.5 Một người có nhịp tim lúc nghỉ 70 nhịp/phút, mỗi nhịp tim đẩy 75 mL máu. Khi chạy, nhịp tim 140 nhịp/phút, mỗi nhịp đẩy 100 mL.
+a) Tính lượng máu tim bơm trong 1 phút ở mỗi trạng thái. | 0.75
+= 5,25 L; 14 L
+== Lúc nghỉ: $70 \cdot 75 = 5\,250$ (mL) = 5,25 L. Khi chạy: $140 \cdot 100 = 14\,000$ (mL) = 14 L.
+b) Giải thích vì sao khi chạy tim phải đập nhanh và mạnh hơn. | 0.75
+= Cơ cần nhiều oxygen, glucose và thải nhiều $\ce{CO2}$ nên cần nhiều máu hơn.
+== Khi chạy, tế bào cơ hoạt động mạnh, cần nhiều năng lượng nên cần nhiều oxygen, chất dinh dưỡng và thải nhiều $\ce{CO2}$. Tim đập nhanh, mạnh để đưa nhiều máu đến cơ hơn.
+#1.5 Nêu các bước sơ cứu người bị gãy xương cẳng tay và biện pháp phòng tránh loãng xương ở người cao tuổi.
+= Trấn an, bất động bằng nẹp, băng, treo tay, đưa đến bệnh viện; phòng loãng xương: đủ calcium, vitamin D, vận động.
+== **Sơ cứu**: trấn an, không tự nắn chỉnh xương; đặt nẹp (gỗ, bìa cứng) dọc hai bên cẳng tay, lót vải mềm ở đầu nẹp; buộc cố định ở trên và dưới chỗ gãy; treo tay lên cổ bằng khăn; đưa đến cơ sở y tế.
+**Phòng loãng xương**: ăn đủ calcium (sữa, cua, tôm, rau xanh đậm), bổ sung vitamin D, tắm nắng, tập thể dục phù hợp, hạn chế rượu bia, thuốc lá.
+#1.5 Cho các sinh vật trong một hệ sinh thái đồng ruộng: lúa, sâu ăn lá, chuột, ếch, rắn, diều hâu, vi khuẩn phân giải.
+a) Viết hai chuỗi thức ăn có từ bốn mắt xích trở lên. | 1
+= Ví dụ: lúa → sâu → ếch → rắn → diều hâu; lúa → chuột → rắn → diều hâu
+== - Lúa → sâu ăn lá → ếch → rắn → diều hâu.
+- Lúa → chuột → rắn → diều hâu.
+b) Nếu bắt hết rắn thì điều gì có thể xảy ra với chuột và lúa? | 0.5
+= Chuột tăng nhanh, phá hoại lúa
+== Rắn là thiên địch của chuột. Hết rắn, chuột sinh sản nhanh, ăn nhiều lúa làm giảm năng suất, mất cân bằng sinh thái.
+#1.5 Nêu ba nguyên nhân gây ô nhiễm nguồn nước và ba biện pháp học sinh có thể làm để bảo vệ nguồn nước.
+= Nguyên nhân: nước thải sinh hoạt, công nghiệp, thuốc trừ sâu, phân bón; biện pháp: không xả rác, tiết kiệm nước, tuyên truyền.
+== **Nguyên nhân**: nước thải sinh hoạt không xử lí; chất thải nhà máy, khu chăn nuôi; thuốc trừ sâu, phân bón chảy vào sông hồ; rác thải nhựa.
+**Biện pháp**: không vứt rác, đổ dầu ăn xuống cống, sông; sử dụng tiết kiệm nước; tham gia dọn rác ở kênh, ao; tuyên truyền gia đình dùng thuốc trừ sâu, phân bón đúng cách.

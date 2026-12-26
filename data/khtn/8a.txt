@@ -1,0 +1,569 @@
+@@ Mở đầu
+@ 1 | Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm
+- **Nhãn hoá chất** cho biết: tên, công thức, độ tinh khiết, khối lượng (thể tích), nồng độ, hạn dùng, kí hiệu cảnh báo.
+- Quy tắc lấy hoá chất: **không cầm trực tiếp bằng tay**; chất rắn dạng hạt, bột dùng thìa; dạng miếng dùng panh; chất lỏng dùng ống hút nhỏ giọt, ống đong, đổ qua phễu, hướng nhãn lọ về phía lòng bàn tay.
+- Dụng cụ thông dụng: ống nghiệm, cốc thuỷ tinh, bình tam giác, ống đong, phễu, đèn cồn, kẹp gỗ, giá thí nghiệm. Khi đun ống nghiệm: hơ nóng đều, nghiêng khoảng 60°, miệng ống hướng về phía không có người.
+- **Thiết bị đo pH** cho biết độ acid – base; **huyết áp kế** đo huyết áp; **thiết bị điện**: nguồn (pin, biến áp nguồn), ampe kế, vôn kế, joulemeter, cầu chì, công tắc, điện trở, biến trở, đi ốt.
+~ Tắt đèn cồn bằng cách đậy nắp, không thổi bằng miệng.
+! Hoá chất lấy dư không đổ trở lại bình chứa vì có thể làm bẩn cả lọ.
+?1 Để lấy chính xác 20 mL nước, dụng cụ phù hợp nhất là
++ ống đong
+- cốc thuỷ tinh
+- ống nghiệm
+- bình tam giác
+= Ống đong có vạch chia thể tích nên đo chính xác hơn.
+?1 Khi đun nóng chất lỏng trong ống nghiệm, cần
++ hơ nóng đều ống, hướng miệng ống về phía không có người
+- đun tập trung ngay ở đáy ống
+- đổ đầy chất lỏng đến miệng ống
+- cầm trực tiếp ống bằng tay
+= Hơ nóng đều tránh vỡ ống; hướng miệng ống ra chỗ không có người tránh hoá chất trào ra gây bỏng.
+?1 Thiết bị dùng để đo cường độ dòng điện là
++ ampe kế
+- vôn kế
+- huyết áp kế
+- joulemeter
+= Ampe kế đo cường độ dòng điện, vôn kế đo hiệu điện thế, joulemeter đo năng lượng.
+@@ Phản ứng hoá học
+@ 2 | Phản ứng hoá học
+- **Biến đổi vật lí**: không tạo ra chất mới (đá tan, đường hoà tan). **Biến đổi hoá học**: có tạo ra chất mới (đốt giấy, sắt gỉ).
+- **Phản ứng hoá học** là quá trình biến đổi từ chất này (**chất phản ứng**) thành chất khác (**sản phẩm**).
+- Trong phản ứng hoá học, **liên kết giữa các nguyên tử thay đổi**, làm phân tử này biến đổi thành phân tử khác; số nguyên tử mỗi nguyên tố không đổi.
+- Dấu hiệu nhận biết: có chất khí thoát ra, có kết tủa, thay đổi màu sắc, mùi, toả nhiệt hoặc phát sáng.
+- **Phản ứng toả nhiệt**: giải phóng năng lượng ra môi trường (đốt than, xăng). **Phản ứng thu nhiệt**: nhận năng lượng từ môi trường (nung đá vôi).
+* Phương trình dạng chữ :: Chất phản ứng $\rightarrow$ Sản phẩm
+~ Đốt than: Carbon + Oxygen → Carbon dioxide, toả nhiều nhiệt.
+?1 Quá trình nào là biến đổi hoá học?
++ Đốt cháy cồn
+- Nước đá tan thành nước lỏng
+- Hoà tan đường vào nước
+- Cắt nhỏ tờ giấy
+= Cồn cháy tạo ra carbon dioxide và nước là chất mới. Ba quá trình còn lại không tạo chất mới.
+?1 Trong phản ứng hoá học, yếu tố nào thay đổi?
++ Liên kết giữa các nguyên tử
+- Số nguyên tử của mỗi nguyên tố
+- Số nguyên tố
+- Tổng khối lượng các chất
+= Liên kết cũ bị phá vỡ, liên kết mới hình thành, các nguyên tử vẫn giữ nguyên.
+?2 Phản ứng nào thu nhiệt?
++ Nung đá vôi tạo vôi sống
+- Đốt khí gas
+- Than cháy trong không khí
+- Vôi sống tác dụng với nước
+= Phải cung cấp nhiệt liên tục thì đá vôi mới phân huỷ, đó là phản ứng thu nhiệt.
+#2 Nêu dấu hiệu chứng tỏ có phản ứng hoá học khi thả viên C sủi vào nước và khi để đinh sắt ngoài không khí ẩm lâu ngày.
+= Viên C sủi: có khí thoát ra. Đinh sắt: xuất hiện lớp gỉ màu nâu đỏ.
+== - Viên C sủi trong nước: có nhiều bọt khí (carbon dioxide) thoát ra, cốc nước mát đi, đó là chất mới tạo thành.
+- Đinh sắt trong không khí ẩm: bề mặt đổi màu, có lớp gỉ nâu đỏ, xốp, giòn, khác hẳn sắt ban đầu.
+@ 3 | Mol và tỉ khối chất khí
+- **Mol** là lượng chất chứa $6{,}022 \cdot 10^{23}$ nguyên tử hoặc phân tử của chất đó (số Avogadro $N_A$).
+- **Khối lượng mol** $M$ (g/mol) là khối lượng của 1 mol chất, có cùng trị số với khối lượng nguyên tử, phân tử tính theo amu.
+- **Thể tích mol của chất khí**: ở cùng nhiệt độ, áp suất, 1 mol khí bất kì chiếm thể tích như nhau. Ở **điều kiện chuẩn** (25 °C, 1 bar) là **24,79 lít**.
+- **Tỉ khối** cho biết khí A nặng hay nhẹ hơn khí B bao nhiêu lần.
+* Số hạt :: $N = n \cdot N_A$
+* Số mol theo khối lượng :: $n = \dfrac{m}{M}$, suy ra $m = n \cdot M$
+* Số mol chất khí ở đkc :: $n = \dfrac{V}{24{,}79}$, suy ra $V = 24{,}79 \cdot n$
+* Tỉ khối của khí A so với khí B :: $d_{A/B} = \dfrac{M_A}{M_B}$
+* Tỉ khối so với không khí :: $d_{A/kk} = \dfrac{M_A}{29}$
+~ 8 g khí oxygen: $n = \dfrac{8}{32} = 0{,}25$ (mol), thể tích ở đkc $0{,}25 \cdot 24{,}79 \approx 6{,}2$ (L).
+! Công thức $V = 24{,}79n$ chỉ dùng cho **chất khí** ở đkc, không dùng cho chất lỏng, chất rắn.
+?1 Số mol của 9 g nước ($\ce{H2O}$ có M = 18 g/mol) là
++ 0,5 mol
+- 2 mol
+- 162 mol
+- 0,05 mol
+= $n = 9 : 18 = 0{,}5$ (mol).
+?1 Thể tích của 0,2 mol khí $\ce{CO2}$ ở điều kiện chuẩn là
++ 4,958 L
+- 4,48 L
+- 24,79 L
+- 8,8 L
+= $V = 0{,}2 \cdot 24{,}79 = 4{,}958$ (L).
+?2 Khí nào nhẹ hơn không khí?
++ $\ce{CH4}$ (M = 16)
+- $\ce{CO2}$ (M = 44)
+- $\ce{O2}$ (M = 32)
+- $\ce{SO2}$ (M = 64)
+= $d_{\ce{CH4}/kk} = 16 : 29 \approx 0{,}55 < 1$ nên methane nhẹ hơn không khí.
+?1 Tỉ khối của khí oxygen so với khí hydrogen là
++ 16
+- 8
+- 32
+- 0,0625
+= $d = 32 : 2 = 16$.
+#2 Tính số phân tử có trong 4,4 g khí carbon dioxide và thể tích của lượng khí đó ở đkc (C = 12, O = 16).
+= $6{,}022 \cdot 10^{22}$ phân tử; 2,479 L
+== Khối lượng mol $\ce{CO2}$: $12 + 2 \cdot 16 = 44$ (g/mol).
+Số mol: $n = \dfrac{4{,}4}{44} = 0{,}1$ (mol).
+Số phân tử: $N = 0{,}1 \cdot 6{,}022 \cdot 10^{23} = 6{,}022 \cdot 10^{22}$ (phân tử).
+Thể tích ở đkc: $V = 0{,}1 \cdot 24{,}79 = 2{,}479$ (L).
+@ 4 | Dung dịch và nồng độ
+- **Dung dịch** là hỗn hợp lỏng đồng nhất của **chất tan** và **dung môi**. Dung dịch **bão hoà** không thể hoà tan thêm chất tan ở nhiệt độ đó.
+- **Độ tan** $S$: số gam chất tan hoà tan trong **100 g nước** để tạo dung dịch bão hoà ở nhiệt độ, áp suất xác định. Phần lớn chất rắn tan nhiều hơn khi nhiệt độ tăng; chất khí tan ít hơn khi nhiệt độ tăng.
+- **Nồng độ phần trăm** $C\%$: số gam chất tan trong 100 g dung dịch. **Nồng độ mol** $C_M$: số mol chất tan trong 1 lít dung dịch (mol/L hay M).
+* Độ tan :: $S = \dfrac{m_{ct} \cdot 100}{m_{\text{nước}}}$
+* Nồng độ phần trăm :: $C\% = \dfrac{m_{ct}}{m_{dd}} \cdot 100\%$
+* Khối lượng dung dịch :: $m_{dd} = m_{ct} + m_{dm}$
+* Nồng độ mol :: $C_M = \dfrac{n}{V}$ ($V$ tính bằng lít)
+~ Hoà tan 10 g muối vào 190 g nước: $m_{dd} = 200$ g, $C\% = \dfrac{10}{200} \cdot 100\% = 5\%$.
+! Mẫu số của $C\%$ là khối lượng **dung dịch**, không phải khối lượng nước.
+?2 Hoà tan 20 g đường vào 180 g nước. Nồng độ phần trăm của dung dịch là
++ 10%
+- 11,1%
+- 20%
+- 9%
+= $m_{dd} = 200$ g; $C\% = \dfrac{20}{200} \cdot 100\% = 10\%$.
+?2 Hoà tan 0,5 mol $\ce{NaCl}$ vào nước được 250 mL dung dịch. Nồng độ mol là
++ 2 M
+- 0,5 M
+- 0,002 M
+- 1,25 M
+= $V = 0{,}25$ L; $C_M = 0{,}5 : 0{,}25 = 2$ (M).
+?2 Ở 25 °C, 36 g muối ăn tan tối đa trong 100 g nước. Nồng độ phần trăm của dung dịch bão hoà ở nhiệt độ đó khoảng
++ 26,5%
+- 36%
+- 64%
+- 56,3%
+= $C\% = \dfrac{36}{136} \cdot 100\% \approx 26{,}5\%$.
+?1 Khối lượng $\ce{NaOH}$ có trong 200 g dung dịch $\ce{NaOH}$ 8% là
++ 16 g
+- 8 g
+- 25 g
+- 1,6 g
+= $m_{ct} = \dfrac{200 \cdot 8}{100} = 16$ (g).
+#2 Cần lấy bao nhiêu gam đường và bao nhiêu gam nước để pha 500 g nước đường 12%?
+= 60 g đường, 440 g nước
+== Khối lượng đường: $m_{ct} = \dfrac{500 \cdot 12}{100} = 60$ (g).
+Khối lượng nước: $500 - 60 = 440$ (g).
+Cách pha: cân 60 g đường cho vào cốc, thêm 440 g nước (khoảng 440 mL), khuấy cho tan hết.
+@ 5 | Định luật bảo toàn khối lượng và phương trình hoá học
+- **Định luật bảo toàn khối lượng**: trong một phản ứng hoá học, **tổng khối lượng sản phẩm bằng tổng khối lượng chất phản ứng**.
+- **Phương trình hoá học** biểu diễn ngắn gọn phản ứng hoá học bằng công thức hoá học.
+- Các bước lập PTHH: (1) viết sơ đồ phản ứng; (2) cân bằng số nguyên tử mỗi nguyên tố ở hai vế; (3) viết PTHH hoàn chỉnh.
+- PTHH cho biết tỉ lệ số nguyên tử, số phân tử (cũng là tỉ lệ số mol) giữa các chất.
+* Bảo toàn khối lượng :: $m_A + m_B = m_C + m_D$ (với $\ce{A + B -> C + D}$)
+~ $\ce{4Al + 3O2 -> 2Al2O3}$: số phân tử (nguyên tử) theo tỉ lệ 4 : 3 : 2.
+! Khi cân bằng chỉ được thay đổi **hệ số**, không được sửa **chỉ số** trong công thức. Không viết $\ce{H2 + O2 -> H2O2}$ để cho "đủ".
+?1 Đốt cháy hết 6 g magnesium thu được 10 g magnesium oxide. Khối lượng oxygen đã phản ứng là
++ 4 g
+- 16 g
+- 60 g
+- 10 g
+= Theo bảo toàn khối lượng: $m_{\ce{O2}} = 10 - 6 = 4$ (g).
+?2 Hệ số của $\ce{O2}$ khi cân bằng phương trình $\ce{P + O2 -> P2O5}$ với các hệ số nguyên tối giản là
++ 5
+- 4
+- 2
+- 3
+= $\ce{4P + 5O2 -> 2P2O5}$.
+?2 Phương trình hoá học nào đã cân bằng đúng?
++ $\ce{2H2 + O2 -> 2H2O}$
+- $\ce{H2 + O2 -> H2O}$
+- $\ce{Fe + O2 -> Fe3O4}$
+- $\ce{Al + 2HCl -> AlCl3 + H2}$
+= Vế trái và vế phải đều có 4 H và 2 O.
+?2 Tổng hệ số (nguyên, tối giản) của các chất trong phương trình $\ce{Al + H2SO4 -> Al2(SO4)3 + H2}$ sau khi cân bằng là
++ 9
+- 4
+- 8
+- 11
+= $\ce{2Al + 3H2SO4 -> Al2(SO4)3 + 3H2}$, tổng hệ số $2 + 3 + 1 + 3 = 9$.
+#2 Lập phương trình hoá học: a) $\ce{Fe + Cl2 -> FeCl3}$; b) $\ce{Na + H2O -> NaOH + H2}$; c) $\ce{CH4 + O2 -> CO2 + H2O}$.
+= a) $\ce{2Fe + 3Cl2 -> 2FeCl3}$; b) $\ce{2Na + 2H2O -> 2NaOH + H2}$; c) $\ce{CH4 + 2O2 -> CO2 + 2H2O}$
+== a) Cl ở hai vế là 2 và 3, bội chung nhỏ nhất là 6: thêm 3 trước $\ce{Cl2}$, 2 trước $\ce{FeCl3}$, rồi 2 trước Fe: $\ce{2Fe + 3Cl2 -> 2FeCl3}$.
+b) Vế phải có số H lẻ, đặt 2 trước $\ce{NaOH}$, rồi 2 trước Na và $\ce{H2O}$: $\ce{2Na + 2H2O -> 2NaOH + H2}$.
+c) Cân bằng C, rồi H (thêm 2 trước $\ce{H2O}$), cuối cùng O (vế phải 4 O, thêm 2 trước $\ce{O2}$): $\ce{CH4 + 2O2 -> CO2 + 2H2O}$.
+@ 6 | Tính theo phương trình hoá học
+- Các bước: (1) viết PTHH; (2) đổi khối lượng, thể tích sang **số mol**; (3) dựa vào **tỉ lệ số mol** trong PTHH để tính số mol chất cần tìm; (4) đổi sang khối lượng hoặc thể tích.
+- **Hiệu suất phản ứng** cho biết lượng sản phẩm thực tế so với lượng tính theo lí thuyết, thường nhỏ hơn 100% do phản ứng không xảy ra hoàn toàn hoặc hao hụt.
+* Hiệu suất phản ứng :: $H = \dfrac{m_{\text{thực tế}}}{m_{\text{lí thuyết}}} \cdot 100\%$ (tính theo sản phẩm)
+~ $\ce{Zn + 2HCl -> ZnCl2 + H2}$: 0,1 mol Zn phản ứng hết với 0,2 mol HCl, tạo 0,1 mol $\ce{H2}$ (2,479 L ở đkc).
+! Tỉ lệ trong PTHH là tỉ lệ **số mol**, không phải tỉ lệ khối lượng.
+?2 Cho 6,5 g Zn tác dụng hết với dung dịch $\ce{HCl}$ dư theo $\ce{Zn + 2HCl -> ZnCl2 + H2}$. Thể tích $\ce{H2}$ ở đkc là (Zn = 65)
++ 2,479 L
+- 4,958 L
+- 1,2395 L
+- 24,79 L
+= $n_{\ce{Zn}} = 0{,}1$ mol nên $n_{\ce{H2}} = 0{,}1$ mol, $V = 2{,}479$ L.
+?2 Đốt cháy hoàn toàn 0,2 mol $\ce{CH4}$ theo $\ce{CH4 + 2O2 -> CO2 + 2H2O}$. Số mol $\ce{O2}$ cần dùng là
++ 0,4 mol
+- 0,2 mol
+- 0,1 mol
+- 0,8 mol
+= Tỉ lệ $\ce{CH4}$ : $\ce{O2}$ = 1 : 2 nên $n_{\ce{O2}} = 0{,}4$ mol.
+?3 Nung 10 g $\ce{CaCO3}$ thu được 4,48 g $\ce{CaO}$. Hiệu suất phản ứng là (Ca = 40, C = 12, O = 16)
++ 80%
+- 44,8%
+- 56%
+- 100%
+= $n_{\ce{CaCO3}} = 0{,}1$ mol, lí thuyết $m_{\ce{CaO}} = 0{,}1 \cdot 56 = 5{,}6$ g. $H = \dfrac{4{,}48}{5{,}6} \cdot 100\% = 80\%$.
+#3 Cho 5,6 g iron tác dụng hết với dung dịch hydrochloric acid: $\ce{Fe + 2HCl -> FeCl2 + H2}$. a) Tính khối lượng muối $\ce{FeCl2}$. b) Tính thể tích khí $\ce{H2}$ ở đkc. c) Tính thể tích dung dịch $\ce{HCl}$ 1 M cần dùng. (Fe = 56, Cl = 35,5)
+= a) 12,7 g; b) 2,479 L; c) 0,2 L
+== Số mol Fe: $n = \dfrac{5{,}6}{56} = 0{,}1$ (mol).
+Theo PTHH: $n_{\ce{FeCl2}} = n_{\ce{H2}} = n_{\ce{Fe}} = 0{,}1$ mol; $n_{\ce{HCl}} = 2 n_{\ce{Fe}} = 0{,}2$ mol.
+a) $m_{\ce{FeCl2}} = 0{,}1 \cdot (56 + 2 \cdot 35{,}5) = 0{,}1 \cdot 127 = 12{,}7$ (g).
+b) $V_{\ce{H2}} = 0{,}1 \cdot 24{,}79 = 2{,}479$ (L).
+c) $V_{dd} = \dfrac{n}{C_M} = \dfrac{0{,}2}{1} = 0{,}2$ (L) = 200 mL.
+@ 7 | Tốc độ phản ứng và chất xúc tác
+- **Tốc độ phản ứng** đặc trưng cho sự nhanh, chậm của phản ứng hoá học.
+- Yếu tố làm **tăng** tốc độ phản ứng: tăng **nồng độ**, tăng **nhiệt độ**, tăng **diện tích bề mặt tiếp xúc** (nghiền nhỏ), dùng **chất xúc tác**.
+- **Chất xúc tác** làm tăng tốc độ phản ứng nhưng **vẫn giữ nguyên về khối lượng và tính chất hoá học** sau phản ứng. **Chất ức chế** làm giảm tốc độ phản ứng.
+~ Củi chẻ nhỏ cháy nhanh hơn khúc củi to; thức ăn trong tủ lạnh lâu hỏng hơn vì nhiệt độ thấp làm chậm phản ứng.
+?1 Yếu tố nào làm giảm tốc độ phản ứng?
++ Hạ nhiệt độ
+- Nghiền nhỏ chất rắn
+- Tăng nồng độ chất phản ứng
+- Dùng chất xúc tác
+= Nhiệt độ thấp thì phản ứng chậm lại; ba yếu tố kia đều làm phản ứng nhanh hơn.
+?1 Sau phản ứng, chất xúc tác
++ không thay đổi về khối lượng và tính chất hoá học
+- bị tiêu hao hoàn toàn
+- tăng khối lượng
+- trở thành sản phẩm
+= Chất xúc tác chỉ giúp phản ứng nhanh hơn, không bị tiêu hao.
+?2 Cho cùng khối lượng đá vôi vào cùng thể tích dung dịch $\ce{HCl}$. Trường hợp nào khí thoát ra nhanh nhất?
++ Đá vôi dạng bột, dung dịch $\ce{HCl}$ 2 M, đun nóng nhẹ
+- Đá vôi dạng cục, dung dịch $\ce{HCl}$ 2 M
+- Đá vôi dạng bột, dung dịch $\ce{HCl}$ 0,5 M
+- Đá vôi dạng cục, dung dịch $\ce{HCl}$ 0,5 M
+= Bột có diện tích tiếp xúc lớn, nồng độ cao, nhiệt độ cao đều làm phản ứng nhanh hơn.
+#2 Giải thích: vì sao dùng nồi áp suất ninh xương nhanh mềm hơn nồi thường?
+= Áp suất cao làm nước sôi ở nhiệt độ cao hơn 100 °C, nhiệt độ tăng làm phản ứng xảy ra nhanh hơn.
+== Trong nồi áp suất, hơi nước bị giữ lại làm áp suất tăng, nước sôi ở nhiệt độ cao hơn $100\,^\circ\text{C}$ (khoảng $120\,^\circ\text{C}$).
+Nhiệt độ cao làm tăng tốc độ các phản ứng biến đổi chất trong xương, thịt nên thức ăn nhanh mềm hơn.
+@@ Một số hợp chất thông dụng
+@ 8 | Acid
+- **Acid** là những hợp chất trong phân tử có nguyên tử **hydrogen liên kết với gốc acid**, khi tan trong nước tạo ra ion $\ce{H+}$. Ví dụ: $\ce{HCl}$ (hydrochloric acid), $\ce{H2SO4}$ (sulfuric acid), $\ce{HNO3}$ (nitric acid), $\ce{CH3COOH}$ (acetic acid).
+- Tính chất: vị chua; làm **quỳ tím chuyển đỏ**; tác dụng với một số **kim loại** (Mg, Al, Zn, Fe...) tạo **muối và khí $\ce{H2}$**.
+- Ứng dụng: $\ce{H2SO4}$ sản xuất phân bón, sơn, chất tẩy; $\ce{HCl}$ tẩy gỉ thép, có trong dạ dày; $\ce{CH3COOH}$ có trong giấm ăn (nồng độ 2 đến 5%).
+* Acid tác dụng với kim loại :: $\ce{2HCl + Fe -> FeCl2 + H2 ^}$
+! Pha loãng sulfuric acid đặc: **rót từ từ acid vào nước**, khuấy đều, tuyệt đối không rót nước vào acid. Kim loại Cu, Ag không phản ứng với dung dịch $\ce{HCl}$, $\ce{H2SO4}$ loãng.
+?1 Dung dịch acid làm quỳ tím chuyển sang màu
++ đỏ
+- xanh
+- tím đậm
+- không đổi màu
+= Acid làm quỳ tím hoá đỏ, base làm quỳ tím hoá xanh.
+?1 Chất nào là acid?
++ $\ce{H2SO4}$
+- $\ce{NaOH}$
+- $\ce{NaCl}$
+- $\ce{CaO}$
+= $\ce{H2SO4}$ có H liên kết với gốc sulfate.
+?2 Kim loại nào KHÔNG tác dụng với dung dịch $\ce{HCl}$?
++ Cu
+- Zn
+- Mg
+- Fe
+= Copper không đẩy được hydrogen ra khỏi dung dịch acid.
+#2 Cho 2,4 g Mg vào dung dịch $\ce{H2SO4}$ loãng dư. Viết PTHH và tính thể tích khí thu được ở đkc (Mg = 24).
+= $\ce{Mg + H2SO4 -> MgSO4 + H2}$; 2,479 L
+== $\ce{Mg + H2SO4 -> MgSO4 + H2 ^}$
+$n_{\ce{Mg}} = \dfrac{2{,}4}{24} = 0{,}1$ (mol), suy ra $n_{\ce{H2}} = 0{,}1$ (mol).
+$V_{\ce{H2}} = 0{,}1 \cdot 24{,}79 = 2{,}479$ (L).
+@ 9 | Base. Thang pH
+- **Base** là hợp chất trong phân tử có nguyên tử kim loại liên kết với nhóm **hydroxide (–OH)**; base tan (**kiềm**) tạo ion $\ce{OH-}$ trong nước. Ví dụ: $\ce{NaOH}$, $\ce{KOH}$, $\ce{Ca(OH)2}$, $\ce{Ba(OH)2}$ là kiềm; $\ce{Cu(OH)2}$, $\ce{Fe(OH)3}$, $\ce{Mg(OH)2}$ không tan.
+- Tính chất: dung dịch kiềm làm **quỳ tím chuyển xanh**, **phenolphthalein không màu chuyển hồng**; base tác dụng với acid tạo **muối và nước** (phản ứng trung hoà).
+- **Thang pH** từ 0 đến 14: pH < 7 là môi trường **acid** (pH càng nhỏ acid càng mạnh), pH = 7 **trung tính**, pH > 7 **base** (pH càng lớn base càng mạnh).
+* Phản ứng trung hoà :: $\ce{NaOH + HCl -> NaCl + H2O}$
+~ pH một số chất: dạ dày 1,5 đến 3,5; giấm khoảng 3; nước tinh khiết 7; máu người 7,35 đến 7,45; nước xà phòng khoảng 9 đến 10.
+! Tên gọi: sodium hydroxide, calcium hydroxide, iron(III) hydroxide.
+?1 Dung dịch có pH = 3 là
++ môi trường acid
+- môi trường base
+- môi trường trung tính
+- nước tinh khiết
+= pH nhỏ hơn 7 là môi trường acid.
+?1 Nhỏ phenolphthalein vào dung dịch $\ce{NaOH}$ thì dung dịch có màu
++ hồng
+- xanh
+- vàng
+- không đổi
+= Phenolphthalein chuyển hồng trong môi trường base.
+?2 Đất chua (pH thấp) thường được cải tạo bằng cách bón
++ vôi
+- muối ăn
+- giấm
+- phân đạm ammonium chloride
+= Vôi tạo môi trường base, trung hoà acid trong đất làm pH tăng.
+?2 Có ba dung dịch không màu: $\ce{HCl}$, $\ce{NaOH}$, $\ce{NaCl}$. Chỉ dùng một thuốc thử nào để phân biệt cả ba?
++ Quỳ tím
+- Phenolphthalein
+- Nước cất
+- Dung dịch muối ăn
+= Quỳ tím hoá đỏ với $\ce{HCl}$, hoá xanh với $\ce{NaOH}$, không đổi màu với $\ce{NaCl}$.
+#3 Trung hoà 100 mL dung dịch $\ce{NaOH}$ 1 M bằng dung dịch $\ce{HCl}$ 0,5 M. Tính thể tích dung dịch $\ce{HCl}$ cần dùng và khối lượng muối tạo thành (Na = 23, Cl = 35,5).
+= 200 mL; 5,85 g
+== $\ce{NaOH + HCl -> NaCl + H2O}$
+$n_{\ce{NaOH}} = 0{,}1 \cdot 1 = 0{,}1$ (mol).
+Theo PTHH: $n_{\ce{HCl}} = n_{\ce{NaCl}} = 0{,}1$ (mol).
+$V_{\ce{HCl}} = \dfrac{0{,}1}{0{,}5} = 0{,}2$ (L) = 200 mL.
+$m_{\ce{NaCl}} = 0{,}1 \cdot 58{,}5 = 5{,}85$ (g).
+@ 10 | Oxide
+- **Oxide** là hợp chất của **hai nguyên tố**, trong đó có một nguyên tố là **oxygen**.
+- Phân loại: **oxide base** (tác dụng với acid tạo muối và nước): $\ce{CaO}$, $\ce{MgO}$, $\ce{CuO}$, $\ce{Fe2O3}$; **oxide acid** (tác dụng với base tạo muối và nước): $\ce{CO2}$, $\ce{SO2}$, $\ce{SO3}$, $\ce{P2O5}$; **oxide lưỡng tính** (tác dụng với cả acid và base): $\ce{Al2O3}$, $\ce{ZnO}$; **oxide trung tính**: $\ce{CO}$, $\ce{NO}$.
+- Tạo thành khi kim loại hoặc phi kim tác dụng với oxygen.
+- Tên gọi: tên kim loại (kèm hoá trị nếu có nhiều hoá trị) + oxide; phi kim có tiền tố chỉ số nguyên tử: $\ce{P2O5}$ diphosphorus pentoxide, $\ce{SO3}$ sulfur trioxide.
+* Oxide base + acid :: $\ce{CuO + 2HCl -> CuCl2 + H2O}$
+* Oxide acid + dung dịch base :: $\ce{CO2 + Ca(OH)2 -> CaCO3 v + H2O}$
+~ Thổi hơi thở vào nước vôi trong thấy vẩn đục vì tạo kết tủa $\ce{CaCO3}$: cách nhận biết khí $\ce{CO2}$.
+?1 Chất nào là oxide base?
++ $\ce{MgO}$
+- $\ce{SO2}$
+- $\ce{CO2}$
+- $\ce{P2O5}$
+= Oxide của kim loại magnesium là oxide base; ba chất kia là oxide acid.
+?1 Khí nào làm đục nước vôi trong?
++ $\ce{CO2}$
+- $\ce{O2}$
+- $\ce{N2}$
+- $\ce{H2}$
+= $\ce{CO2 + Ca(OH)2 -> CaCO3 v + H2O}$, kết tủa trắng $\ce{CaCO3}$ làm nước vôi vẩn đục.
+?2 Oxide nào tác dụng được cả với dung dịch acid và dung dịch base?
++ $\ce{Al2O3}$
+- $\ce{CuO}$
+- $\ce{CO2}$
+- $\ce{CO}$
+= $\ce{Al2O3}$ là oxide lưỡng tính.
+#3 Cho 8 g $\ce{CuO}$ tác dụng vừa đủ với dung dịch $\ce{H2SO4}$ 9,8%. Tính khối lượng dung dịch acid cần dùng (Cu = 64, S = 32, O = 16, H = 1).
+= 100 g
+== $\ce{CuO + H2SO4 -> CuSO4 + H2O}$
+$n_{\ce{CuO}} = \dfrac{8}{80} = 0{,}1$ (mol), suy ra $n_{\ce{H2SO4}} = 0{,}1$ (mol).
+$m_{\ce{H2SO4}} = 0{,}1 \cdot 98 = 9{,}8$ (g).
+$m_{dd} = \dfrac{9{,}8 \cdot 100}{9{,}8} = 100$ (g).
+@ 11 | Muối
+- **Muối** là hợp chất được tạo thành từ sự thay thế ion $\ce{H+}$ của acid bằng ion kim loại hoặc ion ammonium ($\ce{NH4+}$). Ví dụ: $\ce{NaCl}$, $\ce{CuSO4}$, $\ce{CaCO3}$, $\ce{NH4NO3}$.
+- Tính tan: muối của Na, K, $\ce{NH4}$ và muối nitrate đều tan; phần lớn muối chloride tan (trừ $\ce{AgCl}$); phần lớn sulfate tan (trừ $\ce{BaSO4}$, $\ce{PbSO4}$; $\ce{CaSO4}$ ít tan); phần lớn carbonate không tan.
+- Tính chất: tác dụng với **kim loại**, **acid**, **base**, **muối** khác. Phản ứng của muối với acid, base, muối là **phản ứng trao đổi**, xảy ra khi có chất kết tủa hoặc chất khí (hoặc nước).
+- Điều chế: acid + base, acid + oxide base, acid + kim loại, acid + muối, oxide acid + base.
+* Muối + kim loại :: $\ce{Fe + CuSO4 -> FeSO4 + Cu v}$
+* Muối + acid :: $\ce{CaCO3 + 2HCl -> CaCl2 + CO2 ^ + H2O}$
+* Muối + base :: $\ce{CuSO4 + 2NaOH -> Cu(OH)2 v + Na2SO4}$
+* Muối + muối :: $\ce{BaCl2 + Na2SO4 -> BaSO4 v + 2NaCl}$
+! Kim loại đẩy được kim loại hoạt động yếu hơn ra khỏi dung dịch muối: Fe đẩy được Cu, còn Cu không đẩy được Fe.
+?1 Chất nào là muối?
++ $\ce{Na2SO4}$
+- $\ce{H2SO4}$
+- $\ce{NaOH}$
+- $\ce{Na2O}$
+= $\ce{Na2SO4}$ gồm ion kim loại $\ce{Na+}$ và gốc sulfate.
+?1 Muối nào không tan trong nước?
++ $\ce{BaSO4}$
+- $\ce{NaCl}$
+- $\ce{KNO3}$
+- $\ce{CuSO4}$
+= $\ce{BaSO4}$ là kết tủa trắng, không tan trong nước và acid.
+?2 Nhúng đinh sắt sạch vào dung dịch $\ce{CuSO4}$ một thời gian. Hiện tượng là
++ có lớp chất rắn màu đỏ bám vào đinh sắt, màu xanh của dung dịch nhạt dần
+- có khí không màu thoát ra
+- đinh sắt không thay đổi
+- dung dịch xanh đậm hơn
+= $\ce{Fe + CuSO4 -> FeSO4 + Cu}$: copper màu đỏ bám vào đinh, lượng $\ce{CuSO4}$ giảm.
+?2 Cặp chất nào phản ứng được với nhau tạo ra chất khí?
++ $\ce{Na2CO3}$ và $\ce{HCl}$
+- $\ce{NaCl}$ và $\ce{KNO3}$
+- $\ce{BaCl2}$ và $\ce{Na2SO4}$
+- $\ce{CuSO4}$ và $\ce{NaOH}$
+= $\ce{Na2CO3 + 2HCl -> 2NaCl + CO2 ^ + H2O}$.
+#3 Cho 200 mL dung dịch $\ce{BaCl2}$ 0,5 M tác dụng với dung dịch $\ce{Na2SO4}$ dư. Tính khối lượng kết tủa thu được (Ba = 137, S = 32, O = 16).
+= 23,3 g
+== $\ce{BaCl2 + Na2SO4 -> BaSO4 v + 2NaCl}$
+$n_{\ce{BaCl2}} = 0{,}2 \cdot 0{,}5 = 0{,}1$ (mol), suy ra $n_{\ce{BaSO4}} = 0{,}1$ (mol).
+$M_{\ce{BaSO4}} = 137 + 32 + 4 \cdot 16 = 233$ (g/mol).
+$m_{\ce{BaSO4}} = 0{,}1 \cdot 233 = 23{,}3$ (g).
+@ 12 | Phân bón hoá học
+- **Phân bón hoá học** cung cấp nguyên tố dinh dưỡng cho cây: **đa lượng** (N, P, K), **trung lượng** (Ca, Mg, S), **vi lượng** (Zn, Cu, Fe, Mn, B...).
+- **Phân đạm** (N): giúp cây xanh tốt, ra nhiều lá: urea $\ce{(NH2)2CO}$, $\ce{NH4NO3}$, $\ce{(NH4)2SO4}$. **Phân lân** (P): kích thích ra rễ, ra hoa: superphosphate, phân lân nung chảy. **Phân kali** (K): tăng hàm lượng tinh bột, đường, chống chịu: $\ce{KCl}$, $\ce{K2SO4}$. **Phân NPK** chứa cả ba.
+- Dùng phân bón đúng loại, đúng lúc, đúng liều, đúng cách; lạm dụng gây ô nhiễm đất, nước, để lại dư lượng trong nông sản.
+~ Bao phân ghi NPK 20 – 20 – 15 có 20% N, 20% $\ce{P2O5}$ và 15% $\ce{K2O}$ về khối lượng.
+?1 Phân đạm cung cấp cho cây nguyên tố
++ nitrogen
+- phosphorus
+- potassium
+- calcium
+= Đạm là N, lân là P, kali là K.
+?2 Phân đạm nào có hàm lượng N cao nhất? (N = 14, C = 12, O = 16, H = 1, S = 32)
++ Urea $\ce{(NH2)2CO}$
+- Ammonium nitrate $\ce{NH4NO3}$
+- Ammonium sulfate $\ce{(NH4)2SO4}$
+- Ammonium chloride $\ce{NH4Cl}$
+= Urea: $\dfrac{28}{60} \approx 46{,}7\%$; $\ce{NH4NO3}$: 35%; $\ce{(NH4)2SO4}$: 21,2%; $\ce{NH4Cl}$: 26,2%.
+#2 Tính khối lượng nitrogen có trong 50 kg phân urea nguyên chất.
+= khoảng 23,3 kg
+== $M_{\ce{(NH2)2CO}} = 2 \cdot 14 + 4 \cdot 1 + 12 + 16 = 60$ (g/mol).
+$\%\text{N} = \dfrac{28}{60} \cdot 100\% \approx 46{,}67\%$.
+Khối lượng N: $50 \cdot 46{,}67\% \approx 23{,}3$ (kg).
+@@ Khối lượng riêng và áp suất
+@ 13 | Khối lượng riêng
+- **Khối lượng riêng** của một chất là khối lượng của một đơn vị thể tích chất đó.
+- Đơn vị: kg/m³, g/cm³ hoặc g/mL.
+* Khối lượng riêng :: $D = \dfrac{m}{V}$, suy ra $m = D \cdot V$, $V = \dfrac{m}{D}$
+* Đổi đơn vị :: $1\ \text{g/cm}^3 = 1\,000\ \text{kg/m}^3$
+* Trọng lượng riêng :: $d = \dfrac{P}{V} = 10D$ (N/m³)
+~ Nước: 1 000 kg/m³; nhôm: 2 700 kg/m³; sắt: 7 800 kg/m³; chì: 11 300 kg/m³.
+! So sánh nặng nhẹ giữa hai chất phải so khối lượng riêng (cùng thể tích), không so khối lượng của hai vật bất kì.
+?1 Một khối nhôm có thể tích 10 cm³, khối lượng 27 g. Khối lượng riêng của nhôm là
++ 2,7 g/cm³
+- 270 g/cm³
+- 0,37 g/cm³
+- 27 g/cm³
+= $D = 27 : 10 = 2{,}7$ (g/cm³).
+?1 Khối lượng của 0,5 m³ nước ($D$ = 1 000 kg/m³) là
++ 500 kg
+- 2 000 kg
+- 50 kg
+- 0,5 kg
+= $m = D \cdot V = 1\,000 \cdot 0{,}5 = 500$ (kg).
+#2 Một chiếc nhẫn khối lượng 5,79 g, thể tích 0,3 cm³. Biết khối lượng riêng của vàng là 19,3 g/cm³, bạc 10,5 g/cm³. Chiếc nhẫn làm bằng vàng nguyên chất hay bạc?
+= Vàng, vì D = 19,3 g/cm³
+== $D = \dfrac{m}{V} = \dfrac{5{,}79}{0{,}3} = 19{,}3$ (g/cm³).
+Giá trị này bằng khối lượng riêng của vàng nên chiếc nhẫn làm bằng vàng.
+@ 14 | Thực hành: Xác định khối lượng riêng
+- Đo **khối lượng** bằng cân điện tử; đo **thể tích**: vật hình hộp dùng thước đo ba cạnh, chất lỏng dùng ống đong, vật hình dạng bất kì dùng ống đong có nước hoặc bình tràn.
+- Tính $D = m : V$ cho từng lần đo rồi lấy trung bình ít nhất ba lần.
+* Thể tích vật bất kì (bỏ lọt ống đong) :: $V = V_2 - V_1$
+~ Hòn sỏi 52 g thả vào ống đong làm nước dâng từ 50 mL lên 70 mL: $V = 20$ cm³, $D = 2{,}6$ g/cm³.
+?2 Thả một viên bi khối lượng 39 g vào ống đong chứa 40 mL nước, mực nước dâng đến 45 mL. Khối lượng riêng của viên bi là
++ 7,8 g/cm³
+- 0,87 g/cm³
+- 0,98 g/cm³
+- 195 g/cm³
+= $V = 45 - 40 = 5$ (cm³), $D = 39 : 5 = 7{,}8$ (g/cm³), bằng khối lượng riêng của sắt.
+@ 15 | Áp suất trên một bề mặt
+- **Áp lực** là lực ép có phương **vuông góc** với mặt bị ép.
+- **Áp suất** cho biết độ lớn áp lực trên một đơn vị diện tích bị ép. Đơn vị **paxcan (Pa)**: 1 Pa = 1 N/m²; 1 bar = 100 000 Pa.
+- Tăng áp suất: tăng áp lực hoặc **giảm diện tích** bị ép (mũi đinh nhọn, lưỡi dao mỏng). Giảm áp suất: giảm áp lực hoặc **tăng diện tích** (móng nhà rộng, bánh xích, giày trượt tuyết).
+* Áp suất :: $p = \dfrac{F}{S}$, suy ra $F = p \cdot S$, $S = \dfrac{F}{p}$
+~ Người nặng 500 N đứng hai chân, mỗi bàn chân 200 cm²: $p = \dfrac{500}{0{,}04} = 12\,500$ Pa. Đứng một chân áp suất gấp đôi.
+! Diện tích phải đổi ra m²: 1 cm² = 0,0001 m².
+?1 Đơn vị của áp suất là
++ N/m² (Pa)
+- N
+- kg/m³
+- N·m
+= Áp suất bằng lực chia diện tích nên có đơn vị N/m².
+?1 Một thùng hàng nặng 600 N, diện tích đáy 0,3 m². Áp suất thùng gây ra trên sàn nằm ngang là
++ 2 000 Pa
+- 180 Pa
+- 200 Pa
+- 600,3 Pa
+= $p = 600 : 0{,}3 = 2\,000$ (Pa).
+?1 Vì sao mũi đinh được làm nhọn?
++ Giảm diện tích bị ép để tăng áp suất
+- Tăng diện tích bị ép để tăng áp suất
+- Giảm áp lực
+- Tăng khối lượng của đinh
+= Cùng một lực đóng, diện tích tiếp xúc nhỏ thì áp suất lớn, đinh dễ xuyên vào gỗ.
+#2 Một xe tăng nặng 36 tấn, diện tích tiếp xúc của hai bản xích với mặt đất là 1,8 m². Một ô tô nặng 1,8 tấn, diện tích tiếp xúc của các bánh xe là 200 cm². So sánh áp suất hai xe gây ra trên mặt đường.
+= Xe tăng 200 000 Pa, ô tô 900 000 Pa; ô tô gây áp suất lớn gấp 4,5 lần.
+== Xe tăng: $F_1 = P_1 = 10 \cdot 36\,000 = 360\,000$ (N); $p_1 = \dfrac{360\,000}{1{,}8} = 200\,000$ (Pa).
+Ô tô: $F_2 = 10 \cdot 1\,800 = 18\,000$ (N); $S_2 = 200\ \text{cm}^2 = 0{,}02\ \text{m}^2$; $p_2 = \dfrac{18\,000}{0{,}02} = 900\,000$ (Pa).
+Tỉ số $\dfrac{p_2}{p_1} = 4{,}5$. Vì vậy xe tăng đi được trên đất mềm còn ô tô dễ bị lún.
+@ 16 | Áp suất chất lỏng. Áp suất khí quyển
+- **Chất lỏng** gây áp suất theo **mọi phương** lên đáy bình, thành bình và vật ở trong lòng nó. Càng **sâu** áp suất càng lớn.
+- Áp suất tác dụng vào chất lỏng được chất lỏng **truyền đi nguyên vẹn theo mọi hướng** (ứng dụng: máy thuỷ lực, phanh dầu).
+- **Áp suất khí quyển** tác dụng lên mọi vật trên Trái Đất theo mọi phương; ở mực nước biển khoảng **101 300 Pa** (760 mmHg). Càng lên cao áp suất khí quyển càng giảm.
+* Áp suất ở độ sâu $h$ trong chất lỏng :: $p = d \cdot h$ ($d$: trọng lượng riêng, N/m³; $h$: độ sâu, m)
+* Máy thuỷ lực :: $\dfrac{F_2}{F_1} = \dfrac{S_2}{S_1}$
+~ Thợ lặn ở độ sâu 20 m trong nước chịu thêm áp suất $10\,000 \cdot 20 = 200\,000$ Pa. Ấn giác hút vào kính, không khí bên trong bị đẩy ra, áp suất khí quyển ép chặt giác vào kính.
+?1 Càng lên cao, áp suất khí quyển
++ càng giảm
+- càng tăng
+- không đổi
+- tăng rồi giảm
+= Lên cao lớp không khí phía trên mỏng hơn và loãng hơn nên áp suất giảm.
+?1 Áp suất do nước gây ra ở độ sâu 5 m là ($d$ = 10 000 N/m³)
++ 50 000 Pa
+- 2 000 Pa
+- 5 000 Pa
+- 500 000 Pa
+= $p = d \cdot h = 10\,000 \cdot 5 = 50\,000$ (Pa).
+?2 Vì sao hộp sữa giấy bị bẹp khi hút bớt không khí bên trong?
++ Vì áp suất khí quyển bên ngoài lớn hơn áp suất bên trong hộp
+- Vì sữa trong hộp nặng
+- Vì hộp bị nóng lên
+- Vì lực hút của Trái Đất tăng
+= Khi hút, áp suất trong hộp giảm, áp suất khí quyển bên ngoài ép hộp bẹp lại.
+#2 Kích thuỷ lực có pít tông nhỏ 5 cm², pít tông lớn 200 cm². Cần tác dụng lên pít tông nhỏ một lực bao nhiêu để nâng ô tô nặng 16 000 N?
+= 400 N
+== Theo nguyên lí truyền áp suất: $\dfrac{F_1}{S_1} = \dfrac{F_2}{S_2}$.
+$F_1 = F_2 \cdot \dfrac{S_1}{S_2} = 16\,000 \cdot \dfrac{5}{200} = 400$ (N).
+@ 17 | Lực đẩy Archimedes
+- Vật đặt trong chất lỏng chịu tác dụng của **lực đẩy** hướng thẳng đứng **từ dưới lên**, có độ lớn bằng **trọng lượng phần chất lỏng bị vật chiếm chỗ**.
+- Điều kiện nổi, chìm (vật nhúng hoàn toàn): $D_{\text{vật}} < D_{\text{chất lỏng}}$ thì vật **nổi lên**; bằng nhau thì **lơ lửng**; lớn hơn thì **chìm**.
+* Lực đẩy Archimedes :: $F_A = d \cdot V$ ($d$: trọng lượng riêng chất lỏng, $V$: thể tích phần chất lỏng bị chiếm chỗ)
+* Đo bằng lực kế :: $F_A = P - P'$ ($P$ trong không khí, $P'$ trong chất lỏng)
+~ Tàu thép rất nặng vẫn nổi vì phần thân rỗng chiếm chỗ nhiều nước, khối lượng riêng trung bình của tàu nhỏ hơn nước.
+! Lực đẩy phụ thuộc trọng lượng riêng của **chất lỏng** và **thể tích phần chìm**, không phụ thuộc chất làm vật.
+?1 Lực đẩy Archimedes phụ thuộc vào
++ trọng lượng riêng của chất lỏng và thể tích phần chất lỏng bị vật chiếm chỗ
+- trọng lượng riêng của vật và thể tích của vật
+- khối lượng của vật
+- hình dạng của bình chứa
+= $F_A = d \cdot V$ với $d$ là trọng lượng riêng của chất lỏng.
+?2 Treo vật vào lực kế: ngoài không khí chỉ 5 N, nhúng chìm trong nước chỉ 3 N. Lực đẩy Archimedes là
++ 2 N
+- 8 N
+- 3 N
+- 5 N
+= $F_A = 5 - 3 = 2$ (N).
+?2 Thả ba quả cầu cùng thể tích bằng nhôm, sắt, chì chìm hoàn toàn trong nước. Lực đẩy Archimedes lên quả cầu nào lớn nhất?
++ Ba quả bằng nhau
+- Quả nhôm
+- Quả sắt
+- Quả chì
+= Thể tích bằng nhau, cùng ở trong nước nên lực đẩy bằng nhau.
+#3 Một khối gỗ hình hộp thể tích 0,002 m³, khối lượng riêng 600 kg/m³ thả trong nước (1 000 kg/m³). a) Khối gỗ nổi hay chìm? b) Tính thể tích phần chìm khi cân bằng.
+= a) Nổi; b) 0,0012 m³
+== a) $D_{\text{gỗ}} = 600 < 1\,000$ (kg/m³) nên khối gỗ nổi.
+b) Trọng lượng khối gỗ: $P = 10 \cdot 600 \cdot 0{,}002 = 12$ (N).
+Khi nổi cân bằng: $F_A = P$, tức là $10\,000 \cdot V_{\text{chìm}} = 12$.
+$V_{\text{chìm}} = 0{,}0012$ (m³), bằng 60% thể tích khối gỗ.
+@@ Tác dụng làm quay của lực
+@ 18 | Tác dụng làm quay của lực. Moment lực
+- Lực có thể làm vật **quay quanh một trục** hoặc một điểm cố định khi giá của lực không cắt và không song song với trục quay.
+- **Moment lực** đặc trưng cho tác dụng làm quay của lực. Lực càng lớn và giá của lực càng **cách xa trục quay** thì tác dụng làm quay càng mạnh.
+* Moment lực (đọc thêm) :: $M = F \cdot d$ ($d$: khoảng cách từ trục quay đến giá của lực), đơn vị N·m
+~ Tay nắm cửa lắp xa bản lề để đẩy cửa nhẹ hơn; dùng cờ lê cán dài vặn ốc dễ hơn.
+?1 Để mở cánh cửa dễ dàng nhất, nên đẩy vào vị trí
++ xa bản lề nhất
+- sát bản lề
+- chính giữa cánh cửa
+- vị trí nào cũng như nhau
+= Khoảng cách tới trục quay lớn thì moment lực lớn.
+?2 Dùng cờ lê vặn đai ốc bị chặt, cách nào giúp vặn dễ hơn?
++ Nối dài cán cờ lê
+- Cầm cờ lê sát đai ốc
+- Dùng cờ lê cán ngắn hơn
+- Kéo cờ lê theo phương dọc cán
+= Cán dài làm tăng khoảng cách từ trục quay đến giá của lực.
+@ 19 | Đòn bẩy và ứng dụng
+- **Đòn bẩy** là vật rắn quay quanh **điểm tựa O**, chịu lực tác dụng $F_1$ tại $O_1$ (lực của vật) và $F_2$ tại $O_2$ (lực của người).
+- Đòn bẩy có tác dụng **đổi hướng lực** và có thể làm **tăng tác dụng lực**: khi $OO_2 > OO_1$ thì $F_2 < F_1$.
+- **Loại 1**: điểm tựa nằm giữa (bập bênh, kéo cắt giấy, xà beng). **Loại 2**: điểm tựa ở một đầu, vật ở giữa, lực tác dụng ở đầu kia (xe cút kít, mở nắp chai), hoặc lực ở giữa (nhíp, cần câu, cẳng tay).
+* Đòn bẩy cân bằng :: $F_1 \cdot OO_1 = F_2 \cdot OO_2$
+~ Bập bênh: bạn nặng 400 N ngồi cách trục 1 m, bạn nặng 250 N phải ngồi cách trục $\dfrac{400 \cdot 1}{250} = 1{,}6$ m.
+! Đòn bẩy giúp lợi về lực thì thiệt về đường đi.
+?1 Đòn bẩy cho lợi về lực khi
++ khoảng cách từ điểm tựa đến điểm đặt lực của người lớn hơn khoảng cách từ điểm tựa đến vật
+- hai khoảng cách bằng nhau
+- khoảng cách từ điểm tựa đến người nhỏ hơn
+- điểm tựa đặt tại chỗ người tác dụng lực
+= $OO_2 > OO_1$ thì $F_2 < F_1$.
+?2 Dùng xà beng dài bẩy tảng đá 600 N, đá cách điểm tựa 0,2 m, tay cách điểm tựa 1,2 m. Lực của tay ít nhất là
++ 100 N
+- 3 600 N
+- 120 N
+- 500 N
+= $F_2 = \dfrac{600 \cdot 0{,}2}{1{,}2} = 100$ (N).
+?2 Dụng cụ nào là đòn bẩy có vật nằm giữa điểm tựa và lực của người?
++ Xe cút kít
+- Bập bênh
+- Kéo cắt giấy
+- Nhíp
+= Bánh xe là điểm tựa, thùng hàng ở giữa, tay nâng ở đầu càng xe.
+#2 Bập bênh dài 4 m, trục ở chính giữa. An nặng 450 N ngồi ở một đầu. Bình nặng 600 N phải ngồi cách trục bao nhiêu để bập bênh cân bằng?
+= 1,5 m, ở phía bên kia trục
+== An cách trục $4 : 2 = 2$ (m).
+Điều kiện cân bằng: $450 \cdot 2 = 600 \cdot x$, suy ra $x = \dfrac{900}{600} = 1{,}5$ (m).
+Vậy Bình ngồi ở phía đối diện, cách trục 1,5 m.

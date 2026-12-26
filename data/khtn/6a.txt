@@ -1,0 +1,506 @@
+@@ Mở đầu về Khoa học tự nhiên
+@ 1 | Giới thiệu về Khoa học tự nhiên
+- Khoa học tự nhiên (KHTN) nghiên cứu các sự vật, hiện tượng của thế giới tự nhiên và ảnh hưởng của chúng đến đời sống con người, môi trường.
+- Các lĩnh vực chính: **Vật lí học** (vật chất, năng lượng, chuyển động), **Hoá học** (chất và sự biến đổi của chất), **Sinh học** (sinh vật và sự sống), **Khoa học Trái Đất**, **Thiên văn học**.
+- **Vật sống** có trao đổi chất, lớn lên, sinh sản, cảm ứng với môi trường. **Vật không sống** không có các đặc điểm đó.
+- KHTN giúp nâng cao hiểu biết, mở rộng sản xuất, bảo vệ sức khoẻ, bảo vệ môi trường và ứng phó với biến đổi khí hậu.
+~ Con robot biết đi, biết nói nhưng không lớn lên, không sinh sản nên là vật không sống. Hạt đậu khô để lâu trông "nằm im" nhưng vẫn là vật sống vì gặp ẩm có thể nảy mầm.
+! Chuyển động không phải là dấu hiệu đủ để kết luận một vật là vật sống: ô tô, đám mây đều chuyển động nhưng không sống.
+?1 Vật nào sau đây là vật sống?
++ Cây lúa trên ruộng
+- Chiếc máy cày
+- Hòn đá cuội
+- Chiếc quạt đang quay
+= Cây lúa có trao đổi chất, lớn lên và sinh sản nên là vật sống. Máy cày, quạt có chuyển động nhưng không trao đổi chất, không lớn lên, không sinh sản.
+?1 Nghiên cứu về chất và sự biến đổi của chất là nhiệm vụ của lĩnh vực nào?
++ Hoá học
+- Thiên văn học
+- Sinh học
+- Khoa học Trái Đất
+= Hoá học nghiên cứu các chất, tính chất và sự biến đổi giữa chúng.
+?1 Hoạt động nào sau đây là hoạt động nghiên cứu khoa học tự nhiên?
++ Tìm hiểu vì sao lá cây chuyển vàng khi thiếu nước
+- Sáng tác một bài hát về mùa thu
+- Sưu tầm truyện cổ tích của các dân tộc
+- Lập bảng thu chi của gia đình
+= Tìm hiểu nguyên nhân của một hiện tượng tự nhiên (lá vàng khi thiếu nước) là nghiên cứu khoa học tự nhiên.
+?1 Dự báo thời tiết, dự báo bão chủ yếu thuộc lĩnh vực nào của khoa học tự nhiên?
++ Khoa học Trái Đất
+- Sinh học
+- Hoá học
+- Thiên văn học
+= Khí quyển, thời tiết, khí hậu là đối tượng nghiên cứu của Khoa học Trái Đất.
+#2 Một chiếc xe đạp điện và một con gà đều cần được cung cấp năng lượng và đều di chuyển được. Vì sao con gà là vật sống còn xe đạp điện là vật không sống?
+= Con gà có trao đổi chất, lớn lên, sinh sản, tự cảm ứng với môi trường; xe đạp điện không có các đặc điểm này.
+== - Con gà lấy thức ăn, nước, không khí từ môi trường để lớn lên và thải chất cặn bã ra ngoài (trao đổi chất).
+- Con gà lớn lên, đẻ trứng nở thành gà con (sinh sản), biết chạy trốn khi gặp nguy hiểm (cảm ứng).
+- Xe đạp điện chỉ chuyển động khi có người điều khiển, không lớn lên, không sinh sản, không trao đổi chất.
+Vậy con gà là vật sống, xe đạp điện là vật không sống.
+@ 2 | An toàn trong phòng thực hành
+- Đọc kĩ nội quy, chỉ làm thí nghiệm khi có giáo viên hướng dẫn; mặc áo choàng, đeo kính bảo vệ, găng tay, khẩu trang khi cần; buộc gọn tóc.
+- Không ăn uống, đùa nghịch; không nếm, ngửi trực tiếp hoá chất.
+- **Kí hiệu cảnh báo**: hình tam giác viền đỏ hoặc hình thoi viền đỏ là cảnh báo nguy hiểm (chất dễ cháy, chất độc, chất ăn mòn, nguồn điện); vòng tròn viền đỏ gạch chéo là **cấm**; hình tròn nền xanh là **bắt buộc thực hiện**.
+- Khi có sự cố (đổ hoá chất, vỡ dụng cụ, cháy, bỏng) phải báo ngay cho giáo viên. Hoá chất dính vào da thì rửa ngay dưới vòi nước sạch.
+- Thu gom chất thải đúng nơi quy định, rửa tay sau khi làm xong.
+~ Muốn nhận biết mùi của một chất, để lọ cách mũi một khoảng rồi dùng tay phẩy nhẹ hơi về phía mũi, không ghé mũi sát miệng lọ.
+! Không tự ý đổ lẫn các hoá chất còn thừa vào nhau hoặc đổ trả lại lọ ban đầu.
+?1 Việc nào sau đây được phép làm trong phòng thực hành?
++ Rửa tay sạch bằng xà phòng sau khi làm thí nghiệm
+- Nếm thử hoá chất để nhận biết
+- Ăn bánh trong lúc chờ kết quả thí nghiệm
+- Tự ý lấy hoá chất trong tủ để thử
+= Rửa tay sau khi làm thí nghiệm là quy định an toàn. Các việc còn lại đều có thể gây ngộ độc hoặc tai nạn.
+?1 Kí hiệu hình tròn viền đỏ có gạch chéo trong phòng thực hành cho biết điều gì?
++ Việc bị cấm thực hiện
+- Việc bắt buộc phải thực hiện
+- Nơi để dụng cụ cứu thương
+- Nơi có lối thoát hiểm
+= Hình tròn viền đỏ, gạch chéo là biển cấm, ví dụ cấm lửa, cấm ăn uống.
+?1 Khi lỡ làm dính hoá chất lên tay, việc cần làm đầu tiên là gì?
++ Rửa ngay tay dưới vòi nước sạch rồi báo giáo viên
+- Lấy khăn khô lau thật mạnh
+- Đợi hết tiết học rồi mới rửa
+- Bôi một hoá chất khác lên để trung hoà
+= Rửa ngay dưới vòi nước sạch để làm trôi hoá chất, sau đó báo giáo viên để được xử lí tiếp.
+#1 Hãy nêu ba việc cần làm và ba việc không được làm trong phòng thực hành để bảo đảm an toàn.
+= Cần làm: đeo kính và găng tay khi cần, làm theo hướng dẫn, thu gọn và rửa tay sau khi làm. Không được: ăn uống, nếm hoặc ngửi trực tiếp hoá chất, chạy nhảy đùa nghịch.
+== **Cần làm:** đọc nội quy và nghe giáo viên hướng dẫn; mặc áo choàng, đeo kính, găng tay khi dùng hoá chất, lửa; báo giáo viên khi có sự cố, thu dọn và rửa tay sau khi làm.
+**Không được làm:** ăn uống trong phòng thực hành; nếm, ngửi trực tiếp hoặc tự ý trộn hoá chất; chạy nhảy, đùa nghịch, cầm dụng cụ thuỷ tinh đi lại khi không cần thiết.
+@ 3 | Sử dụng kính lúp
+- Kính lúp là tấm kính trong suốt, phần **giữa dày hơn mép**, dùng để phóng to ảnh các vật nhỏ (khoảng 3 đến 20 lần).
+- Các loại thường gặp: kính lúp cầm tay, kính lúp để bàn có đèn, kính lúp đeo mắt.
+- Cách dùng: đặt kính gần sát vật, mắt nhìn vào mặt kính, **từ từ dịch kính ra xa vật** cho tới khi nhìn thấy vật rõ nét.
+- Bảo quản: lau bằng khăn mềm, rửa bằng nước sạch hoặc nước rửa kính, không để mặt kính cọ xát vật nhám.
+~ Thợ sửa đồng hồ, người đọc chữ nhỏ, người soi vân tay, nhà thực vật học quan sát gân lá đều dùng kính lúp.
+! Kính lúp chỉ phóng to vài lần đến vài chục lần, không nhìn được tế bào nhỏ hay vi khuẩn.
+?1 Tấm kính dùng làm kính lúp có đặc điểm nào?
++ Phần giữa dày hơn phần mép
+- Phần giữa mỏng hơn phần mép
+- Dày đều ở mọi chỗ
+- Có màu sẫm để giảm chói
+= Kính lúp là thấu kính có phần giữa dày hơn phần mép, nhờ đó ảnh của vật được phóng to.
+?1 Vật nào sau đây nên quan sát bằng kính lúp?
++ Gân của một chiếc lá
+- Vi khuẩn trong sữa chua
+- Bề mặt của Mặt Trăng
+- Nhân của tế bào thực vật
+= Gân lá là chi tiết nhỏ nhưng mắt vẫn thấy được, kính lúp giúp nhìn rõ hơn. Vi khuẩn, nhân tế bào cần kính hiển vi; Mặt Trăng cần kính thiên văn.
+?2 Khi dùng kính lúp quan sát một con kiến mà ảnh bị mờ, nên làm gì?
++ Từ từ dịch chuyển kính ra xa hoặc lại gần vật đến khi nhìn rõ
+- Đổi sang nhìn bằng mặt bên kia của kính
+- Nhỏ thêm nước lên mặt kính
+- Đặt kính sát mắt và đứng xa vật
+= Độ rõ của ảnh phụ thuộc khoảng cách từ kính đến vật, nên cần điều chỉnh khoảng cách này.
+@ 4 | Sử dụng kính hiển vi quang học
+- Kính hiển vi quang học phóng to ảnh của vật khoảng **40 đến 3 000 lần**, dùng để quan sát các vật rất nhỏ như tế bào, vi khuẩn.
+- Cấu tạo gồm bốn hệ thống: hệ thống phóng đại (**thị kính, vật kính**), hệ thống giá đỡ (chân, thân, bàn kính, kẹp mẫu), hệ thống chiếu sáng (đèn, màn chắn sáng), hệ thống điều chỉnh (**ốc to, ốc nhỏ**).
+- Các bước dùng: chọn vật kính → điều chỉnh ánh sáng → đặt tiêu bản lên bàn kính, kẹp lại → vặn ốc to đưa vật kính gần tiêu bản → mắt nhìn thị kính, vặn ốc to theo chiều ngược lại đến khi thấy vật → vặn **ốc nhỏ** để nhìn rõ nét.
+- Bảo quản: cầm thân kính bằng một tay, tay kia đỡ chân đế; để nơi khô ráo; lau thị kính, vật kính bằng giấy chuyên dụng.
+* Số lần phóng to của kính :: $G = G_{\text{thị kính}} \times G_{\text{vật kính}}$
+~ Thị kính ghi $\times 10$, vật kính ghi $\times 40$ thì ảnh được phóng to $10 \times 40 = 400$ lần.
+?1 Bộ phận nào của kính hiển vi trực tiếp phóng to ảnh của vật?
++ Thị kính và vật kính
+- Ốc to và ốc nhỏ
+- Bàn kính và kẹp mẫu
+- Đèn và màn chắn sáng
+= Hệ thống phóng đại gồm thị kính (sát mắt) và vật kính (sát vật).
+?1 Một kính hiển vi có thị kính $\times 10$, vật kính $\times 40$. Ảnh của vật được phóng to bao nhiêu lần?
++ $400$ lần
+- $50$ lần
+- $30$ lần
+- $4\,000$ lần
+= Số lần phóng to là $10 \times 40 = 400$ lần.
+?1 Để quan sát tế bào biểu bì vảy hành, dụng cụ phù hợp nhất là
++ kính hiển vi quang học
+- kính lúp cầm tay
+- kính cận
+- kính thiên văn
+= Tế bào vảy hành rất nhỏ, mắt thường và kính lúp không thấy rõ, cần kính hiển vi.
+#2 Một mẫu vật dài $0{,}02$ mm được quan sát bằng kính hiển vi có thị kính $\times 10$ và vật kính $\times 40$. Ảnh quan sát được dài bao nhiêu milimét?
+= $8$ mm
+== Số lần phóng to: $10 \times 40 = 400$ (lần).
+Chiều dài ảnh: $0{,}02 \times 400 = 8$ (mm).
+@ 5 | Đo chiều dài
+- Đơn vị đo chiều dài trong hệ đo lường hợp pháp của nước ta là **mét (m)**; còn dùng km, dm, cm, mm.
+- Dụng cụ: thước dây, thước kẻ, thước mét, thước cuộn, thước kẹp.
+- **Giới hạn đo (GHĐ)** là chiều dài lớn nhất ghi trên thước. **Độ chia nhỏ nhất (ĐCNN)** là chiều dài giữa hai vạch chia liên tiếp.
+- Các bước đo: ước lượng chiều dài → chọn thước có GHĐ và ĐCNN phù hợp → đặt thước dọc theo vật, vạch số 0 ngang với một đầu vật → mắt nhìn **vuông góc** với cạnh thước ở đầu kia → ghi kết quả theo vạch chia gần nhất.
+* Đổi đơn vị :: $1\ \text{km} = 1\,000\ \text{m}$; $1\ \text{m} = 10\ \text{dm} = 100\ \text{cm} = 1\,000\ \text{mm}$
+~ Thước học sinh dài 20 cm, giữa hai số liền nhau có 10 khoảng chia thì GHĐ là 20 cm, ĐCNN là 0,1 cm = 1 mm.
+! Nếu đầu vật đặt ở vạch 2 cm, đầu kia ở vạch 9,5 cm thì chiều dài vật là $9{,}5 - 2 = 7{,}5$ cm chứ không phải 9,5 cm.
+?1 Độ chia nhỏ nhất của thước là
++ chiều dài giữa hai vạch chia liên tiếp trên thước
+- chiều dài lớn nhất ghi trên thước
+- chiều dài giữa hai số liên tiếp trên thước
+- chiều dài của vạch chia ngắn nhất
+= Theo định nghĩa, ĐCNN là chiều dài giữa hai vạch chia liên tiếp; chiều dài lớn nhất ghi trên thước là GHĐ.
+?2 Để đo chiều dài sân trường khoảng 50 m, thước nào phù hợp nhất?
++ Thước cuộn có GHĐ 30 m, ĐCNN 1 cm
+- Thước kẻ có GHĐ 20 cm, ĐCNN 1 mm
+- Thước mét có GHĐ 1 m, ĐCNN 1 mm
+- Thước kẹp có GHĐ 15 cm, ĐCNN 0,1 mm
+= Thước cuộn 30 m chỉ cần đặt hai lần nên sai số nhỏ nhất; các thước ngắn phải đặt rất nhiều lần.
+?2 Kết quả đo chiều dài một quyển sách được ghi là 24,3 cm. Thước đã dùng có độ chia nhỏ nhất là
++ 1 mm
+- 1 cm
+- 5 mm
+- 2 mm
+= Kết quả có phần lẻ là 3 mm nên thước phải chia tới 1 mm (ĐCNN 1 mm).
+?1 $2{,}5$ km bằng bao nhiêu mét?
++ $2\,500$ m
+- $250$ m
+- $25$ m
+- $25\,000$ m
+= $2{,}5 \times 1\,000 = 2\,500$ (m).
+#2 Muốn đo bề dày của một tờ giấy bằng thước có ĐCNN 1 mm, một bạn đo bề dày của xấp 200 tờ giấy giống nhau được 2 cm. Tính bề dày mỗi tờ giấy.
+= $0{,}1$ mm
+== Đổi $2\ \text{cm} = 20\ \text{mm}$.
+Bề dày mỗi tờ: $20 : 200 = 0{,}1$ (mm).
+Đo cả xấp rồi chia đều giúp đo được những độ dài nhỏ hơn ĐCNN của thước.
+@ 6 | Đo khối lượng
+- Khối lượng là số đo **lượng chất** của một vật. Đơn vị đo hợp pháp là **kilôgam (kg)**.
+- Dụng cụ: cân đồng hồ, cân điện tử, cân đòn, cân y tế, cân Roberval.
+- Trước khi cân phải ước lượng khối lượng để chọn cân có GHĐ, ĐCNN phù hợp; chỉnh kim về vạch 0; đặt vật ở giữa đĩa cân; đọc kết quả theo hướng vuông góc với mặt cân.
+* Đổi đơn vị :: $1\ \text{tấn} = 10\ \text{tạ} = 1\,000\ \text{kg}$; $1\ \text{kg} = 10\ \text{lạng} = 1\,000\ \text{g}$; $1\ \text{g} = 1\,000\ \text{mg}$
+~ Trên vỏ hộp sữa ghi "Khối lượng tịnh 380 g" nghĩa là lượng sữa trong hộp nặng 380 g, không kể vỏ hộp.
+?1 Đơn vị đo khối lượng trong hệ đo lường hợp pháp của nước ta là
++ kilôgam (kg)
+- mét (m)
+- lít (L)
+- giây (s)
+= Kilôgam là đơn vị đo khối lượng; mét đo chiều dài, lít đo thể tích, giây đo thời gian.
+?1 Trên vỏ gói bánh ghi "Khối lượng tịnh 250 g". Con số đó cho biết gì?
++ Khối lượng bánh trong gói
+- Khối lượng của cả bánh và vỏ
+- Thể tích của gói bánh
+- Khối lượng của vỏ gói bánh
+= Khối lượng tịnh là khối lượng của phần hàng bên trong, không tính bao bì.
+?2 Dùng cân nào để cân một chiếc nhẫn vàng là hợp lí nhất?
++ Cân tiểu li điện tử có ĐCNN 0,01 g
+- Cân đồng hồ có GHĐ 5 kg, ĐCNN 20 g
+- Cân y tế có GHĐ 150 kg, ĐCNN 0,5 kg
+- Cân tạ có GHĐ 500 kg
+= Nhẫn chỉ nặng vài gam nên cần cân có độ chia rất nhỏ như cân tiểu li.
+#2 Một hộp có 12 quả cam giống nhau, cân cả hộp được 2,9 kg. Vỏ hộp nặng 200 g. Tính khối lượng trung bình của mỗi quả cam theo gam.
+= $225$ g
+== Đổi $2{,}9\ \text{kg} = 2\,900\ \text{g}$.
+Khối lượng 12 quả cam: $2\,900 - 200 = 2\,700$ (g).
+Mỗi quả nặng trung bình: $2\,700 : 12 = 225$ (g).
+@ 7 | Đo thời gian
+- Đơn vị đo thời gian hợp pháp là **giây (s)**; còn dùng phút (min), giờ (h), ngày.
+- Dụng cụ: đồng hồ treo tường, đồng hồ đeo tay, đồng hồ bấm giây, đồng hồ điện tử, đồng hồ cát.
+- Khi dùng đồng hồ bấm giây: điều chỉnh về số 0, bấm nút bắt đầu đúng lúc sự việc bắt đầu, bấm nút dừng đúng lúc sự việc kết thúc.
+* Đổi đơn vị :: $1\ \text{h} = 60\ \text{min} = 3\,600\ \text{s}$; $1\ \text{ngày} = 24\ \text{h}$
+~ Đo thời gian chạy 100 m nên dùng đồng hồ bấm giây vì cần độ chính xác tới phần mười hoặc phần trăm giây.
+?1 Để đo thời gian một bạn chạy 60 m, nên dùng loại đồng hồ nào?
++ Đồng hồ bấm giây
+- Đồng hồ treo tường
+- Đồng hồ cát
+- Đồng hồ mặt trời
+= Thời gian chạy chỉ khoảng chục giây, cần đồng hồ bấm giây để đo chính xác.
+?1 $1$ giờ $30$ phút bằng bao nhiêu giây?
++ $5\,400$ s
+- $90$ s
+- $3\,630$ s
+- $5\,000$ s
+= $1$ giờ $30$ phút $= 90$ phút $= 90 \times 60 = 5\,400$ (s).
+?2 Để đo thời gian một dao động của con lắc cho chính xác hơn, người ta thường làm thế nào?
++ Đo thời gian 10 dao động rồi chia cho 10
+- Đo một dao động bằng đồng hồ treo tường
+- Đếm nhẩm trong một dao động
+- Ước lượng bằng mắt
+= Đo nhiều dao động liên tiếp rồi chia trung bình làm giảm sai số do bấm đồng hồ.
+@ 8 | Đo nhiệt độ
+- **Nhiệt độ** là số đo độ nóng, lạnh của vật. Vật càng nóng thì nhiệt độ càng cao.
+- Đơn vị thường dùng ở Việt Nam là **độ C (°C)**. Trong thang Celsius, nước đá đang tan là $0\,^\circ\text{C}$, hơi nước đang sôi là $100\,^\circ\text{C}$. Trong hệ SI, đơn vị là kelvin (K).
+- Nhiệt kế thường dùng (thuỷ ngân, rượu) hoạt động dựa trên hiện tượng **nở vì nhiệt của chất lỏng**. Ngoài ra còn có nhiệt kế điện tử, nhiệt kế hồng ngoại.
+- Khi đo: ước lượng nhiệt độ, chọn nhiệt kế phù hợp, cho bầu nhiệt kế tiếp xúc với vật, đợi mực chất lỏng ổn định rồi đọc.
+* Đổi độ C sang độ F :: $t(^\circ\text{F}) = t(^\circ\text{C}) \times 1{,}8 + 32$
+* Đổi độ C sang kelvin :: $T(\text{K}) = t(^\circ\text{C}) + 273$
+~ Người bình thường có thân nhiệt khoảng $37\,^\circ\text{C}$, đổi ra độ F: $37 \times 1{,}8 + 32 = 98{,}6\,^\circ\text{F}$.
+! Nhiệt kế y tế thuỷ ngân có chỗ thắt nên mực thuỷ ngân không tụt xuống khi lấy ra khỏi cơ thể; trước khi đo phải vẩy cho thuỷ ngân tụt xuống dưới $35\,^\circ\text{C}$.
+?1 Nhiệt kế thuỷ ngân hoạt động dựa trên hiện tượng nào?
++ Sự nở vì nhiệt của chất lỏng
+- Sự nóng chảy của chất rắn
+- Sự bay hơi của chất lỏng
+- Sự nở vì nhiệt của chất rắn
+= Khi nóng lên, thuỷ ngân nở ra và dâng lên trong ống; khi lạnh, thuỷ ngân co lại và tụt xuống.
+?1 Trong thang nhiệt độ Celsius, nhiệt độ của nước đá đang tan là
++ $0\,^\circ\text{C}$
+- $32\,^\circ\text{C}$
+- $100\,^\circ\text{C}$
+- $-10\,^\circ\text{C}$
+= Người ta chọn nhiệt độ của nước đá đang tan là $0\,^\circ\text{C}$ và hơi nước đang sôi là $100\,^\circ\text{C}$.
+?2 Để đo nhiệt độ của nước đang sôi, có thể dùng nhiệt kế nào?
++ Nhiệt kế thuỷ ngân có GHĐ $130\,^\circ\text{C}$
+- Nhiệt kế y tế có GHĐ $42\,^\circ\text{C}$
+- Nhiệt kế rượu có GHĐ $60\,^\circ\text{C}$
+- Nhiệt kế đo nhiệt độ phòng có GHĐ $50\,^\circ\text{C}$
+= Nước sôi ở khoảng $100\,^\circ\text{C}$ nên nhiệt kế phải có GHĐ lớn hơn $100\,^\circ\text{C}$.
+#2 Bản tin thời tiết ở nước ngoài báo nhiệt độ là $77\,^\circ\text{F}$. Nhiệt độ đó bằng bao nhiêu độ C?
+= $25\,^\circ\text{C}$
+== Từ $t(^\circ\text{F}) = t(^\circ\text{C}) \times 1{,}8 + 32$ suy ra $t(^\circ\text{C}) = \dfrac{77 - 32}{1{,}8} = \dfrac{45}{1{,}8} = 25$.
+Vậy nhiệt độ là $25\,^\circ\text{C}$.
+@@ Chất quanh ta
+@ 9 | Sự đa dạng của chất
+- Những gì tồn tại quanh ta gọi là **vật thể**. Vật thể được tạo nên từ một hay nhiều **chất**; mỗi chất có thể tạo nên nhiều vật thể.
+- **Vật thể tự nhiên** có sẵn trong tự nhiên (cây, núi, sông). **Vật thể nhân tạo** do con người làm ra (bàn, cốc, xe đạp). **Vật hữu sinh** có đặc trưng sống, **vật vô sinh** thì không.
+- **Tính chất vật lí**: thể, màu sắc, mùi, vị, khối lượng riêng, nhiệt độ sôi, nhiệt độ nóng chảy, tính tan, tính dẫn điện, dẫn nhiệt.
+- **Tính chất hoá học**: khả năng biến đổi thành chất khác, ví dụ khả năng cháy, bị phân huỷ, tác dụng với chất khác.
+~ Dây điện (vật thể nhân tạo) có lõi bằng đồng (chất) và vỏ bằng nhựa (chất).
+! "Muối tan trong nước" là tính chất vật lí vì muối vẫn là muối. "Giấy cháy thành than" là tính chất hoá học vì tạo ra chất mới.
+?1 Dãy nào sau đây chỉ gồm các vật thể tự nhiên?
++ Con mèo, ngọn núi, dòng sông
+- Cây bút, quyển vở, con mèo
+- Cái bàn, dòng sông, ô tô
+- Chiếc cốc, ngôi nhà, cây cầu
+= Con mèo, ngọn núi, dòng sông đều có sẵn trong tự nhiên. Các dãy còn lại đều có vật do con người làm ra.
+?2 Tính chất nào sau đây là tính chất hoá học của đường?
++ Khi đun nóng mạnh, đường cháy thành than
+- Đường tan được trong nước
+- Đường có vị ngọt
+- Đường ở thể rắn, màu trắng
+= Đường biến đổi thành than là chất khác nên đó là tính chất hoá học. Tan, vị, màu, thể là tính chất vật lí.
+?2 Trong câu "Lõi dây điện thường làm bằng đồng", từ nào chỉ chất?
++ Đồng
+- Lõi dây điện
+- Lõi
+- Dây điện
+= Lõi dây điện là vật thể, còn đồng là chất tạo nên vật thể đó.
+#2 Cho các tính chất của sắt: màu trắng xám, dẫn điện tốt, bị gỉ trong không khí ẩm, nóng chảy ở $1\,538\,^\circ\text{C}$. Tính chất nào là tính chất vật lí, tính chất nào là tính chất hoá học?
+= Vật lí: màu trắng xám, dẫn điện tốt, nóng chảy ở $1\,538\,^\circ\text{C}$. Hoá học: bị gỉ trong không khí ẩm.
+== - Màu trắng xám, dẫn điện tốt, nhiệt độ nóng chảy: sắt vẫn là sắt, không tạo chất mới nên là **tính chất vật lí**.
+- Bị gỉ trong không khí ẩm: sắt biến đổi thành gỉ sắt là chất khác nên là **tính chất hoá học**.
+@ 10 | Các thể của chất và sự chuyển thể
+- **Thể rắn**: có hình dạng và thể tích xác định, rất khó nén. **Thể lỏng**: có thể tích xác định, hình dạng theo vật chứa, khó nén. **Thể khí**: hình dạng và thể tích theo vật chứa, dễ nén, dễ lan toả.
+- Ở thể rắn các hạt sắp xếp chặt chẽ; thể lỏng các hạt gần nhau nhưng trượt lên nhau được; thể khí các hạt ở xa nhau và chuyển động tự do.
+- **Nóng chảy**: rắn → lỏng. **Đông đặc**: lỏng → rắn. **Hoá hơi**: lỏng → khí (gồm **bay hơi** ở bề mặt và **sôi** cả trong lòng chất lỏng). **Ngưng tụ**: khí → lỏng.
+- Mỗi chất tinh khiết nóng chảy và sôi ở nhiệt độ xác định; trong suốt thời gian nóng chảy hay sôi, nhiệt độ không đổi.
+- Chất lỏng bay hơi nhanh hơn khi nhiệt độ cao hơn, gió mạnh hơn, diện tích mặt thoáng lớn hơn.
+~ Giọt nước đọng bên ngoài cốc nước đá là do hơi nước trong không khí gặp lạnh ngưng tụ, không phải nước thấm qua cốc.
+! Bay hơi xảy ra ở mọi nhiệt độ, còn sôi chỉ xảy ra ở nhiệt độ sôi.
+?1 Quá trình chất chuyển từ thể lỏng sang thể rắn gọi là
++ sự đông đặc
+- sự nóng chảy
+- sự ngưng tụ
+- sự hoá hơi
+= Lỏng sang rắn là đông đặc, ví dụ nước đông thành đá.
+?1 Đặc điểm nào là của chất ở thể khí?
++ Lan toả chiếm hết không gian của vật chứa, dễ bị nén
+- Có hình dạng xác định, khó bị nén
+- Có thể tích xác định, không có hình dạng xác định
+- Có cả hình dạng và thể tích xác định
+= Các hạt trong chất khí ở xa nhau, chuyển động tự do nên chất khí lan toả khắp vật chứa và dễ nén.
+?2 Hiện tượng nào sau đây là sự ngưng tụ?
++ Sương đọng trên lá cây vào sáng sớm
+- Quần áo ướt khô dần khi phơi nắng
+- Kem chảy khi để ngoài tủ lạnh
+- Nước trong khay đông thành đá
+= Hơi nước trong không khí gặp lạnh chuyển thành những giọt sương, đó là khí → lỏng.
+?1 Trong thời gian nước đá đang tan, nhiệt độ của nước đá
++ không thay đổi, bằng $0\,^\circ\text{C}$
+- tăng dần
+- giảm dần
+- tăng rồi giảm
+= Trong suốt thời gian nóng chảy, nhiệt độ của chất không đổi.
+#2 Vì sao khi phơi quần áo, người ta thường căng rộng quần áo ở nơi có nắng và gió?
+= Vì nắng (nhiệt độ cao), gió và diện tích mặt thoáng lớn làm nước bay hơi nhanh hơn, quần áo mau khô.
+== Tốc độ bay hơi của nước phụ thuộc ba yếu tố:
+- Nhiệt độ: nắng làm nhiệt độ cao hơn, nước bay hơi nhanh hơn.
+- Gió: gió thổi hơi nước đi, nước tiếp tục bay hơi nhanh.
+- Diện tích mặt thoáng: căng rộng quần áo làm tăng diện tích tiếp xúc với không khí.
+Vì vậy quần áo mau khô.
+@ 11 | Oxygen. Không khí
+- **Oxygen** là chất khí không màu, không mùi, không vị, ít tan trong nước, hơi nặng hơn không khí. Oxygen cần cho **sự hô hấp** và **sự cháy**.
+- Không khí khô gồm khoảng **78% nitrogen**, **21% oxygen**, 1% các khí khác (argon, carbon dioxide...) theo thể tích; không khí thật còn có hơi nước.
+- Vai trò của không khí: cung cấp oxygen cho sự sống, carbon dioxide cho quang hợp, nitrogen cho cây; giữ ấm Trái Đất; tạo các hiện tượng thời tiết.
+- **Ô nhiễm không khí** do khói bụi nhà máy, xe cộ, cháy rừng, đốt rác... gây bệnh hô hấp, mưa acid, hiệu ứng nhà kính. Bảo vệ: trồng cây xanh, dùng năng lượng sạch, xử lí khí thải, đi xe công cộng.
+- Muốn dập tắt đám cháy: cách li chất cháy với oxygen hoặc hạ nhiệt độ xuống dưới nhiệt độ cháy.
+~ Úp cốc thuỷ tinh lên ngọn nến đang cháy, một lúc sau nến tắt vì oxygen trong cốc cạn dần.
+! Không dùng nước để dập đám cháy do xăng, dầu vì xăng dầu nhẹ hơn nước, nổi lên và lan rộng ra. Nên dùng cát hoặc chăn ướt.
+?1 Trong không khí, khí nào chiếm thể tích lớn nhất?
++ Nitrogen
+- Oxygen
+- Carbon dioxide
+- Hơi nước
+= Nitrogen chiếm khoảng 78% thể tích không khí, oxygen khoảng 21%.
+?1 Khí nào duy trì sự cháy và sự hô hấp?
++ Oxygen
+- Nitrogen
+- Carbon dioxide
+- Hydrogen
+= Oxygen cần cho hô hấp của sinh vật và duy trì sự cháy.
+?2 Khi có đám cháy nhỏ do xăng dầu, cách xử lí nào đúng?
++ Dùng cát hoặc chăn ướt phủ lên đám cháy
+- Dội thật nhiều nước vào đám cháy
+- Dùng quạt thổi mạnh
+- Đổ thêm dầu để dập lửa
+= Cát hoặc chăn ướt ngăn oxygen tiếp xúc với xăng dầu. Dội nước làm xăng dầu nổi lên, cháy lan rộng.
+#2 Một phòng học dài 8 m, rộng 6 m, cao 3,5 m. Tính thể tích khí oxygen có trong phòng, biết oxygen chiếm $\dfrac{1}{5}$ thể tích không khí.
+= $33{,}6\ \text{m}^3$
+== Thể tích không khí trong phòng: $8 \times 6 \times 3{,}5 = 168\ (\text{m}^3)$.
+Thể tích oxygen: $168 \times \dfrac{1}{5} = 33{,}6\ (\text{m}^3)$.
+@@ Một số vật liệu, nguyên liệu, nhiên liệu, lương thực, thực phẩm
+@ 12 | Một số vật liệu
+- **Vật liệu** là chất hoặc hỗn hợp chất được dùng làm nguyên liệu đầu vào để tạo ra sản phẩm phục vụ đời sống.
+- **Kim loại**: dẫn điện, dẫn nhiệt tốt, dẻo, có ánh kim; có thể bị gỉ. **Nhựa**: nhẹ, dẻo, cách điện, dễ tạo hình, khó phân huỷ. **Cao su**: đàn hồi, cách điện, không thấm nước. **Thuỷ tinh**: trong suốt, cứng, dễ vỡ. **Gỗ**: bền, dễ gia công, dễ cháy, dễ mối mọt. **Gốm sứ**: cứng, chịu nhiệt, cách điện, dễ vỡ.
+- Chọn vật liệu dựa vào tính chất phù hợp với công dụng, đồng thời an toàn, tiết kiệm.
+- Nguyên tắc **3R**: Reduce (giảm thiểu), Reuse (tái sử dụng), Recycle (tái chế).
+~ Xoong nồi làm bằng nhôm, inox để truyền nhiệt nhanh; tay cầm làm bằng nhựa hoặc gỗ để cách nhiệt.
+?1 Vật liệu nào dẫn điện tốt?
++ Đồng
+- Cao su
+- Thuỷ tinh
+- Gỗ khô
+= Kim loại như đồng dẫn điện tốt; cao su, thuỷ tinh, gỗ khô là vật liệu cách điện.
+?1 Vì sao lốp xe được làm bằng cao su?
++ Vì cao su đàn hồi, chịu mài mòn, không thấm nước
+- Vì cao su dẫn điện tốt
+- Vì cao su trong suốt
+- Vì cao su dễ bị gỉ
+= Tính đàn hồi giúp xe êm, khả năng chịu mài mòn giúp lốp bền.
+?2 Việc làm nào thể hiện "Reuse" trong nguyên tắc 3R?
++ Dùng chai nhựa cũ làm chậu trồng cây
+- Nấu chảy vỏ lon để đúc lon mới
+- Hạn chế dùng túi nylon
+- Đốt rác thải nhựa ngoài trời
+= Reuse là tái sử dụng: dùng lại đồ cũ cho mục đích khác. Nấu chảy vỏ lon là tái chế (Recycle), hạn chế dùng là Reduce.
+@ 13 | Một số nguyên liệu
+- **Nguyên liệu** là vật liệu tự nhiên (vật liệu thô) chưa qua xử lí, cần được chuyển hoá để tạo ra sản phẩm.
+- **Đá vôi** (thành phần chính là calcium carbonate): nung vôi, làm xi măng, vật liệu xây dựng; bị acid ăn mòn và sủi bọt khí.
+- **Quặng** là đất đá chứa khoáng chất có hàm lượng cao, dùng để điều chế kim loại: quặng sắt (hematite, magnetite), quặng nhôm (bauxite), quặng apatite làm phân lân.
+- Nguyên liệu khoáng sản là hữu hạn, cần khai thác có kế hoạch, sử dụng tiết kiệm, tránh gây ô nhiễm, sạt lở.
+~ Nhỏ vài giọt giấm (chứa acetic acid) hoặc nước chanh lên hòn đá vôi thấy sủi bọt khí.
+?1 Quặng bauxite được dùng để sản xuất kim loại nào?
++ Nhôm
+- Sắt
+- Đồng
+- Vàng
+= Bauxite là quặng nhôm; hematite, magnetite là quặng sắt.
+?1 Nguyên liệu chính để sản xuất vôi sống là
++ đá vôi
+- cát
+- đất sét
+- quặng sắt
+= Nung đá vôi ở nhiệt độ cao thu được vôi sống.
+?1 Cách nào giúp nhận biết một mẫu đá là đá vôi?
++ Nhỏ dung dịch acid lên mẫu đá thấy sủi bọt khí
+- Đưa nam châm lại gần thấy bị hút
+- Thả vào nước thấy nổi lên
+- Đốt trên ngọn nến thấy cháy
+= Đá vôi tác dụng với acid sinh ra khí carbon dioxide nên sủi bọt.
+@ 14 | Một số nhiên liệu
+- **Nhiên liệu** (chất đốt) khi cháy toả nhiều nhiệt và phát sáng. Phân loại theo thể: **rắn** (than, củi), **lỏng** (xăng, dầu, cồn), **khí** (gas, khí thiên nhiên, biogas).
+- Than đá, dầu mỏ, khí thiên nhiên là **nhiên liệu hoá thạch**, hình thành qua hàng trăm triệu năm nên không tái tạo được trong thời gian ngắn.
+- Dùng nhiên liệu **an toàn, hiệu quả**: cung cấp đủ không khí, tăng diện tích tiếp xúc với không khí, điều chỉnh lượng nhiên liệu vừa đủ.
+- **An ninh năng lượng**: bảo đảm nguồn năng lượng dưới nhiều dạng, đủ dùng, sạch và rẻ. Nhiên liệu tái tạo (xăng sinh học, biogas, củi trồng) góp phần giảm phụ thuộc nhiên liệu hoá thạch.
+~ Chẻ nhỏ củi khi đun bếp để tăng diện tích tiếp xúc với oxygen, củi cháy mạnh và cháy hết.
+! Khi ngửi thấy mùi gas rò rỉ: khoá van bình, mở cửa thông gió, **không bật tắt thiết bị điện**, không dùng lửa.
+?1 Dãy nào chỉ gồm nhiên liệu hoá thạch?
++ Than đá, dầu mỏ, khí thiên nhiên
+- Củi, than đá, cồn
+- Biogas, xăng, củi
+- Dầu mỏ, khí thiên nhiên, cồn
+= Than đá, dầu mỏ, khí thiên nhiên được tạo thành từ xác sinh vật qua hàng triệu năm.
+?1 Khi phát hiện rò rỉ khí gas trong bếp, việc nào KHÔNG được làm?
++ Bật quạt điện để thổi bay khí gas
+- Khoá van bình gas
+- Mở cửa cho thoáng
+- Báo cho người lớn
+= Bật công tắc điện có thể sinh tia lửa điện làm khí gas bốc cháy hoặc nổ.
+?2 Biện pháp nào giúp nhiên liệu rắn cháy hiệu quả hơn?
++ Đập nhỏ than, chẻ nhỏ củi trước khi đun
+- Bịt kín bếp để giữ nhiệt
+- Xếp nhiên liệu thật chặt
+- Dùng thật nhiều nhiên liệu cùng lúc
+= Nhiên liệu nhỏ có diện tích tiếp xúc với không khí lớn hơn nên cháy tốt hơn.
+@ 15 | Một số lương thực, thực phẩm
+- **Lương thực** chứa nhiều **tinh bột** (gạo, ngô, khoai, sắn, lúa mì). **Thực phẩm** cung cấp protein, lipid, vitamin, chất khoáng (thịt, cá, trứng, sữa, rau, quả).
+- **Carbohydrate** (tinh bột, đường) là nguồn cung cấp năng lượng chính. **Protein** (chất đạm) xây dựng cơ thể. **Lipid** (chất béo) dự trữ năng lượng, giữ ấm, hoà tan vitamin A, D, E, K. **Vitamin và chất khoáng** giúp cơ thể khoẻ mạnh, cần lượng nhỏ.
+- Lương thực, thực phẩm dễ bị hỏng, ôi thiu. Bảo quản bằng cách làm lạnh, đông lạnh, phơi khô, sấy, muối, hút chân không.
+- Bữa ăn cần đủ và cân đối các nhóm chất; dùng thực phẩm rõ nguồn gốc, còn hạn sử dụng.
+~ Thiếu vitamin A gây khô mắt, quáng gà; thiếu calcium và vitamin D gây còi xương; thiếu iodine gây bướu cổ.
+?1 Nhóm chất nào là nguồn cung cấp năng lượng chính cho cơ thể?
++ Carbohydrate
+- Vitamin
+- Chất khoáng
+- Nước
+= Carbohydrate (tinh bột, đường) có nhiều trong gạo, ngô, khoai, là nguồn năng lượng chính.
+?1 Thực phẩm nào giàu protein nhất trong các loại sau?
++ Thịt nạc
+- Rau cải
+- Gạo
+- Dưa hấu
+= Thịt, cá, trứng, sữa, đậu là những thực phẩm giàu protein.
+?1 Thiếu chất nào dễ gây bệnh bướu cổ?
++ Iodine
+- Vitamin C
+- Calcium
+- Vitamin A
+= Iodine cần cho hoạt động của tuyến giáp; thiếu iodine gây bướu cổ. Vì vậy nên dùng muối iodine.
+#2 Vì sao cá, thịt tươi để ở nhiệt độ thường nhanh hỏng nhưng để trong ngăn đông tủ lạnh thì giữ được lâu?
+= Ở nhiệt độ thường vi khuẩn, nấm mốc phát triển nhanh làm hỏng thực phẩm; nhiệt độ thấp làm vi sinh vật hầu như ngừng hoạt động.
+== - Cá, thịt giàu chất dinh dưỡng và nước, là môi trường tốt cho vi khuẩn, nấm phát triển, phân huỷ các chất và sinh ra chất độc, mùi hôi.
+- Nhiệt độ càng thấp, vi sinh vật sinh sản càng chậm. Trong ngăn đông (khoảng $-18\,^\circ\text{C}$) chúng hầu như ngừng hoạt động nên thực phẩm giữ được lâu.
+@@ Hỗn hợp. Tách chất ra khỏi hỗn hợp
+@ 16 | Hỗn hợp các chất
+- **Chất tinh khiết** chỉ gồm một chất, có tính chất xác định. **Hỗn hợp** gồm hai hay nhiều chất trộn lẫn, tính chất thay đổi theo thành phần.
+- **Hỗn hợp đồng nhất**: thành phần giống nhau ở mọi chỗ (nước đường). **Hỗn hợp không đồng nhất**: thấy ranh giới giữa các thành phần (dầu ăn và nước, cát lẫn sỏi).
+- **Dung dịch** là hỗn hợp đồng nhất của **chất tan** và **dung môi**. Nước là dung môi phổ biến.
+- **Huyền phù**: hạt rắn lơ lửng trong chất lỏng (nước phù sa). **Nhũ tương**: các giọt chất lỏng phân tán trong chất lỏng khác (sữa, sốt mayonnaise).
+- Muốn hoà tan chất rắn nhanh hơn: khuấy, đun nóng, nghiền nhỏ chất rắn. Nhiệt độ tăng thì đa số chất rắn tan nhiều hơn, còn chất khí tan ít đi.
+~ Khi pha nước chanh nên cho đường vào khuấy tan trước rồi mới cho đá, vì nước ấm hơn hoà tan đường nhanh hơn.
+?1 Hỗn hợp nào sau đây là dung dịch?
++ Nước muối trong suốt
+- Nước phù sa
+- Dầu ăn lắc với nước
+- Bột mì khuấy trong nước
+= Nước muối là hỗn hợp đồng nhất của muối và nước. Nước phù sa, bột mì trong nước là huyền phù; dầu và nước là nhũ tương.
+?1 Sữa tươi là loại hỗn hợp nào?
++ Nhũ tương
+- Dung dịch
+- Chất tinh khiết
+- Huyền phù
+= Sữa có các giọt chất béo rất nhỏ phân tán trong nước nên là nhũ tương.
+?2 Cách nào KHÔNG làm đường tan nhanh hơn trong nước?
++ Cho thêm nước đá vào cốc
+- Khuấy đều
+- Dùng nước nóng
+- Nghiền nhỏ đường
+= Nước đá làm nhiệt độ giảm, đường tan chậm hơn.
+?2 Mở nắp chai nước ngọt để ở nơi nóng thấy nhiều bọt khí thoát ra hơn khi để lạnh. Nguyên nhân là
++ nhiệt độ tăng làm chất khí tan trong nước ít đi
+- nhiệt độ tăng làm chất khí tan nhiều hơn
+- nước ngọt bị đông đặc
+- đường trong nước ngọt bay hơi
+= Chất khí tan trong nước ít đi khi nhiệt độ tăng, nên khí carbon dioxide thoát ra nhiều.
+@ 17 | Tách chất khỏi hỗn hợp
+- Dựa vào sự khác nhau về tính chất vật lí để tách chất.
+- **Lọc**: tách chất rắn không tan khỏi chất lỏng (lọc cát khỏi nước). **Lắng, gạn**: chất nặng lắng xuống.
+- **Cô cạn**: tách chất rắn tan, khó bay hơi khỏi dung dịch bằng cách làm bay hơi dung môi (thu muối từ nước muối).
+- **Chiết**: tách hai chất lỏng không tan vào nhau, có khối lượng riêng khác nhau (dầu ăn và nước), dùng **phễu chiết**.
+- Ngoài ra: dùng nam châm tách sắt; chưng cất tách các chất lỏng có nhiệt độ sôi khác nhau.
+~ Làm muối từ nước biển: dẫn nước biển vào ruộng, nắng làm nước bay hơi, muối kết tinh lại. Đó là cô cạn nhờ năng lượng mặt trời.
+?1 Để tách muối ăn ra khỏi nước muối, dùng cách nào?
++ Cô cạn
+- Lọc
+- Chiết
+- Dùng nam châm
+= Muối tan trong nước nên không lọc được; làm bay hơi nước thì thu được muối.
+?1 Để tách dầu ăn ra khỏi nước, dùng cách nào?
++ Chiết
+- Lọc
+- Cô cạn
+- Dùng nam châm
+= Dầu ăn không tan trong nước và nhẹ hơn nước nên tách lớp, dùng phễu chiết để tách.
+?2 Tách bột sắt ra khỏi hỗn hợp bột sắt và bột lưu huỳnh một cách đơn giản bằng
++ nam châm
+- phễu chiết
+- cô cạn
+- giấy lọc
+= Sắt bị nam châm hút, lưu huỳnh thì không.
+#3 Có hỗn hợp gồm muối ăn, cát và bột sắt. Trình bày cách tách riêng từng chất.
+= Dùng nam châm hút bột sắt; hoà phần còn lại vào nước rồi lọc được cát; cô cạn nước lọc được muối.
+== 1. Dùng nam châm (bọc giấy mỏng) hút bột sắt, tách riêng sắt.
+2. Cho phần còn lại (muối, cát) vào nước, khuấy đều: muối tan, cát không tan. Lọc bằng giấy lọc, thu được cát trên giấy lọc, rửa cát và phơi khô.
+3. Cô cạn nước lọc: nước bay hơi hết, thu được muối ăn.
